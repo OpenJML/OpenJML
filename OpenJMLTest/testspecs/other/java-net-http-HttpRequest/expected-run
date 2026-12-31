@@ -1,0 +1,29 @@
+OUT:
+testspecs/other/java-net-http-HttpRequest/TestHttpRequest.java:49: verify: JML model field or method has no implementation; the clause is skipped: java.net.http.HttpRequest.supportedURI (not compiled with RAC)
+        //@ assume HttpRequest.supportedURI(u);
+            ^
+    (see the option --rac-missing-model-rep)
+testspecs/other/java-net-http-HttpRequest/TestHttpRequest.java:60: verify: JML model field or method has no implementation; the clause is skipped: java.net.http.HttpRequest.supportedURI (not compiled with RAC)
+        //@ assume HttpRequest.supportedURI(u) && HttpRequest.supportedURI(v);
+            ^
+testspecs/other/java-net-http-HttpRequest/TestHttpRequest.java:70: verify: JML model field or method has no implementation; the clause is skipped: java.net.http.HttpRequest.supportedURI (not compiled with RAC)
+        //@ assume HttpRequest.supportedURI(u);
+            ^
+testspecs/other/java-net-http-HttpRequest/TestHttpRequest.java:83: verify: JML model field or method has no implementation; the clause is skipped: java.net.http.HttpRequest.supportedURI (not compiled with RAC)
+        //@ assume HttpRequest.supportedURI(u);
+            ^
+testspecs/other/java-net-http-HttpRequest/TestHttpRequest.java:92: verify: JML model field or method has no implementation; the clause is skipped: java.net.http.HttpRequest.supportedURI (not compiled with RAC)
+        //@ assume HttpRequest.supportedURI(u);
+            ^
+testspecs/other/java-net-http-HttpRequest/TestHttpRequest.java:102: verify: JML model field or method has no implementation; the clause is skipped: java.net.http.HttpRequest.supportedURI (not compiled with RAC)
+        //@ assume HttpRequest.supportedURI(u);
+            ^
+testspecs/other/java-net-http-HttpRequest/TestHttpRequest.java:114: verify: JML model field or method has no implementation; the clause is skipped: java.net.http.HttpRequest.supportedURI (not compiled with RAC)
+        //@ assume HttpRequest.supportedURI(u);
+            ^
+testspecs/other/java-net-http-HttpRequest/TestHttpRequest.java:162: verify: JML model field or method has no implementation; the clause is skipped: java.net.http.HttpRequest.supportedURI (not compiled with RAC)
+        //@ assume !HttpRequest.supportedURI(u);
+            ^
+DONE
+
+ERR:

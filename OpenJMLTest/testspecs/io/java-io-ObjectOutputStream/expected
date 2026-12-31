@@ -1,0 +1,132 @@
+Proving methods in TestObjectOutputStream
+Proving methods in TestObjectOutputStream.Fields
+Starting proof of TestObjectOutputStream.Fields.Fields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.Fields.Fields() with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.Fields.writeObject(java.io.ObjectOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.Fields.writeObject(java.io.ObjectOutputStream) with prover !!!! - no warnings
+Completed proving methods in TestObjectOutputStream.Fields
+Proving methods in TestObjectOutputStream.Simple
+Starting proof of TestObjectOutputStream.Simple.Simple() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.Simple.Simple() with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.Simple.writeObject(java.io.ObjectOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.Simple.writeObject(java.io.ObjectOutputStream) with prover !!!! - no warnings
+Completed proving methods in TestObjectOutputStream.Simple
+Proving methods in TestObjectOutputStream.MyFields
+Starting proof of TestObjectOutputStream.MyFields.MyFields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.MyFields() with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,boolean) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,byte) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,byte) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,char) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,short) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,short) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,int) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,long) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,float) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,double) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.put(String,@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.put(String,@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyFields.write(java.io.ObjectOutput) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyFields.write(java.io.ObjectOutput) with prover !!!! - no warnings
+Completed proving methods in TestObjectOutputStream.MyFields
+Proving methods in TestObjectOutputStream.MyOutput
+Starting proof of TestObjectOutputStream.MyOutput.MyOutput() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyOutput.MyOutput() with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyOutput.MyOutput(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyOutput.MyOutput(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyOutput.callAll(Object,java.io.ObjectStreamClass) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyOutput.callAll(Object,java.io.ObjectStreamClass) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.MyOutput.writeObjectOverride(@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.MyOutput.writeObjectOverride(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestObjectOutputStream.MyOutput
+Starting proof of TestObjectOutputStream.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.construct() with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.write(java.io.ObjectOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.write(java.io.ObjectOutputStream) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.badVersion(java.io.ObjectOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.badVersion(java.io.ObjectOutputStream) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //-RAC@ check !o.isOpen;
+                ^
+Completed proof of TestObjectOutputStream.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestObjectOutputStream.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //-RAC@ check o.isOpen;
+                ^
+Completed proof of TestObjectOutputStream.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestObjectOutputStream.wrong_badVersion(java.io.ObjectOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_badVersion
+        //@ check !thrown;
+            ^
+Completed proof of TestObjectOutputStream.wrong_badVersion(java.io.ObjectOutputStream) with prover !!!! - with warnings
+Starting proof of TestObjectOutputStream.objects(java.io.ObjectOutputStream,java.io.Serializable,java.io.Serializable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.objects(java.io.ObjectOutputStream,java.io.Serializable,java.io.Serializable) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.override() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.override() with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.callProtected(TestObjectOutputStream.MyOutput,java.io.ObjectStreamClass) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.callProtected(TestObjectOutputStream.MyOutput,java.io.ObjectStreamClass) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.ownFields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.ownFields() with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.wrong_objects(java.io.ObjectOutputStream,java.io.Serializable,java.io.Serializable) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_objects
+        //@ check f == null;
+            ^
+Completed proof of TestObjectOutputStream.wrong_objects(java.io.ObjectOutputStream,java.io.Serializable,java.io.Serializable) with prover !!!! - with warnings
+Starting proof of TestObjectOutputStream.wrong_override() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_override
+        //@ check o == null;
+            ^
+Completed proof of TestObjectOutputStream.wrong_override() with prover !!!! - with warnings
+Starting proof of TestObjectOutputStream.wrong_callProtected(TestObjectOutputStream.MyOutput,java.io.ObjectStreamClass) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
+        //@ check c == null;
+            ^
+Completed proof of TestObjectOutputStream.wrong_callProtected(TestObjectOutputStream.MyOutput,java.io.ObjectStreamClass) with prover !!!! - with warnings
+Starting proof of TestObjectOutputStream.wrong_ownFields() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_ownFields
+        //@ check f == null;
+            ^
+Completed proof of TestObjectOutputStream.wrong_ownFields() with prover !!!! - with warnings
+Starting proof of TestObjectOutputStream.oldWrite(java.io.ObjectOutputStream.PutField,java.io.ObjectOutput) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.oldWrite(java.io.ObjectOutputStream.PutField,java.io.ObjectOutput) with prover !!!! - no warnings
+Starting proof of TestObjectOutputStream.primitives(java.io.ObjectOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectOutputStream.primitives(java.io.ObjectOutputStream) with prover !!!! - no warnings
+Completed proving methods in TestObjectOutputStream
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+7 verification failures

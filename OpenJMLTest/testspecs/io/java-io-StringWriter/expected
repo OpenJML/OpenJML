@@ -204,5 +204,25 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.jav
         //@ check thrown;
             ^
 Completed proof of TestStringWriter.wrong_closed_close() with prover !!!! - with warnings
+Starting proof of TestStringWriter.contents() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.contents() with prover !!!! - no warnings
+Starting proof of TestStringWriter.contentsChar(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.contentsChar(char) with prover !!!! - no warnings
+Starting proof of TestStringWriter.contentsArray(char,char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.contentsArray(char,char) with prover !!!! - no warnings
+Starting proof of TestStringWriter.contentsNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.contentsNull() with prover !!!! - no warnings
+Starting proof of TestStringWriter.buffer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.buffer() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_contents(java.io.StringWriter) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:544: verify: The prover cannot establish an assertion (Assert) in method wrong_contents
+        //@ check t.length() == 3;
+            ^
+Completed proof of TestStringWriter.wrong_contents(java.io.StringWriter) with prover !!!! - with warnings
 Completed proving methods in TestStringWriter
-26 verification failures
+27 verification failures

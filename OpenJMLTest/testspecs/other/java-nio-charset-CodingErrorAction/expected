@@ -1,0 +1,39 @@
+Proving methods in TestCodingErrorAction
+Starting proof of TestCodingErrorAction.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCodingErrorAction.constants() with prover !!!! - no warnings
+Starting proof of TestCodingErrorAction.text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCodingErrorAction.text() with prover !!!! - no warnings
+Starting proof of TestCodingErrorAction.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CodingErrorAction/TestCodingErrorAction.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
+        //@ check CodingErrorAction.IGNORE == CodingErrorAction.REPLACE;
+            ^
+Completed proof of TestCodingErrorAction.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestCodingErrorAction.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CodingErrorAction/TestCodingErrorAction.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
+        //@ check CodingErrorAction.IGNORE == CodingErrorAction.REPORT;
+            ^
+Completed proof of TestCodingErrorAction.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestCodingErrorAction.wrong_constants_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CodingErrorAction/TestCodingErrorAction.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_3
+        //@ check CodingErrorAction.REPLACE == CodingErrorAction.REPORT;
+            ^
+Completed proof of TestCodingErrorAction.wrong_constants_3() with prover !!!! - with warnings
+Starting proof of TestCodingErrorAction.wrong_text_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CodingErrorAction/TestCodingErrorAction.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_text_1
+        //@ check !(s.equals("IGNORE"));
+            ^
+Completed proof of TestCodingErrorAction.wrong_text_1() with prover !!!! - with warnings
+Starting proof of TestCodingErrorAction.wrong_text_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CodingErrorAction/TestCodingErrorAction.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_text_2
+        //@ check !(t.equals("REPLACE"));
+            ^
+Completed proof of TestCodingErrorAction.wrong_text_2() with prover !!!! - with warnings
+Starting proof of TestCodingErrorAction.wrong_text_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CodingErrorAction/TestCodingErrorAction.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_text_3
+        //@ check !(u.equals("REPORT"));
+            ^
+Completed proof of TestCodingErrorAction.wrong_text_3() with prover !!!! - with warnings
+Completed proving methods in TestCodingErrorAction
+6 verification failures

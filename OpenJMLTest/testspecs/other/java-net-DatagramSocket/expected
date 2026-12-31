@@ -1,0 +1,277 @@
+Proving methods in TestDatagramSocket
+Proving methods in TestDatagramSocket.OtherAddress
+Starting proof of TestDatagramSocket.OtherAddress.OtherAddress() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.OtherAddress.OtherAddress() with prover !!!! - no warnings
+Completed proving methods in TestDatagramSocket.OtherAddress
+Proving methods in TestDatagramSocket.MySocket
+Starting proof of TestDatagramSocket.MySocket.MySocket(java.net.DatagramSocketImpl) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.MySocket.MySocket(java.net.DatagramSocketImpl) with prover !!!! - no warnings
+Completed proving methods in TestDatagramSocket.MySocket
+Starting proof of TestDatagramSocket.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.construct() with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.unbound() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.unbound() with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.connect(java.net.DatagramSocket,java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.connect(java.net.DatagramSocket,java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.badPort() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.badPort() with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.nullAddress(java.net.DatagramSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.nullAddress(java.net.DatagramSocket) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.options(java.net.DatagramSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.options(java.net.DatagramSocket) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check !s.isBound();
+            ^
+Completed proof of TestDatagramSocket.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check s.isConnected();
+            ^
+Completed proof of TestDatagramSocket.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check s.isClosed();
+            ^
+Completed proof of TestDatagramSocket.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_construct_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+        //@ check p != -1;
+            ^
+Completed proof of TestDatagramSocket.wrong_construct_4() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_construct_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_5
+        //@ check a != null;
+            ^
+Completed proof of TestDatagramSocket.wrong_construct_5() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_construct_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_6
+        //@ check !s.isClosed();
+            ^
+Completed proof of TestDatagramSocket.wrong_construct_6() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_construct_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_7
+        //@ check p != -1;
+            ^
+Completed proof of TestDatagramSocket.wrong_construct_7() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_unbound_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_unbound_1
+        //@ check s.isBound();
+            ^
+Completed proof of TestDatagramSocket.wrong_unbound_1() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_unbound_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_unbound_2
+        //@ check p != 0;
+            ^
+Completed proof of TestDatagramSocket.wrong_unbound_2() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_unbound_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_unbound_3
+        //@ check !s.isBound();
+            ^
+Completed proof of TestDatagramSocket.wrong_unbound_3() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_connect_1(java.net.DatagramSocket,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_1
+        //@ check !s.isConnected();
+            ^
+Completed proof of TestDatagramSocket.wrong_connect_1(java.net.DatagramSocket,java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_connect_2(java.net.DatagramSocket,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:224: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_2
+        //@ check b == null;
+            ^
+Completed proof of TestDatagramSocket.wrong_connect_2(java.net.DatagramSocket,java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_connect_3(java.net.DatagramSocket,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:232: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_3
+        //@ check s.isConnected();
+            ^
+Completed proof of TestDatagramSocket.wrong_connect_3(java.net.DatagramSocket,java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_connect_4(java.net.DatagramSocket,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:240: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_4
+        //@ check s.isClosed();
+            ^
+Completed proof of TestDatagramSocket.wrong_connect_4(java.net.DatagramSocket,java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_badPort() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_badPort
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramSocket.wrong_badPort() with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_nullAddress(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_nullAddress
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramSocket.wrong_nullAddress(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_timeout_1(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_timeout_1
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestDatagramSocket.wrong_timeout_1(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_timeout_2(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_timeout_2
+        //@ check b.length != 10;
+            ^
+Completed proof of TestDatagramSocket.wrong_timeout_2(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_options_1(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:279: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
+        //@ check t != s;
+            ^
+Completed proof of TestDatagramSocket.wrong_options_1(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_options_2(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:289: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
+        //@ check s.isClosed();
+            ^
+Completed proof of TestDatagramSocket.wrong_options_2(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.local(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.local(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.badPortAt(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.badPortAt(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.settings(java.net.DatagramSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.settings(java.net.DatagramSocket) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.connectTo(java.net.DatagramSocket,java.net.InetSocketAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.connectTo(java.net.DatagramSocket,java.net.InetSocketAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.badConnect(java.net.DatagramSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.badConnect(java.net.DatagramSocket) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.send(java.net.DatagramSocket,java.net.DatagramPacket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.send(java.net.DatagramSocket,java.net.DatagramPacket) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.groups(java.net.DatagramSocket,java.net.SocketAddress,java.net.NetworkInterface) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.groups(java.net.DatagramSocket,java.net.SocketAddress,java.net.NetworkInterface) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.wrong_local_1(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:355: verify: The prover cannot establish an assertion (Assert) in method wrong_local_1
+        //@ check !b;
+            ^
+Completed proof of TestDatagramSocket.wrong_local_1(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_local_2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:363: verify: The prover cannot establish an assertion (Assert) in method wrong_local_2
+        //@ check r != null;
+            ^
+Completed proof of TestDatagramSocket.wrong_local_2(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_local_3(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:374: verify: The prover cannot establish an assertion (Assert) in method wrong_local_3
+        //@ check l != null;
+            ^
+Completed proof of TestDatagramSocket.wrong_local_3(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_local_4(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:386: verify: The prover cannot establish an assertion (Assert) in method wrong_local_4
+        //@ check m != null;
+            ^
+Completed proof of TestDatagramSocket.wrong_local_4(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_badPortAt(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:392: verify: The prover cannot establish an assertion (Assert) in method wrong_badPortAt
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramSocket.wrong_badPortAt(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_settings_1(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:398: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_1
+        //@ check s.isClosed();
+            ^
+Completed proof of TestDatagramSocket.wrong_settings_1(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_settings_2(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:405: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_2
+        //@ check o == null;
+            ^
+Completed proof of TestDatagramSocket.wrong_settings_2(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_settings_3(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:413: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_3
+        //@ check s.isClosed();
+            ^
+Completed proof of TestDatagramSocket.wrong_settings_3(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_connectTo_1(java.net.DatagramSocket,java.net.InetSocketAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:419: verify: The prover cannot establish an assertion (Assert) in method wrong_connectTo_1
+        //@ check !b;
+            ^
+Completed proof of TestDatagramSocket.wrong_connectTo_1(java.net.DatagramSocket,java.net.InetSocketAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_connectTo_2(java.net.DatagramSocket,java.net.InetSocketAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:426: verify: The prover cannot establish an assertion (Assert) in method wrong_connectTo_2
+        //@ check r == null;
+            ^
+Completed proof of TestDatagramSocket.wrong_connectTo_2(java.net.DatagramSocket,java.net.InetSocketAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_badConnect(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:432: verify: The prover cannot establish an assertion (Assert) in method wrong_badConnect
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramSocket.wrong_badConnect(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_send(java.net.DatagramSocket,java.net.DatagramPacket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:438: verify: The prover cannot establish an assertion (Assert) in method wrong_send
+        //@ check b;
+            ^
+Completed proof of TestDatagramSocket.wrong_send(java.net.DatagramSocket,java.net.DatagramPacket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_groups_1(java.net.DatagramSocket,java.net.SocketAddress,java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:444: verify: The prover cannot establish an assertion (Assert) in method wrong_groups_1
+        //@ check b;
+            ^
+Completed proof of TestDatagramSocket.wrong_groups_1(java.net.DatagramSocket,java.net.SocketAddress,java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.wrong_groups_2(java.net.DatagramSocket,java.net.SocketAddress,java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:452: verify: The prover cannot establish an assertion (Assert) in method wrong_groups_2
+        //@ check b;
+            ^
+Completed proof of TestDatagramSocket.wrong_groups_2(java.net.DatagramSocket,java.net.SocketAddress,java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.factory() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.factory() with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.toggleReuseAddress(java.net.DatagramSocket,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.toggleReuseAddress(java.net.DatagramSocket,boolean) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.toggleBroadcast(java.net.DatagramSocket,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.toggleBroadcast(java.net.DatagramSocket,boolean) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.timeout(java.net.DatagramSocket,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.timeout(java.net.DatagramSocket,int) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.badTimeout(java.net.DatagramSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.badTimeout(java.net.DatagramSocket) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.wrong_timeout(java.net.DatagramSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:500: verify: The prover cannot establish an assertion (Assert) in method wrong_timeout
+        //@ check n == 5;
+            ^
+Completed proof of TestDatagramSocket.wrong_timeout(java.net.DatagramSocket) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.badSendBufferSize(java.net.DatagramSocket,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.badSendBufferSize(java.net.DatagramSocket,int) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.wrong_sendBufferSize(java.net.DatagramSocket,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:514: verify: The prover cannot establish an assertion (Assert) in method wrong_sendBufferSize
+        //@ check k == n + 1;
+            ^
+Completed proof of TestDatagramSocket.wrong_sendBufferSize(java.net.DatagramSocket,int) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.badReceiveBufferSize(java.net.DatagramSocket,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.badReceiveBufferSize(java.net.DatagramSocket,int) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.wrong_receiveBufferSize(java.net.DatagramSocket,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:528: verify: The prover cannot establish an assertion (Assert) in method wrong_receiveBufferSize
+        //@ check k == n + 1;
+            ^
+Completed proof of TestDatagramSocket.wrong_receiveBufferSize(java.net.DatagramSocket,int) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.badTrafficClass(java.net.DatagramSocket,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.badTrafficClass(java.net.DatagramSocket,int) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.wrong_trafficClass(java.net.DatagramSocket,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:542: verify: The prover cannot establish an assertion (Assert) in method wrong_trafficClass
+        //@ check k == n + 1;
+            ^
+Completed proof of TestDatagramSocket.wrong_trafficClass(java.net.DatagramSocket,int) with prover !!!! - with warnings
+Starting proof of TestDatagramSocket.option(java.net.DatagramSocket,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.option(java.net.DatagramSocket,boolean) with prover !!!! - no warnings
+Starting proof of TestDatagramSocket.bindOther() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocket.bindOther() with prover !!!! - no warnings
+Completed proving methods in TestDatagramSocket
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+38 verification failures

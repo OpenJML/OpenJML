@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*SocketChannel\.(SocketChannel|bind|connect|finishConnect|getLocalAddress|getRemoteAddress|isConnected|isConnectionPending|read|<T>setOption|shutdownInput|shutdownOutput|socket|validOps|write)\(.*

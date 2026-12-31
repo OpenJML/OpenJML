@@ -1,0 +1,11 @@
+Proving methods in TestPosixFileAttributeView
+Starting proof of TestPosixFileAttributeView.view(java.nio.file.attribute.PosixFileAttributeView) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPosixFileAttributeView.view(java.nio.file.attribute.PosixFileAttributeView) with prover !!!! - no warnings
+Starting proof of TestPosixFileAttributeView.wrong_view(java.nio.file.attribute.PosixFileAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-PosixFileAttributeView/TestPosixFileAttributeView.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_view
+        //@ check !(s.equals("posix"));
+            ^
+Completed proof of TestPosixFileAttributeView.wrong_view(java.nio.file.attribute.PosixFileAttributeView) with prover !!!! - with warnings
+Completed proving methods in TestPosixFileAttributeView
+1 verification failure

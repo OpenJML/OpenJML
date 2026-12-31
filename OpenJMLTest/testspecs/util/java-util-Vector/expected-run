@@ -137,7 +137,13 @@ testspecs/util/java-util-Vector/TestVector.java:562: verify: JML assertion is fa
 testspecs/util/java-util-Vector/TestVector.java:576: verify: JML assertion is false
         //@ check !(!h);
             ^
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.util.Vector.containsObject
+testspecs/util/java-util-Vector/TestVector.java:582: verify: JML model field or method has no implementation; the clause is skipped: java.util.Vector.containsObject (not compiled with RAC)
+        Object[] t = a.toArray();
+                              ^
+$SPECS/java/util/Collection.jml:*: verify: Associated declaration: testspecs/util/java-util-Vector/TestVector.java:582:
+    //@       ensures (\forall int i; 0 <= i < \result.length; containsObject(\result[i]));
+              ^
+    (see the option --rac-missing-model-rep)
 testspecs/util/java-util-Vector/TestVector.java:591: verify: JML assertion is false
         //@ check !(t.length == 1);
             ^

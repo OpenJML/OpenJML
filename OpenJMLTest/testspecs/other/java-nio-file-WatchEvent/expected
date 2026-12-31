@@ -1,0 +1,56 @@
+Proving methods in TestWatchEvent
+Proving methods in TestWatchEvent.MyModifier
+Starting proof of TestWatchEvent.MyModifier.MyModifier() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWatchEvent.MyModifier.MyModifier() with prover !!!! - no warnings
+Starting proof of TestWatchEvent.MyModifier.name() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestWatchEvent.MyModifier.name() with prover !!!! - no warnings
+Completed proving methods in TestWatchEvent.MyModifier
+Proving methods in TestWatchEvent.Event
+Starting proof of TestWatchEvent.Event.Event() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWatchEvent.Event.Event() with prover !!!! - no warnings
+Starting proof of TestWatchEvent.Event.kind() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestWatchEvent.Event.kind() with prover !!!! - no warnings
+Starting proof of TestWatchEvent.Event.count() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestWatchEvent.Event.count() with prover !!!! - no warnings
+Starting proof of TestWatchEvent.Event.context() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestWatchEvent.Event.context() with prover !!!! - no warnings
+Completed proving methods in TestWatchEvent.Event
+Starting proof of TestWatchEvent.query(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWatchEvent.query(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!! - no warnings
+Starting proof of TestWatchEvent.wrong_query_1(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check !(n >= 1);
+            ^
+Completed proof of TestWatchEvent.wrong_query_1(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!! - with warnings
+Starting proof of TestWatchEvent.wrong_query_2(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check k != e.kind();
+            ^
+Completed proof of TestWatchEvent.wrong_query_2(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!! - with warnings
+Starting proof of TestWatchEvent.wrong_query_3(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check s != k.name();
+            ^
+Completed proof of TestWatchEvent.wrong_query_3(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!! - with warnings
+Starting proof of TestWatchEvent.wrong_query_4(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check p != e.context();
+            ^
+Completed proof of TestWatchEvent.wrong_query_4(java.nio.file.WatchEvent<java.nio.file.Path>) with prover !!!! - with warnings
+Starting proof of TestWatchEvent.modifier(java.nio.file.WatchEvent.Modifier) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWatchEvent.modifier(java.nio.file.WatchEvent.Modifier) with prover !!!! - no warnings
+Starting proof of TestWatchEvent.wrong_modifier(java.nio.file.WatchEvent.Modifier) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_modifier
+        //@ check s != m.name();
+            ^
+Completed proof of TestWatchEvent.wrong_modifier(java.nio.file.WatchEvent.Modifier) with prover !!!! - with warnings
+Completed proving methods in TestWatchEvent
+5 verification failures

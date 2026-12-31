@@ -1,0 +1,13 @@
+OUT:
+testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:26: verify: JML assertion is false
+        //@ check m != -21267;
+            ^
+testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:31: verify: JML assertion is false
+        //@ check !(r == n + 1);
+            ^
+testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:36: verify: JML assertion is false
+        //@ check v != 2;
+            ^
+DONE
+
+ERR:

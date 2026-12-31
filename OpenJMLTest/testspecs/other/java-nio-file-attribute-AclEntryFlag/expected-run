@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:40: verify: JML assertion is false
+        //@ check v.length != 4;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:45: verify: JML assertion is false
+        //@ check v[0] != AclEntryFlag.FILE_INHERIT;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:50: verify: JML assertion is false
+        //@ check v[3] != AclEntryFlag.INHERIT_ONLY;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:55: verify: JML assertion is false
+        //@ check AclEntryFlag.FILE_INHERIT == AclEntryFlag.INHERIT_ONLY;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:59: verify: JML assertion is false
+        //@ check AclEntryFlag.FILE_INHERIT.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:63: verify: JML assertion is false
+        //@ check AclEntryFlag.INHERIT_ONLY.ordinal() != 3;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:68: verify: JML assertion is false
+        //@ check e == null;
+            ^
+DONE
+
+ERR:

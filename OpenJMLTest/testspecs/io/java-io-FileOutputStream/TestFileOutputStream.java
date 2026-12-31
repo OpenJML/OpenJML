@@ -252,6 +252,38 @@ public class TestFileOutputStream {
         wrong_closed_getFD(f);
         closed_getChannel(f);
         wrong_closed_getChannel(f);
+        openDescriptor(new FileDescriptor());
+        openName(temp().getPath());
+        nullName(true);
         System.out.println("END");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static File temp() throws IOException {
+        File f = File.createTempFile("TestFileOutputStream", null);
+        f.deleteOnExit();
+        return f;
+    }
+
+    public static void openDescriptor(FileDescriptor d) throws IOException {
+        FileOutputStream s = new FileOutputStream(d);
+        FileDescriptor e = s.getFD();
+        //@ check e == d;
+        //-RAC@ check s.isOpen;
+    }
+
+    public static void openName(String n) throws IOException {
+        FileOutputStream s = new FileOutputStream(n, true), t = new FileOutputStream(n, false);
+        //-RAC@ check s.isOpen & t.isOpen;
+        s.close();
+        t.close();
+        //-RAC@ check !s.isOpen & !t.isOpen;
+    }
+
+    public static void nullName(boolean b) throws IOException {
+        /*@ nullable */ String n = null;
+        boolean t = false;
+        try { FileOutputStream s = new FileOutputStream(n, b); } catch (NullPointerException e) { t = true; }
+        //@ check t;
     }
 }

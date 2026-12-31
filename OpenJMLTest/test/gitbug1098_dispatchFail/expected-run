@@ -25,12 +25,6 @@ test/gitbug1098_dispatch/A.java:16: verify: JML model field or method has no imp
 test/gitbug1098_dispatch/A.java:5: verify: Associated declaration: test/gitbug1098_dispatch/A.java:16:
     //@ ensures \result == size;
         ^
-test/gitbug1098_dispatch/A.java:22: verify: JML model field or method has no implementation; the clause is skipped: I.size
-        System.out.println(i.size());
-                                 ^
-test/gitbug1098_dispatch/A.java:5: verify: Associated declaration: test/gitbug1098_dispatch/A.java:22:
-    //@ ensures \result == size;
-        ^
 5
 END
 

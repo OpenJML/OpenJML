@@ -1,0 +1,11 @@
+Proving methods in java.net.PasswordAuthentication
+Starting proof of java.net.PasswordAuthentication.PasswordAuthentication(@Nullable String,char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.PasswordAuthentication.PasswordAuthentication(@Nullable String,char[]) with prover !!!! - no warnings
+Starting proof of java.net.PasswordAuthentication.getUserName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.PasswordAuthentication.getUserName() with prover !!!! - no warnings
+Starting proof of java.net.PasswordAuthentication.getPassword() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.PasswordAuthentication.getPassword() with prover !!!! - no warnings
+Completed proving methods in java.net.PasswordAuthentication

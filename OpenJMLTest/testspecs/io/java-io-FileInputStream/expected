@@ -237,5 +237,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileInputStream/TestFileInputStre
         //@ check thrown;
             ^
 Completed proof of TestFileInputStream.wrong_closed_getChannel(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileInputStream.openDescriptor(java.io.FileDescriptor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileInputStream.openDescriptor(java.io.FileDescriptor) with prover !!!! - no warnings
 Completed proving methods in TestFileInputStream
 32 verification failures

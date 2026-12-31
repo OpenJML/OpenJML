@@ -1,0 +1,18 @@
+Proving methods in java.nio.channels.Pipe
+Proving methods in java.nio.channels.Pipe.SourceChannel
+Skipping proof of java.nio.channels.Pipe.SourceChannel.SourceChannel(java.nio.channels.spi.SelectorProvider) (Skipping java.nio.channels.Pipe.SourceChannel.SourceChannel because it does not match .*Pipe\.(Pipe|sink|source)\(.*)
+Skipping proof of java.nio.channels.Pipe.SourceChannel.validOps() (Skipping java.nio.channels.Pipe.SourceChannel.validOps because it does not match .*Pipe\.(Pipe|sink|source)\(.*)
+Completed proving methods in java.nio.channels.Pipe.SourceChannel
+Proving methods in java.nio.channels.Pipe.SinkChannel
+Skipping proof of java.nio.channels.Pipe.SinkChannel.SinkChannel(java.nio.channels.spi.SelectorProvider) (Skipping java.nio.channels.Pipe.SinkChannel.SinkChannel because it does not match .*Pipe\.(Pipe|sink|source)\(.*)
+Skipping proof of java.nio.channels.Pipe.SinkChannel.validOps() (Skipping java.nio.channels.Pipe.SinkChannel.validOps because it does not match .*Pipe\.(Pipe|sink|source)\(.*)
+Completed proving methods in java.nio.channels.Pipe.SinkChannel
+Starting proof of java.nio.channels.Pipe.Pipe() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.Pipe.Pipe() with prover !!!! - no warnings
+Starting proof of java.nio.channels.Pipe.source() with prover !!!!
+Completed proof of java.nio.channels.Pipe.source() with prover !!!! - no warnings
+Starting proof of java.nio.channels.Pipe.sink() with prover !!!!
+Completed proof of java.nio.channels.Pipe.sink() with prover !!!! - no warnings
+Skipping proof of java.nio.channels.Pipe.open() (Skipping java.nio.channels.Pipe.open because it does not match .*Pipe\.(Pipe|sink|source)\(.*)
+Completed proving methods in java.nio.channels.Pipe

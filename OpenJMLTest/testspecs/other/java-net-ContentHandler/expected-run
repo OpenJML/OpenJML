@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-net-ContentHandler/TestContentHandler.java:28: verify: JML assertion is false
+        //@ check !(o instanceof String);
+            ^
+testspecs/other/java-net-ContentHandler/TestContentHandler.java:40: verify: JML assertion is false
+        //@ check !(k.length == \old(k.length));
+            ^
+DONE
+
+ERR:

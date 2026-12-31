@@ -185,6 +185,10 @@ public abstract class Buffer {
     //@ public model instance boolean isReadOnly;
     //@ public model instance boolean isDirect;
 
+    // Used by the library specs of the other buffer classes, which this file is combined with
+    //@ public model boolean _isReadOnly;
+    //@ public model int _offset;
+
     //@ public instance invariant mark <= position && position <= limit && limit <= capacity;
     //@ public instance invariant position >= 0;
 

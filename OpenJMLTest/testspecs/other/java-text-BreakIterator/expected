@@ -1,0 +1,133 @@
+Proving methods in TestBreakIterator
+Proving methods in TestBreakIterator.MyIterator
+Starting proof of TestBreakIterator.MyIterator.MyIterator() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIterator.MyIterator.MyIterator() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.first() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIterator.MyIterator.first() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.last() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIterator.MyIterator.last() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.next(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIterator.MyIterator.next(int) with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.next() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIterator.MyIterator.next() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.previous() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIterator.MyIterator.previous() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.following(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIterator.MyIterator.following(int) with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.current() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIterator.MyIterator.current() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.getText() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIterator.MyIterator.getText() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.MyIterator.setText(java.text.CharacterIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIterator.MyIterator.setText(java.text.CharacterIterator) with prover !!!! - no warnings
+Completed proving methods in TestBreakIterator.MyIterator
+Starting proof of TestBreakIterator.move(java.text.BreakIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIterator.move(java.text.BreakIterator) with prover !!!! - no warnings
+Starting proof of TestBreakIterator.around(java.text.BreakIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIterator.around(java.text.BreakIterator) with prover !!!! - no warnings
+Starting proof of TestBreakIterator.instances() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIterator.instances() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.wrong_move_1(java.text.BreakIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_move_1
+        //@ check n != b.current();
+            ^
+Completed proof of TestBreakIterator.wrong_move_1(java.text.BreakIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_move_2(java.text.BreakIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_move_2
+        //@ check !(n == BreakIterator.DONE || n == b.current());
+            ^
+Completed proof of TestBreakIterator.wrong_move_2(java.text.BreakIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_move_3(java.text.BreakIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_move_3
+        //@ check !(n == BreakIterator.DONE || n == b.current());
+            ^
+Completed proof of TestBreakIterator.wrong_move_3(java.text.BreakIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_move_4(java.text.BreakIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_move_4
+        //@ check !(n == BreakIterator.DONE || n == b.current());
+            ^
+Completed proof of TestBreakIterator.wrong_move_4(java.text.BreakIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_move_5(java.text.BreakIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_move_5
+        //@ check n != b.current();
+            ^
+Completed proof of TestBreakIterator.wrong_move_5(java.text.BreakIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_around_1(java.text.BreakIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_around_1
+        //@ check !(n == BreakIterator.DONE || n > 1);
+            ^
+Completed proof of TestBreakIterator.wrong_around_1(java.text.BreakIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_around_2(java.text.BreakIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_around_2
+        //@ check !(n < 3);
+            ^
+Completed proof of TestBreakIterator.wrong_around_2(java.text.BreakIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_around_3(java.text.BreakIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_around_3
+        //@ check i == null;
+            ^
+Completed proof of TestBreakIterator.wrong_around_3(java.text.BreakIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_instances_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_1
+        //@ check a == b;
+            ^
+Completed proof of TestBreakIterator.wrong_instances_1() with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_instances_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_2
+        //@ check a == b;
+            ^
+Completed proof of TestBreakIterator.wrong_instances_2() with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_instances_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:164: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_3
+        //@ check c == a;
+            ^
+Completed proof of TestBreakIterator.wrong_instances_3() with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_instances_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_4
+        //@ check l == null;
+            ^
+Completed proof of TestBreakIterator.wrong_instances_4() with prover !!!! - with warnings
+Starting proof of TestBreakIterator.forLocale() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIterator.forLocale() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.textFromIterator(java.text.BreakIterator,java.text.CharacterIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIterator.textFromIterator(java.text.BreakIterator,java.text.CharacterIterator) with prover !!!! - no warnings
+Starting proof of TestBreakIterator.subclass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIterator.subclass() with prover !!!! - no warnings
+Starting proof of TestBreakIterator.wrong_forLocale_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_forLocale_1
+        //@ check a == b;
+            ^
+Completed proof of TestBreakIterator.wrong_forLocale_1() with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_forLocale_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_forLocale_2
+        //@ check b == c;
+            ^
+Completed proof of TestBreakIterator.wrong_forLocale_2() with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_textFromIterator(java.text.BreakIterator,java.text.CharacterIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:207: verify: The prover cannot establish an assertion (Assert) in method wrong_textFromIterator
+        //@ check n != b.current();
+            ^
+Completed proof of TestBreakIterator.wrong_textFromIterator(java.text.BreakIterator,java.text.CharacterIterator) with prover !!!! - with warnings
+Starting proof of TestBreakIterator.wrong_subclass() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-BreakIterator/TestBreakIterator.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass
+        //@ check n != b.current();
+            ^
+Completed proof of TestBreakIterator.wrong_subclass() with prover !!!! - with warnings
+Completed proving methods in TestBreakIterator
+16 verification failures

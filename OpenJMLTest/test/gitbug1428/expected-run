@@ -1,7 +1,25 @@
 OUT:
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.parseable
+test/gitbug1428/Test.java:35: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+        System.out.println("-- constructor " + new Test("12").n);
+                                               ^
+test/gitbug1428/Test.java:6: verify: Associated declaration: test/gitbug1428/Test.java:35:
+    //@ requires Byte.parseable(s);
+                               ^
+    (see the option --rac-missing-model-rep)
 -- constructor 1
+test/gitbug1428/Test.java:36: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+        System.out.println("-- this " + new Test("12", 3).n);
+                                        ^
+test/gitbug1428/Test.java:10: verify: Associated declaration: test/gitbug1428/Test.java:36:
+    //@ requires Byte.parseable(s) && k > 0;
+                                   ^
 -- this 3
+test/gitbug1428/Test.java:37: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+        System.out.println("-- super " + new Derived("12").n);
+                                         ^
+test/gitbug1428/Test.java:19: verify: Associated declaration: test/gitbug1428/Test.java:37:
+        //@ requires Byte.parseable(s);
+                                   ^
 -- super 5
 test/gitbug1428/Test.java:38: verify: JML precondition is false
         System.out.println("-- violated " + new Test(0, "12").n);
@@ -14,9 +32,23 @@ test/gitbug1428/Test.java:14: verify: JML precondition is false
         ^
 -- violated 0
 -- method
+test/gitbug1428/Test.java:40: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+        method("12");
+              ^
+test/gitbug1428/Test.java:23: verify: Associated declaration: test/gitbug1428/Test.java:40:
+    //@ requires Byte.parseable(s);
+                               ^
 body
 -- statements
-Skipping a specification clause because it contains an uncompiled model method: 'int java.lang.Math.gcd
+test/gitbug1428/Test.java:28: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check a % Math.gcd(a, b) == 0;
+            ^
+test/gitbug1428/Test.java:29: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ assert a % Math.gcd(a, b) == 0;
+            ^
+test/gitbug1428/Test.java:30: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ assume a % Math.gcd(a, b) == 0;
+            ^
 body
 END
 

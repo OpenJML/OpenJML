@@ -339,6 +339,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // The guard of a code case is independent of the other cases, also with a non-null parameter (#1487)
+    @Test
+    public void gitbug1487() {
+        helpEscSimple();
+    }
+
+    // toString, append, toString of a StringBuilder is consistent (#1489)
+    @Test
+    public void gitbug1489() {
+        helpEscSimple();
+    }
+
     // A constructor's writes to objects other than the one it constructs are frame-checked (#1236)
     @Test
     public void gitbug1236() {
@@ -1049,6 +1061,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A pure method's value changes with a field of the enclosing class that is read or written by its simple name (#1376)
+    @Test
+    public void gitbug1376_reads() {
+        helpEscSimple();
+    }
+
     // After new Sub(s), where Sub's constructor calls s.super(), s is the enclosing instance of the superclass (#1456)
     @Test
     public void gitbug1456() {
@@ -1204,5 +1222,17 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void skipJml() {
         helpEscSimple("--specs-path=test/skipJml:../../Specs/specs");
+    }
+
+    // Two calls that return a final generic class with different type arguments are not contradictory (#1494)
+    @Test
+    public void gitbug1494() {
+        helpEscSimple();
+    }
+
+    // Trace lines for clauses in a .jml file cite that file and the clause's line in it (#1503)
+    @Test
+    public void gitbug1503() {
+        helpEscSimple("--trace");
     }
 }

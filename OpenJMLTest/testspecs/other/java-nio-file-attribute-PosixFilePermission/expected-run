@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-attribute-PosixFilePermission/TestPosixFilePermission.java:29: verify: JML assertion is false
+        //@ check e == PosixFilePermission.OWNER_READ;
+            ^
+DONE
+
+ERR:

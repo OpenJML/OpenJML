@@ -1,0 +1,42 @@
+Proving methods in TestDataInput
+Starting proof of TestDataInput.read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInput.read() with prover !!!! - no warnings
+Starting proof of TestDataInput.readLine() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInput.readLine() with prover !!!! - no warnings
+Starting proof of TestDataInput.badRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInput.badRange() with prover !!!! - no warnings
+Starting proof of TestDataInput.wrong_read_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInput/TestDataInput.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
+        //@ check !(0 <= n <= 2);
+            ^
+Completed proof of TestDataInput.wrong_read_1() with prover !!!! - with warnings
+Starting proof of TestDataInput.wrong_read_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInput/TestDataInput.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
+        //@ check !(0 <= b <= 255);
+            ^
+Completed proof of TestDataInput.wrong_read_2() with prover !!!! - with warnings
+Starting proof of TestDataInput.wrong_read_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInput/TestDataInput.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_read_3
+        //@ check !(0 <= s <= 65535);
+            ^
+Completed proof of TestDataInput.wrong_read_3() with prover !!!! - with warnings
+Starting proof of TestDataInput.wrong_read_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInput/TestDataInput.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_read_4
+        //@ check u == null;
+            ^
+Completed proof of TestDataInput.wrong_read_4() with prover !!!! - with warnings
+Starting proof of TestDataInput.wrong_readLine() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInput/TestDataInput.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_readLine
+        //@ check thrown;
+            ^
+Completed proof of TestDataInput.wrong_readLine() with prover !!!! - with warnings
+Starting proof of TestDataInput.wrong_badRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInput/TestDataInput.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange
+        //@ check !thrown;
+            ^
+Completed proof of TestDataInput.wrong_badRange() with prover !!!! - with warnings
+Completed proving methods in TestDataInput
+6 verification failures

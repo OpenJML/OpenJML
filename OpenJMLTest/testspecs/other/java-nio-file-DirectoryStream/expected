@@ -1,0 +1,19 @@
+Proving methods in TestDirectoryStream
+Starting proof of TestDirectoryStream.iterate(java.nio.file.DirectoryStream<java.nio.file.Path>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDirectoryStream.iterate(java.nio.file.DirectoryStream<java.nio.file.Path>) with prover !!!! - no warnings
+Starting proof of TestDirectoryStream.filter(java.nio.file.DirectoryStream.Filter<java.nio.file.Path>,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDirectoryStream.filter(java.nio.file.DirectoryStream.Filter<java.nio.file.Path>,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestDirectoryStream.wrong_iterate(java.nio.file.DirectoryStream<java.nio.file.Path>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-DirectoryStream/TestDirectoryStream.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate
+        //@ check i == null;
+            ^
+Completed proof of TestDirectoryStream.wrong_iterate(java.nio.file.DirectoryStream<java.nio.file.Path>) with prover !!!! - with warnings
+Starting proof of TestDirectoryStream.wrong_filter(java.nio.file.DirectoryStream.Filter<java.nio.file.Path>,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-DirectoryStream/TestDirectoryStream.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_filter
+        //@ check !(b || !b);
+            ^
+Completed proof of TestDirectoryStream.wrong_filter(java.nio.file.DirectoryStream.Filter<java.nio.file.Path>,java.nio.file.Path) with prover !!!! - with warnings
+Completed proving methods in TestDirectoryStream
+2 verification failures

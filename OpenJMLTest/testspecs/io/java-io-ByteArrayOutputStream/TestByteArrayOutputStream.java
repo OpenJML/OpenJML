@@ -373,6 +373,64 @@ public class TestByteArrayOutputStream {
         wrong_closed_size();
         closed_close();
         wrong_closed_close();
+        contents(300);
+        contentsReset(new byte[]{ 4, 5 });
+        toByteArrayCopies();
+        wrong_contents(new ByteArrayOutputStream());
+        badSize(-1);
         System.out.println("END");
+    }
+
+    public static void contents(int b) throws IOException {
+        ByteArrayOutputStream s = new ByteArrayOutputStream();
+        s.write(1);
+        s.write(b);
+        int n = s.size();
+        byte[] a = s.toByteArray();
+        //@ check n == 2 & a.length == 2;
+        //@ check a[0] == 1 & (b - a[1]) % 256 == 0;
+        s.write(new byte[]{ 7, 8, 9 }, 1, 2);
+        byte[] c = s.toByteArray();
+        //@ check c.length == 4 & c != a;
+        //@ check c[0] == 1 & c[1] == a[1];
+        //@ check c[2] == 8 & c[3] == 9;
+    }
+
+    public static void contentsReset(byte[] a) throws IOException {
+        if (a.length != 2) return;
+        ByteArrayOutputStream s = new ByteArrayOutputStream(0);
+        int n = s.size();
+        s.writeBytes(a);
+        int m = s.size();
+        byte[] b = s.toByteArray();
+        s.reset();
+        int k = s.size();
+        s.write(6);
+        byte[] c = s.toByteArray();
+        //@ check n == 0 & m == 2 & k == 0;
+        //@ check b[0] == a[0] & b[1] == a[1];
+        //@ check c.length == 1 & c[0] == 6;
+    }
+
+    public static void toByteArrayCopies() throws IOException {
+        ByteArrayOutputStream s = new ByteArrayOutputStream();
+        s.write(1);
+        byte[] a = s.toByteArray();
+        a[0] = 2;
+        byte[] b = s.toByteArray();
+        //@ check b[0] == 1;
+    }
+
+    public static void wrong_contents(ByteArrayOutputStream s) throws IOException {
+        s.write(5);
+        byte[] a = s.toByteArray();
+        //@ check a.length == 2;
+    }
+
+    public static void badSize(int n) throws IOException {
+        if (n >= 0) return;
+        boolean t = false;
+        try { ByteArrayOutputStream s = new ByteArrayOutputStream(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
     }
 }

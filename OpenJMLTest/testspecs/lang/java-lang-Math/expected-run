@@ -53,12 +53,91 @@ testspecs/lang/java-lang-Math/TestMath.java:246: verify: JML assertion is false
 testspecs/lang/java-lang-Math/TestMath.java:251: verify: JML assertion is false
         //@ check !Double.isNaN(d);
             ^
-Skipping a specification clause because it contains an uncompiled model method: 'int java.lang.Math.gcd
-Skipping a specification clause because it contains an uncompiled model method: 'long java.lang.Math.gcd
-Skipping a specification clause because it contains an uncompiled model method: 'org.jmlspecs.lang.internal.bigint java.lang.Math.gcd
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Math.divides
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Math.divides
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Math.divides
+testspecs/lang/java-lang-Math/TestMath.java:260: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check a % Math.gcd(a, b) == 0;
+            ^
+    (see the option --rac-missing-model-rep)
+testspecs/lang/java-lang-Math/TestMath.java:261: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check b % Math.gcd(a, b) == 0;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:262: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check 0 < Math.gcd(a, b) <= a;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:263: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check Math.gcd(a, b) <= b;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:269: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check a % Math.gcd(a, b) == 0;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:270: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check b % Math.gcd(a, b) == 0;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:271: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check 0 < Math.gcd(a, b) <= -a;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:272: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check Math.gcd(a, b) <= b;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:278: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check a % Math.gcd(a, b) == 0;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:279: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check b % Math.gcd(a, b) == 0;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:280: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check 0 < Math.gcd(a, b) <= a;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:281: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check Math.gcd(a, b) <= b;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:287: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check a % Math.gcd((\bigint)a, (\bigint)b) == 0;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:288: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check b % Math.gcd((\bigint)a, (\bigint)b) == 0;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:289: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check 0 < Math.gcd((\bigint)a, (\bigint)b) <= a;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:290: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check Math.gcd((\bigint)a, (\bigint)b) <= b;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:299: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.divides (not compiled with RAC)
+        //@ assert Math.divides(c, a) && Math.divides(c, b);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:300: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check c <= Math.gcd(a, b);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:307: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.divides (not compiled with RAC)
+        //@ assert Math.divides(c, a) && Math.divides(c, b);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:308: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check c <= Math.gcd(a, b);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:315: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.divides (not compiled with RAC)
+        //@ assert Math.divides((\bigint)c, (\bigint)a) && Math.divides((\bigint)c, (\bigint)b);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:316: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check c <= Math.gcd((\bigint)a, (\bigint)b);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:320: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.divides (not compiled with RAC)
+        //@ assert Math.divides(6, 12) && Math.divides(6, 18);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:321: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check Math.gcd(12, 18) == 6;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:326: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.divides (not compiled with RAC)
+        //@ assert Math.divides(6, 12) && Math.divides(6, 18);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:327: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check Math.gcd(12, 18) == 1;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:331: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check Math.gcd(12, 18) == 12;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:337: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
+        //@ check Math.gcd(a, b) < a;
+            ^
 testspecs/lang/java-lang-Math/TestMath.java:600: verify: JML assertion is false
         //@ check Math.abs(a) >= 0;
             ^

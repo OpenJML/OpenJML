@@ -1,0 +1,24 @@
+Proving methods in TestInetAddressResolver
+Starting proof of TestInetAddressResolver.policy() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolver.policy() with prover !!!! - no warnings
+Starting proof of TestInetAddressResolver.policyAny(int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolver.policyAny(int) with prover !!!! - no warnings
+Starting proof of TestInetAddressResolver.noKind() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolver.noKind() with prover !!!! - no warnings
+Starting proof of TestInetAddressResolver.bothFirst() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolver.bothFirst() with prover !!!! - no warnings
+Starting proof of TestInetAddressResolver.firstNotIncluded() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolver.firstNotIncluded() with prover !!!! - no warnings
+Starting proof of TestInetAddressResolver.lookup(java.net.spi.InetAddressResolver) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolver.lookup(java.net.spi.InetAddressResolver) with prover !!!! - no warnings
+Starting proof of TestInetAddressResolver.badAddress(java.net.spi.InetAddressResolver) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolver.badAddress(java.net.spi.InetAddressResolver) with prover !!!! - no warnings
+Completed proving methods in TestInetAddressResolver

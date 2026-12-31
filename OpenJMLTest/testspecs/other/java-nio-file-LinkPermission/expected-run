@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-LinkPermission/TestLinkPermission.java:19: verify: JML assertion is false
+        //@ check p == q;
+            ^
+DONE
+
+ERR:

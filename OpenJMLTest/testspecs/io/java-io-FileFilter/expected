@@ -1,0 +1,11 @@
+Proving methods in TestFileFilter
+Starting proof of TestFileFilter.accept(java.io.FileFilter,java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileFilter.accept(java.io.FileFilter,java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileFilter.wrong_accept(java.io.FileFilter,java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileFilter/TestFileFilter.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_accept
+        //@ check b;
+            ^
+Completed proof of TestFileFilter.wrong_accept(java.io.FileFilter,java.io.File) with prover !!!! - with warnings
+Completed proving methods in TestFileFilter
+1 verification failure

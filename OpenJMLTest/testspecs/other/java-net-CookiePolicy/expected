@@ -1,0 +1,35 @@
+Proving methods in TestCookiePolicy
+Starting proof of TestCookiePolicy.all(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookiePolicy.all(java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of TestCookiePolicy.none(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookiePolicy.none(java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of TestCookiePolicy.original(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookiePolicy.original(java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of TestCookiePolicy.different() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookiePolicy.different() with prover !!!! - no warnings
+Starting proof of TestCookiePolicy.wrong_all(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookiePolicy/TestCookiePolicy.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_all
+        //@ check !b;
+            ^
+Completed proof of TestCookiePolicy.wrong_all(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestCookiePolicy.wrong_none(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookiePolicy/TestCookiePolicy.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_none
+        //@ check b;
+            ^
+Completed proof of TestCookiePolicy.wrong_none(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestCookiePolicy.wrong_original(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookiePolicy/TestCookiePolicy.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_original
+        //@ check b;
+            ^
+Completed proof of TestCookiePolicy.wrong_original(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestCookiePolicy.wrong_different() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookiePolicy/TestCookiePolicy.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_different
+        //@ check CookiePolicy.ACCEPT_ALL == CookiePolicy.ACCEPT_NONE;
+            ^
+Completed proof of TestCookiePolicy.wrong_different() with prover !!!! - with warnings
+Completed proving methods in TestCookiePolicy
+4 verification failures

@@ -1095,6 +1095,74 @@ public class TestPrintStream {
         wrong_closed_writeBadRange();
         closed_charset();
         wrong_closed_charset();
+        openStreams(new ByteArrayOutputStream(), true, java.nio.charset.StandardCharsets.UTF_8);
+        openEncoding(new ByteArrayOutputStream(), true, "UTF-8");
+        openName(temp().getPath());
+        openNameEncoding(temp().getPath(), "UTF-8");
+        openNameCharset(temp().getPath(), java.nio.charset.StandardCharsets.UTF_8);
+        openFile(temp());
+        openFileEncoding(temp(), "UTF-8");
+        openFileCharset(temp(), java.nio.charset.StandardCharsets.UTF_8);
         System.out.println("END");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static File temp() throws IOException {
+        File f = File.createTempFile("TestPrintStream", null);
+        f.deleteOnExit();
+        return f;
+    }
+
+    public static void openStreams(OutputStream o, boolean b, java.nio.charset.Charset c) throws IOException {
+        PrintStream p = new PrintStream(o, b), q = new PrintStream(o, b, c);
+        //-RAC@ check p.outputText.isEmpty() & q.outputText.isEmpty();
+        //-RAC@ check p.underlyingStream == o & q.underlyingStream == o;
+    }
+
+    public static void openEncoding(OutputStream o, boolean b, String n) throws IOException {
+        PrintStream p = new PrintStream(o, b, n);
+        //-RAC@ check p.outputText.isEmpty() & p.underlyingStream == o;
+    }
+
+    public static void openName(String n) throws IOException {
+        PrintStream p = new PrintStream(n);
+        //-RAC@ check p.isOpen;
+        p.close();
+        //-RAC@ check !p.isOpen;
+    }
+
+    public static void openNameEncoding(String n, String s) throws IOException {
+        PrintStream p = new PrintStream(n, s);
+        //-RAC@ check p.isOpen;
+        p.close();
+        //-RAC@ check !p.isOpen;
+    }
+
+    public static void openNameCharset(String n, java.nio.charset.Charset c) throws IOException {
+        PrintStream p = new PrintStream(n, c);
+        //-RAC@ check p.isOpen;
+        p.close();
+        //-RAC@ check !p.isOpen;
+    }
+
+    public static void openFile(File f) throws IOException {
+        PrintStream p = new PrintStream(f);
+        //-RAC@ check p.isOpen;
+        p.close();
+        //-RAC@ check !p.isOpen;
+    }
+
+    public static void openFileEncoding(File f, String s) throws IOException {
+        PrintStream p = new PrintStream(f, s);
+        //-RAC@ check p.isOpen;
+        p.close();
+        //-RAC@ check !p.isOpen;
+    }
+
+    public static void openFileCharset(File f, java.nio.charset.Charset c) throws IOException {
+        PrintStream p = new PrintStream(f, c);
+        //-RAC@ check p.isOpen;
+        p.close();
+        //-RAC@ check !p.isOpen;
     }
 }

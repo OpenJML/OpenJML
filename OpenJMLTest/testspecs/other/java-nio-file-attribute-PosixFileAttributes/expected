@@ -1,0 +1,26 @@
+Proving methods in TestPosixFileAttributes
+Starting proof of TestPosixFileAttributes.query(java.nio.file.attribute.PosixFileAttributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPosixFileAttributes.query(java.nio.file.attribute.PosixFileAttributes) with prover !!!! - no warnings
+Starting proof of TestPosixFileAttributes.wrong_query_1(java.nio.file.attribute.PosixFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-PosixFileAttributes/TestPosixFileAttributes.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check o != f.owner();
+            ^
+Completed proof of TestPosixFileAttributes.wrong_query_1(java.nio.file.attribute.PosixFileAttributes) with prover !!!! - with warnings
+Starting proof of TestPosixFileAttributes.wrong_query_2(java.nio.file.attribute.PosixFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-PosixFileAttributes/TestPosixFileAttributes.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check g != f.group();
+            ^
+Completed proof of TestPosixFileAttributes.wrong_query_2(java.nio.file.attribute.PosixFileAttributes) with prover !!!! - with warnings
+Starting proof of TestPosixFileAttributes.wrong_query_3(java.nio.file.attribute.PosixFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-PosixFileAttributes/TestPosixFileAttributes.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check p == null;
+            ^
+Completed proof of TestPosixFileAttributes.wrong_query_3(java.nio.file.attribute.PosixFileAttributes) with prover !!!! - with warnings
+Starting proof of TestPosixFileAttributes.wrong_query_4(java.nio.file.attribute.PosixFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-PosixFileAttributes/TestPosixFileAttributes.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check !(f.size() >= 0);
+            ^
+Completed proof of TestPosixFileAttributes.wrong_query_4(java.nio.file.attribute.PosixFileAttributes) with prover !!!! - with warnings
+Completed proving methods in TestPosixFileAttributes
+4 verification failures

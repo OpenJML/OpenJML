@@ -1,0 +1,85 @@
+Proving methods in TestURLClassLoader
+Proving methods in TestURLClassLoader.MyLoader
+Starting proof of TestURLClassLoader.MyLoader.MyLoader(java.net.URL[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.MyLoader.MyLoader(java.net.URL[]) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.MyLoader.add(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.MyLoader.add(java.net.URL) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.MyLoader.find(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestURLClassLoader.MyLoader.find(String) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.MyLoader.define(String,java.util.jar.Manifest) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestURLClassLoader.MyLoader.define(String,java.util.jar.Manifest) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.MyLoader.permissions(java.security.CodeSource) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestURLClassLoader.MyLoader.permissions(java.security.CodeSource) with prover !!!! - no warnings
+Completed proving methods in TestURLClassLoader.MyLoader
+Starting proof of TestURLClassLoader.make(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.make(java.net.URL) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.wrong_make_1(java.net.URL) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_make_1
+        //@ check a == null;
+            ^
+Completed proof of TestURLClassLoader.wrong_make_1(java.net.URL) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.wrong_make_2(java.net.URL) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_make_2
+        //@ check !(\nonnullelements(a));
+            ^
+Completed proof of TestURLClassLoader.wrong_make_2(java.net.URL) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.construct(java.net.URL[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.construct(java.net.URL[]) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.makeWithParent(java.net.URL[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.makeWithParent(java.net.URL[]) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.find(java.net.URLClassLoader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.find(java.net.URLClassLoader) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.callProtected(TestURLClassLoader.MyLoader,java.net.URL,java.security.CodeSource) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.callProtected(TestURLClassLoader.MyLoader,java.net.URL,java.security.CodeSource) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.wrong_construct_1(java.net.URL[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check !(a != b & b != c);
+            ^
+Completed proof of TestURLClassLoader.wrong_construct_1(java.net.URL[]) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.wrong_construct_2(java.net.URL[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check d == e;
+            ^
+Completed proof of TestURLClassLoader.wrong_construct_2(java.net.URL[]) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.wrong_makeWithParent(java.net.URL[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_makeWithParent
+        //@ check f == g;
+            ^
+Completed proof of TestURLClassLoader.wrong_makeWithParent(java.net.URL[]) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.wrong_find(java.net.URLClassLoader) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_find
+        //@ check c == null;
+            ^
+Completed proof of TestURLClassLoader.wrong_find(java.net.URLClassLoader) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.wrong_callProtected_1(TestURLClassLoader.MyLoader,java.net.URL,java.security.CodeSource) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected_1
+        //@ check p == null;
+            ^
+Completed proof of TestURLClassLoader.wrong_callProtected_1(TestURLClassLoader.MyLoader,java.net.URL,java.security.CodeSource) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.wrong_callProtected_2(TestURLClassLoader.MyLoader,java.net.URL,java.security.CodeSource) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected_2
+        //@ check q == null;
+            ^
+Completed proof of TestURLClassLoader.wrong_callProtected_2(TestURLClassLoader.MyLoader,java.net.URL,java.security.CodeSource) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.findAll(java.net.URLClassLoader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.findAll(java.net.URLClassLoader) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.wrong_findAll(java.net.URLClassLoader) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_findAll
+        //@ check e == null;
+            ^
+Completed proof of TestURLClassLoader.wrong_findAll(java.net.URLClassLoader) with prover !!!! - with warnings
+Completed proving methods in TestURLClassLoader
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+9 verification failures

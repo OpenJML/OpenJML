@@ -1,0 +1,7 @@
+OUT:
+testspecs/io/java-io-ObjectInputValidation/TestObjectInputValidation.java:26: verify: JML assertion is false
+        //@ check v == null;
+            ^
+DONE
+
+ERR:

@@ -818,7 +818,7 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
         if (zero) member = member + " (it is non-null, so it has no zero-equivalent value)";
         JmlTreeUtils treeutils = JmlTreeUtils.instance(context);
         JCExpression call = treeutils.makeUtilsMethodCall(pos, "noImplementation",
-                treeutils.makeStringLiteral(pos, member), treeutils.makeBooleanLiteral(pos, !"skip".equals(opt)));
+                treeutils.makeStringLiteral(pos, member));
         return List.of(jmlF.at(pos).Exec(call), returnZero);
     }
 

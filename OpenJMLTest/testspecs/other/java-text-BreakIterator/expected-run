@@ -1,0 +1,52 @@
+OUT:
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:88: verify: JML assertion is false
+        //@ check n != b.current();
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:95: verify: JML assertion is false
+        //@ check !(n == BreakIterator.DONE || n == b.current());
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:103: verify: JML assertion is false
+        //@ check !(n == BreakIterator.DONE || n == b.current());
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:112: verify: JML assertion is false
+        //@ check !(n == BreakIterator.DONE || n == b.current());
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:122: verify: JML assertion is false
+        //@ check n != b.current();
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:128: verify: JML assertion is false
+        //@ check !(n == BreakIterator.DONE || n > 1);
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:135: verify: JML assertion is false
+        //@ check !(n < 3);
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:144: verify: JML assertion is false
+        //@ check i == null;
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:149: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:156: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:164: verify: JML assertion is false
+        //@ check c == a;
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:173: verify: JML assertion is false
+        //@ check l == null;
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:196: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:201: verify: JML assertion is false
+        //@ check b == c;
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:207: verify: JML assertion is false
+        //@ check n != b.current();
+            ^
+testspecs/other/java-text-BreakIterator/TestBreakIterator.java:213: verify: JML assertion is false
+        //@ check n != b.current();
+            ^
+DONE
+
+ERR:

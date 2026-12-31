@@ -1,0 +1,11 @@
+Proving methods in TestCopyOption
+Starting proof of TestCopyOption.use() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOption.use() with prover !!!! - no warnings
+Starting proof of TestCopyOption.wrong_use() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-CopyOption/TestCopyOption.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_use
+        //@ check o != StandardCopyOption.ATOMIC_MOVE;
+            ^
+Completed proof of TestCopyOption.wrong_use() with prover !!!! - with warnings
+Completed proving methods in TestCopyOption
+1 verification failure

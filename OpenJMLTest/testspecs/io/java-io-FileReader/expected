@@ -171,5 +171,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:34
         //@ check !(r == null);
             ^
 Completed proof of TestFileReader.wrong_closed_getEncoding(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.openNames(String,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.openNames(String,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestFileReader.openFile(java.io.File,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.openFile(java.io.File,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestFileReader.openDescriptor(java.io.FileDescriptor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.openDescriptor(java.io.FileDescriptor) with prover !!!! - no warnings
 Completed proving methods in TestFileReader
 23 verification failures

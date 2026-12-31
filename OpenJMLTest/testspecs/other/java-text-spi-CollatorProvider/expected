@@ -1,0 +1,13 @@
+Proving methods in TestCollatorProvider
+Proving methods in TestCollatorProvider.Provider
+Starting proof of TestCollatorProvider.Provider.Provider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollatorProvider.Provider.Provider() with prover !!!! - no warnings
+Starting proof of TestCollatorProvider.Provider.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCollatorProvider.Provider.getAvailableLocales() with prover !!!! - no warnings
+Completed proving methods in TestCollatorProvider.Provider
+Starting proof of TestCollatorProvider.instance(java.text.spi.CollatorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollatorProvider.instance(java.text.spi.CollatorProvider) with prover !!!! - no warnings
+Completed proving methods in TestCollatorProvider

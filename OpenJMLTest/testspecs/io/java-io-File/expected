@@ -6,12 +6,12 @@ Starting proof of TestFile.nonnull() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFile.nonnull() with prover !!!! - no warnings
 Starting proof of TestFile.wrong_getParent() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_getParent
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_getParent
         //@ check p != null;
             ^
 Completed proof of TestFile.wrong_getParent() with prover !!!! - with warnings
 Starting proof of TestFile.wrong_getParentFile() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_getParentFile
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_getParentFile
         //@ check p != null;
             ^
 Completed proof of TestFile.wrong_getParentFile() with prover !!!! - with warnings
@@ -19,15 +19,15 @@ Starting proof of TestFile.compare(java.io.File,java.io.File) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFile.compare(java.io.File,java.io.File) with prover !!!! - no warnings
 Starting proof of TestFile.wrong_compare(java.io.File,java.io.File) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
         //@ check i == 0;
             ^
 Completed proof of TestFile.wrong_compare(java.io.File,java.io.File) with prover !!!! - with warnings
 Starting proof of TestFile.wrong_compareNull(java.io.File) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:60: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/io/File.jml:*:) in method wrong_compareNull
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:99: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/io/File.jml:*:) in method wrong_compareNull
         int i = f.compareTo(null);
                            ^
-$SPECS/java/io/File.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:60:
+$SPECS/java/io/File.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:99:
     public int compareTo(/*@ nullable*/ File pathname);
                ^
 $SPECS/java/lang/Comparable.jml:*: verify: Precondition conjunct is false: o != null
@@ -37,5 +37,130 @@ $SPECS/java/io/File.jml:*: verify: Precondition conjunct is false: pathname != n
     //@   recommends pathname != null else NullPointerException; // (Specs #31)
                               ^
 Completed proof of TestFile.wrong_compareNull(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.paths(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.paths(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.query(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.query(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.listing(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.listing(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.temporary() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.temporary() with prover !!!! - no warnings
+Starting proof of TestFile.permissions(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.permissions(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.badPrefix() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.badPrefix() with prover !!!! - no warnings
+Starting proof of TestFile.equality(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.equality(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.wrong_length(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_length
+        //@ check n > 0;
+            ^
+Completed proof of TestFile.wrong_length(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_list(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_list
+        //@ check a != null;
+            ^
+Completed proof of TestFile.wrong_list(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_equality(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !b;
+            ^
+Completed proof of TestFile.wrong_equality(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.childOf(java.io.@Nullable File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.childOf(java.io.@Nullable File) with prover !!!! - no warnings
+Starting proof of TestFile.directories(java.io.File) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.directories(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.temporaryIn(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.temporaryIn(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.wrong_childOf(java.io.@Nullable File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_childOf
+        //@ check s == null;
+            ^
+Completed proof of TestFile.wrong_childOf(java.io.@Nullable File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_directories_1(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:220: verify: The prover cannot establish an assertion (Assert) in method wrong_directories_1
+        //@ check !(\nonnullelements(n));
+            ^
+Completed proof of TestFile.wrong_directories_1(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_directories_2(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_directories_2
+        //@ check !(\nonnullelements(l));
+            ^
+Completed proof of TestFile.wrong_directories_2(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_temporaryIn_1(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_temporaryIn_1
+        //@ check f == g;
+            ^
+Completed proof of TestFile.wrong_temporaryIn_1(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_temporaryIn_2(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_temporaryIn_2
+        //@ check !thrown;
+            ^
+Completed proof of TestFile.wrong_temporaryIn_2(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_isAbsolute(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:251: verify: The prover cannot establish an assertion (Assert) in method wrong_isAbsolute
+        //@ check b;
+            ^
+Completed proof of TestFile.wrong_isAbsolute(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_exists(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:256: verify: The prover cannot establish an assertion (Assert) in method wrong_exists
+        //@ check b;
+            ^
+Completed proof of TestFile.wrong_exists(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_toFile(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:261: verify: The prover cannot establish an assertion (Assert) in method wrong_toFile
+        //@ check g == f;
+            ^
+Completed proof of TestFile.wrong_toFile(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.absolute(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.absolute(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.absoluteParent(java.io.File,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.absoluteParent(java.io.File,String) with prover !!!! - no warnings
+Starting proof of TestFile.nameLength(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.nameLength(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.absolutePath(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.absolutePath(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.wrong_absolute(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:292: verify: The prover cannot establish an assertion (Assert) in method wrong_absolute
+        //@ check a;
+            ^
+Completed proof of TestFile.wrong_absolute(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.modified(java.io.File,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.modified(java.io.File,long) with prover !!!! - no warnings
+Starting proof of TestFile.badTime(java.io.File,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.badTime(java.io.File,long) with prover !!!! - no warnings
+Starting proof of TestFile.wrong_modified(java.io.File,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:314: verify: The prover cannot establish an assertion (Assert) in method wrong_modified
+        //@ check l == t;
+            ^
+Completed proof of TestFile.wrong_modified(java.io.File,long) with prover !!!! - with warnings
+Starting proof of TestFile.sameHash(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.sameHash(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.url(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.url(java.io.File) with prover !!!! - no warnings
 Completed proving methods in TestFile
-7 verification failures
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+20 verification failures

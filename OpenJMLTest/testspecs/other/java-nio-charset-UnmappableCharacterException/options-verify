@@ -1,0 +1,2 @@
+# getMessage() is overridden: the superclass specs describe the stored message, not the reported one (OpenJML #1244)
+--exclude=readObject,writeObject,readObjectNoData,readResolve,writeReplace,getMessage,UnmappableCharacterException

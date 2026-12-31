@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-nio-charset-CharsetDecoder-coding/TestCharsetDecoderCoding.java:49: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-charset-CharsetDecoder-coding/TestCharsetDecoderCoding.java:57: verify: JML assertion is false
+        //@ check p == 0;
+            ^
+testspecs/other/java-nio-charset-CharsetDecoder-coding/TestCharsetDecoderCoding.java:63: verify: JML assertion is false
+        //@ check n == 1;
+            ^
+DONE
+
+ERR:

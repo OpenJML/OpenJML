@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:40: verify: JML assertion is false
+        //@ check v.length != 4;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:45: verify: JML assertion is false
+        //@ check v[0] != AclEntryType.ALLOW;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:50: verify: JML assertion is false
+        //@ check v[3] != AclEntryType.ALARM;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:55: verify: JML assertion is false
+        //@ check AclEntryType.ALLOW == AclEntryType.ALARM;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:59: verify: JML assertion is false
+        //@ check AclEntryType.ALLOW.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:63: verify: JML assertion is false
+        //@ check AclEntryType.ALARM.ordinal() != 3;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:68: verify: JML assertion is false
+        //@ check e == null;
+            ^
+DONE
+
+ERR:

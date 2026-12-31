@@ -1,0 +1,8 @@
+Proving methods in java.nio.file.attribute.BasicFileAttributeView
+Starting proof of java.nio.file.attribute.BasicFileAttributeView.name() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributeView.name() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributeView.readAttributes() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributeView.readAttributes() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributeView.setTimes(java.nio.file.attribute.@Nullable FileTime,java.nio.file.attribute.@Nullable FileTime,java.nio.file.attribute.@Nullable FileTime) with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributeView.setTimes(java.nio.file.attribute.@Nullable FileTime,java.nio.file.attribute.@Nullable FileTime,java.nio.file.attribute.@Nullable FileTime) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.attribute.BasicFileAttributeView

@@ -1,0 +1,61 @@
+OUT:
+testspecs/other/java-net-URLConnection/TestURLConnection.java:130: verify: JML assertion is false
+        //@ check c.getConnectTimeout() != 5;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:136: verify: JML assertion is false
+        //@ check c.getReadTimeout() != 7;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:142: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:152: verify: JML assertion is false
+        //@ check !c.getDoOutput();
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:162: verify: JML assertion is false
+        //@ check c.getDoInput();
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:172: verify: JML assertion is false
+        //@ check c.getUseCaches();
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:182: verify: JML assertion is false
+        //@ check c.getIfModifiedSince() != 9;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:192: verify: JML assertion is false
+        //@ check !c.getAllowUserInteraction();
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:203: verify: JML assertion is false
+        //@ check u != c.getURL();
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:212: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:218: verify: JML assertion is false
+        //@ check URLConnection.getDefaultAllowUserInteraction() == b;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:225: verify: JML assertion is false
+        //@ check c.getDefaultUseCaches();
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:294: verify: JML assertion is false
+        //@ check i == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:302: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:318: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:325: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:331: verify: JML assertion is false
+        //@ check d == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:338: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:344: verify: JML assertion is false
+        //@ check i == null;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,11 @@
+Proving methods in TestContentHandlerFactory
+Starting proof of TestContentHandlerFactory.create(java.net.ContentHandlerFactory) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestContentHandlerFactory.create(java.net.ContentHandlerFactory) with prover !!!! - no warnings
+Starting proof of TestContentHandlerFactory.wrong_create(java.net.ContentHandlerFactory) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ContentHandlerFactory/TestContentHandlerFactory.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_create
+        //@ check f == null;
+            ^
+Completed proof of TestContentHandlerFactory.wrong_create(java.net.ContentHandlerFactory) with prover !!!! - with warnings
+Completed proving methods in TestContentHandlerFactory
+1 verification failure

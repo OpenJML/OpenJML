@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:59: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:65: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:73: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:100: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:109: verify: JML assertion is false
+        //@ check p != g.provider();
+            ^
+testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:115: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:124: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

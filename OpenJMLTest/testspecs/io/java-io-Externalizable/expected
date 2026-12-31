@@ -1,0 +1,30 @@
+Proving methods in TestExternalizable
+Proving methods in TestExternalizable.Ext
+Starting proof of TestExternalizable.Ext.Ext() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExternalizable.Ext.Ext() with prover !!!! - no warnings
+Starting proof of TestExternalizable.Ext.writeExternal(java.io.ObjectOutput) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExternalizable.Ext.writeExternal(java.io.ObjectOutput) with prover !!!! - no warnings
+Starting proof of TestExternalizable.Ext.readExternal(java.io.ObjectInput) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExternalizable.Ext.readExternal(java.io.ObjectInput) with prover !!!! - no warnings
+Completed proving methods in TestExternalizable.Ext
+Starting proof of TestExternalizable.write(java.io.Externalizable,java.io.ObjectOutput) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExternalizable.write(java.io.Externalizable,java.io.ObjectOutput) with prover !!!! - no warnings
+Starting proof of TestExternalizable.read(java.io.Externalizable,java.io.ObjectInput) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExternalizable.read(java.io.Externalizable,java.io.ObjectInput) with prover !!!! - no warnings
+Starting proof of TestExternalizable.wrong_write(java.io.Externalizable,java.io.ObjectOutput) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Externalizable/TestExternalizable.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_write
+        //@ check o == null;
+            ^
+Completed proof of TestExternalizable.wrong_write(java.io.Externalizable,java.io.ObjectOutput) with prover !!!! - with warnings
+Starting proof of TestExternalizable.wrong_read(java.io.Externalizable,java.io.ObjectInput) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Externalizable/TestExternalizable.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_read
+        //@ check i == null;
+            ^
+Completed proof of TestExternalizable.wrong_read(java.io.Externalizable,java.io.ObjectInput) with prover !!!! - with warnings
+Completed proving methods in TestExternalizable
+2 verification failures

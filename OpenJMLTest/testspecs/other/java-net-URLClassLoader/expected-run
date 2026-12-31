@@ -1,0 +1,31 @@
+OUT:
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:48: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:54: verify: JML assertion is false
+        //@ check !(\nonnullelements(a));
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:92: verify: JML assertion is false
+        //@ check !(a != b & b != c);
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:99: verify: JML assertion is false
+        //@ check d == e;
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:105: verify: JML assertion is false
+        //@ check f == g;
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:112: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:118: verify: JML assertion is false
+        //@ check p == null;
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:125: verify: JML assertion is false
+        //@ check q == null;
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:135: verify: JML assertion is false
+        //@ check e == null;
+            ^
+DONE
+
+ERR:

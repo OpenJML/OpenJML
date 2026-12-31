@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:51: verify: JML assertion is false
+        //@ check a.getUserName() != "me";
+            ^
+testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:57: verify: JML assertion is false
+        //@ check a.getPassword() == p;
+            ^
+testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:63: verify: JML assertion is false
+        //@ check a.getPassword().length != p.length;
+            ^
+testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:69: verify: JML assertion is false
+        //@ check a.getPassword()[1] != p[1];
+            ^
+testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:74: verify: JML assertion is false
+        //@ check a.getUserName() != null;
+            ^
+testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:80: verify: JML assertion is false
+        //@ check !(a.getPassword()[0] == ' ');
+            ^
+testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:87: verify: JML assertion is false
+        //@ check thrown;
+            ^
+DONE
+
+ERR:

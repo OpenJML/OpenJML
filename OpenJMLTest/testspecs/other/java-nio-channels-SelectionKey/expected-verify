@@ -1,0 +1,42 @@
+Proving methods in java.nio.channels.SelectionKey
+Starting proof of java.nio.channels.SelectionKey.SelectionKey() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.SelectionKey.SelectionKey() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.channel() with prover !!!!
+Completed proof of java.nio.channels.SelectionKey.channel() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.selector() with prover !!!!
+Completed proof of java.nio.channels.SelectionKey.selector() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.isValid() with prover !!!!
+Completed proof of java.nio.channels.SelectionKey.isValid() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.cancel() with prover !!!!
+Completed proof of java.nio.channels.SelectionKey.cancel() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.interestOps() with prover !!!!
+Completed proof of java.nio.channels.SelectionKey.interestOps() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.interestOps(int) with prover !!!!
+Completed proof of java.nio.channels.SelectionKey.interestOps(int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.interestOpsOr(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SelectionKey.interestOpsOr(int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.interestOpsAnd(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SelectionKey.interestOpsAnd(int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.readyOps() with prover !!!!
+Completed proof of java.nio.channels.SelectionKey.readyOps() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.isReadable() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SelectionKey.isReadable() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.isWritable() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SelectionKey.isWritable() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.isConnectable() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SelectionKey.isConnectable() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SelectionKey.isAcceptable() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SelectionKey.isAcceptable() with prover !!!! - no warnings
+Skipping proof of java.nio.channels.SelectionKey.attach(@Nullable Object) (Skipping java.nio.channels.SelectionKey.attach because it does not match .*SelectionKey\.(SelectionKey|attachment|cancel|channel|interestOps|interestOpsAnd|interestOpsOr|isAcceptable|isConnectable|isReadable|isValid|isWritable|readyOps|selector)\(.*)
+Starting proof of java.nio.channels.SelectionKey.attachment() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SelectionKey.attachment() with prover !!!! - no warnings
+Skipping proof of java.nio.channels.SelectionKey.<clinit>() (Skipping java.nio.channels.SelectionKey.<clinit> because it does not match .*SelectionKey\.(SelectionKey|attachment|cancel|channel|interestOps|interestOpsAnd|interestOpsOr|isAcceptable|isConnectable|isReadable|isValid|isWritable|readyOps|selector)\(.*)
+Completed proving methods in java.nio.channels.SelectionKey

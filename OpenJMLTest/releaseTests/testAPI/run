@@ -5,9 +5,11 @@ if [ -z "$OJBIN" ] ; then
   OJBIN=../../../OpenJMLsrc
 fi
 
+. ../../expect-exit
+
 rm -rf *.class
-"$OJBIN/openjml-compile" Run.java
-"$OJBIN/openjml-run" Run --esc A.java
-"$OJBIN/openjml-run" Run --rac A.java
-"$OJBIN/openjml-java" A
+"$OJBIN/openjml-compile" Run.java || exit 1
+expect_exit 6 "$OJBIN/openjml-run" Run --esc A.java
+expect_exit 0 "$OJBIN/openjml-run" Run --rac A.java
+expect_exit 0 "$OJBIN/openjml-java" A
 exit 0

@@ -1,0 +1,13 @@
+Proving methods in java.io.ObjectOutput
+Skipping proof of java.io.ObjectOutput.writeObject(@Nullable Object) (Skipping java.io.ObjectOutput.writeObject because it matches the exclusion writeObject)
+Starting proof of java.io.ObjectOutput.write(int) with prover !!!!
+Completed proof of java.io.ObjectOutput.write(int) with prover !!!! - no warnings
+Starting proof of java.io.ObjectOutput.write(byte[]) with prover !!!!
+Completed proof of java.io.ObjectOutput.write(byte[]) with prover !!!! - no warnings
+Starting proof of java.io.ObjectOutput.write(byte[],int,int) with prover !!!!
+Completed proof of java.io.ObjectOutput.write(byte[],int,int) with prover !!!! - no warnings
+Starting proof of java.io.ObjectOutput.flush() with prover !!!!
+Completed proof of java.io.ObjectOutput.flush() with prover !!!! - no warnings
+Starting proof of java.io.ObjectOutput.close() with prover !!!!
+Completed proof of java.io.ObjectOutput.close() with prover !!!! - no warnings
+Completed proving methods in java.io.ObjectOutput

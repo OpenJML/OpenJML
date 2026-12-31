@@ -8545,7 +8545,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         if (tt instanceof JCTypeApply ttt) {
             var a = insertDefaultNullityInTypeArg(ttt.clazz, defaultNullity);
             var args = insertDefaultNullityInTypeArgs(ttt.arguments, defaultNullity);
-            return a == ttt.clazz && args == ttt.arguments ? tt : jmlMaker.at(arg).TypeApply(a, args).setType(a.type);// FIXME - should this be a type with annotation
+            return a == ttt.clazz && args == ttt.arguments ? tt : jmlMaker.at(arg).TypeApply(a, args).setType(tt.type);// FIXME - should this be a type with annotation
         } else if (tt instanceof JCAnnotatedType atype) {
             if (specs.findAnnotation(atype.annotations, Modifiers.NON_NULL) != null
                     || specs.findAnnotation(atype.annotations, Modifiers.NULLABLE) != null) return tt;

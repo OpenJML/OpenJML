@@ -1,0 +1,19 @@
+Proving methods in TestWatchable
+Starting proof of TestWatchable.register(java.nio.file.Watchable,java.nio.file.WatchService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWatchable.register(java.nio.file.Watchable,java.nio.file.WatchService) with prover !!!! - no warnings
+Starting proof of TestWatchable.wrong_register(java.nio.file.Watchable,java.nio.file.WatchService) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Watchable/TestWatchable.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_register
+        //@ check k == null;
+            ^
+Completed proof of TestWatchable.wrong_register(java.nio.file.Watchable,java.nio.file.WatchService) with prover !!!! - with warnings
+Starting proof of TestWatchable.registerKinds(java.nio.file.Watchable,java.nio.file.WatchService,java.nio.file.WatchEvent.Kind<?>[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWatchable.registerKinds(java.nio.file.Watchable,java.nio.file.WatchService,java.nio.file.WatchEvent.Kind<?>[]) with prover !!!! - no warnings
+Starting proof of TestWatchable.wrong_registerKinds(java.nio.file.Watchable,java.nio.file.WatchService,java.nio.file.WatchEvent.Kind<?>[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Watchable/TestWatchable.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_registerKinds
+        //@ check r == null;
+            ^
+Completed proof of TestWatchable.wrong_registerKinds(java.nio.file.Watchable,java.nio.file.WatchService,java.nio.file.WatchEvent.Kind<?>[]) with prover !!!! - with warnings
+Completed proving methods in TestWatchable
+2 verification failures

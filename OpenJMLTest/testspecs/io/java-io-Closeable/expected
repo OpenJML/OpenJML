@@ -1,0 +1,5 @@
+Proving methods in TestCloseable
+Starting proof of TestCloseable.closeTwice(java.io.Closeable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCloseable.closeTwice(java.io.Closeable) with prover !!!! - no warnings
+Completed proving methods in TestCloseable

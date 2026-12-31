@@ -1,0 +1,11 @@
+Proving methods in TestAsynchronousChannel
+Starting proof of TestAsynchronousChannel.close(java.nio.channels.AsynchronousChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousChannel.close(java.nio.channels.AsynchronousChannel) with prover !!!! - no warnings
+Starting proof of TestAsynchronousChannel.wrong_close(java.nio.channels.AsynchronousChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousChannel/TestAsynchronousChannel.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_close
+        //@ check c.isOpen();
+            ^
+Completed proof of TestAsynchronousChannel.wrong_close(java.nio.channels.AsynchronousChannel) with prover !!!! - with warnings
+Completed proving methods in TestAsynchronousChannel
+1 verification failure

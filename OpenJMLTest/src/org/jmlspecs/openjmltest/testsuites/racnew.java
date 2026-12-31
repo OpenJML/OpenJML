@@ -649,7 +649,9 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"Skipping a specification clause because it contains an uncompiled model method: 'boolean java.util.Arrays.equalArrays"
+                ,"/tt/TestJava.java:6: JML model field or method has no implementation; the clause is skipped: java.util.Arrays.equalArrays (not compiled with RAC)"
+                ,"$SPECS/java/lang/System.jml:275: Associated declaration: /tt/TestJava.java:6:"
+                ,"    (see the option --rac-missing-model-rep)"
                 ,"END"
                 );
     }

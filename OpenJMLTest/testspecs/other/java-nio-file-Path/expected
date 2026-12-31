@@ -3,19 +3,145 @@ Starting proof of TestPath.guarded() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestPath.guarded() with prover !!!! - no warnings
 Starting proof of TestPath.wrong_getParent() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_getParent
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_getParent
         //@ check p != null;
             ^
 Completed proof of TestPath.wrong_getParent() with prover !!!! - with warnings
 Starting proof of TestPath.wrong_getRoot() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_getRoot
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_getRoot
         //@ check p != null;
             ^
 Completed proof of TestPath.wrong_getRoot() with prover !!!! - with warnings
 Starting proof of TestPath.wrong_getFileName() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_getFileName
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_getFileName
         //@ check p != null;
             ^
 Completed proof of TestPath.wrong_getFileName() with prover !!!! - with warnings
+Starting proof of TestPath.names(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.names(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.absolute(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.absolute(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.combine(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.combine(java.nio.file.Path,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.equality(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.equality(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.badIndex(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.badIndex(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.wrong_names(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_names
+        //@ check n < 0;
+            ^
+Completed proof of TestPath.wrong_names(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_absolute(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_absolute
+        //@ check !a.isAbsolute();
+            ^
+Completed proof of TestPath.wrong_absolute(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_badIndex(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_badIndex
+        //@ check !thrown;
+            ^
+Completed proof of TestPath.wrong_badIndex(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.more(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.more(java.nio.file.Path,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.real(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.real(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.ofUri(java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.ofUri(java.net.URI) with prover !!!! - no warnings
+Starting proof of TestPath.wrong_more_1(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_more_1
+        //@ check e != p.endsWith(q);
+            ^
+Completed proof of TestPath.wrong_more_1(java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_more_2(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_more_2
+        //@ check r == null;
+            ^
+Completed proof of TestPath.wrong_more_2(java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_more_3(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_more_3
+        //@ check r == null;
+            ^
+Completed proof of TestPath.wrong_more_3(java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_more_4(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_more_4
+        //@ check s == null;
+            ^
+Completed proof of TestPath.wrong_more_4(java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_real(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_real
+        //@ check !r.isAbsolute();
+            ^
+Completed proof of TestPath.wrong_real(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_ofUri(java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_ofUri
+        //@ check p == null;
+            ^
+Completed proof of TestPath.wrong_ofUri(java.net.URI) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_startsWith(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_startsWith
+        //@ check b;
+            ^
+Completed proof of TestPath.wrong_startsWith(java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_equality(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check b;
+            ^
+Completed proof of TestPath.wrong_equality(java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.root(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.root(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.parent(java.nio.file.Path) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.parent(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.noParent(java.nio.file.Path) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.noParent(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.prefixes(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.prefixes(java.nio.file.Path,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.absolutePrefix(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.absolutePrefix(java.nio.file.Path,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.normal(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.normal(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.absoluteSibling(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.absoluteSibling(java.nio.file.Path,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.wrong_normal(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:255: verify: The prover cannot establish an assertion (Assert) in method wrong_normal
+        //@ check j == i;
+            ^
+Completed proof of TestPath.wrong_normal(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_root(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_root
+        //@ check r != null;
+            ^
+Completed proof of TestPath.wrong_root(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.wrong_prefix(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_prefix
+        //@ check b;
+            ^
+Completed proof of TestPath.wrong_prefix(java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestPath.overrides(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.overrides(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPath.watch(java.nio.file.Path,java.nio.file.WatchService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.watch(java.nio.file.Path,java.nio.file.WatchService) with prover !!!! - no warnings
 Completed proving methods in TestPath
-3 verification failures
+17 verification failures

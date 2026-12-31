@@ -1,0 +1,51 @@
+Proving methods in TestSimpleFileVisitor
+Proving methods in TestSimpleFileVisitor.Sub
+Starting proof of TestSimpleFileVisitor.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleFileVisitor.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestSimpleFileVisitor.Sub.visitFile(java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSimpleFileVisitor.Sub.visitFile(java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of TestSimpleFileVisitor.Sub.preVisitDirectory(java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSimpleFileVisitor.Sub.preVisitDirectory(java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of TestSimpleFileVisitor.Sub.visitFileFailed(java.nio.file.Path,java.io.IOException) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSimpleFileVisitor.Sub.visitFileFailed(java.nio.file.Path,java.io.IOException) with prover !!!! - no warnings
+Starting proof of TestSimpleFileVisitor.Sub.postVisitDirectory(java.nio.file.Path,java.io.@Nullable IOException) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSimpleFileVisitor.Sub.postVisitDirectory(java.nio.file.Path,java.io.@Nullable IOException) with prover !!!! - no warnings
+Completed proving methods in TestSimpleFileVisitor.Sub
+Starting proof of TestSimpleFileVisitor.overrides(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleFileVisitor.overrides(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of TestSimpleFileVisitor.wrong_overrides_1(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-SimpleFileVisitor/TestSimpleFileVisitor.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_overrides_1
+        //@ check r == null;
+            ^
+Completed proof of TestSimpleFileVisitor.wrong_overrides_1(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - with warnings
+Starting proof of TestSimpleFileVisitor.wrong_overrides_2(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-SimpleFileVisitor/TestSimpleFileVisitor.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_overrides_2
+        //@ check r == null;
+            ^
+Completed proof of TestSimpleFileVisitor.wrong_overrides_2(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - with warnings
+Starting proof of TestSimpleFileVisitor.wrong_overrides_3(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-SimpleFileVisitor/TestSimpleFileVisitor.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_overrides_3
+        //@ check r == null;
+            ^
+Completed proof of TestSimpleFileVisitor.wrong_overrides_3(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - with warnings
+Starting proof of TestSimpleFileVisitor.wrong_overrides_4(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-SimpleFileVisitor/TestSimpleFileVisitor.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_overrides_4
+        //@ check r == null;
+            ^
+Completed proof of TestSimpleFileVisitor.wrong_overrides_4(java.nio.file.SimpleFileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - with warnings
+Proving methods in TestSimpleFileVisitor.Rethrow
+Starting proof of TestSimpleFileVisitor.Rethrow.Rethrow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleFileVisitor.Rethrow.Rethrow() with prover !!!! - no warnings
+Starting proof of TestSimpleFileVisitor.Rethrow.failures(java.nio.file.Path,java.io.IOException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleFileVisitor.Rethrow.failures(java.nio.file.Path,java.io.IOException) with prover !!!! - no warnings
+Completed proving methods in TestSimpleFileVisitor.Rethrow
+Completed proving methods in TestSimpleFileVisitor
+4 verification failures

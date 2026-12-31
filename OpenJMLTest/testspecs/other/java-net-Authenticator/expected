@@ -1,0 +1,93 @@
+Proving methods in TestAuthenticator
+Proving methods in TestAuthenticator.Full
+Starting proof of TestAuthenticator.Full.Full() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.Full.Full() with prover !!!! - no warnings
+Starting proof of TestAuthenticator.Full.query() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.Full.query() with prover !!!! - no warnings
+Starting proof of TestAuthenticator.Full.getPasswordAuthentication() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAuthenticator.Full.getPasswordAuthentication() with prover !!!! - no warnings
+Completed proving methods in TestAuthenticator.Full
+Proving methods in TestAuthenticator.Auth
+Starting proof of TestAuthenticator.Auth.Auth() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.Auth.Auth() with prover !!!! - no warnings
+Starting proof of TestAuthenticator.Auth.port() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.Auth.port() with prover !!!! - no warnings
+Completed proving methods in TestAuthenticator.Auth
+Starting proof of TestAuthenticator.setDefault() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.setDefault() with prover !!!! - no warnings
+Starting proof of TestAuthenticator.request() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.request() with prover !!!! - no warnings
+Starting proof of TestAuthenticator.wrong_setDefault_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_setDefault_1
+        //@ check b != a;
+            ^
+Completed proof of TestAuthenticator.wrong_setDefault_1() with prover !!!! - with warnings
+Starting proof of TestAuthenticator.wrong_setDefault_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_setDefault_2
+        //@ check b != null;
+            ^
+Completed proof of TestAuthenticator.wrong_setDefault_2() with prover !!!! - with warnings
+Starting proof of TestAuthenticator.requestForHost(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.requestForHost(String) with prover !!!! - no warnings
+Starting proof of TestAuthenticator.requestForUrl(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.requestForUrl(java.net.URL) with prover !!!! - no warnings
+Starting proof of TestAuthenticator.requestOf(java.net.URL,TestAuthenticator.Full) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.requestOf(java.net.URL,TestAuthenticator.Full) with prover !!!! - no warnings
+Starting proof of TestAuthenticator.requestInstance(TestAuthenticator.Full) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.requestInstance(TestAuthenticator.Full) with prover !!!! - no warnings
+Starting proof of TestAuthenticator.query(TestAuthenticator.Full) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.query(TestAuthenticator.Full) with prover !!!! - no warnings
+Starting proof of TestAuthenticator.types(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticator.types(String) with prover !!!! - no warnings
+Starting proof of TestAuthenticator.wrong_requestForHost(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_requestForHost
+        //@ check h == null;
+            ^
+Completed proof of TestAuthenticator.wrong_requestForHost(String) with prover !!!! - with warnings
+Starting proof of TestAuthenticator.wrong_requestForUrl(java.net.URL) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_requestForUrl
+        //@ check u == null;
+            ^
+Completed proof of TestAuthenticator.wrong_requestForUrl(java.net.URL) with prover !!!! - with warnings
+Starting proof of TestAuthenticator.wrong_requestOf(java.net.URL,TestAuthenticator.Full) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_requestOf
+        //@ check u == null;
+            ^
+Completed proof of TestAuthenticator.wrong_requestOf(java.net.URL,TestAuthenticator.Full) with prover !!!! - with warnings
+Starting proof of TestAuthenticator.wrong_requestInstance(TestAuthenticator.Full) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_requestInstance
+        //@ check a == null;
+            ^
+Completed proof of TestAuthenticator.wrong_requestInstance(TestAuthenticator.Full) with prover !!!! - with warnings
+Starting proof of TestAuthenticator.wrong_query(TestAuthenticator.Full) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_query
+        //@ check a == null;
+            ^
+Completed proof of TestAuthenticator.wrong_query(TestAuthenticator.Full) with prover !!!! - with warnings
+Starting proof of TestAuthenticator.wrong_types_1(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_types_1
+        //@ check a.length != 2;
+            ^
+Completed proof of TestAuthenticator.wrong_types_1(String) with prover !!!! - with warnings
+Starting proof of TestAuthenticator.wrong_types_2(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_types_2
+        //@ check t == null;
+            ^
+Completed proof of TestAuthenticator.wrong_types_2(String) with prover !!!! - with warnings
+Completed proving methods in TestAuthenticator
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Authenticator/TestAuthenticator.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+9 verification failures

@@ -1,0 +1,56 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Skipping proof of TestJava.own() (excluded by skipesc)
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner() with prover !!!! - no warnings
+Skipping proof of TestJava.Inner.q() (excluded by skipesc)
+Skipping proof of TestJava.Inner.set() (excluded by skipesc)
+Starting proof of TestJava.Inner.assigned() with prover !!!!
+test/gitbug1376_reads/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method assigned
+            //@ check own() == k; // ERROR
+                ^
+Completed proof of TestJava.Inner.assigned() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.havocked() with prover !!!!
+test/gitbug1376_reads/TestJava.java:30: verify: The prover cannot establish an assertion (Assert) in method havocked
+            //@ check own() == k; // ERROR
+                ^
+Completed proof of TestJava.Inner.havocked() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.other() with prover !!!!
+test/gitbug1376_reads/TestJava.java:36: verify: The prover cannot establish an assertion (Assert) in method other
+            //@ check false; // ERROR
+                ^
+Completed proof of TestJava.Inner.other() with prover !!!! - with warnings
+Completed proving methods in TestJava.Inner
+Starting proof of TestJava.read(TestJava.Inner) with prover !!!!
+test/gitbug1376_reads/TestJava.java:43: verify: The prover cannot establish an assertion (Assert) in method read
+        //@ check i.q() == k; // ERROR
+            ^
+Completed proof of TestJava.read(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.called(TestJava.Inner) with prover !!!!
+test/gitbug1376_reads/TestJava.java:48: verify: The prover cannot establish an assertion (Assert) in method called
+        //@ check own() == k; // ERROR
+            ^
+Completed proof of TestJava.called(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.readAndCalled(TestJava.Inner) with prover !!!!
+test/gitbug1376_reads/TestJava.java:53: verify: The prover cannot establish an assertion (Assert) in method readAndCalled
+        //@ check i.q() == k; // ERROR
+            ^
+Completed proof of TestJava.readAndCalled(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.otherInstance(TestJava,TestJava) with prover !!!!
+test/gitbug1376_reads/TestJava.java:64: verify: The prover cannot establish an assertion (Assert) in method otherInstance
+        //@ check i.q() == k; // ERROR
+            ^
+Completed proof of TestJava.otherInstance(TestJava,TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.otherCalled(TestJava,TestJava) with prover !!!!
+test/gitbug1376_reads/TestJava.java:72: verify: The prover cannot establish an assertion (Assert) in method otherCalled
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.otherCalled(TestJava,TestJava) with prover !!!! - with warnings
+Completed proving methods in TestJava
+8 verification failures

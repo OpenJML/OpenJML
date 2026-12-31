@@ -1,0 +1,125 @@
+Proving methods in java.text.DecimalFormatSymbols
+Skipping proof of java.text.DecimalFormatSymbols.DecimalFormatSymbols() (Skipping java.text.DecimalFormatSymbols.DecimalFormatSymbols because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.DecimalFormatSymbols(java.util.Locale) (Skipping java.text.DecimalFormatSymbols.DecimalFormatSymbols because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.getAvailableLocales() (Skipping java.text.DecimalFormatSymbols.getAvailableLocales because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.getInstance() (Skipping java.text.DecimalFormatSymbols.getInstance because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.getInstance(java.util.Locale) (Skipping java.text.DecimalFormatSymbols.getInstance because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Starting proof of java.text.DecimalFormatSymbols.getLocale() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getLocale() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getZeroDigit() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getZeroDigit() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setZeroDigit(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setZeroDigit(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getGroupingSeparator() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getGroupingSeparator() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setGroupingSeparator(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setGroupingSeparator(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getDecimalSeparator() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getDecimalSeparator() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setDecimalSeparator(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setDecimalSeparator(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getPerMill() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getPerMill() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setPerMill(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setPerMill(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getPercent() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getPercent() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setPercent(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setPercent(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getDigit() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getDigit() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setDigit(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setDigit(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getPatternSeparator() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getPatternSeparator() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setPatternSeparator(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setPatternSeparator(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getInfinity() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getInfinity() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setInfinity(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setInfinity(String) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getNaN() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getNaN() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setNaN(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setNaN(String) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getMinusSign() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getMinusSign() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setMinusSign(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setMinusSign(char) with prover !!!! - no warnings
+Skipping proof of java.text.DecimalFormatSymbols.getCurrencySymbol() (Skipping java.text.DecimalFormatSymbols.getCurrencySymbol because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.setCurrencySymbol(String) (Skipping java.text.DecimalFormatSymbols.setCurrencySymbol because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.getInternationalCurrencySymbol() (Skipping java.text.DecimalFormatSymbols.getInternationalCurrencySymbol because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.setInternationalCurrencySymbol(String) (Skipping java.text.DecimalFormatSymbols.setInternationalCurrencySymbol because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.getCurrency() (Skipping java.text.DecimalFormatSymbols.getCurrency because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.setCurrency(java.util.Currency) (Skipping java.text.DecimalFormatSymbols.setCurrency because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Starting proof of java.text.DecimalFormatSymbols.getMonetaryDecimalSeparator() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getMonetaryDecimalSeparator() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setMonetaryDecimalSeparator(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setMonetaryDecimalSeparator(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getExponentSeparator() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getExponentSeparator() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setExponentSeparator(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setExponentSeparator(String) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getMonetaryGroupingSeparator() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getMonetaryGroupingSeparator() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setMonetaryGroupingSeparator(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setMonetaryGroupingSeparator(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getExponentialSymbol() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getExponentialSymbol() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setExponentialSymbol(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setExponentialSymbol(char) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getPerMillText() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getPerMillText() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setPerMillText(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setPerMillText(String) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getPercentText() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getPercentText() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setPercentText(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setPercentText(String) with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.getMinusSignText() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DecimalFormatSymbols.getMinusSignText() with prover !!!! - no warnings
+Starting proof of java.text.DecimalFormatSymbols.setMinusSignText(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.DecimalFormatSymbols.setMinusSignText(String) with prover !!!! - no warnings
+Skipping proof of java.text.DecimalFormatSymbols.clone() (Skipping java.text.DecimalFormatSymbols.clone because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.equals(@Nullable Object) (Skipping java.text.DecimalFormatSymbols.equals because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.hashCode() (Skipping java.text.DecimalFormatSymbols.hashCode because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.initialize(java.util.Locale) (Skipping java.text.DecimalFormatSymbols.initialize because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.findNonFormatChar(String,char) (Skipping java.text.DecimalFormatSymbols.findNonFormatChar because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.initializeCurrency(java.util.Locale) (Skipping java.text.DecimalFormatSymbols.initializeCurrency because it does not match .*DecimalFormatSymbols\.(getDecimalSeparator|getDigit|getExponentialSymbol|getExponentSeparator|getGroupingSeparator|getInfinity|getLocale|getMinusSign|getMinusSignText|getMonetaryDecimalSeparator|getMonetaryGroupingSeparator|getNaN|getPatternSeparator|getPercent|getPercentText|getPerMill|getPerMillText|getZeroDigit|setDecimalSeparator|setDigit|setExponentialSymbol|setExponentSeparator|setGroupingSeparator|setInfinity|setMinusSign|setMinusSignText|setMonetaryDecimalSeparator|setMonetaryGroupingSeparator|setNaN|setPatternSeparator|setPercent|setPercentText|setPerMill|setPerMillText|setZeroDigit)\(.*)
+Skipping proof of java.text.DecimalFormatSymbols.readObject(java.io.ObjectInputStream) (Skipping java.text.DecimalFormatSymbols.readObject because it matches the exclusion readObject)
+Completed proving methods in java.text.DecimalFormatSymbols

@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*

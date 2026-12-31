@@ -1,0 +1,56 @@
+Proving methods in java.text.DateFormatSymbols
+Skipping proof of java.text.DateFormatSymbols.DateFormatSymbols() (Skipping java.text.DateFormatSymbols.DateFormatSymbols because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.DateFormatSymbols(java.util.Locale) (Skipping java.text.DateFormatSymbols.DateFormatSymbols because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.DateFormatSymbols(boolean) (Skipping java.text.DateFormatSymbols.DateFormatSymbols because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.getAvailableLocales() (Skipping java.text.DateFormatSymbols.getAvailableLocales because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.getInstance() (Skipping java.text.DateFormatSymbols.getInstance because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.getInstance(java.util.Locale) (Skipping java.text.DateFormatSymbols.getInstance because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.getInstanceRef(java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.getInstanceRef(java.util.Locale) with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.getProviderInstance(java.util.Locale) (Skipping java.text.DateFormatSymbols.getProviderInstance because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.getEras() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.getEras() with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.setEras(String[]) (Skipping java.text.DateFormatSymbols.setEras because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.getMonths() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.getMonths() with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.setMonths(String[]) (Skipping java.text.DateFormatSymbols.setMonths because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.getShortMonths() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.getShortMonths() with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.setShortMonths(String[]) (Skipping java.text.DateFormatSymbols.setShortMonths because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.getWeekdays() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.getWeekdays() with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.setWeekdays(String[]) (Skipping java.text.DateFormatSymbols.setWeekdays because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.getShortWeekdays() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.getShortWeekdays() with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.setShortWeekdays(String[]) (Skipping java.text.DateFormatSymbols.setShortWeekdays because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.getAmPmStrings() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.getAmPmStrings() with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.setAmPmStrings(String[]) (Skipping java.text.DateFormatSymbols.setAmPmStrings because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.getZoneStrings() (Skipping java.text.DateFormatSymbols.getZoneStrings because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.setZoneStrings(String[][]) (Skipping java.text.DateFormatSymbols.setZoneStrings because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.getLocalPatternChars() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.getLocalPatternChars() with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.setLocalPatternChars(String) (Skipping java.text.DateFormatSymbols.setLocalPatternChars because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.clone() (Skipping java.text.DateFormatSymbols.clone because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.hashCode() (Skipping java.text.DateFormatSymbols.hashCode because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.equals(@Nullable Object) (Skipping java.text.DateFormatSymbols.equals because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.initializeData(java.util.Locale) (Skipping java.text.DateFormatSymbols.initializeData because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.toOneBasedArray(String[]) (Skipping java.text.DateFormatSymbols.toOneBasedArray because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.getZoneIndex(String) (Skipping java.text.DateFormatSymbols.getZoneIndex because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.getZoneStringsWrapper() (Skipping java.text.DateFormatSymbols.getZoneStringsWrapper because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.getZoneStringsImpl(boolean) (Skipping java.text.DateFormatSymbols.getZoneStringsImpl because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Starting proof of java.text.DateFormatSymbols.isSubclassObject() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.DateFormatSymbols.isSubclassObject() with prover !!!! - no warnings
+Skipping proof of java.text.DateFormatSymbols.copyMembers(java.text.DateFormatSymbols,java.text.DateFormatSymbols) (Skipping java.text.DateFormatSymbols.copyMembers because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Skipping proof of java.text.DateFormatSymbols.writeObject(java.io.ObjectOutputStream) (Skipping java.text.DateFormatSymbols.writeObject because it matches the exclusion writeObject)
+Skipping proof of java.text.DateFormatSymbols.<clinit>() (Skipping java.text.DateFormatSymbols.<clinit> because it does not match .*DateFormatSymbols\.(getAmPmStrings|getEras|getInstanceRef|getLocalPatternChars|getMonths|getShortMonths|getShortWeekdays|getWeekdays|isSubclassObject)\(.*)
+Completed proving methods in java.text.DateFormatSymbols

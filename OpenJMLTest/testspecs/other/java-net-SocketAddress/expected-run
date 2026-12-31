@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-SocketAddress/TestSocketAddress.java:27: verify: JML assertion is false
+        //@ check a == b;
+            ^
+DONE
+
+ERR:

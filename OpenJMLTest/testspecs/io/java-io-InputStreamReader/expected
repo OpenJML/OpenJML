@@ -184,5 +184,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InputStreamReader/TestInputStream
         //@ check !(r == null);
             ^
 Completed proof of TestInputStreamReader.wrong_closed_getEncoding() with prover !!!! - with warnings
+Starting proof of TestInputStreamReader.openCharsets(java.io.InputStream,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInputStreamReader.openCharsets(java.io.InputStream,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestInputStreamReader.openDecoder(java.io.InputStream,java.nio.charset.CharsetDecoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInputStreamReader.openDecoder(java.io.InputStream,java.nio.charset.CharsetDecoder) with prover !!!! - no warnings
+Starting proof of TestInputStreamReader.openName(java.io.InputStream,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInputStreamReader.openName(java.io.InputStream,String) with prover !!!! - no warnings
 Completed proving methods in TestInputStreamReader
 25 verification failures

@@ -1,0 +1,16 @@
+Proving methods in TestNumberFormatProvider
+Proving methods in TestNumberFormatProvider.Provider
+Starting proof of TestNumberFormatProvider.Provider.Provider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormatProvider.Provider.Provider() with prover !!!! - no warnings
+Starting proof of TestNumberFormatProvider.Provider.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestNumberFormatProvider.Provider.getAvailableLocales() with prover !!!! - no warnings
+Completed proving methods in TestNumberFormatProvider.Provider
+Starting proof of TestNumberFormatProvider.instances(java.text.spi.NumberFormatProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormatProvider.instances(java.text.spi.NumberFormatProvider) with prover !!!! - no warnings
+Starting proof of TestNumberFormatProvider.compact(java.text.spi.NumberFormatProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormatProvider.compact(java.text.spi.NumberFormatProvider) with prover !!!! - no warnings
+Completed proving methods in TestNumberFormatProvider

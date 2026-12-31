@@ -1,0 +1,39 @@
+Proving methods in TestIllegalCharsetNameException
+Starting proof of TestIllegalCharsetNameException.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIllegalCharsetNameException.construct() with prover !!!! - no warnings
+Starting proof of TestIllegalCharsetNameException.nullName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIllegalCharsetNameException.nullName() with prover !!!! - no warnings
+Starting proof of TestIllegalCharsetNameException.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check e.getCharsetName() != "n";
+            ^
+Completed proof of TestIllegalCharsetNameException.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestIllegalCharsetNameException.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestIllegalCharsetNameException.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestIllegalCharsetNameException.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check !(msg.equals("n"));
+            ^
+Completed proof of TestIllegalCharsetNameException.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestIllegalCharsetNameException.wrong_construct_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+        //@ check thrown;
+            ^
+Completed proof of TestIllegalCharsetNameException.wrong_construct_4() with prover !!!! - with warnings
+Starting proof of TestIllegalCharsetNameException.wrong_nullName_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_nullName_1
+        //@ check e.getCharsetName() != null;
+            ^
+Completed proof of TestIllegalCharsetNameException.wrong_nullName_1() with prover !!!! - with warnings
+Starting proof of TestIllegalCharsetNameException.wrong_nullName_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_nullName_2
+        //@ check !(msg.equals("null"));
+            ^
+Completed proof of TestIllegalCharsetNameException.wrong_nullName_2() with prover !!!! - with warnings
+Completed proving methods in TestIllegalCharsetNameException
+6 verification failures

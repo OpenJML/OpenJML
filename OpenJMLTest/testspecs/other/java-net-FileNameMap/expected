@@ -1,0 +1,11 @@
+Proving methods in TestFileNameMap
+Starting proof of TestFileNameMap.type(java.net.FileNameMap) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileNameMap.type(java.net.FileNameMap) with prover !!!! - no warnings
+Starting proof of TestFileNameMap.wrong_type(java.net.FileNameMap) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-FileNameMap/TestFileNameMap.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_type
+        //@ check m == null;
+            ^
+Completed proof of TestFileNameMap.wrong_type(java.net.FileNameMap) with prover !!!! - with warnings
+Completed proving methods in TestFileNameMap
+1 verification failure

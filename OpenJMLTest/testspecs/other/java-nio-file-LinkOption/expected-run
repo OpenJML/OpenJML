@@ -1,0 +1,22 @@
+OUT:
+testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:44: verify: JML assertion is false
+        //@ check v.length != 1;
+            ^
+testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:49: verify: JML assertion is false
+        //@ check v[0] != LinkOption.NOFOLLOW_LINKS;
+            ^
+testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:53: verify: JML assertion is false
+        //@ check LinkOption.NOFOLLOW_LINKS.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:57: verify: JML assertion is false
+        //@ check LinkOption.NOFOLLOW_LINKS.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:62: verify: JML assertion is false
+        //@ check e == null;
+            ^
+testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:68: verify: JML assertion is false
+        //@ check o != c;
+            ^
+DONE
+
+ERR:

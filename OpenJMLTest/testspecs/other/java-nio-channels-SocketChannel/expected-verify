@@ -1,0 +1,47 @@
+Proving methods in java.nio.channels.SocketChannel
+Starting proof of java.nio.channels.SocketChannel.SocketChannel(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.SocketChannel.SocketChannel(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Skipping proof of java.nio.channels.SocketChannel.open() (Skipping java.nio.channels.SocketChannel.open because it does not match .*SocketChannel\.(SocketChannel|bind|connect|finishConnect|getLocalAddress|getRemoteAddress|isConnected|isConnectionPending|read|<T>setOption|shutdownInput|shutdownOutput|socket|validOps|write)\(.*)
+Skipping proof of java.nio.channels.SocketChannel.open(java.net.ProtocolFamily) (Skipping java.nio.channels.SocketChannel.open because it does not match .*SocketChannel\.(SocketChannel|bind|connect|finishConnect|getLocalAddress|getRemoteAddress|isConnected|isConnectionPending|read|<T>setOption|shutdownInput|shutdownOutput|socket|validOps|write)\(.*)
+Skipping proof of java.nio.channels.SocketChannel.open(java.net.SocketAddress) (Skipping java.nio.channels.SocketChannel.open because it does not match .*SocketChannel\.(SocketChannel|bind|connect|finishConnect|getLocalAddress|getRemoteAddress|isConnected|isConnectionPending|read|<T>setOption|shutdownInput|shutdownOutput|socket|validOps|write)\(.*)
+Starting proof of java.nio.channels.SocketChannel.validOps() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SocketChannel.validOps() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.bind(java.net.@Nullable SocketAddress) with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.bind(java.net.@Nullable SocketAddress) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.<T>setOption(java.net.SocketOption<T>,@Nullable T) with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.<T>setOption(java.net.SocketOption<T>,@Nullable T) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.shutdownInput() with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.shutdownInput() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.shutdownOutput() with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.shutdownOutput() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.socket() with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.socket() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.isConnected() with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.isConnected() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.isConnectionPending() with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.isConnectionPending() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.connect(java.net.SocketAddress) with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.connect(java.net.SocketAddress) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.finishConnect() with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.finishConnect() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.getRemoteAddress() with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.getRemoteAddress() with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.read(java.nio.ByteBuffer) with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.read(java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.read(java.nio.ByteBuffer[],int,int) with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.read(java.nio.ByteBuffer[],int,int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.read(java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SocketChannel.read(java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.write(java.nio.ByteBuffer) with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.write(java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.write(java.nio.ByteBuffer[],int,int) with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.write(java.nio.ByteBuffer[],int,int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.write(java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.SocketChannel.write(java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of java.nio.channels.SocketChannel.getLocalAddress() with prover !!!!
+Completed proof of java.nio.channels.SocketChannel.getLocalAddress() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.SocketChannel

@@ -1,0 +1,29 @@
+Proving methods in java.nio.file.FileSystem
+Starting proof of java.nio.file.FileSystem.FileSystem() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.FileSystem.FileSystem() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.provider() with prover !!!!
+Completed proof of java.nio.file.FileSystem.provider() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.close() with prover !!!!
+Completed proof of java.nio.file.FileSystem.close() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.isOpen() with prover !!!!
+Completed proof of java.nio.file.FileSystem.isOpen() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.isReadOnly() with prover !!!!
+Completed proof of java.nio.file.FileSystem.isReadOnly() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.getSeparator() with prover !!!!
+Completed proof of java.nio.file.FileSystem.getSeparator() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.getRootDirectories() with prover !!!!
+Completed proof of java.nio.file.FileSystem.getRootDirectories() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.getFileStores() with prover !!!!
+Completed proof of java.nio.file.FileSystem.getFileStores() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.supportedFileAttributeViews() with prover !!!!
+Completed proof of java.nio.file.FileSystem.supportedFileAttributeViews() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.getPath(String,String...) with prover !!!!
+Completed proof of java.nio.file.FileSystem.getPath(String,String...) with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.getPathMatcher(String) with prover !!!!
+Completed proof of java.nio.file.FileSystem.getPathMatcher(String) with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.getUserPrincipalLookupService() with prover !!!!
+Completed proof of java.nio.file.FileSystem.getUserPrincipalLookupService() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileSystem.newWatchService() with prover !!!!
+Completed proof of java.nio.file.FileSystem.newWatchService() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.FileSystem

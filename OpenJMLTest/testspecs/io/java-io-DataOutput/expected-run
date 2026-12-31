@@ -1,0 +1,10 @@
+OUT:
+testspecs/io/java-io-DataOutput/TestDataOutput.java:56: verify: JML assertion is false
+        //@ check d == null;
+            ^
+testspecs/io/java-io-DataOutput/TestDataOutput.java:63: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,15 @@
+Proving methods in java.io.ObjectInput
+Skipping proof of java.io.ObjectInput.readObject() (Skipping java.io.ObjectInput.readObject because it matches the exclusion readObject)
+Starting proof of java.io.ObjectInput.read() with prover !!!!
+Completed proof of java.io.ObjectInput.read() with prover !!!! - no warnings
+Starting proof of java.io.ObjectInput.read(byte[]) with prover !!!!
+Completed proof of java.io.ObjectInput.read(byte[]) with prover !!!! - no warnings
+Starting proof of java.io.ObjectInput.read(byte[],int,int) with prover !!!!
+Completed proof of java.io.ObjectInput.read(byte[],int,int) with prover !!!! - no warnings
+Starting proof of java.io.ObjectInput.skip(long) with prover !!!!
+Completed proof of java.io.ObjectInput.skip(long) with prover !!!! - no warnings
+Starting proof of java.io.ObjectInput.available() with prover !!!!
+Completed proof of java.io.ObjectInput.available() with prover !!!! - no warnings
+Starting proof of java.io.ObjectInput.close() with prover !!!!
+Completed proof of java.io.ObjectInput.close() with prover !!!! - no warnings
+Completed proving methods in java.io.ObjectInput

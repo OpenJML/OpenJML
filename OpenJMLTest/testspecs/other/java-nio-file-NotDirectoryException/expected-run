@@ -1,0 +1,31 @@
+OUT:
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:49: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:54: verify: JML assertion is false
+        //@ check e.getOtherFile() != null;
+            ^
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:59: verify: JML assertion is false
+        //@ check e.getReason() != null;
+            ^
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:64: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:70: verify: JML assertion is false
+        //@ check !(msg.equals("f"));
+            ^
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:77: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:82: verify: JML assertion is false
+        //@ check e.getFile() != null;
+            ^
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:88: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:93: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+DONE
+
+ERR:

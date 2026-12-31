@@ -10,7 +10,9 @@ rm -rf actual
 
 for f in src/*.java ; do
 echo FILE $f >> actual 2>&1
-openjml --check -cp $CP --nullable-by-default $f >> actual 2>&1
+## IteratorChain.java has compile errors
+if [ $f = src/IteratorChain.java ]; then code=1; else code=0; fi
+expect_exit $code openjml --check -cp $CP --nullable-by-default $f >> actual 2>&1
 done
 
 expected_output expected | diff actual - && rm -rf actual

@@ -1,0 +1,311 @@
+## Compile
+## Compiled together
+use/B.java:11: verify: JML assertion is false
+        //@ check x.mf == 12;
+            ^
+use/B.java:12: verify: JML assertion is false
+        //@ check A.sf == 13;
+            ^
+use/B.java:13: verify: JML assertion is false
+        //@ check x.big == 14;
+            ^
+use/B.java:14: verify: JML assertion is false
+        //@ check x.str.length() == 15;
+            ^
+use/B.java:15: verify: JML model field or method has no implementation; the clause is skipped: A.norep
+        //@ check x.norep == 16;
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:16: verify: JML precondition is false
+        pre(x);
+           ^
+use/B.java:3: verify: Associated declaration: use/B.java:16:
+    public static void pre(A x) {}
+                       ^
+use/B.java:2: verify: JML precondition is false
+    //@ requires x.mf == 10;
+        ^
+use/B.java:6: verify: JML postcondition is false
+    public static void post(A x) {}
+                       ^
+use/B.java:5: verify: Associated declaration: use/B.java:6:
+    //@ ensures x.mf == 11;
+        ^
+use/B.java:17: verify: JML postcondition is false
+        post(x);
+            ^
+use/B.java:5: verify: Associated declaration: use/B.java:17:
+    //@ ensures x.mf == 11;
+        ^
+END
+## Compiled together, but run with an A compiled without RAC
+use/B.java:10: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+        //@ check x.mf == 5 && A.sf == 6 && x.big == 5 && x.str.length() == 3; // OK, or not evaluated
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:11: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+        //@ check x.mf == 12;
+            ^
+use/B.java:12: verify: JML model field or method has no implementation; the clause is skipped: A.sf (not compiled with RAC)
+        //@ check A.sf == 13;
+            ^
+use/B.java:13: verify: JML model field or method has no implementation; the clause is skipped: A.big (not compiled with RAC)
+        //@ check x.big == 14;
+            ^
+use/B.java:14: verify: JML model field or method has no implementation; the clause is skipped: A.str (not compiled with RAC)
+        //@ check x.str.length() == 15;
+            ^
+use/B.java:15: verify: JML model field or method has no implementation; the clause is skipped: A.norep (not compiled with RAC)
+        //@ check x.norep == 16;
+            ^
+use/B.java:16: verify: JML model field or method has no implementation; the specification case is skipped: A.mf (not compiled with RAC)
+        pre(x);
+           ^
+use/B.java:2: verify: Associated declaration: use/B.java:16:
+    //@ requires x.mf == 10;
+                      ^
+use/B.java:6: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+    public static void post(A x) {}
+                       ^
+use/B.java:5: verify: Associated declaration: use/B.java:6:
+    //@ ensures x.mf == 11;
+        ^
+END
+## Both with RAC, separately
+use/B.java:11: verify: JML assertion is false
+        //@ check x.mf == 12;
+            ^
+use/B.java:12: verify: JML assertion is false
+        //@ check A.sf == 13;
+            ^
+use/B.java:13: verify: JML assertion is false
+        //@ check x.big == 14;
+            ^
+use/B.java:14: verify: JML assertion is false
+        //@ check x.str.length() == 15;
+            ^
+use/B.java:15: verify: JML model field or method has no implementation; the clause is skipped: A.norep
+        //@ check x.norep == 16;
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:16: verify: JML precondition is false
+        pre(x);
+           ^
+use/B.java:3: verify: Associated declaration: use/B.java:16:
+    public static void pre(A x) {}
+                       ^
+use/B.java:2: verify: JML precondition is false
+    //@ requires x.mf == 10;
+        ^
+use/B.java:6: verify: JML postcondition is false
+    public static void post(A x) {}
+                       ^
+use/B.java:5: verify: Associated declaration: use/B.java:6:
+    //@ ensures x.mf == 11;
+        ^
+use/B.java:17: verify: JML postcondition is false
+        post(x);
+            ^
+use/B.java:5: verify: Associated declaration: use/B.java:17:
+    //@ ensures x.mf == 11;
+        ^
+END
+## Compiled with an A without RAC, run with one with RAC
+use/B.java:11: verify: JML assertion is false
+        //@ check x.mf == 12;
+            ^
+use/B.java:12: verify: JML assertion is false
+        //@ check A.sf == 13;
+            ^
+use/B.java:13: verify: JML assertion is false
+        //@ check x.big == 14;
+            ^
+use/B.java:14: verify: JML assertion is false
+        //@ check x.str.length() == 15;
+            ^
+use/B.java:15: verify: JML model field or method has no implementation; the clause is skipped: A.norep
+        //@ check x.norep == 16;
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:16: verify: JML precondition is false
+        pre(x);
+           ^
+use/B.java:3: verify: Associated declaration: use/B.java:16:
+    public static void pre(A x) {}
+                       ^
+use/B.java:2: verify: JML precondition is false
+    //@ requires x.mf == 10;
+        ^
+use/B.java:6: verify: JML postcondition is false
+    public static void post(A x) {}
+                       ^
+use/B.java:5: verify: Associated declaration: use/B.java:6:
+    //@ ensures x.mf == 11;
+        ^
+use/B.java:17: verify: JML postcondition is false
+        post(x);
+            ^
+use/B.java:5: verify: Associated declaration: use/B.java:17:
+    //@ ensures x.mf == 11;
+        ^
+END
+## Both with RAC, A with skip: the option for B counts
+use/B.java:11: verify: JML assertion is false
+        //@ check x.mf == 12;
+            ^
+use/B.java:12: verify: JML assertion is false
+        //@ check A.sf == 13;
+            ^
+use/B.java:13: verify: JML assertion is false
+        //@ check x.big == 14;
+            ^
+use/B.java:14: verify: JML assertion is false
+        //@ check x.str.length() == 15;
+            ^
+use/B.java:15: verify: JML model field or method has no implementation; the clause is skipped: A.norep
+        //@ check x.norep == 16;
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:16: verify: JML precondition is false
+        pre(x);
+           ^
+use/B.java:3: verify: Associated declaration: use/B.java:16:
+    public static void pre(A x) {}
+                       ^
+use/B.java:2: verify: JML precondition is false
+    //@ requires x.mf == 10;
+        ^
+use/B.java:6: verify: JML postcondition is false
+    public static void post(A x) {}
+                       ^
+use/B.java:5: verify: Associated declaration: use/B.java:6:
+    //@ ensures x.mf == 11;
+        ^
+use/B.java:17: verify: JML postcondition is false
+        post(x);
+            ^
+use/B.java:5: verify: Associated declaration: use/B.java:17:
+    //@ ensures x.mf == 11;
+        ^
+END
+## A without RAC
+use/B.java:10: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+        //@ check x.mf == 5 && A.sf == 6 && x.big == 5 && x.str.length() == 3; // OK, or not evaluated
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:11: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+        //@ check x.mf == 12;
+            ^
+use/B.java:12: verify: JML model field or method has no implementation; the clause is skipped: A.sf (not compiled with RAC)
+        //@ check A.sf == 13;
+            ^
+use/B.java:13: verify: JML model field or method has no implementation; the clause is skipped: A.big (not compiled with RAC)
+        //@ check x.big == 14;
+            ^
+use/B.java:14: verify: JML model field or method has no implementation; the clause is skipped: A.str (not compiled with RAC)
+        //@ check x.str.length() == 15;
+            ^
+use/B.java:15: verify: JML model field or method has no implementation; the clause is skipped: A.norep (not compiled with RAC)
+        //@ check x.norep == 16;
+            ^
+use/B.java:16: verify: JML model field or method has no implementation; the specification case is skipped: A.mf (not compiled with RAC)
+        pre(x);
+           ^
+use/B.java:2: verify: Associated declaration: use/B.java:16:
+    //@ requires x.mf == 10;
+                      ^
+use/B.java:6: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+    public static void post(A x) {}
+                       ^
+use/B.java:5: verify: Associated declaration: use/B.java:6:
+    //@ ensures x.mf == 11;
+        ^
+END
+## A without RAC, B with skip: nothing is reported
+END
+## A without RAC, B with zero: as with fail
+use/B.java:10: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+        //@ check x.mf == 5 && A.sf == 6 && x.big == 5 && x.str.length() == 3; // OK, or not evaluated
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:11: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+        //@ check x.mf == 12;
+            ^
+use/B.java:12: verify: JML model field or method has no implementation; the clause is skipped: A.sf (not compiled with RAC)
+        //@ check A.sf == 13;
+            ^
+use/B.java:13: verify: JML model field or method has no implementation; the clause is skipped: A.big (not compiled with RAC)
+        //@ check x.big == 14;
+            ^
+use/B.java:14: verify: JML model field or method has no implementation; the clause is skipped: A.str (not compiled with RAC)
+        //@ check x.str.length() == 15;
+            ^
+use/B.java:15: verify: JML model field or method has no implementation; the clause is skipped: A.norep (not compiled with RAC)
+        //@ check x.norep == 16;
+            ^
+use/B.java:16: verify: JML model field or method has no implementation; the specification case is skipped: A.mf (not compiled with RAC)
+        pre(x);
+           ^
+use/B.java:2: verify: Associated declaration: use/B.java:16:
+    //@ requires x.mf == 10;
+                      ^
+use/B.java:6: verify: JML model field or method has no implementation; the clause is skipped: A.mf (not compiled with RAC)
+    public static void post(A x) {}
+                       ^
+use/B.java:5: verify: Associated declaration: use/B.java:6:
+    //@ ensures x.mf == 11;
+        ^
+END
+## B with skip, A with RAC: norep is not reported
+use/B.java:11: verify: JML assertion is false
+        //@ check x.mf == 12;
+            ^
+use/B.java:12: verify: JML assertion is false
+        //@ check A.sf == 13;
+            ^
+use/B.java:13: verify: JML assertion is false
+        //@ check x.big == 14;
+            ^
+use/B.java:14: verify: JML assertion is false
+        //@ check x.str.length() == 15;
+            ^
+use/B.java:16: verify: JML precondition is false
+        pre(x);
+           ^
+use/B.java:3: verify: Associated declaration: use/B.java:16:
+    public static void pre(A x) {}
+                       ^
+use/B.java:2: verify: JML precondition is false
+    //@ requires x.mf == 10;
+        ^
+use/B.java:6: verify: JML postcondition is false
+    public static void post(A x) {}
+                       ^
+use/B.java:5: verify: Associated declaration: use/B.java:6:
+    //@ ensures x.mf == 11;
+        ^
+use/B.java:17: verify: JML postcondition is false
+        post(x);
+            ^
+use/B.java:5: verify: Associated declaration: use/B.java:17:
+    //@ ensures x.mf == 11;
+        ^
+END
+## set statement: A with RAC
+END
+## set statement: A without RAC; the program ends
+set/S.java:6: verify: JML model field or method has no implementation: A.mf (not compiled with RAC)
+        //@ set g = x.mf;
+            ^
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: set/S.java:6: verify: JML model field or method has no implementation: A.mf (not compiled with RAC)
+        //@ set g = x.mf;
+            ^
+Caused by: java.lang.NoSuchMethodError: 'int A.`model$mf()'
+## set statement: A without RAC, S with skip; the program ends
+set/S.java:6: verify: JML model field or method has no implementation: A.mf (not compiled with RAC)
+        //@ set g = x.mf;
+            ^
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: set/S.java:6: verify: JML model field or method has no implementation: A.mf (not compiled with RAC)
+        //@ set g = x.mf;
+            ^
+Caused by: java.lang.NoSuchMethodError: 'int A.`model$mf()'

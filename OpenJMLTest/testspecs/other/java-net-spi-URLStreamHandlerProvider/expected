@@ -1,0 +1,13 @@
+Proving methods in TestURLStreamHandlerProvider
+Proving methods in TestURLStreamHandlerProvider.Provider
+Starting proof of TestURLStreamHandlerProvider.Provider.Provider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandlerProvider.Provider.Provider() with prover !!!! - no warnings
+Starting proof of TestURLStreamHandlerProvider.Provider.createURLStreamHandler(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestURLStreamHandlerProvider.Provider.createURLStreamHandler(String) with prover !!!! - no warnings
+Completed proving methods in TestURLStreamHandlerProvider.Provider
+Starting proof of TestURLStreamHandlerProvider.create(java.net.spi.URLStreamHandlerProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandlerProvider.create(java.net.spi.URLStreamHandlerProvider) with prover !!!! - no warnings
+Completed proving methods in TestURLStreamHandlerProvider

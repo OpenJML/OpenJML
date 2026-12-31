@@ -1,0 +1,19 @@
+Proving methods in TestInetAddressResolverProvider
+Proving methods in TestInetAddressResolverProvider.Provider
+Starting proof of TestInetAddressResolverProvider.Provider.Provider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolverProvider.Provider.Provider() with prover !!!! - no warnings
+Starting proof of TestInetAddressResolverProvider.Provider.get(java.net.spi.InetAddressResolverProvider.Configuration) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestInetAddressResolverProvider.Provider.get(java.net.spi.InetAddressResolverProvider.Configuration) with prover !!!! - no warnings
+Starting proof of TestInetAddressResolverProvider.Provider.name() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestInetAddressResolverProvider.Provider.name() with prover !!!! - no warnings
+Completed proving methods in TestInetAddressResolverProvider.Provider
+Starting proof of TestInetAddressResolverProvider.name(java.net.spi.InetAddressResolverProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolverProvider.name(java.net.spi.InetAddressResolverProvider) with prover !!!! - no warnings
+Starting proof of TestInetAddressResolverProvider.get(java.net.spi.InetAddressResolverProvider,java.net.spi.InetAddressResolverProvider.Configuration) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddressResolverProvider.get(java.net.spi.InetAddressResolverProvider,java.net.spi.InetAddressResolverProvider.Configuration) with prover !!!! - no warnings
+Completed proving methods in TestInetAddressResolverProvider

@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-file-attribute-FileOwnerAttributeView/TestFileOwnerAttributeView.java:24: verify: JML assertion is false
+        //@ check !(s.length() > 0);
+            ^
+testspecs/other/java-nio-file-attribute-FileOwnerAttributeView/TestFileOwnerAttributeView.java:30: verify: JML assertion is false
+        //@ check b == null;
+            ^
+DONE
+
+ERR:

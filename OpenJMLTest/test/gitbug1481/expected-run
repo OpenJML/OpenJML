@@ -1,0 +1,31 @@
+OUT:
+2
+2
+2
+NULL ELEMENTS
+test/gitbug1481/Test.java:22: verify: JML array has a null element where non-null elements are required
+        lists(new /*@ nullable */ List[]{ x, null });
+              ^
+test/gitbug1481/Test.java:22: verify: JML precondition is false
+        lists(new /*@ nullable */ List[]{ x, null });
+             ^
+test/gitbug1481/Test.java:7: verify: Associated declaration: test/gitbug1481/Test.java:22:
+    public static int lists(List<String> /*@ nullable */ [] a) { return a.length; }
+                      ^
+test/gitbug1481/Test.java:6: verify: JML precondition is false
+    //@ requires \nonnullelements(a);
+        ^
+test/gitbug1481/Test.java:23: verify: JML array has a null element where non-null elements are required
+        nested(new /*@ nullable */ List[][]{ { x, null } });
+               ^
+test/gitbug1481/Test.java:23: verify: JML precondition is false
+        nested(new /*@ nullable */ List[][]{ { x, null } });
+              ^
+test/gitbug1481/Test.java:10: verify: Associated declaration: test/gitbug1481/Test.java:23:
+    public static int nested(List<String> /*@ nullable */ [][] a) { return a.length; }
+                      ^
+test/gitbug1481/Test.java:9: verify: JML precondition is false
+    //@ requires \nonnullelements(a);
+        ^
+
+ERR:

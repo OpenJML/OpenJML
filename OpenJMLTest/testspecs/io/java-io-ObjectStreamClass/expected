@@ -1,0 +1,39 @@
+Proving methods in TestObjectStreamClass
+Starting proof of TestObjectStreamClass.fields(java.io.ObjectStreamClass) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamClass.fields(java.io.ObjectStreamClass) with prover !!!! - no warnings
+Starting proof of TestObjectStreamClass.wrong_fields_1(java.io.ObjectStreamClass) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamClass/TestObjectStreamClass.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_fields_1
+        //@ check n != k;
+            ^
+Completed proof of TestObjectStreamClass.wrong_fields_1(java.io.ObjectStreamClass) with prover !!!! - with warnings
+Starting proof of TestObjectStreamClass.wrong_fields_2(java.io.ObjectStreamClass) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamClass/TestObjectStreamClass.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_fields_2
+        //@ check a == b;
+            ^
+Completed proof of TestObjectStreamClass.wrong_fields_2(java.io.ObjectStreamClass) with prover !!!! - with warnings
+Starting proof of TestObjectStreamClass.wrong_fields_3(java.io.ObjectStreamClass) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamClass/TestObjectStreamClass.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_fields_3
+        //@ check !(\nonnullelements(a));
+            ^
+Completed proof of TestObjectStreamClass.wrong_fields_3(java.io.ObjectStreamClass) with prover !!!! - with warnings
+Starting proof of TestObjectStreamClass.query(java.io.ObjectStreamClass) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamClass.query(java.io.ObjectStreamClass) with prover !!!! - no warnings
+Starting proof of TestObjectStreamClass.wrong_query_1(java.io.ObjectStreamClass) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamClass/TestObjectStreamClass.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check n != c.getSerialVersionUID();
+            ^
+Completed proof of TestObjectStreamClass.wrong_query_1(java.io.ObjectStreamClass) with prover !!!! - with warnings
+Starting proof of TestObjectStreamClass.wrong_query_2(java.io.ObjectStreamClass) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamClass/TestObjectStreamClass.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check k != c.forClass();
+            ^
+Completed proof of TestObjectStreamClass.wrong_query_2(java.io.ObjectStreamClass) with prover !!!! - with warnings
+Starting proof of TestObjectStreamClass.wrong_query_3(java.io.ObjectStreamClass) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamClass/TestObjectStreamClass.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check s == null;
+            ^
+Completed proof of TestObjectStreamClass.wrong_query_3(java.io.ObjectStreamClass) with prover !!!! - with warnings
+Completed proving methods in TestObjectStreamClass
+6 verification failures

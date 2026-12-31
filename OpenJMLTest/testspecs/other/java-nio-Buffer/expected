@@ -42,29 +42,94 @@ Starting proof of TestBuffer.resetAfterRewind() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBuffer.resetAfterRewind() with prover !!!! - no warnings
 Starting proof of TestBuffer.wrong_positionBelowMark() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_positionBelowMark
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_positionBelowMark
         //@ check false;
             ^
 Completed proof of TestBuffer.wrong_positionBelowMark() with prover !!!! - with warnings
 Starting proof of TestBuffer.wrong_limitKeepsPosition() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_limitKeepsPosition
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_limitKeepsPosition
         //@ check b.position() == 5;
             ^
 Completed proof of TestBuffer.wrong_limitKeepsPosition() with prover !!!! - with warnings
 Starting proof of TestBuffer.wrong_resetUnmarked() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_resetUnmarked
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_resetUnmarked
         //@ check !threw;
             ^
 Completed proof of TestBuffer.wrong_resetUnmarked() with prover !!!! - with warnings
 Starting proof of TestBuffer.wrong_resetAfterClear() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_resetAfterClear
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:191: verify: The prover cannot establish an assertion (Assert) in method wrong_resetAfterClear
         //@ check !threw;
             ^
 Completed proof of TestBuffer.wrong_resetAfterClear() with prover !!!! - with warnings
 Starting proof of TestBuffer.wrong_flip() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_flip
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_flip
         //@ check b.limit() == 10;
             ^
 Completed proof of TestBuffer.wrong_flip() with prover !!!! - with warnings
+Starting proof of TestBuffer.duplicateAny(java.nio.Buffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.duplicateAny(java.nio.Buffer) with prover !!!! - no warnings
+Starting proof of TestBuffer.sliceAny(java.nio.Buffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.sliceAny(java.nio.Buffer) with prover !!!! - no warnings
+Starting proof of TestBuffer.sliceRangeAny(java.nio.Buffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.sliceRangeAny(java.nio.Buffer) with prover !!!! - no warnings
+Starting proof of TestBuffer.badSliceRange(java.nio.Buffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.badSliceRange(java.nio.Buffer) with prover !!!! - no warnings
+Starting proof of TestBuffer.backing(java.nio.Buffer) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.backing(java.nio.Buffer) with prover !!!! - no warnings
+Starting proof of TestBuffer.noArray(java.nio.Buffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.noArray(java.nio.Buffer) with prover !!!! - no warnings
+Starting proof of TestBuffer.noArrayOffset(java.nio.Buffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.noArrayOffset(java.nio.Buffer) with prover !!!! - no warnings
+Starting proof of TestBuffer.wrong_duplicateAny(java.nio.Buffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:249: verify: The prover cannot establish an assertion (Assert) in method wrong_duplicateAny
+        //@ check !(d != b & d.position() == b.position() & d.limit() == b.limit());
+            ^
+Completed proof of TestBuffer.wrong_duplicateAny(java.nio.Buffer) with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_sliceAny(java.nio.Buffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:255: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceAny
+        //@ check !(s != b & s.position() == 0 & s.capacity() == b.remaining());
+            ^
+Completed proof of TestBuffer.wrong_sliceAny(java.nio.Buffer) with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_sliceRangeAny(java.nio.Buffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:261: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceRangeAny
+        //@ check t.capacity() != n;
+            ^
+Completed proof of TestBuffer.wrong_sliceRangeAny(java.nio.Buffer) with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_badSliceRange(java.nio.Buffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:268: verify: The prover cannot establish an assertion (Assert) in method wrong_badSliceRange
+        //@ check !thrown;
+            ^
+Completed proof of TestBuffer.wrong_badSliceRange(java.nio.Buffer) with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_backing_1(java.nio.Buffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:274: verify: The prover cannot establish an assertion (Assert) in method wrong_backing_1
+        //@ check a == null;
+            ^
+Completed proof of TestBuffer.wrong_backing_1(java.nio.Buffer) with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_backing_2(java.nio.Buffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:281: verify: The prover cannot establish an assertion (Assert) in method wrong_backing_2
+        //@ check k != b.arrayOffset();
+            ^
+Completed proof of TestBuffer.wrong_backing_2(java.nio.Buffer) with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_noArray(java.nio.Buffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:288: verify: The prover cannot establish an assertion (Assert) in method wrong_noArray
+        //@ check !thrown;
+            ^
+Completed proof of TestBuffer.wrong_noArray(java.nio.Buffer) with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_noArrayOffset(java.nio.Buffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:295: verify: The prover cannot establish an assertion (Assert) in method wrong_noArrayOffset
+        //@ check !thrown;
+            ^
+Completed proof of TestBuffer.wrong_noArrayOffset(java.nio.Buffer) with prover !!!! - with warnings
+Starting proof of TestBuffer.arrayReadOnly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.arrayReadOnly() with prover !!!! - no warnings
 Completed proving methods in TestBuffer
-5 verification failures
+13 verification failures
