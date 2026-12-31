@@ -1199,4 +1199,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1512() {
         helpEscSimple("--check-feasibility=return");
     }
+
+    // assignable t.*, where the type of t is a type variable (#1513)
+    @Test
+    public void gitbug1513() {
+        helpEscSimple("--check-feasibility=return");
+    }
 }

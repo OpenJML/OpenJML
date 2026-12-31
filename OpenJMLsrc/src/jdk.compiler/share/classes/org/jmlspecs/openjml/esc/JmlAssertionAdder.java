@@ -10449,6 +10449,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	static final Set<Label> bodilessContractLabels = Set.of(Label.POSTCONDITION, Label.POSSIBLY_NULL_RETURN, Label.POSSIBLY_FRESH_RETURN, Label.NULL_FIELD, Label.SIGNALS, Label.SIGNALS_ONLY,
 			Label.INVARIANT_EXIT, Label.CONSTRAINT);
 
+	/** The class of a type or, for a type variable, of its bound */
+	private static ClassSymbol boundSymbol(Type t) {
+		Symbol tsym = t.tsym;
+		while (tsym instanceof TypeVariableSymbol tv) tsym = ((Type.TypeVar)tv.type).getUpperBound().tsym;
+		return (ClassSymbol)tsym;
+	}
+
 	/** Havocs the locations of one assignable clause of spec case cs of calleeMethodSym, evaluated in calleeEnv
 	 * (receiver newThisId, or null for the method's own). Used at a call (atCall) and, for a method without a body,
 	 * at its end (#896; then 'that' may be null). Returns whether any havoc was added. */
@@ -10458,11 +10465,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				((JmlMethodClauseStoreRef) clause).list, 
 				currentEnv.currentReceiver != null ? currentEnv.currentReceiver.type : calleeMethodSym.owner.type);
 		//System.out.println(" EXPANDED LIST " + storerefs);
-		Symbol tsym = newThisId == null ? calleeMethodSym.owner : newThisId.type.tsym;
-		while (tsym instanceof TypeVariableSymbol tv) tsym = ((Type.TypeVar)tv.type).getUpperBound().tsym;
+		ClassSymbol tsym = newThisId == null ? (ClassSymbol)calleeMethodSym.owner : boundSymbol(newThisId.type);
 		//System.out.println("   WAS " + ((JmlMethodClauseStoreRef) clause).list);
 		//System.out.println("   NOW " + storerefs);
-		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, (ClassSymbol)tsym, true, Expand.MORE);
+		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, tsym, true, Expand.MORE);
 		if (esc && linkedAtCall != null) noteLinkedInvariants(cs, ((JmlMethodInvocation)lsexpr.expression).args, linkedAtCall);
 		// At the end of the method's own body the caller guards by the case's precondition
 		return havocLocations(clause, clause.source(), cs, ((JmlMethodInvocation)lsexpr.expression).args, calleeEnv, currentPreLabel,
@@ -11219,7 +11225,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, nt, null, null, e);
                 }
                 //System.out.println("MJSRN-A " + e + " " + isStatic + " " + s + " " + sym + " : " + sr);
-                if (expand) list.addAll(collectModelFieldContents(fa,(ClassSymbol)(isStatic ? sym : fa.selected.type.tsym), sr.receiver, null, mode));
+                if (expand) list.addAll(collectModelFieldContents(fa,isStatic ? (ClassSymbol)sym : boundSymbol(fa.selected.type), sr.receiver, null, mode));
                 else list.add(sr);
                 //System.out.println("MJSRN-B " + e + " : " + list);
 
@@ -11390,7 +11396,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, fa.selected, null, null, e);
                 }
-                if (expand) list.addAll(collectModelFieldContents(fa,(ClassSymbol)(isStatic ? sym : fa.selected.type.tsym), sr.receiver, null, Expand.FEWER));
+                if (expand) list.addAll(collectModelFieldContents(fa,isStatic ? (ClassSymbol)sym : boundSymbol(fa.selected.type), sr.receiver, null, Expand.FEWER));
                 else list.add(sr);
                 //System.out.println("MJSRN-B " + e + " : " + list);
 
