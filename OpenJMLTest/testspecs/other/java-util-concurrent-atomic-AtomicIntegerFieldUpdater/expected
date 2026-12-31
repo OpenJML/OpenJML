@@ -1,0 +1,73 @@
+Proving methods in TestAtomicIntegerFieldUpdater
+Proving methods in TestAtomicIntegerFieldUpdater.Cell
+Starting proof of TestAtomicIntegerFieldUpdater.Cell.Cell() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.Cell.Cell() with prover !!!! - no warnings
+Completed proving methods in TestAtomicIntegerFieldUpdater.Cell
+Starting proof of TestAtomicIntegerFieldUpdater.newUpdater() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.newUpdater() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.newUpdater_none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.newUpdater_none() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.set(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.set(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.lazySet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.lazySet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.get(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.get(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.getAndSet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.getAndSet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.compareAndSet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.compareAndSet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.weakCompareAndSet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.weakCompareAndSet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.getAndUpdate(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.getAndUpdate(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.getAndUpdate_null(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.getAndUpdate_null(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.updateAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.updateAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.updateAndGet_null(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.updateAndGet_null(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.getAndAccumulate(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.getAndAccumulate(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.getAndAccumulate_null(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.getAndAccumulate_null(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.accumulateAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.accumulateAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.accumulateAndGet_null(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.accumulateAndGet_null(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.getAndIncrement(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.getAndIncrement(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.getAndDecrement(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.getAndDecrement(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.incrementAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.incrementAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.decrementAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.decrementAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.getAndAdd(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.getAndAdd(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerFieldUpdater.addAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerFieldUpdater.addAndGet(java.util.concurrent.atomic.AtomicIntegerFieldUpdater<TestAtomicIntegerFieldUpdater.Cell>,TestAtomicIntegerFieldUpdater.Cell) with prover !!!! - no warnings
+Completed proving methods in TestAtomicIntegerFieldUpdater

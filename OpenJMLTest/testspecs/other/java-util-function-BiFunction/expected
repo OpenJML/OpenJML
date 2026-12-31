@@ -1,0 +1,33 @@
+Proving methods in TestBiFunction
+Proving methods in TestBiFunction.Impl
+Starting proof of TestBiFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestBiFunction.Impl.apply(Object,Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBiFunction.Impl.apply(Object,Object) with prover !!!! - no warnings
+Completed proving methods in TestBiFunction.Impl
+Starting proof of TestBiFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestBiFunction.arbitrary(java.util.function.BiFunction<Object,Object,Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiFunction.arbitrary(java.util.function.BiFunction<Object,Object,Object>) with prover !!!! - no warnings
+Starting proof of TestBiFunction.wrong_arbitrary(java.util.function.BiFunction<Object,Object,Object>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-BiFunction/TestBiFunction.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != Boolean.FALSE;
+            ^
+Completed proof of TestBiFunction.wrong_arbitrary(java.util.function.BiFunction<Object,Object,Object>) with prover !!!! - with warnings
+Starting proof of TestBiFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-BiFunction/TestBiFunction.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != Boolean.FALSE;
+            ^
+Completed proof of TestBiFunction.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestBiFunction.andThen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiFunction.andThen() with prover !!!! - no warnings
+Starting proof of TestBiFunction.andThen_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiFunction.andThen_null() with prover !!!! - no warnings
+Completed proving methods in TestBiFunction
+2 verification failures

@@ -1,0 +1,25 @@
+Proving methods in TestFuture
+Proving methods in TestFuture.1
+Completed proving methods in TestFuture.1
+Proving methods in TestFuture.2
+Completed proving methods in TestFuture.2
+Proving methods in TestFuture.3
+Completed proving methods in TestFuture.3
+Proving methods in TestFuture.4
+Completed proving methods in TestFuture.4
+Starting proof of TestFuture.get(java.util.concurrent.Future<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFuture.get(java.util.concurrent.Future<Object>) with prover !!!! - no warnings
+Starting proof of TestFuture.get_twice(java.util.concurrent.Future<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFuture.get_twice(java.util.concurrent.Future<Object>) with prover !!!! - no warnings
+Starting proof of TestFuture.get_time(java.util.concurrent.Future<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFuture.get_time(java.util.concurrent.Future<Object>) with prover !!!! - no warnings
+Starting proof of TestFuture.resultNow(java.util.concurrent.Future<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFuture.resultNow(java.util.concurrent.Future<Object>) with prover !!!! - no warnings
+Starting proof of TestFuture.exceptionNow(java.util.concurrent.Future<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFuture.exceptionNow(java.util.concurrent.Future<Object>) with prover !!!! - no warnings
+Completed proving methods in TestFuture

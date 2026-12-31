@@ -1,0 +1,35 @@
+Proving methods in TestAtomicMarkableReference
+Starting proof of TestAtomicMarkableReference.construct(Object,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.construct(Object,boolean) with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.getters() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.getters() with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.get() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.get() with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.get_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.get_null() with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.get_empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.get_empty() with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.set() with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.compareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.compareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.weakCompareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.weakCompareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.attemptMark() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicMarkableReference.attemptMark() with prover !!!! - no warnings
+Starting proof of TestAtomicMarkableReference.wrong_attemptMark() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicMarkableReference/TestAtomicMarkableReference.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_attemptMark
+        //@ check !r;
+            ^
+Completed proof of TestAtomicMarkableReference.wrong_attemptMark() with prover !!!! - with warnings
+Completed proving methods in TestAtomicMarkableReference
+1 verification failure

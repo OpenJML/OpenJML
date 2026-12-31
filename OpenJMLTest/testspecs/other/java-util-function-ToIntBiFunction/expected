@@ -1,0 +1,27 @@
+Proving methods in TestToIntBiFunction
+Proving methods in TestToIntBiFunction.Impl
+Starting proof of TestToIntBiFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToIntBiFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestToIntBiFunction.Impl.applyAsInt(Object,Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestToIntBiFunction.Impl.applyAsInt(Object,Object) with prover !!!! - no warnings
+Completed proving methods in TestToIntBiFunction.Impl
+Starting proof of TestToIntBiFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToIntBiFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestToIntBiFunction.arbitrary(java.util.function.ToIntBiFunction<Object,Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToIntBiFunction.arbitrary(java.util.function.ToIntBiFunction<Object,Object>) with prover !!!! - no warnings
+Starting proof of TestToIntBiFunction.wrong_arbitrary(java.util.function.ToIntBiFunction<Object,Object>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ToIntBiFunction/TestToIntBiFunction.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 3;
+            ^
+Completed proof of TestToIntBiFunction.wrong_arbitrary(java.util.function.ToIntBiFunction<Object,Object>) with prover !!!! - with warnings
+Starting proof of TestToIntBiFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ToIntBiFunction/TestToIntBiFunction.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 3;
+            ^
+Completed proof of TestToIntBiFunction.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestToIntBiFunction
+2 verification failures

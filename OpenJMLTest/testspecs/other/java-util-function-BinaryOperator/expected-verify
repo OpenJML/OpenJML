@@ -1,0 +1,8 @@
+Proving methods in java.util.function.BinaryOperator
+Starting proof of java.util.function.BinaryOperator.<T>minBy(java.util.@Nullable Comparator<? super T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.BinaryOperator.<T>minBy(java.util.@Nullable Comparator<? super T>) with prover !!!! - no warnings
+Starting proof of java.util.function.BinaryOperator.<T>maxBy(java.util.@Nullable Comparator<? super T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.BinaryOperator.<T>maxBy(java.util.@Nullable Comparator<? super T>) with prover !!!! - no warnings
+Completed proving methods in java.util.function.BinaryOperator

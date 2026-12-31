@@ -1,0 +1,26 @@
+Proving methods in TestLongAdder
+Starting proof of TestLongAdder.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAdder.construct() with prover !!!! - no warnings
+Starting proof of TestLongAdder.add(long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAdder.add(long,long) with prover !!!! - no warnings
+Starting proof of TestLongAdder.increment() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAdder.increment() with prover !!!! - no warnings
+Starting proof of TestLongAdder.decrement() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAdder.decrement() with prover !!!! - no warnings
+Starting proof of TestLongAdder.reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAdder.reset() with prover !!!! - no warnings
+Starting proof of TestLongAdder.sumThenReset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAdder.sumThenReset() with prover !!!! - no warnings
+Starting proof of TestLongAdder.separate(java.util.concurrent.atomic.LongAdder,java.util.concurrent.atomic.LongAdder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAdder.separate(java.util.concurrent.atomic.LongAdder,java.util.concurrent.atomic.LongAdder) with prover !!!! - no warnings
+Starting proof of TestLongAdder.conversions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAdder.conversions() with prover !!!! - no warnings
+Completed proving methods in TestLongAdder

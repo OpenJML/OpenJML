@@ -1,0 +1,28 @@
+Proving methods in TestBiConsumer
+Proving methods in TestBiConsumer.Impl
+Starting proof of TestBiConsumer.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiConsumer.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestBiConsumer.Impl.accept(Object,Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiConsumer.Impl.accept(Object,Object) with prover !!!! - no warnings
+Completed proving methods in TestBiConsumer.Impl
+Starting proof of TestBiConsumer.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiConsumer.implementation() with prover !!!! - no warnings
+Starting proof of TestBiConsumer.arbitrary(java.util.function.BiConsumer<Object,Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiConsumer.arbitrary(java.util.function.BiConsumer<Object,Object>) with prover !!!! - no warnings
+Starting proof of TestBiConsumer.wrong_arbitrary(java.util.function.BiConsumer<Object,Object>,TestBiConsumer.Impl) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-BiConsumer/TestBiConsumer.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check g.last != null;
+            ^
+Completed proof of TestBiConsumer.wrong_arbitrary(java.util.function.BiConsumer<Object,Object>,TestBiConsumer.Impl) with prover !!!! - with warnings
+Starting proof of TestBiConsumer.andThen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiConsumer.andThen() with prover !!!! - no warnings
+Starting proof of TestBiConsumer.andThen_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiConsumer.andThen_null() with prover !!!! - no warnings
+Completed proving methods in TestBiConsumer
+1 verification failure

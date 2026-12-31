@@ -1,0 +1,23 @@
+Proving methods in TestForkJoinPool
+Starting proof of TestForkJoinPool.construct(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinPool.construct(int) with prover !!!! - no warnings
+Starting proof of TestForkJoinPool.construct_bad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinPool.construct_bad() with prover !!!! - no warnings
+Starting proof of TestForkJoinPool.commonPool() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinPool.commonPool() with prover !!!! - no warnings
+Starting proof of TestForkJoinPool.invoke(java.util.concurrent.ForkJoinPool,java.util.concurrent.ForkJoinTask<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinPool.invoke(java.util.concurrent.ForkJoinPool,java.util.concurrent.ForkJoinTask<Object>) with prover !!!! - no warnings
+Starting proof of TestForkJoinPool.nulls(java.util.concurrent.ForkJoinPool) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinPool.nulls(java.util.concurrent.ForkJoinPool) with prover !!!! - no warnings
+Starting proof of TestForkJoinPool.setParallelism() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinPool.setParallelism() with prover !!!! - no warnings
+Starting proof of TestForkJoinPool.counts(java.util.concurrent.ForkJoinPool) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinPool.counts(java.util.concurrent.ForkJoinPool) with prover !!!! - no warnings
+Completed proving methods in TestForkJoinPool

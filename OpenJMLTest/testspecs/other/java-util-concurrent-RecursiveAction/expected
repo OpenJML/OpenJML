@@ -1,0 +1,13 @@
+Proving methods in TestRecursiveAction
+Proving methods in TestRecursiveAction.Action
+Starting proof of TestRecursiveAction.Action.Action() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecursiveAction.Action.Action() with prover !!!! - no warnings
+Starting proof of TestRecursiveAction.Action.compute() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecursiveAction.Action.compute() with prover !!!! - no warnings
+Completed proving methods in TestRecursiveAction.Action
+Starting proof of TestRecursiveAction.invoke() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecursiveAction.invoke() with prover !!!! - no warnings
+Completed proving methods in TestRecursiveAction

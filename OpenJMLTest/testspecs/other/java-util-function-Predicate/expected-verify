@@ -1,0 +1,23 @@
+Proving methods in java.util.function.Predicate
+Starting proof of java.util.function.Predicate.test(T) with prover !!!!
+Completed proof of java.util.function.Predicate.test(T) with prover !!!! - no warnings
+Starting proof of java.util.function.Predicate.and(java.util.function.@Nullable Predicate<? super T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.Predicate.and(java.util.function.@Nullable Predicate<? super T>) with prover !!!! - no warnings
+Starting proof of java.util.function.Predicate.negate() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.Predicate.negate() with prover !!!! - no warnings
+Starting proof of java.util.function.Predicate.or(java.util.function.@Nullable Predicate<? super T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.Predicate.or(java.util.function.@Nullable Predicate<? super T>) with prover !!!! - no warnings
+Starting proof of java.util.function.Predicate.<T>isEqual(@Nullable Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.Predicate.<T>isEqual(@Nullable Object) with prover !!!! - no warnings
+Starting proof of java.util.function.Predicate.<T>not(java.util.function.@Nullable Predicate<? super T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.Predicate.<T>not(java.util.function.@Nullable Predicate<? super T>) with prover !!!! - no warnings
+Proving methods in java.util.function.Predicate.Pure
+Starting proof of java.util.function.Predicate.Pure.test(T) with prover !!!!
+Completed proof of java.util.function.Predicate.Pure.test(T) with prover !!!! - no warnings
+Completed proving methods in java.util.function.Predicate.Pure
+Completed proving methods in java.util.function.Predicate

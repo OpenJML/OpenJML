@@ -1,0 +1,7 @@
+Proving methods in java.util.function.IntConsumer
+Starting proof of java.util.function.IntConsumer.accept(int) with prover !!!!
+Completed proof of java.util.function.IntConsumer.accept(int) with prover !!!! - no warnings
+Starting proof of java.util.function.IntConsumer.andThen(java.util.function.@Nullable IntConsumer) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.IntConsumer.andThen(java.util.function.@Nullable IntConsumer) with prover !!!! - no warnings
+Completed proving methods in java.util.function.IntConsumer

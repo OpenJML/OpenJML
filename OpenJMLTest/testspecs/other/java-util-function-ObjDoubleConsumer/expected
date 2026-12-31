@@ -1,0 +1,22 @@
+Proving methods in TestObjDoubleConsumer
+Proving methods in TestObjDoubleConsumer.Impl
+Starting proof of TestObjDoubleConsumer.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjDoubleConsumer.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestObjDoubleConsumer.Impl.accept(Object,double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjDoubleConsumer.Impl.accept(Object,double) with prover !!!! - no warnings
+Completed proving methods in TestObjDoubleConsumer.Impl
+Starting proof of TestObjDoubleConsumer.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjDoubleConsumer.implementation() with prover !!!! - no warnings
+Starting proof of TestObjDoubleConsumer.arbitrary(java.util.function.ObjDoubleConsumer<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjDoubleConsumer.arbitrary(java.util.function.ObjDoubleConsumer<Object>) with prover !!!! - no warnings
+Starting proof of TestObjDoubleConsumer.wrong_arbitrary(java.util.function.ObjDoubleConsumer<Object>,TestObjDoubleConsumer.Impl) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ObjDoubleConsumer/TestObjDoubleConsumer.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check g.last != 0.0;
+            ^
+Completed proof of TestObjDoubleConsumer.wrong_arbitrary(java.util.function.ObjDoubleConsumer<Object>,TestObjDoubleConsumer.Impl) with prover !!!! - with warnings
+Completed proving methods in TestObjDoubleConsumer
+1 verification failure

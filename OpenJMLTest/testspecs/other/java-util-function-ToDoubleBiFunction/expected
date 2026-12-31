@@ -1,0 +1,27 @@
+Proving methods in TestToDoubleBiFunction
+Proving methods in TestToDoubleBiFunction.Impl
+Starting proof of TestToDoubleBiFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToDoubleBiFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestToDoubleBiFunction.Impl.applyAsDouble(Object,Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestToDoubleBiFunction.Impl.applyAsDouble(Object,Object) with prover !!!! - no warnings
+Completed proving methods in TestToDoubleBiFunction.Impl
+Starting proof of TestToDoubleBiFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToDoubleBiFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestToDoubleBiFunction.arbitrary(java.util.function.ToDoubleBiFunction<Object,Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToDoubleBiFunction.arbitrary(java.util.function.ToDoubleBiFunction<Object,Object>) with prover !!!! - no warnings
+Starting proof of TestToDoubleBiFunction.wrong_arbitrary(java.util.function.ToDoubleBiFunction<Object,Object>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ToDoubleBiFunction/TestToDoubleBiFunction.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 3.0;
+            ^
+Completed proof of TestToDoubleBiFunction.wrong_arbitrary(java.util.function.ToDoubleBiFunction<Object,Object>) with prover !!!! - with warnings
+Starting proof of TestToDoubleBiFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ToDoubleBiFunction/TestToDoubleBiFunction.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 3.0;
+            ^
+Completed proof of TestToDoubleBiFunction.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestToDoubleBiFunction
+2 verification failures

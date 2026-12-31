@@ -1,0 +1,17 @@
+Proving methods in java.util.function.DoublePredicate
+Starting proof of java.util.function.DoublePredicate.test(double) with prover !!!!
+Completed proof of java.util.function.DoublePredicate.test(double) with prover !!!! - no warnings
+Starting proof of java.util.function.DoublePredicate.and(java.util.function.@Nullable DoublePredicate) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.DoublePredicate.and(java.util.function.@Nullable DoublePredicate) with prover !!!! - no warnings
+Starting proof of java.util.function.DoublePredicate.negate() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.DoublePredicate.negate() with prover !!!! - no warnings
+Starting proof of java.util.function.DoublePredicate.or(java.util.function.@Nullable DoublePredicate) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.DoublePredicate.or(java.util.function.@Nullable DoublePredicate) with prover !!!! - no warnings
+Proving methods in java.util.function.DoublePredicate.Pure
+Starting proof of java.util.function.DoublePredicate.Pure.test(double) with prover !!!!
+Completed proof of java.util.function.DoublePredicate.Pure.test(double) with prover !!!! - no warnings
+Completed proving methods in java.util.function.DoublePredicate.Pure
+Completed proving methods in java.util.function.DoublePredicate
