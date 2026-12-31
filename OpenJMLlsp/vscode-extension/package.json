@@ -503,7 +503,7 @@
     "vscode-languageclient": "^9.0.1"
   },
   "devDependencies": {
-    "@vscode/vsce": "3.9.2"
+    "@vscode/vsce": "4.1.1"
   },
   "overrides": {
     "cheerio": "1.0.0-rc.12",
