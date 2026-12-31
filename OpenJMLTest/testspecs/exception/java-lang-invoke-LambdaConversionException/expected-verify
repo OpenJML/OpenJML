@@ -1,0 +1,20 @@
+Proving methods in java.lang.invoke.LambdaConversionException
+Starting proof of java.lang.invoke.LambdaConversionException.LambdaConversionException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.LambdaConversionException.LambdaConversionException() with prover !!!! - no warnings
+Starting proof of java.lang.invoke.LambdaConversionException.LambdaConversionException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.LambdaConversionException.LambdaConversionException(String) with prover !!!! - no warnings
+Starting proof of java.lang.invoke.LambdaConversionException.LambdaConversionException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.LambdaConversionException.LambdaConversionException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.lang.invoke.LambdaConversionException.LambdaConversionException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.LambdaConversionException.LambdaConversionException(Throwable) with prover !!!! - no warnings
+Starting proof of java.lang.invoke.LambdaConversionException.LambdaConversionException(String,Throwable,boolean,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.LambdaConversionException.LambdaConversionException(String,Throwable,boolean,boolean) with prover !!!! - no warnings
+Starting proof of java.lang.invoke.LambdaConversionException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.LambdaConversionException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in java.lang.invoke.LambdaConversionException

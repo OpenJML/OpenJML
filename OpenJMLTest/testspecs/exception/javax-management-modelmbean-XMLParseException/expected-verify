@@ -1,0 +1,14 @@
+Proving methods in javax.management.modelmbean.XMLParseException
+Starting proof of javax.management.modelmbean.XMLParseException.XMLParseException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.modelmbean.XMLParseException.XMLParseException() with prover !!!! - no warnings
+Starting proof of javax.management.modelmbean.XMLParseException.XMLParseException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.modelmbean.XMLParseException.XMLParseException(String) with prover !!!! - no warnings
+Starting proof of javax.management.modelmbean.XMLParseException.XMLParseException(Exception,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.modelmbean.XMLParseException.XMLParseException(Exception,String) with prover !!!! - no warnings
+Skipping proof of javax.management.modelmbean.XMLParseException.readObject(java.io.ObjectInputStream) (Skipping javax.management.modelmbean.XMLParseException.readObject because it matches the exclusion readObject)
+Skipping proof of javax.management.modelmbean.XMLParseException.writeObject(java.io.ObjectOutputStream) (Skipping javax.management.modelmbean.XMLParseException.writeObject because it matches the exclusion writeObject)
+Skipping proof of javax.management.modelmbean.XMLParseException.<clinit>() (Skipping javax.management.modelmbean.XMLParseException.<clinit> because it matches the exclusion javax.management.modelmbean.XMLParseException.<clinit>)
+Completed proving methods in javax.management.modelmbean.XMLParseException

@@ -1,0 +1,8 @@
+Proving methods in javax.management.MalformedObjectNameException
+Starting proof of javax.management.MalformedObjectNameException.MalformedObjectNameException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.MalformedObjectNameException.MalformedObjectNameException() with prover !!!! - no warnings
+Starting proof of javax.management.MalformedObjectNameException.MalformedObjectNameException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.MalformedObjectNameException.MalformedObjectNameException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.MalformedObjectNameException

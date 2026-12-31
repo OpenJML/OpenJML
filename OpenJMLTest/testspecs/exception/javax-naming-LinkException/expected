@@ -1,0 +1,17 @@
+Proving methods in TestLinkException
+Starting proof of TestLinkException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLinkException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestLinkException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkException.constant() with prover !!!! - no warnings
+Starting proof of TestLinkException.values(javax.naming.Name,Object,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkException.values(javax.naming.Name,Object,String) with prover !!!! - no warnings
+Starting proof of TestLinkException.strings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkException.strings() with prover !!!! - no warnings
+Completed proving methods in TestLinkException

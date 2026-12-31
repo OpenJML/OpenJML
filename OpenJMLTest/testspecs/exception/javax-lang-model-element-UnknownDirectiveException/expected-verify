@@ -1,0 +1,11 @@
+Proving methods in javax.lang.model.element.UnknownDirectiveException
+Starting proof of javax.lang.model.element.UnknownDirectiveException.UnknownDirectiveException(javax.lang.model.element.ModuleElement.Directive,Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.lang.model.element.UnknownDirectiveException.UnknownDirectiveException(javax.lang.model.element.ModuleElement.Directive,Object) with prover !!!! - no warnings
+Starting proof of javax.lang.model.element.UnknownDirectiveException.getUnknownDirective() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.lang.model.element.UnknownDirectiveException.getUnknownDirective() with prover !!!! - no warnings
+Starting proof of javax.lang.model.element.UnknownDirectiveException.getArgument() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.lang.model.element.UnknownDirectiveException.getArgument() with prover !!!! - no warnings
+Completed proving methods in javax.lang.model.element.UnknownDirectiveException

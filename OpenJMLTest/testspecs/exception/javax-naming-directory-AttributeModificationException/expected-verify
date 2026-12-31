@@ -1,0 +1,15 @@
+Proving methods in javax.naming.directory.AttributeModificationException
+Starting proof of javax.naming.directory.AttributeModificationException.AttributeModificationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.AttributeModificationException.AttributeModificationException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.directory.AttributeModificationException.AttributeModificationException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.AttributeModificationException.AttributeModificationException() with prover !!!! - no warnings
+Starting proof of javax.naming.directory.AttributeModificationException.setUnexecutedModifications(javax.naming.directory.ModificationItem[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.AttributeModificationException.setUnexecutedModifications(javax.naming.directory.ModificationItem[]) with prover !!!! - no warnings
+Starting proof of javax.naming.directory.AttributeModificationException.getUnexecutedModifications() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.directory.AttributeModificationException.getUnexecutedModifications() with prover !!!! - no warnings
+Skipping proof of javax.naming.directory.AttributeModificationException.toString() (Skipping javax.naming.directory.AttributeModificationException.toString because it matches the exclusion javax.naming.directory.AttributeModificationException.toString())
+Completed proving methods in javax.naming.directory.AttributeModificationException

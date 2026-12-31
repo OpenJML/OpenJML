@@ -1,0 +1,11 @@
+Proving methods in TestRelationException
+Starting proof of TestRelationException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRelationException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestRelationException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRelationException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRelationException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRelationException.constant() with prover !!!! - no warnings
+Completed proving methods in TestRelationException

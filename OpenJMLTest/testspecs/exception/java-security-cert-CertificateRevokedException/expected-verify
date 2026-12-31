@@ -1,0 +1,15 @@
+Proving methods in java.security.cert.CertificateRevokedException
+Skipping proof of java.security.cert.CertificateRevokedException.CertificateRevokedException(java.util.Date,java.security.cert.CRLReason,javax.security.auth.x500.X500Principal,java.util.Map<String,java.security.cert.Extension>) (Skipping java.security.cert.CertificateRevokedException.CertificateRevokedException because it matches the exclusion java.security.cert.CertificateRevokedException.CertificateRevokedException(java.util.Date,java.security.cert.CRLReason,javax.security.auth.x500.X500Principal,java.util.Map<java.lang.String,java.security.cert.Extension>))
+Skipping proof of java.security.cert.CertificateRevokedException.getRevocationDate() (Skipping java.security.cert.CertificateRevokedException.getRevocationDate because it matches the exclusion java.security.cert.CertificateRevokedException.getRevocationDate())
+Starting proof of java.security.cert.CertificateRevokedException.getRevocationReason() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.cert.CertificateRevokedException.getRevocationReason() with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateRevokedException.getAuthorityName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.cert.CertificateRevokedException.getAuthorityName() with prover !!!! - no warnings
+Skipping proof of java.security.cert.CertificateRevokedException.getInvalidityDate() (Skipping java.security.cert.CertificateRevokedException.getInvalidityDate because it matches the exclusion java.security.cert.CertificateRevokedException.getInvalidityDate())
+Skipping proof of java.security.cert.CertificateRevokedException.getExtensions() (Skipping java.security.cert.CertificateRevokedException.getExtensions because it matches the exclusion java.security.cert.CertificateRevokedException.getExtensions())
+Skipping proof of java.security.cert.CertificateRevokedException.getMessage() (Skipping java.security.cert.CertificateRevokedException.getMessage because it matches the exclusion java.security.cert.CertificateRevokedException.getMessage())
+Skipping proof of java.security.cert.CertificateRevokedException.writeObject(java.io.ObjectOutputStream) (Skipping java.security.cert.CertificateRevokedException.writeObject because it matches the exclusion writeObject)
+Skipping proof of java.security.cert.CertificateRevokedException.readObject(java.io.ObjectInputStream) (Skipping java.security.cert.CertificateRevokedException.readObject because it matches the exclusion readObject)
+Completed proving methods in java.security.cert.CertificateRevokedException

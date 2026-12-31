@@ -1,0 +1,33 @@
+#! /usr/bin/env bash
+
+## Only T.java is listed; Early.java and Late.java are read implicitly.
+## --compile and --rac obey -implicit as javac does (#1490); --esc ignores it (#1518).
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+## classes <options> : compiles T.java and lists the class files written
+classes() {
+    echo "## $@"
+    rm -rf out; mkdir out
+    expect_exit 0 openjml "$@" -sourcepath src -d out src/T.java
+    (cd out; ls)
+}
+## proved <options> : runs ESC on T.java and lists the classes whose methods are verified
+proved() {
+    echo "## --esc $@"
+    expect_exit 0 openjml --esc --progress "$@" -sourcepath src src/T.java | grep '^Proving methods in'
+}
+
+rm -rf out actual
+(
+for mode in -java --compile --rac; do
+    classes $mode
+    classes $mode -implicit:class
+    classes $mode -implicit:none
+done
+proved
+proved -implicit:class
+proved -implicit:none
+) >& actual
+diff expected actual && rm -rf actual out

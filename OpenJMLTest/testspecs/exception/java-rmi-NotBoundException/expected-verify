@@ -1,0 +1,8 @@
+Proving methods in java.rmi.NotBoundException
+Starting proof of java.rmi.NotBoundException.NotBoundException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.NotBoundException.NotBoundException() with prover !!!! - no warnings
+Starting proof of java.rmi.NotBoundException.NotBoundException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.NotBoundException.NotBoundException(String) with prover !!!! - no warnings
+Completed proving methods in java.rmi.NotBoundException

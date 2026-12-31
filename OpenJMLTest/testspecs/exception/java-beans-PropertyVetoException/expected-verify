@@ -1,0 +1,8 @@
+Proving methods in java.beans.PropertyVetoException
+Starting proof of java.beans.PropertyVetoException.PropertyVetoException(String,java.beans.PropertyChangeEvent) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.beans.PropertyVetoException.PropertyVetoException(String,java.beans.PropertyChangeEvent) with prover !!!! - no warnings
+Starting proof of java.beans.PropertyVetoException.getPropertyChangeEvent() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.beans.PropertyVetoException.getPropertyChangeEvent() with prover !!!! - no warnings
+Completed proving methods in java.beans.PropertyVetoException

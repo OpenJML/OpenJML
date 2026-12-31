@@ -1,0 +1,8 @@
+Proving methods in javax.security.auth.RefreshFailedException
+Starting proof of javax.security.auth.RefreshFailedException.RefreshFailedException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.RefreshFailedException.RefreshFailedException() with prover !!!! - no warnings
+Starting proof of javax.security.auth.RefreshFailedException.RefreshFailedException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.RefreshFailedException.RefreshFailedException(String) with prover !!!! - no warnings
+Completed proving methods in javax.security.auth.RefreshFailedException

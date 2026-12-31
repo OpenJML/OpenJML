@@ -1,0 +1,8 @@
+Proving methods in java.nio.charset.UnsupportedCharsetException
+Starting proof of java.nio.charset.UnsupportedCharsetException.UnsupportedCharsetException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.charset.UnsupportedCharsetException.UnsupportedCharsetException(String) with prover !!!! - no warnings
+Starting proof of java.nio.charset.UnsupportedCharsetException.getCharsetName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.UnsupportedCharsetException.getCharsetName() with prover !!!! - no warnings
+Completed proving methods in java.nio.charset.UnsupportedCharsetException

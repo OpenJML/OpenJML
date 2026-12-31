@@ -1,0 +1,8 @@
+Proving methods in java.awt.datatransfer.MimeTypeParseException
+Starting proof of java.awt.datatransfer.MimeTypeParseException.MimeTypeParseException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.datatransfer.MimeTypeParseException.MimeTypeParseException() with prover !!!! - no warnings
+Starting proof of java.awt.datatransfer.MimeTypeParseException.MimeTypeParseException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.datatransfer.MimeTypeParseException.MimeTypeParseException(String) with prover !!!! - no warnings
+Completed proving methods in java.awt.datatransfer.MimeTypeParseException

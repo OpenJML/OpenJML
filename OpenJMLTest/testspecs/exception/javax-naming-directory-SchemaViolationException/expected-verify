@@ -1,0 +1,8 @@
+Proving methods in javax.naming.directory.SchemaViolationException
+Starting proof of javax.naming.directory.SchemaViolationException.SchemaViolationException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.SchemaViolationException.SchemaViolationException() with prover !!!! - no warnings
+Starting proof of javax.naming.directory.SchemaViolationException.SchemaViolationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.SchemaViolationException.SchemaViolationException(String) with prover !!!! - no warnings
+Completed proving methods in javax.naming.directory.SchemaViolationException

@@ -1170,6 +1170,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A", "--specs-path", "test/gitbug1488_lib/specs" + z + specsdir);
     }
 
+    // Model fields of final library classes, with a represents clause in the library specs
+    @Test
+    public void gitbug1488_represents() {
+        helpRac("test/gitbug1488_represents", "test/gitbug1488_represents", "A");
+    }
+
     @Test
     public void gitbug1488_libSkip() {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip",
@@ -1336,5 +1342,17 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1500() {
         helpRac("test/gitbug1500/TestJava.java", "test/gitbug1500", "TestJava");
+    }
+
+    // The superclass constructor's specification at the creation of an anonymous object (#1239)
+    @Test
+    public void gitbug1239_rac() {
+        helpRac("test/gitbug1239_rac/TestJava.java", "test/gitbug1239_rac", "TestJava");
+    }
+
+    // Varargs constructors (#1546)
+    @Test
+    public void gitbug1546_rac() {
+        helpRac("test/gitbug1546_rac/TestJava.java", "test/gitbug1546_rac", "TestJava");
     }
 }

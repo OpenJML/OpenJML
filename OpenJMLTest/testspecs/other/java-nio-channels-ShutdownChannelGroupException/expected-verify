@@ -1,0 +1,5 @@
+Proving methods in java.nio.channels.ShutdownChannelGroupException
+Starting proof of java.nio.channels.ShutdownChannelGroupException.ShutdownChannelGroupException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.ShutdownChannelGroupException.ShutdownChannelGroupException() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.ShutdownChannelGroupException

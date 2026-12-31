@@ -1,0 +1,8 @@
+Proving methods in javax.naming.directory.InvalidAttributesException
+Starting proof of javax.naming.directory.InvalidAttributesException.InvalidAttributesException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.InvalidAttributesException.InvalidAttributesException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.directory.InvalidAttributesException.InvalidAttributesException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.InvalidAttributesException.InvalidAttributesException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.directory.InvalidAttributesException

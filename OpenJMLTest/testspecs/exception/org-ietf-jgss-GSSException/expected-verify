@@ -1,0 +1,28 @@
+Proving methods in org.ietf.jgss.GSSException
+Skipping proof of org.ietf.jgss.GSSException.GSSException(int) (Skipping org.ietf.jgss.GSSException.GSSException because it matches the exclusion org.ietf.jgss.GSSException.GSSException(int))
+Starting proof of org.ietf.jgss.GSSException.GSSException(int,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.ietf.jgss.GSSException.GSSException(int,String) with prover !!!! - no warnings
+Skipping proof of org.ietf.jgss.GSSException.GSSException(int,int,String) (Skipping org.ietf.jgss.GSSException.GSSException because it matches the exclusion org.ietf.jgss.GSSException.GSSException(int,int,java.lang.String))
+Starting proof of org.ietf.jgss.GSSException.getMajor() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.ietf.jgss.GSSException.getMajor() with prover !!!! - no warnings
+Starting proof of org.ietf.jgss.GSSException.getMinor() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.ietf.jgss.GSSException.getMinor() with prover !!!! - no warnings
+Skipping proof of org.ietf.jgss.GSSException.getMajorString() (Skipping org.ietf.jgss.GSSException.getMajorString because it matches the exclusion org.ietf.jgss.GSSException.getMajorString())
+Starting proof of org.ietf.jgss.GSSException.getMinorString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.ietf.jgss.GSSException.getMinorString() with prover !!!! - no warnings
+Starting proof of org.ietf.jgss.GSSException.setMinor(int,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.ietf.jgss.GSSException.setMinor(int,String) with prover !!!! - no warnings
+Starting proof of org.ietf.jgss.GSSException.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.ietf.jgss.GSSException.toString() with prover !!!! - no warnings
+Skipping proof of org.ietf.jgss.GSSException.getMessage() (Skipping org.ietf.jgss.GSSException.getMessage because it matches the exclusion org.ietf.jgss.GSSException.getMessage())
+Skipping proof of org.ietf.jgss.GSSException.validateMajor(int) (Skipping org.ietf.jgss.GSSException.validateMajor because it matches the exclusion org.ietf.jgss.GSSException.validateMajor(int))
+Starting proof of org.ietf.jgss.GSSException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.ietf.jgss.GSSException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in org.ietf.jgss.GSSException

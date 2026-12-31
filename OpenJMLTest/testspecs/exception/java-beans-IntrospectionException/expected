@@ -1,0 +1,8 @@
+Proving methods in TestIntrospectionException
+Starting proof of TestIntrospectionException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntrospectionException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestIntrospectionException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntrospectionException.constant() with prover !!!! - no warnings
+Completed proving methods in TestIntrospectionException

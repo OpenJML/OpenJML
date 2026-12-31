@@ -1,0 +1,5 @@
+Proving methods in javax.swing.undo.CannotRedoException
+Starting proof of javax.swing.undo.CannotRedoException.CannotRedoException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.swing.undo.CannotRedoException.CannotRedoException() with prover !!!! - no warnings
+Completed proving methods in javax.swing.undo.CannotRedoException

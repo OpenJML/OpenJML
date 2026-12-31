@@ -1,0 +1,8 @@
+Proving methods in TestCertificateRevokedException
+Starting proof of TestCertificateRevokedException.values(java.util.Date,java.security.cert.CRLReason,javax.security.auth.x500.X500Principal,java.util.Map<String,java.security.cert.Extension>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCertificateRevokedException.values(java.util.Date,java.security.cert.CRLReason,javax.security.auth.x500.X500Principal,java.util.Map<String,java.security.cert.Extension>) with prover !!!! - no warnings
+Starting proof of TestCertificateRevokedException.nulls(java.util.Date,java.security.cert.CRLReason,javax.security.auth.x500.X500Principal,java.util.Map<String,java.security.cert.Extension>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCertificateRevokedException.nulls(java.util.Date,java.security.cert.CRLReason,javax.security.auth.x500.X500Principal,java.util.Map<String,java.security.cert.Extension>) with prover !!!! - no warnings
+Completed proving methods in TestCertificateRevokedException

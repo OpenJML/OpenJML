@@ -1,0 +1,8 @@
+Proving methods in TestMirroredTypesException
+Starting proof of TestMirroredTypesException.values(java.util.List<? extends javax.lang.model.type.TypeMirror>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMirroredTypesException.values(java.util.List<? extends javax.lang.model.type.TypeMirror>) with prover !!!! - no warnings
+Starting proof of TestMirroredTypesException.nullArgument() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMirroredTypesException.nullArgument() with prover !!!! - no warnings
+Completed proving methods in TestMirroredTypesException

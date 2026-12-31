@@ -1,0 +1,9 @@
+Proving methods in java.lang.annotation.IncompleteAnnotationException
+Skipping proof of java.lang.annotation.IncompleteAnnotationException.IncompleteAnnotationException(Class<? extends annotation.Annotation>,String) (Skipping java.lang.annotation.IncompleteAnnotationException.IncompleteAnnotationException because it matches the exclusion java.lang.annotation.IncompleteAnnotationException.IncompleteAnnotationException(java.lang.Class<? extends java.lang.annotation.Annotation>,java.lang.String))
+Starting proof of java.lang.annotation.IncompleteAnnotationException.annotationType() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.annotation.IncompleteAnnotationException.annotationType() with prover !!!! - no warnings
+Starting proof of java.lang.annotation.IncompleteAnnotationException.elementName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.annotation.IncompleteAnnotationException.elementName() with prover !!!! - no warnings
+Completed proving methods in java.lang.annotation.IncompleteAnnotationException

@@ -1,0 +1,11 @@
+Proving methods in TestAttributeInUseException
+Starting proof of TestAttributeInUseException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributeInUseException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestAttributeInUseException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributeInUseException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestAttributeInUseException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributeInUseException.constant() with prover !!!! - no warnings
+Completed proving methods in TestAttributeInUseException

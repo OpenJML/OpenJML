@@ -1,0 +1,5 @@
+Proving methods in java.nio.BufferOverflowException
+Starting proof of java.nio.BufferOverflowException.BufferOverflowException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.BufferOverflowException.BufferOverflowException() with prover !!!! - no warnings
+Completed proving methods in java.nio.BufferOverflowException

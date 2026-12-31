@@ -1,0 +1,27 @@
+OUT:
+5
+5
+9
+caught initializer
+test/gitbug1239_rac/TestJava.java:19: verify: JML precondition is false
+        System.out.println(new A(0) { }.k); // precondition violated
+                           ^
+test/gitbug1239_rac/TestJava.java:19: verify: Associated declaration: test/gitbug1239_rac/TestJava.java:19:
+        System.out.println(new A(0) { }.k); // precondition violated
+                                    ^
+test/gitbug1239_rac/TestJava.java:5: verify: JML precondition is false
+        //@ requires x > 0;
+            ^
+0
+test/gitbug1239_rac/TestJava.java:20: verify: JML precondition is false
+        System.out.println(new A(0) { { k = 9; } }.k); // precondition violated
+                           ^
+test/gitbug1239_rac/TestJava.java:20: verify: Associated declaration: test/gitbug1239_rac/TestJava.java:20:
+        System.out.println(new A(0) { { k = 9; } }.k); // precondition violated
+                                    ^
+test/gitbug1239_rac/TestJava.java:5: verify: JML precondition is false
+        //@ requires x > 0;
+            ^
+9
+
+ERR:

@@ -1,0 +1,65 @@
+OUT:
+test/gitbug1488_represents/A.java:16: verify: JML postcondition is false
+    static int badInc(Integer i) { return i + 1; }
+               ^
+test/gitbug1488_represents/A.java:15: verify: Associated declaration: test/gitbug1488_represents/A.java:16:
+    //@ ensures \result == i.theInteger + 2; // false
+        ^
+test/gitbug1488_represents/A.java:64: verify: JML postcondition is false
+        badInc(1);
+              ^
+test/gitbug1488_represents/A.java:15: verify: Associated declaration: test/gitbug1488_represents/A.java:64:
+    //@ ensures \result == i.theInteger + 2; // false
+        ^
+test/gitbug1488_represents/A.java:67: verify: JML assertion is false
+        //@ check x.total == 9; // false
+            ^
+test/gitbug1488_represents/A.java:22: verify: JML postcondition is false
+    void badUp() { count++; }
+         ^
+test/gitbug1488_represents/A.java:21: verify: Associated declaration: test/gitbug1488_represents/A.java:22:
+    //@ ensures count.theInteger == \old(count.theInteger); // false
+        ^
+test/gitbug1488_represents/A.java:69: verify: JML postcondition is false
+        x.badUp();
+               ^
+test/gitbug1488_represents/A.java:21: verify: Associated declaration: test/gitbug1488_represents/A.java:69:
+    //@ ensures count.theInteger == \old(count.theInteger); // false
+        ^
+test/gitbug1488_represents/A.java:27: verify: JML assertion is false
+        //@ check i.theInteger == 6; // false
+            ^
+test/gitbug1488_represents/A.java:29: verify: JML assertion is false
+        //@ check l.theLong == 7; // false
+            ^
+test/gitbug1488_represents/A.java:31: verify: JML assertion is false
+        //@ check s.theShort == 8; // false
+            ^
+test/gitbug1488_represents/A.java:33: verify: JML assertion is false
+        //@ check b.theByte == 9; // false
+            ^
+test/gitbug1488_represents/A.java:35: verify: JML assertion is false
+        //@ check c.theCharacter == 'd'; // false
+            ^
+test/gitbug1488_represents/A.java:37: verify: JML assertion is false
+        //@ check f.theFloat == 2.5f; // false
+            ^
+test/gitbug1488_represents/A.java:39: verify: JML assertion is false
+        //@ check d.theDouble == 3.5; // false
+            ^
+test/gitbug1488_represents/A.java:44: verify: JML assertion is false
+        //@ check Integer.MAX_UNSIGNED_INT == 0; // false
+            ^
+test/gitbug1488_represents/A.java:48: verify: JML assertion is false
+        //@ check (\forall int k; 0 <= k < a.length; a[k].theInteger == k); // false
+            ^
+test/gitbug1488_represents/A.java:54: verify: JML assertion is false
+        Runnable r = () -> { /*@ check a[0].theInteger == 2; */ }; // false
+                                 ^
+test/gitbug1488_represents/A.java:59: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check n.theInteger == 0; // null dereference
+            ^
+    java.lang.NullPointerException: Cannot invoke "java.lang.Integer.intValue()" because "<parameter1>" is null
+END
+
+ERR:

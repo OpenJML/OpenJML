@@ -1,0 +1,11 @@
+Proving methods in TestMBeanException
+Starting proof of TestMBeanException.construct_Exception(@Nullable Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMBeanException.construct_Exception(@Nullable Exception) with prover !!!! - no warnings
+Starting proof of TestMBeanException.construct_Exception_String(@Nullable Exception,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMBeanException.construct_Exception_String(@Nullable Exception,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestMBeanException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMBeanException.constant() with prover !!!! - no warnings
+Completed proving methods in TestMBeanException

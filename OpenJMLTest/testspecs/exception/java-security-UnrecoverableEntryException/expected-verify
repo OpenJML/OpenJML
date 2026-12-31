@@ -1,0 +1,8 @@
+Proving methods in java.security.UnrecoverableEntryException
+Starting proof of java.security.UnrecoverableEntryException.UnrecoverableEntryException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.UnrecoverableEntryException.UnrecoverableEntryException() with prover !!!! - no warnings
+Starting proof of java.security.UnrecoverableEntryException.UnrecoverableEntryException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.UnrecoverableEntryException.UnrecoverableEntryException(String) with prover !!!! - no warnings
+Completed proving methods in java.security.UnrecoverableEntryException

@@ -1,0 +1,30 @@
+Proving methods in javax.naming.CannotProceedException
+Starting proof of javax.naming.CannotProceedException.CannotProceedException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.CannotProceedException.CannotProceedException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.CannotProceedException.CannotProceedException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.CannotProceedException.CannotProceedException() with prover !!!! - no warnings
+Starting proof of javax.naming.CannotProceedException.getEnvironment() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.CannotProceedException.getEnvironment() with prover !!!! - no warnings
+Starting proof of javax.naming.CannotProceedException.setEnvironment(java.util.Hashtable<?,?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.CannotProceedException.setEnvironment(java.util.Hashtable<?,?>) with prover !!!! - no warnings
+Starting proof of javax.naming.CannotProceedException.getRemainingNewName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.CannotProceedException.getRemainingNewName() with prover !!!! - no warnings
+Skipping proof of javax.naming.CannotProceedException.setRemainingNewName(javax.naming.Name) (Skipping javax.naming.CannotProceedException.setRemainingNewName because it matches the exclusion javax.naming.CannotProceedException.setRemainingNewName(javax.naming.Name))
+Starting proof of javax.naming.CannotProceedException.getAltName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.CannotProceedException.getAltName() with prover !!!! - no warnings
+Starting proof of javax.naming.CannotProceedException.setAltName(javax.naming.Name) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.CannotProceedException.setAltName(javax.naming.Name) with prover !!!! - no warnings
+Starting proof of javax.naming.CannotProceedException.getAltNameCtx() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.CannotProceedException.getAltNameCtx() with prover !!!! - no warnings
+Starting proof of javax.naming.CannotProceedException.setAltNameCtx(javax.naming.Context) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.CannotProceedException.setAltNameCtx(javax.naming.Context) with prover !!!! - no warnings
+Completed proving methods in javax.naming.CannotProceedException
