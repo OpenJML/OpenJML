@@ -7344,7 +7344,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								JCVariableDecl vd = vdo;
 								JCExpression prevValue = null;
 								if (vd != null) {
-									vd = treeutils.makeVarDef(vd.type, vd.name, vd.sym.owner, vd.pos);
+									vd = treeutils.makeVarDef(vd.type, vd.name, signalsVarOwner(vd), vd.pos);
 									JCIdent id = treeutils.makeIdent(vdo.pos, vd.sym);
 									prevValue = paramActuals_.put(vdo.sym, id);
 								}
@@ -15033,7 +15033,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											JCIdent exceptionId = treeutils.makeIdent(clause.pos,
 													exceptionDeclCall.sym);
 											JCExpression tc = M.at(vdo).TypeCast(vdo.type, exceptionId);
-											JCVariableDecl vd = treeutils.makeVarDef(vdo.type, vdo.name, vdo.sym.owner,
+											JCVariableDecl vd = treeutils.makeVarDef(vdo.type, vdo.name, signalsVarOwner(vdo),
 													esc ? exceptionId : tc);
 											vdtype = vd.type;
 											addStat(vd);
@@ -27775,6 +27775,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             handler = popBlock(that, check);
         }
         return M.at(that).Catch(ex, handler);
+    }
+
+    /** The owner of the copy of a signals clause's variable that is declared in the code being translated. In RAC it must be
+     * the current method: Lower takes a variable of a method of another class as a captured variable (#1464) */
+    protected Symbol signalsVarOwner(JCVariableDecl vd) {
+        return !rac ? vd.sym.owner : methodDecl != null ? methodDecl.sym : classDecl.sym;
     }
 
     /** Runs 'body' (which adds statements) with the variable of 'cl' (if any) bound to 'exception', guarded by

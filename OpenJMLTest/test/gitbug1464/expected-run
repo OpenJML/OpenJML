@@ -1,0 +1,51 @@
+OUT:
+0
+caught code 1
+test/gitbug1464/TestJava.java:67: verify: JML signals condition is false
+    public static int t(int i) throws Exception {
+                      ^
+test/gitbug1464/TestJava.java:66: verify: Associated declaration: test/gitbug1464/TestJava.java:67:
+    //@   signals (Coded e) e.code == 1;
+          ^
+test/gitbug1464/TestJava.java:5: verify: JML signals condition is false
+            System.out.println(Other.t(i));
+                                      ^
+test/gitbug1464/TestJava.java:66: verify: Associated declaration: test/gitbug1464/TestJava.java:5:
+    //@   signals (Coded e) e.code == 1;
+          ^
+caught code 2
+created
+caught code 1
+test/gitbug1464/TestJava.java:74: verify: JML signals condition is false
+    public Other(int i) throws Exception {
+           ^
+test/gitbug1464/TestJava.java:73: verify: Associated declaration: test/gitbug1464/TestJava.java:74:
+    //@   signals (Coded e) e.code == 1;
+          ^
+test/gitbug1464/TestJava.java:12: verify: JML signals condition is false
+            new Other(i);
+            ^
+test/gitbug1464/TestJava.java:73: verify: Associated declaration: test/gitbug1464/TestJava.java:12:
+    //@   signals (Coded e) e.code == 1;
+          ^
+caught code 2
+returned
+caught code 1
+test/gitbug1464/TestJava.java:87: verify: JML signals condition is false
+    public void m(int i) throws Exception {
+                ^
+test/gitbug1464/TestJava.java:82: verify: Associated declaration: test/gitbug1464/TestJava.java:87:
+    //@   signals (Coded e) e.code == 1;
+          ^
+test/gitbug1464/TestJava.java:20: verify: JML signals condition is false
+            new Child().m(i);
+                         ^
+test/gitbug1464/TestJava.java:82: verify: Associated declaration: test/gitbug1464/TestJava.java:20:
+    //@   signals (Coded e) e.code == 1;
+          ^
+caught code 2
+4 3 -1
+5 6
+END
+
+ERR:

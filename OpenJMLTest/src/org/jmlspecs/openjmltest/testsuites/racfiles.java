@@ -1253,4 +1253,10 @@ public class racfiles extends RacBase {
     public void gitbug1459_specs() {
         helpRac("test/gitbug1459_specs/TestJava.java", "test/gitbug1459_specs", "TestJava");
     }
+
+    // The variable of a signals clause of a method in another class, at a call and inherited by an override (#1464)
+    @Test
+    public void gitbug1464() {
+        helpRac("test/gitbug1464/TestJava.java", "test/gitbug1464", "TestJava");
+    }
 }
