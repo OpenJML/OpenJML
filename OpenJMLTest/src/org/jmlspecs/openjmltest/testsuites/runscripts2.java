@@ -109,4 +109,9 @@ public class runscripts2 extends RunBase {
     @Test public void warningoptions() {
         doTest();
     }
+
+    // -implicit for --compile, --rac and --esc
+    @Test public void gitbug1490() {
+        doTest();
+    }
 }

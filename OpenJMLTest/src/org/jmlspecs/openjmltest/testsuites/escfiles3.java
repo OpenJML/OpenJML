@@ -1187,4 +1187,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1503() {
         helpEscSimple("--trace");
     }
+
+    // Only the classes of listed files are verified; the specifications of other source files are used (#1518)
+    @Test
+    public void gitbug1518() {
+        helpEscFile("test/gitbug1518/listed", "test/gitbug1518", "-classpath", "test/gitbug1518/listed",
+                "-sourcepath", "test/gitbug1518/lib");
+    }
 }

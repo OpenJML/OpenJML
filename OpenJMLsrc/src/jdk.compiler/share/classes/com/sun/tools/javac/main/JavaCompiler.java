@@ -807,6 +807,12 @@ public class JavaCompiler {
         }
     }
 
+    // OPENJML -- cf Issue 1490 -- a separate method so that JmlCompiler can also read the .jml file
+    /** Parses a source file that is not listed on the command line; it is not added to inputFiles */
+    protected JCCompilationUnit parseImplicit(JavaFileObject filename) throws IOException {
+        return parse(filename, filename.getCharContent(false));
+    }
+
     /** Compile a source file that has been accessed by the class finder.
      *  @param c          The class the source file of which needs to be compiled.
      */
@@ -830,12 +836,10 @@ public class JavaCompiler {
 
         if (tree == null) {
             try {
-                // tree = parse(filename, filename.getCharContent(false));
-                tree = parse(filename); // OPENJML - this line instead of the one above to use common code for reading .jml files
-// OPENJML - TODO - if do not want the below catch block, mark as OPENJML
-//            } catch (IOException e) {
-//                log.error(Errors.ErrorReadingFile(filename, JavacFileManager.getMessage(e)));
-//                tree = make.TopLevel(List.<JCTree>nil());
+                tree = parseImplicit(filename); // OPENJML -- cf Issue 1490 -- was parse(filename, filename.getCharContent(false))
+            } catch (IOException e) {
+                log.error(Errors.ErrorReadingFile(filename, JavacFileManager.getMessage(e)));
+                tree = make.TopLevel(List.<JCTree>nil());
             } finally {
                 log.useSource(prev);
             }
