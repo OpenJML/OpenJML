@@ -1331,4 +1331,10 @@ public class racfiles extends RacBase {
     public void gitbug1516() {
         helpRac("test/gitbug1516/TestJava.java", "test/gitbug1516", "TestJava");
     }
+
+    // An anonymous class created with a qualifier: p.new A(...) {...} (#1500)
+    @Test
+    public void gitbug1500() {
+        helpRac("test/gitbug1500/TestJava.java", "test/gitbug1500", "TestJava");
+    }
 }
