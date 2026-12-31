@@ -1,0 +1,67 @@
+Proving methods in TestServerCloneException
+Starting proof of TestServerCloneException.construct_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerCloneException.construct_String() with prover !!!! - no warnings
+Starting proof of TestServerCloneException.construct_String_Exception() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerCloneException.construct_String_Exception() with prover !!!! - no warnings
+Starting proof of TestServerCloneException.assignDetail() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerCloneException.assignDetail() with prover !!!! - no warnings
+Starting proof of TestServerCloneException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check e0.detail != null;
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
+        //@ check !(msg != null && msg.equals("m"));
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
+        //@ check msg1 != null;
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_5() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_Exception_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception_1
+        //@ check e0.detail != c;
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_Exception_1() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_Exception_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception_2
+        //@ check e0.getCause() != c;
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_Exception_2() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_Exception_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception_3
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_Exception_3() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_Exception_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception_4
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_Exception_4() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_construct_String_Exception_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception_5
+        //@ check !(msg1 != null && msg1.equals("m"));
+            ^
+Completed proof of TestServerCloneException.wrong_construct_String_Exception_5() with prover !!!! - with warnings
+Starting proof of TestServerCloneException.wrong_assignDetail() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_assignDetail
+        //@ check e0.getCause() != c;
+            ^
+Completed proof of TestServerCloneException.wrong_assignDetail() with prover !!!! - with warnings
+Completed proving methods in TestServerCloneException
+11 verification failures

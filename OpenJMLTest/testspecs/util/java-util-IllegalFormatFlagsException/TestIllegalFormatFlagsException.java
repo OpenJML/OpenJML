@@ -10,6 +10,8 @@ public class TestIllegalFormatFlagsException {
         wrong_construct_String_3();
         wrong_construct_String_4();
         wrong_construct_String_5();
+        message();
+        wrong_message();
         System.out.println("DONE");
     }
 
@@ -60,5 +62,17 @@ public class TestIllegalFormatFlagsException {
         thrown = false;
         try { new IllegalFormatFlagsException((String) null); } catch (NullPointerException x) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void message() {
+        IllegalFormatFlagsException e0 = new IllegalFormatFlagsException("f");
+        String msg = e0.getMessage();
+        //@ check msg.equals("Flags = 'f'");
+    }
+
+    public static void wrong_message() {
+        IllegalFormatFlagsException e0 = new IllegalFormatFlagsException("f");
+        String msg = e0.getMessage();
+        //@ check !msg.equals("Flags = 'f'");
     }
 }

@@ -407,6 +407,20 @@ public class escsf3 extends SFBugsBase {
         helpEscSimple();
     }
 
+    /** The message of an exception class that overrides getMessage() follows the fields it is computed from (#1244) */
+    @Test
+    public void gitbug1244() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    /** String + and conversions of primitive values to String satisfy a reads clause (#1244) */
+    @Test
+    public void gitbug1244b() {
+        expectedExit = 6;
+        helpEscSimple("--check-accessible");
+    }
+
     /** getMessage() and getLocalizedMessage() may have different results (#1392) */
     @Test
     public void gitbug1392d() {

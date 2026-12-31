@@ -1,0 +1,2 @@
+# Excludes only the constructor without arguments: --exclude with '()' matches all the constructors
+--method=.*ExceptionInInitializerError\(java.*;.*getException.*;.*<clinit>.*
