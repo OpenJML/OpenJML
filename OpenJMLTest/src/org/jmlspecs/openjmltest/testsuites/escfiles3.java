@@ -1241,4 +1241,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1344_esc() {
         helpEscSimple();
     }
+
+    // The superclass constructor's specification at the creation of an anonymous object (#1239)
+    @Test
+    public void gitbug1239() {
+        helpEscSimple();
+    }
+
+    // Varargs constructors (#1239, #1451)
+    @Test
+    public void gitbug1239_varargs() {
+        helpEscSimple();
+    }
 }

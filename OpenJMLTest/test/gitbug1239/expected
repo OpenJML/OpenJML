@@ -1,0 +1,139 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.P
+Starting proof of TestJava.P.P(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.P.P(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.P
+Proving methods in TestJava.1
+Completed proving methods in TestJava.1
+Starting proof of TestJava.post() with prover !!!!
+test/gitbug1239/TestJava.java:13: verify: The prover cannot establish an assertion (Assert) in method post
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.post() with prover !!!! - with warnings
+Proving methods in TestJava.2
+Completed proving methods in TestJava.2
+Starting proof of TestJava.initializers() with prover !!!!
+test/gitbug1239/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method initializers
+        //@ check p.f == 5; // ERROR
+            ^
+Completed proof of TestJava.initializers() with prover !!!! - with warnings
+Proving methods in TestJava.3
+Completed proving methods in TestJava.3
+Starting proof of TestJava.protectedPost() with prover !!!!
+test/gitbug1239/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method protectedPost
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.protectedPost() with prover !!!! - with warnings
+Proving methods in TestJava.4
+Completed proving methods in TestJava.4
+Starting proof of TestJava.protectedPre() with prover !!!!
+test/gitbug1239/TestJava.java:28: verify: The prover cannot establish an assertion (Precondition: test/gitbug1239/q/B.java:6:) in method protectedPre
+        q.B b = new q.B(-5) { }; // ERROR
+                ^
+test/gitbug1239/q/B.java:6: verify: Associated declaration: test/gitbug1239/TestJava.java:28:
+    //@   requires x > 0;
+          ^
+test/gitbug1239/q/B.java:6: verify: Precondition conjunct is false: x > 0
+    //@   requires x > 0;
+                     ^
+Completed proof of TestJava.protectedPre() with prover !!!! - with warnings
+Proving methods in TestJava.C
+Starting proof of TestJava.C.C(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.C.C(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.C
+Proving methods in TestJava.5
+Completed proving methods in TestJava.5
+Starting proof of TestJava.codePost() with prover !!!!
+test/gitbug1239/TestJava.java:43: verify: The prover cannot establish an assertion (Assert) in method codePost
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.codePost() with prover !!!! - with warnings
+Proving methods in TestJava.6
+Completed proving methods in TestJava.6
+Starting proof of TestJava.codePre() with prover !!!!
+test/gitbug1239/TestJava.java:46: verify: The prover cannot establish an assertion (Precondition: test/gitbug1239/TestJava.java:35:) in method codePre
+        C c = new C(-5) { }; // ERROR
+              ^
+test/gitbug1239/TestJava.java:35: verify: Associated declaration: test/gitbug1239/TestJava.java:46:
+        //@   requires x > 0;
+              ^
+test/gitbug1239/TestJava.java:35: verify: Precondition conjunct is false: x > 0
+        //@   requires x > 0;
+                         ^
+Completed proof of TestJava.codePre() with prover !!!! - with warnings
+Proving methods in TestJava.G
+Starting proof of TestJava.G.G(E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.G.G(E) with prover !!!! - no warnings
+Completed proving methods in TestJava.G
+Proving methods in TestJava.7
+Completed proving methods in TestJava.7
+Proving methods in TestJava.8
+Completed proving methods in TestJava.8
+Starting proof of TestJava.generic(String) with prover !!!!
+test/gitbug1239/TestJava.java:60: verify: The prover cannot establish an assertion (Assert) in method generic
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.generic(String) with prover !!!! - with warnings
+Proving methods in TestJava.X
+Starting proof of TestJava.X.X(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.X.X(boolean) with prover !!!! - no warnings
+Completed proving methods in TestJava.X
+Proving methods in TestJava.9
+Completed proving methods in TestJava.9
+Starting proof of TestJava.exceptional() with prover !!!!
+test/gitbug1239/TestJava.java:77: verify: The prover cannot establish an assertion (Assert) in method exceptional
+            //@ check false; // ERROR
+                ^
+Completed proof of TestJava.exceptional() with prover !!!! - with warnings
+Proving methods in TestJava.N
+Starting proof of TestJava.N.N() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.N.N() with prover !!!! - no warnings
+Completed proving methods in TestJava.N
+Proving methods in TestJava.10
+Completed proving methods in TestJava.10
+Starting proof of TestJava.effects() with prover !!!!
+test/gitbug1239/TestJava.java:95: verify: The prover cannot establish an assertion (Assert) in method effects
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.effects() with prover !!!! - with warnings
+Proving methods in TestJava.11
+Completed proving methods in TestJava.11
+Starting proof of TestJava.frame() with prover !!!!
+test/gitbug1239/TestJava.java:100: verify: The prover cannot establish an assertion (Assignable: test/gitbug1239/TestJava.java:98:) in method frame: count
+        N n = new N() { }; // ERROR
+              ^
+test/gitbug1239/TestJava.java:98: verify: Associated declaration: test/gitbug1239/TestJava.java:100:
+    //@ assignable other;
+        ^
+Completed proof of TestJava.frame() with prover !!!! - with warnings
+Proving methods in TestJava.12
+Completed proving methods in TestJava.12
+Proving methods in TestJava.13
+Completed proving methods in TestJava.13
+Starting proof of TestJava.library(Throwable) with prover !!!!
+test/gitbug1239/TestJava.java:110: verify: The prover cannot establish an assertion (Assert) in method library
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.library(Throwable) with prover !!!! - with warnings
+Completed proving methods in TestJava
+Proving methods in q.B
+Starting proof of q.B.B(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of q.B.B(int) with prover !!!! - no warnings
+Completed proving methods in q.B
+16 verification failures

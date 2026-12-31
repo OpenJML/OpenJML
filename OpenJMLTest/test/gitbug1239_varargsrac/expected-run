@@ -1,0 +1,31 @@
+OUT:
+0
+1
+2
+2
+1
+2
+3
+2
+test/gitbug1239_varargsrac/TestJava.java:23: verify: JML precondition is false
+        System.out.println(new B("", 7, 8, 9).k); // precondition violated
+                           ^
+test/gitbug1239_varargsrac/TestJava.java:7: verify: Associated declaration: test/gitbug1239_varargsrac/TestJava.java:23:
+        public B(String s, int... a) { k = a.length; }
+               ^
+test/gitbug1239_varargsrac/TestJava.java:5: verify: JML precondition is false
+        //@ requires a.length < 3;
+            ^
+3
+test/gitbug1239_varargsrac/TestJava.java:24: verify: JML precondition is false
+        System.out.println(new B("", 7, 8, 9) { }.k); // precondition violated
+                           ^
+test/gitbug1239_varargsrac/TestJava.java:24: verify: Associated declaration: test/gitbug1239_varargsrac/TestJava.java:24:
+        System.out.println(new B("", 7, 8, 9) { }.k); // precondition violated
+                                              ^
+test/gitbug1239_varargsrac/TestJava.java:5: verify: JML precondition is false
+        //@ requires a.length < 3;
+            ^
+3
+
+ERR:

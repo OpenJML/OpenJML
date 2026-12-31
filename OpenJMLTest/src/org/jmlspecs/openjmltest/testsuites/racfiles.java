@@ -1313,4 +1313,10 @@ public class racfiles extends RacBase {
     public void gitbug1344() {
         helpRac("test/gitbug1344/TestJava.java", "test/gitbug1344", "TestJava");
     }
+
+    // Varargs constructors (#1239, #1451)
+    @Test
+    public void gitbug1239_varargsrac() {
+        helpRac("test/gitbug1239_varargsrac/TestJava.java", "test/gitbug1239_varargsrac", "TestJava");
+    }
 }
