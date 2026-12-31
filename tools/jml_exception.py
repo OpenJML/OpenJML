@@ -19,6 +19,32 @@ that pass their arguments (or null) straight to super(...); each spec follows fr
 is reported and left unchanged, to be written by hand.
 Constructors or methods the generator cannot handle (other postconditions, other parameter types, getters and
 other methods) are reported and left as a TODO in the output, to be written by hand.
+
+Patterns that need a custom spec. The template says that the message, cause and "initCause still allowed" are just what
+super(...) was given. That is wrong or too weak in these cases. --jml reports 1-6 as hand work, but NOT 7: check the
+superclass before accepting its output.
+1. Extra state with getters: `//@ spec_public` on the private field; constructors and getters state it. If a constructor
+   dereferences an argument (parsedData.toString()), add `recommends arg != null else NullPointerException`.
+   E.g. MissingResourceException; to do: DateTimeParseException.
+2. getMessage() computed from fields: standardThrowableUnspecifiedMessage in the constructors, never standardThrowable(s).
+   Give the text with `represents` for _hasMessage and _message only if the message is null until the constructor assigns
+   the field; otherwise the constructor is infeasible (#1419), so leave the text unspecified.
+   E.g. MissingFormatArgumentException (represents), URISyntaxException (unspecified); to do: PatternSyntaxException.
+3. As 2, but a field is public and mutable: it must also be `in _hasMessage, _hasLocalizedMessage`, or ESC proves that
+   the message survives an assignment to it (#1244). E.g. InvalidClassException.
+4. getCause() overridden to return a field: the field is `in _cause`, with `private represents _cause = field`.
+   E.g. InvocationTargetException, WriteAbortedException.
+5. Message computed from another object (detail.getMessage(), cause.toString()): leave it unspecified. A change inside that
+   object is not covered by any data group here (#1502). E.g. RemoteException.
+6. Constructor that calls initCause, even initCause(null): the cause is then set, so use the forms with a cause argument,
+   standardThrowable(s, null). ESC may not prove such a constructor, since initCause may change the message.
+   E.g. ExceptionInInitializerError.
+7. Superclass that is itself one of these: the constructors only call super(...), so --jml writes the template, but the spec
+   must follow the superclass's constructor spec. E.g. java.rmi.NoSuchObjectException(s) extends RemoteException, which
+   has already set the cause: standardThrowable(s) would wrongly say that initCause is still allowed.
+Methods that cannot be verified against the JDK code get a FIXME comment with the reason in the .jml, and an --exclude in
+options-verify. The client test of a custom spec is also partly by hand: check each getter, null arguments, and for 3
+that an assignment to the field loses the old message (test/gitbug1244).
 """
 
 import os

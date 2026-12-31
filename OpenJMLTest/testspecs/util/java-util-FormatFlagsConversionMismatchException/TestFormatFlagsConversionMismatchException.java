@@ -11,6 +11,8 @@ public class TestFormatFlagsConversionMismatchException {
         wrong_construct_String_char_4();
         wrong_construct_String_char_5();
         wrong_construct_String_char_6();
+        message();
+        wrong_message();
         System.out.println("DONE");
     }
 
@@ -67,5 +69,17 @@ public class TestFormatFlagsConversionMismatchException {
         thrown = false;
         try { new FormatFlagsConversionMismatchException((String) null, 'x'); } catch (NullPointerException x) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void message() {
+        FormatFlagsConversionMismatchException e0 = new FormatFlagsConversionMismatchException("f", 'd');
+        String msg = e0.getMessage();
+        //@ check msg.equals("Conversion = d, Flags = f");
+    }
+
+    public static void wrong_message() {
+        FormatFlagsConversionMismatchException e0 = new FormatFlagsConversionMismatchException("f", 'd');
+        String msg = e0.getMessage();
+        //@ check !msg.equals("Conversion = d, Flags = f");
     }
 }
