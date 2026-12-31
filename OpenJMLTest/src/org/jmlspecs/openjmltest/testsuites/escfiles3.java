@@ -1235,4 +1235,31 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1503() {
         helpEscSimple("--trace");
     }
+
+    // \nonnullelements of the built-in types \seq, \array, \set and \map (#1361)
+    @Test
+    public void gitbug1361() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    // Library classes whose specifications had \fresh or \nonnullelements of a \seq (#1361)
+    @Test
+    public void gitbug1361_lib() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    // \fresh and \isAllocated of values of JML primitive types are type errors (#1361)
+    @Test
+    public void gitbug1361_types() {
+        expectedExit = 1;
+        helpEscSimple();
+    }
+
+    // The enclosing instance of an anonymous class in a field initializer (#1344)
+    @Test
+    public void gitbug1344_esc() {
+        helpEscSimple();
+    }
 }

@@ -1,0 +1,21 @@
+OUT:
+read 3
+field 3
+block 3
+qualified 3
+method 3
+statics 4
+local 3
+array 2
+inner 6
+lambda 3
+nested 3
+inBlock 3
+test/gitbug1344/TestJava.java:37: verify: JML assertion is false
+            //@ assert k == 4;
+                ^
+wrong_assert 3
+write 8 8
+END
+
+ERR:
