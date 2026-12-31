@@ -1170,6 +1170,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A", "--specs-path", "test/gitbug1488_lib/specs" + z + specsdir);
     }
 
+    // Model fields of final library classes, with a represents clause in the library specs
+    @Test
+    public void gitbug1488_represents() {
+        helpRac("test/gitbug1488_represents", "test/gitbug1488_represents", "A");
+    }
+
     @Test
     public void gitbug1488_libSkip() {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip",
@@ -1306,6 +1312,12 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1464() {
         helpRac("test/gitbug1464/TestJava.java", "test/gitbug1464", "TestJava");
+    }
+
+    // \nonnullelements of the built-in types \seq, \array, \set and \map (#1361)
+    @Test
+    public void gitbug1361_rac() {
+        helpRac("test/gitbug1361_rac/Test.java", "test/gitbug1361_rac", "Test");
     }
 
     // An anonymous class in a field initializer uses members of the enclosing instance by their simple names (#1344)

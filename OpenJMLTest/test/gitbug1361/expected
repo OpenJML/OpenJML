@@ -1,0 +1,108 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.seqUse(\seq<@Nullable Object>,\bigint) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.seqUse(\seq<@Nullable Object>,\bigint) with prover !!!! - no warnings
+Starting proof of Test.wrong_seqUse(\seq<@Nullable Object>,\bigint) with prover !!!!
+test/gitbug1361/Test.java:8: verify: The prover cannot establish an assertion (Assert) in method wrong_seqUse
+    //@ model public static void wrong_seqUse(\seq<nullable Object> s, \bigint i) { check s[i] != null; }
+                                                                                    ^
+Completed proof of Test.wrong_seqUse(\seq<@Nullable Object>,\bigint) with prover !!!! - with warnings
+Starting proof of Test.seqShow(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.seqShow(Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_seqShow(@Nullable Object) with prover !!!!
+test/gitbug1361/Test.java:12: verify: The prover cannot establish an assertion (Assert) in method wrong_seqShow
+    //@ model public static void wrong_seqShow(nullable Object o) { check \nonnullelements(\seq.<nullable Object>empty().append(o)); }
+                                                                    ^
+Completed proof of Test.wrong_seqShow(@Nullable Object) with prover !!!! - with warnings
+Starting proof of Test.arrayUse(\array<@Nullable String>,\bigint) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.arrayUse(\array<@Nullable String>,\bigint) with prover !!!! - no warnings
+Starting proof of Test.wrong_arrayUse(\array<@Nullable String>,\bigint) with prover !!!!
+test/gitbug1361/Test.java:18: verify: The prover cannot establish an assertion (Assert) in method wrong_arrayUse
+    //@ model public static void wrong_arrayUse(\array<nullable String> s, \bigint i) { check s[i] != null; }
+                                                                                        ^
+Completed proof of Test.wrong_arrayUse(\array<@Nullable String>,\bigint) with prover !!!! - with warnings
+Starting proof of Test.setUse(\set<@Nullable Object>,@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.setUse(\set<@Nullable Object>,@Nullable Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_setUse(\set<@Nullable Object>,@Nullable Object) with prover !!!!
+test/gitbug1361/Test.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_setUse
+    //@ model public static void wrong_setUse(\set<nullable Object> s, nullable Object o) { check o != null; }
+                                                                                            ^
+Completed proof of Test.wrong_setUse(\set<@Nullable Object>,@Nullable Object) with prover !!!! - with warnings
+Starting proof of Test.setShow(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.setShow(String) with prover !!!! - no warnings
+Starting proof of Test.wrong_setShow(@Nullable String) with prover !!!!
+test/gitbug1361/Test.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_setShow
+    //@ model public static void wrong_setShow(nullable String o) { check \nonnullelements(\set.<nullable String>empty().add(o)); }
+                                                                    ^
+Completed proof of Test.wrong_setShow(@Nullable String) with prover !!!! - with warnings
+Starting proof of Test.mapUse(\map<@Nullable Object,@Nullable String>,@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.mapUse(\map<@Nullable Object,@Nullable String>,@Nullable Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_mapKey(\map<@Nullable Object,@Nullable String>,@Nullable Object) with prover !!!!
+test/gitbug1361/Test.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_mapKey
+    //@ model public static void wrong_mapKey(\map<nullable Object,nullable String> m, nullable Object k) { check k != null; }
+                                                                                                            ^
+Completed proof of Test.wrong_mapKey(\map<@Nullable Object,@Nullable String>,@Nullable Object) with prover !!!! - with warnings
+Starting proof of Test.wrong_mapValue(\map<@Nullable Object,@Nullable String>,Object) with prover !!!!
+test/gitbug1361/Test.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_mapValue
+    //@ model public static void wrong_mapValue(\map<nullable Object,nullable String> m, Object k) { check m[k] != null; }
+                                                                                                     ^
+Completed proof of Test.wrong_mapValue(\map<@Nullable Object,@Nullable String>,Object) with prover !!!! - with warnings
+Starting proof of Test.wrong_mapNullValue(\map<Object,@Nullable String>,Object) with prover !!!!
+test/gitbug1361/Test.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_mapNullValue
+    //@ model public static void wrong_mapNullValue(\map<Object,nullable String> m, Object k) { check \nonnullelements(m); }
+                                                                                                ^
+Completed proof of Test.wrong_mapNullValue(\map<Object,@Nullable String>,Object) with prover !!!! - with warnings
+Starting proof of Test.wrong_mapNullKey(\map<@Nullable Object,@Nullable String>) with prover !!!!
+test/gitbug1361/Test.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_mapNullKey
+    //@ model public static void wrong_mapNullKey(\map<nullable Object,nullable String> m) { check \nonnullelements(m); }
+                                                                                             ^
+Completed proof of Test.wrong_mapNullKey(\map<@Nullable Object,@Nullable String>) with prover !!!! - with warnings
+Starting proof of Test.mapShow(Object,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.mapShow(Object,String) with prover !!!! - no warnings
+Starting proof of Test.wrong_mapBigintKey(\map<\bigint,@Nullable String>,\bigint) with prover !!!!
+test/gitbug1361/Test.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_mapBigintKey
+    //@ model public static void wrong_mapBigintKey(\map<\bigint,nullable String> m, \bigint k) { check \nonnullelements(m); }
+                                                                                                  ^
+Completed proof of Test.wrong_mapBigintKey(\map<\bigint,@Nullable String>,\bigint) with prover !!!! - with warnings
+Starting proof of Test.bigints(\seq<\bigint>,\set<\bigint>,\map<\bigint,\bigint>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.bigints(\seq<\bigint>,\set<\bigint>,\map<\bigint,\bigint>) with prover !!!! - no warnings
+Starting proof of Test.mapBigintValue(\map<@Nullable String,\bigint>,@Nullable String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.mapBigintValue(\map<@Nullable String,\bigint>,@Nullable String) with prover !!!! - no warnings
+Starting proof of Test.<T>typeVariable(\seq<@Nullable T>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.<T>typeVariable(\seq<@Nullable T>) with prover !!!! - no warnings
+Proving methods in Test.C
+Starting proof of Test.C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.C.C() with prover !!!! - no warnings
+Completed proving methods in Test.C
+Starting proof of Test.wrong_undefined(Test.@Nullable C) with prover !!!!
+test/gitbug1361/Test.java:70: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method wrong_undefined
+    //@ requires \nonnullelements(c.values);
+                                   ^
+Completed proof of Test.wrong_undefined(Test.@Nullable C) with prover !!!! - with warnings
+Completed proving methods in Test
+11 verification failures
