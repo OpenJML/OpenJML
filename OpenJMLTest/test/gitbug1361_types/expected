@@ -1,0 +1,26 @@
+test/gitbug1361_types/Test.java:3: error: The argument of \fresh must be of reference type
+    //@ ensures \fresh(q);
+                       ^
+test/gitbug1361_types/Test.java:5: error: The argument of \fresh must be of reference type
+    //@ ensures \fresh(q);
+                       ^
+test/gitbug1361_types/Test.java:7: error: The argument of \fresh must be of reference type
+    //@ ensures \fresh(q);
+                       ^
+test/gitbug1361_types/Test.java:9: error: The argument of \fresh must be of reference type
+    //@ ensures \fresh(q);
+                       ^
+test/gitbug1361_types/Test.java:11: error: The argument of \fresh must be of reference type
+    //@ ensures \fresh(q);
+                       ^
+test/gitbug1361_types/Test.java:13: error: The argument of \fresh must be of reference type
+    //@ ensures \fresh(q);
+                       ^
+test/gitbug1361_types/Test.java:15: error: The argument of \isAllocated must be of reference type
+    //@ ensures \isAllocated(q);
+                             ^
+test/gitbug1361_types/Test.java:17: error: The argument of \isAllocated must be of reference type
+    //@ ensures \isAllocated(q);
+                             ^
+Operation not performed because of parse or type errors
+8 errors

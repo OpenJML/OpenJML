@@ -1287,4 +1287,10 @@ public class racfiles extends RacBase {
     public void gitbug1464() {
         helpRac("test/gitbug1464/TestJava.java", "test/gitbug1464", "TestJava");
     }
+
+    // \nonnullelements of the built-in types \seq, \array, \set and \map (#1361)
+    @Test
+    public void gitbug1361_rac() {
+        helpRac("test/gitbug1361_rac/Test.java", "test/gitbug1361_rac", "Test");
+    }
 }

@@ -17072,9 +17072,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
-	// Presume exactly one element with that name
+	// Presume exactly one field with that name; there may also be a method, e.g. \seq.length
 	protected VarSymbol getField(Type type, Name nm) {
-		Iterator<Symbol> iter = type.tsym.members().getSymbolsByName(nm).iterator();
+		Iterator<Symbol> iter = type.tsym.members().getSymbolsByName(nm, sym -> sym instanceof VarSymbol).iterator();
 		if (iter.hasNext())
 			return (VarSymbol) iter.next();
 		return null;
@@ -24356,7 +24356,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JCExpression conj = null;
 					for (JCExpression arg : that.args) {
 						JCExpression e = convertExpr(arg);
-						e = wrapTranslatedNonnullelements(arg,e);
+						e = jmltypes.isJmlType(arg.type) ? nonnullElementsOfJmlType(arg, e)
+						        : wrapTranslatedNonnullelements(arg,e);
 						conj = conj == null ? e : treeutils.makeAnd(arg.pos, conj, e);
 					}
 					result = eresult = conj;
@@ -24933,6 +24934,54 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return convertedArg;
     }
     
+    /** The translation of \nonnullelements(arg) for a \seq, \array, \set or \map, which is a value and so is not itself
+     * null; both the keys and the values of a \map are its elements (#1361). convertedArg is the translation of arg,
+     * which also makes the checks that arg is well-defined; ESC translates arg again within a quantified expression. */
+    private JCExpression nonnullElementsOfJmlType(JCExpression arg, JCExpression convertedArg) {
+        if (rac) return methodCallUtilsExpression(arg, "nonnullElementsOfJmlType", convertedArg);
+        int p = arg.pos;
+        boolean isMap = arg.type.tsym == mapTypeKind.getType(context).tsym;
+        boolean isSet = arg.type.tsym == SET.tsym;
+        boolean nullableElement = nullableTypeArgument(arg.type, 0);
+        boolean nullableValue = isMap && nullableTypeArgument(arg.type, 1);
+        if (!nullableElement && !nullableValue) return treeutils.trueLit;
+
+        Type keyType = convertType(isMap || isSet ? typeArgument(arg.type, 0) : BIGINT);
+        JmlVariableDecl d = newTempDecl(arg, utils.isJavaOrJmlPrimitiveType(keyType) ? keyType : syms.objectType);
+        specs.addModifier(p, Modifiers.NULLABLE, d.mods);
+        JCExpression range, value;
+        if (isMap || isSet) {
+            MethodSymbol member = getMethod(arg.type, names.fromString(isMap ? "has" : "contains"));
+            JCMethodInvocation call = treeutils.makeMethodInvocation(arg, copy(arg), member, treeutils.makeIdent(p, d.sym));
+            call.meth.type = types.memberType(arg.type, member); // instantiated, so that a \bigint argument is not boxed
+            range = call;
+            value = nullableElement ? treeutils.makeNotNull(p, treeutils.makeIdent(p, d.sym)) : treeutils.trueLit;
+            if (nullableValue) value = treeutils.makeAndSimp(p, value, treeutils.makeNotNull(p, valueAt(arg, d, 1)));
+        } else {
+            JCExpression length = treeutils.makeSelect(p, copy(arg), getField(arg.type, names.length));
+            range = treeutils.makeAnd(p,
+                    treeutils.makeBinary(p, JCTree.Tag.LE, treeutils.makeZeroEquivalentLit(arg, BIGINT), treeutils.makeIdent(p, d.sym)),
+                    treeutils.makeBinary(p, JCTree.Tag.LT, treeutils.makeIdent(p, d.sym), length));
+            value = treeutils.makeNotNull(p, valueAt(arg, d, 0));
+        }
+        return convertExpr(M.at(p).JmlQuantifiedExpr(qforallKind, List.<JCVariableDecl>of(d), range, value).setType(syms.booleanType));
+    }
+
+    /** The untranslated expression coll[d], whose type is the n'th type argument of the type of coll */
+    private JCExpression valueAt(JCExpression coll, JCVariableDecl d, int n) {
+        return M.at(coll.pos).Indexed(copy(coll), treeutils.makeIdent(coll.pos, d.sym)).setType(typeArgument(coll.type, n));
+    }
+
+    /** The n'th type argument of t, a built-in JML type, which is never raw */
+    private Type typeArgument(Type t, int n) {
+        return types.wildUpperBound(t.getTypeArguments().get(n));
+    }
+
+    /** Whether values of the n'th type argument of t can be null, that is, are references */
+    private boolean nullableTypeArgument(Type t, int n) {
+        return !utils.isJavaOrJmlPrimitiveType(convertType(typeArgument(t, n)));
+    }
+
     private JCExpression nnelemRec(DiagnosticPosition pos, JCExpression arr) {
         int p = pos.getPreferredPosition();
         JCExpression cex = treeutils.makeNotNull(p, arr);
