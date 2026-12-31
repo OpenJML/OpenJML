@@ -1,21 +1,24 @@
 OUT:
-testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:35: verify: JML assertion is false
+testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:37: verify: JML assertion is false
         //@ check e0.getFlags() != "f";
             ^
-testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:40: verify: JML assertion is false
+testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:42: verify: JML assertion is false
         //@ check !(e0.getConversion() == 'x');
             ^
-testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:46: verify: JML assertion is false
+testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:48: verify: JML assertion is false
         //@ check msg2 == null;
             ^
-testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:51: verify: JML assertion is false
+testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:53: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
-testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:59: verify: JML assertion is false
+testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:61: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:69: verify: JML assertion is false
+testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:71: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:83: verify: JML assertion is false
+        //@ check !msg.equals("Conversion = d, Flags = f");
             ^
 DONE
 

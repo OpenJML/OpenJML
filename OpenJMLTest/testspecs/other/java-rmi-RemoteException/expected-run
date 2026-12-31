@@ -1,0 +1,49 @@
+OUT:
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:81: verify: JML assertion is false
+        //@ check e0.detail != null;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:87: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:92: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:100: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:105: verify: JML assertion is false
+        //@ check e0.detail != null;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:111: verify: JML assertion is false
+        //@ check !(msg != null && msg.equals("m"));
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:116: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:124: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:134: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:140: verify: JML assertion is false
+        //@ check e0.detail != c;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:146: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:155: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:165: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:176: verify: JML assertion is false
+        //@ check !(msg1 != null && msg1.equals("m"));
+            ^
+testspecs/other/java-rmi-RemoteException/TestRemoteException.java:183: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+DONE
+
+ERR:

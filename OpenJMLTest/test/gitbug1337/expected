@@ -1,0 +1,25 @@
+Proving methods in L
+Starting proof of L.L() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.L() with prover !!!! - no warnings
+Proving methods in L.1
+Starting proof of L.1.m(String) with prover !!!!
+test/gitbug1337/L.java:5: verify: The prover cannot establish an assertion (Assert) in method m
+    Supplier<Object> f = () -> new Object() { void m(String p) { //@ assert false;
+                                                                     ^
+Completed proof of L.1.m(String) with prover !!!! - with warnings
+Completed proving methods in L.1
+Proving methods in L.2
+Starting proof of L.2.m(String) with prover !!!!
+test/gitbug1337/L.java:7: verify: The prover cannot establish an assertion (Assert) in method m
+    void k() { Supplier<Object> g = () -> new Object() { void m(String p) { //@ assert false;
+                                                                                ^
+Completed proof of L.2.m(String) with prover !!!! - with warnings
+Completed proving methods in L.2
+Starting proof of L.k() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.k() with prover !!!! - no warnings
+Completed proving methods in L
+2 verification failures

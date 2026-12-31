@@ -1176,6 +1176,54 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--check-feasibility=none");
     }
 
+    // Methods of the anonymous classes in the static initialization of an enum
+    @Test
+    public void gitbug1322() {
+        helpEscSimple();
+    }
+
+    // skipesc and @Options on a method apply to the classes declared in it
+    @Test
+    public void gitbug1322_scope() {
+        helpEscSimple();
+    }
+
+    // Field initializers and initializer blocks of anonymous classes
+    @Test
+    public void gitbug1322_initializers() {
+        helpEscSimple();
+    }
+
+    // The frame of an enum constructor
+    @Test
+    public void gitbug1322_constructor() {
+        helpEscSimple();
+    }
+
+    // Methods of anonymous classes created in lambdas
+    @Test
+    public void gitbug1337() {
+        helpEscSimple();
+    }
+
+    // skipesc and @SkipEsc on each kind of method and class
+    @Test
+    public void skipEsc() {
+        helpEscSimple();
+    }
+
+    // skipesc in @Options, turned off again in inner scopes
+    @Test
+    public void skipOptions() {
+        helpEscSimple();
+    }
+
+    // skipesc in a .jml file
+    @Test
+    public void skipJml() {
+        helpEscSimple("--specs-path=test/skipJml:../../Specs/specs");
+    }
+
     // Two calls that return a final generic class with different type arguments are not contradictory (#1494)
     @Test
     public void gitbug1494() {
@@ -1206,6 +1254,12 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug1361_types() {
         expectedExit = 1;
+        helpEscSimple();
+    }
+
+    // The enclosing instance of an anonymous class in a field initializer (#1344)
+    @Test
+    public void gitbug1344_esc() {
         helpEscSimple();
     }
 }

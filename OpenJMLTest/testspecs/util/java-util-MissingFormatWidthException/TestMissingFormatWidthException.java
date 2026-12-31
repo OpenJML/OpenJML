@@ -10,6 +10,8 @@ public class TestMissingFormatWidthException {
         wrong_construct_String_3();
         wrong_construct_String_4();
         wrong_construct_String_5();
+        message();
+        wrong_message();
         System.out.println("DONE");
     }
 
@@ -60,5 +62,17 @@ public class TestMissingFormatWidthException {
         thrown = false;
         try { new MissingFormatWidthException((String) null); } catch (NullPointerException x) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void message() {
+        MissingFormatWidthException e0 = new MissingFormatWidthException("f");
+        String msg = e0.getMessage();
+        //@ check msg.equals("f");
+    }
+
+    public static void wrong_message() {
+        MissingFormatWidthException e0 = new MissingFormatWidthException("f");
+        String msg = e0.getMessage();
+        //@ check !msg.equals("f");
     }
 }

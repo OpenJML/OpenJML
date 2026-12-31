@@ -10,6 +10,8 @@ public class TestMissingFormatArgumentException {
         wrong_construct_String_3();
         wrong_construct_String_4();
         wrong_construct_String_5();
+        message();
+        wrong_message();
         System.out.println("DONE");
     }
 
@@ -60,5 +62,17 @@ public class TestMissingFormatArgumentException {
         thrown = false;
         try { new MissingFormatArgumentException((String) null); } catch (NullPointerException x) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void message() {
+        MissingFormatArgumentException e0 = new MissingFormatArgumentException("f");
+        String msg = e0.getMessage();
+        //@ check msg.equals("Format specifier 'f'");
+    }
+
+    public static void wrong_message() {
+        MissingFormatArgumentException e0 = new MissingFormatArgumentException("f");
+        String msg = e0.getMessage();
+        //@ check !msg.equals("Format specifier 'f'");
     }
 }
