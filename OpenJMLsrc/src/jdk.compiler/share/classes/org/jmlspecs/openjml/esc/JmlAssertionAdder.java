@@ -4109,9 +4109,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCExpression expr = receiver;
 		while (!types.isSubtype(types.erasure(c.type), types.erasure(ctype))) {
 			if (!c.hasOuterInstance()) return null;
-			Symbol owner = c.owner;
-			while (owner instanceof MethodSymbol) owner = owner.owner;
-			if (!(owner instanceof ClassSymbol outer)) return null;
+			if (!(utils.enclosingClassOrPackage(c) instanceof ClassSymbol outer)) return null;
 			if (rac) {
 				if (!racThis) return null;
 				expr = makeQualifiedThis(pos.getPreferredPosition(), outer);
@@ -4150,9 +4148,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** The class that directly encloses c, if c has an enclosing instance; else null */
 	protected /*@ nullable */ ClassSymbol outerInstanceClass(ClassSymbol c) {
-		Symbol owner = c.owner;
-		while (owner instanceof MethodSymbol) owner = owner.owner;
-		return c.hasOuterInstance() && owner instanceof ClassSymbol outer ? outer : null;
+		return c.hasOuterInstance() && utils.enclosingClassOrPackage(c) instanceof ClassSymbol outer ? outer : null;
 	}
 
 	/** The class whose instance a simple name for a member of memberOwner denotes in code of class c: c if c has the member
@@ -21995,10 +21991,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		VarSymbol result = enclosingClassFieldSymbols.get(sym);
 		if (result != null)
 			return result;
-		Symbol owner = sym.owner;
-		while (owner instanceof MethodSymbol) {
-			owner = owner.owner;
-		}
+		Symbol owner = utils.enclosingClassOrPackage(sym);
 		if (esc && owner instanceof ClassSymbol && !sym.isStatic()) {
 			// FIXME - this modeling of the enclosing this is not complete and likely not
 			// right.

@@ -1307,4 +1307,10 @@ public class racfiles extends RacBase {
     public void gitbug1464() {
         helpRac("test/gitbug1464/TestJava.java", "test/gitbug1464", "TestJava");
     }
+
+    // An anonymous class in a field initializer uses members of the enclosing instance by their simple names (#1344)
+    @Test
+    public void gitbug1344() {
+        helpRac("test/gitbug1344/TestJava.java", "test/gitbug1344", "TestJava");
+    }
 }

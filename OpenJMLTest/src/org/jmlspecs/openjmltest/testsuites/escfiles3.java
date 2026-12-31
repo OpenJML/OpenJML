@@ -1235,4 +1235,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1503() {
         helpEscSimple("--trace");
     }
+
+    // The enclosing instance of an anonymous class in a field initializer (#1344)
+    @Test
+    public void gitbug1344_esc() {
+        helpEscSimple();
+    }
 }
