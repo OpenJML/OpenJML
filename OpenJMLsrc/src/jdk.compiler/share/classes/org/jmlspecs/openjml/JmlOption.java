@@ -220,6 +220,8 @@ public class JmlOption {
 
     public static final JmlOption METHOD = new JmlOption("--method",true,null,"Comma-separated list of method name patterns on which to run ESC",null);
     public static final JmlOption EXCLUDE = new JmlOption("--exclude",true,null,"Comma-separated list of method name patterns to exclude from ESC",null);
+    public static final JmlOption SKIPESC = new JmlOption("--skipesc",false,false,"When on (off by default), methods are not verified; for use in @Options, equivalent to the modifier skipesc",null);
+    public static final JmlOption SKIPRAC = new JmlOption("--skiprac",false,false,"When on (off by default), methods are compiled without runtime checks; for use in @Options, equivalent to the modifier skiprac",null);
     public static final JmlOption PROVER = new JmlOption("--prover",true,
             "z3-5.1.0","The prover to use to check verification conditions",null);
     public static final JmlOption PROVEREXEC = new JmlOption("--exec",true,null,"The prover executable to use",null);

@@ -182,7 +182,7 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.TestJava() with prover !!!! - no warnings
 Starting proof of TestJava.behavior(Q) with prover !!!!
-test/gitbug1380/TestJava.java:82: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:17:) in method behavior
+test/gitbug1380/TestJava.java:82: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:17:) in method behavior: the specification of get() permits an exception, so this call is undefined
         //@ check b.get() == 5;   // undefined: get's only case is behavior
                        ^
 test/gitbug1380/TestJava.java:17: verify: Associated declaration: test/gitbug1380/TestJava.java:82:
@@ -221,7 +221,7 @@ test/gitbug1380/TestJava.java:113: verify: The prover cannot establish an assert
             ^
 Completed proof of TestJava.lightweight(Q) with prover !!!! - with warnings
 Starting proof of TestJava.signals(Q) with prover !!!!
-test/gitbug1380/TestJava.java:118: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:54:) in method signals
+test/gitbug1380/TestJava.java:118: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:54:) in method signals: the specification of get7() permits an exception, so this call is undefined
         //@ check b.get7() == 5;   // undefined: the case may throw
                         ^
 test/gitbug1380/TestJava.java:54: verify: Associated declaration: test/gitbug1380/TestJava.java:118:
@@ -233,7 +233,7 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.alsoNormal(C) with prover !!!! - no warnings
 Starting proof of TestJava.alsoThrows(I) with prover !!!!
-test/gitbug1380/TestJava.java:126: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:68:) in method alsoThrows
+test/gitbug1380/TestJava.java:126: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:68:) in method alsoThrows: the specification of f(int) permits an exception, so this call is undefined
         //@ check i.f(1) >= 0;   // undefined: I's only case is behavior
                      ^
 test/gitbug1380/TestJava.java:68: verify: Associated declaration: test/gitbug1380/TestJava.java:126:

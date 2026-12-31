@@ -5,5 +5,7 @@ Completed proof of java.util.IllegalFormatFlagsException.IllegalFormatFlagsExcep
 Starting proof of java.util.IllegalFormatFlagsException.getFlags() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.IllegalFormatFlagsException.getFlags() with prover !!!! - no warnings
-Skipping proof of java.util.IllegalFormatFlagsException.getMessage() (Skipping java.util.IllegalFormatFlagsException.getMessage because it matches the exclusion getMessage)
+Starting proof of java.util.IllegalFormatFlagsException.getMessage() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.IllegalFormatFlagsException.getMessage() with prover !!!! - no warnings
 Completed proving methods in java.util.IllegalFormatFlagsException

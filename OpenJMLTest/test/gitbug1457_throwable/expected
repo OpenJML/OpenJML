@@ -9,24 +9,12 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.Throws.Throws() with prover !!!! - no warnings
 Starting proof of TestJava.Throws.toString() with prover !!!!
-test/gitbug1457_throwable/TestJava.java:8: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/lang/Throwable.jml:215:) in method toString
+test/gitbug1457_throwable/TestJava.java:8: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/lang/Throwable.jml:220:) in method toString
         public String toString() { throw new IllegalStateException(); } // ERROR
                                    ^
-$SPECS/java/lang/Throwable.jml:215: verify: Associated declaration: test/gitbug1457_throwable/TestJava.java:8:
+$SPECS/java/lang/Throwable.jml:220: verify: Associated declaration: test/gitbug1457_throwable/TestJava.java:8:
     //@ also public normal_behavior
                     ^
-test/gitbug1457_throwable/TestJava.java:8: verify: The prover cannot establish an assertion (Accessible: $SPECS/java/lang/Throwable.jml:206:) in method toString: \everything
-        public String toString() { throw new IllegalStateException(); } // ERROR
-                                         ^
-$SPECS/java/lang/Throwable.jml:206: verify: Associated declaration: test/gitbug1457_throwable/TestJava.java:8:
-      @   reads this.*, _localizedMessage;
-          ^
-test/gitbug1457_throwable/TestJava.java:8: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/lang/Throwable.jml:204:) in method toString
-        public String toString() { throw new IllegalStateException(); } // ERROR
-                                   ^
-$SPECS/java/lang/Throwable.jml:204: verify: Associated declaration: test/gitbug1457_throwable/TestJava.java:8:
-    /*-RAC@ also public normal_behavior
-                        ^
 Completed proof of TestJava.Throws.toString() with prover !!!! - with warnings
 Completed proving methods in TestJava.Throws
 Starting proof of TestJava.callsUnknown(Throwable) with prover !!!!
@@ -42,4 +30,4 @@ test/gitbug1457_throwable/TestJava.java:17: verify: Associated declaration: test
                ^
 Completed proof of TestJava.callsObject(Object) with prover !!!! - with warnings
 Completed proving methods in TestJava
-8 verification failures
+4 verification failures

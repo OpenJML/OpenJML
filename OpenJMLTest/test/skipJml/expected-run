@@ -1,0 +1,9 @@
+OUT:
+test/skipJml/Test.java:5: verify: JML assertion is false
+    static void bad() { //@ check false; // BAD
+                            ^
+test/skipJml/Test.java:12: verify: JML assertion is false
+        static void bad() { //@ check false; // BAD
+                                ^
+
+ERR:

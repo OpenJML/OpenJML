@@ -1,0 +1,75 @@
+Proving methods in E
+Proving methods in E.1
+Starting proof of E.1.f(int) with prover !!!!
+test/gitbug1322/E.java:4: verify: The prover cannot establish an assertion (Assert) in method f
+    A { int f(int i) { //@ assert false;
+                           ^
+Completed proof of E.1.f(int) with prover !!!! - with warnings
+Completed proving methods in E.1
+Proving methods in E.2
+Starting proof of E.2.f(int) with prover !!!!
+test/gitbug1322/E.java:6: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1322/E.java:25:) in method f
+    B { int f(int i) { return -i; } },      // violates the inherited postcondition
+                       ^
+test/gitbug1322/E.java:25: verify: Associated declaration: test/gitbug1322/E.java:6:
+    //@ ensures \result >= 0;
+        ^
+Completed proof of E.2.f(int) with prover !!!! - with warnings
+Completed proving methods in E.2
+Proving methods in E.3
+Starting proof of E.3.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.3.f(int) with prover !!!! - no warnings
+Proving methods in In
+Starting proof of In.In() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of In.In() with prover !!!! - no warnings
+Starting proof of In.m() with prover !!!!
+test/gitbug1322/E.java:8: verify: The prover cannot establish an assertion (Assert) in method m
+        class In { void m() { //@ assert false;
+                                  ^
+Completed proof of In.m() with prover !!!! - with warnings
+Completed proving methods in In
+Completed proving methods in E.3
+Proving methods in E.4
+Starting proof of E.4.g() with prover !!!!
+test/gitbug1322/E.java:11: verify: The prover cannot establish an assertion (Assert) in method g
+    D(new F() { public void g() { //@ assert false;
+                                      ^
+Completed proof of E.4.g() with prover !!!! - with warnings
+Completed proving methods in E.4
+Proving methods in E.F
+Starting proof of E.F.g() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of E.F.g() with prover !!!! - no warnings
+Completed proving methods in E.F
+Proving methods in E.5
+Starting proof of E.5.g() with prover !!!!
+test/gitbug1322/E.java:16: verify: The prover cannot establish an assertion (Assert) in method g
+    static F field = new F() { public void g() { //@ assert false;
+                                                     ^
+Completed proof of E.5.g() with prover !!!! - with warnings
+Completed proving methods in E.5
+Proving methods in E.6
+Starting proof of E.6.g() with prover !!!!
+test/gitbug1322/E.java:18: verify: The prover cannot establish an assertion (Assert) in method g
+    static { F local = new F() { public void g() { //@ assert false;
+                                                       ^
+Completed proof of E.6.g() with prover !!!! - with warnings
+Completed proving methods in E.6
+Starting proof of E.E() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.E() with prover !!!! - no warnings
+Starting proof of E.E(E.F) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.E(E.F) with prover !!!! - no warnings
+Starting proof of E.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.f(int) with prover !!!! - no warnings
+Completed proving methods in E
+7 verification failures

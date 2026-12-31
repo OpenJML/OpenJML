@@ -24,6 +24,7 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.tools.JavaFileObject;
 
+import com.sun.tools.javac.main.JmlCompiler;
 import org.jmlspecs.openjml.*;
 import org.jmlspecs.openjml.JmlSpecs.FieldSpecs;
 import org.jmlspecs.openjml.JmlSpecs.SpecsStatus;
@@ -986,7 +987,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** Internal method to do the method body conversion */
 	protected JCBlock convertMethodBodyNoInit(JmlMethodDecl pmethodDecl, JmlClassDecl pclassDecl) {
 		//System.out.println("CONVERTING " + pclassDecl.sym + " " + pmethodDecl.sym);
-		JmlOptions.instance(context).pushOptions(pmethodDecl.mods);
+		JmlOptions.instance(context).pushOptions(pmethodDecl);
 		int prevAssumeCheckCount = feasibilityCheckCount;
 		JmlMethodDecl prevMethodDecl = this.methodDecl;
 		JmlClassDecl prevClass = this.classDecl;
@@ -1168,11 +1169,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						// If this is a constructor, then the alloc value of 'this' is set > 0;
 						// otherwise the alloc value of 'this' is 0
 						JCExpression fa = M.at(methodDecl.pos).Select(currentEnv.currentReceiver, allocSym);
-						thisAllocValue = enclosingClass.isEnum() ? 0 : isConstructor ? 1 : 0;
+						thisAllocValue = isConstructor ? 1 : 0;
 						fa = treeutils.makeBinary(methodDecl, JCTree.Tag.EQ, fa, treeutils.makeIntLiteral(methodDecl,
 								thisAllocValue));
 						addStat(treeutils.makeAssume(methodDecl, Label.IMPLICIT_ASSUME, fa));
-						// FIXME - the above setting for enums very likely has to be fixed.
 					}
 				}
 			}
@@ -4109,9 +4109,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCExpression expr = receiver;
 		while (!types.isSubtype(types.erasure(c.type), types.erasure(ctype))) {
 			if (!c.hasOuterInstance()) return null;
-			Symbol owner = c.owner;
-			while (owner instanceof MethodSymbol) owner = owner.owner;
-			if (!(owner instanceof ClassSymbol outer)) return null;
+			if (!(utils.enclosingClassOrPackage(c) instanceof ClassSymbol outer)) return null;
 			if (rac) {
 				if (!racThis) return null;
 				expr = makeQualifiedThis(pos.getPreferredPosition(), outer);
@@ -4150,9 +4148,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** The class that directly encloses c, if c has an enclosing instance; else null */
 	protected /*@ nullable */ ClassSymbol outerInstanceClass(ClassSymbol c) {
-		Symbol owner = c.owner;
-		while (owner instanceof MethodSymbol) owner = owner.owner;
-		return c.hasOuterInstance() && owner instanceof ClassSymbol outer ? outer : null;
+		return c.hasOuterInstance() && utils.enclosingClassOrPackage(c) instanceof ClassSymbol outer ? outer : null;
 	}
 
 	/** The class whose instance a simple name for a member of memberOwner denotes in code of class c: c if c has the member
@@ -14090,7 +14086,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 				if (print) Utils.debugOut().println("APPLYHELPER-P " + calleeMethodSym.owner + " " + calleeMethodSym);
 
-				if (!anyVisibleSpecCases && anyThrowingSpecCases) {
+				boolean undefinedByThrow = !anyVisibleSpecCases && anyThrowingSpecCases;
+				if (undefinedByThrow) {
 					// Every visible spec case may throw: a call in a specification is undefined (#1380)
 					combinedPrecondition = treeutils.makeBooleanLiteral(that.pos, false);
 					anyVisibleSpecCases = true;
@@ -14149,7 +14146,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						//var prev = log.useSource(loc != null ? loc.source() : methodDecl != null ? methodDecl.sourcefile : classDecl.sourcefile);
 						//if (loc != null) System.out.println("ADDASSERT " + loc + " " + loc.source());
 						if (alwaysTrue) traceNote = ": always true";
-						JCStatement stat = loc != null
+						// The constructor of an anonymous class passes on the arguments of the 'new', where the precondition is checked
+						boolean anonymousSuper = !rac && isSuperCall && methodDecl.sym.isConstructor() && methodDecl.sym.owner.isAnonymous();
+						JCStatement stat = anonymousSuper ? addAssume(that, Label.PRECONDITION, combinedPrecondition)
+								: loc != null
 								? addAssert(that, translatingJML ? Label.UNDEFINED_PRECONDITION : Label.PRECONDITION,
 										combinedPrecondition, (DiagnosticPosition) loc, loc.source())
 								: addAssert(that, translatingJML ? Label.UNDEFINED_PRECONDITION : Label.PRECONDITION,
@@ -14159,6 +14159,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							((JmlStatementExpr) stat).description = combinedPrecondition.toString();
 						else if (stat instanceof JCTree.JCIf && ((JCIf) stat).thenpart instanceof JmlStatementExpr)
 							((JmlStatementExpr) ((JCIf) stat).thenpart).description = combinedPrecondition.toString();
+						if (undefinedByThrow && stat instanceof JmlStatementExpr st) {
+							// The false precondition is not one the user wrote, so say what it stands for (#1510)
+							st.optionalExpression = treeutils.makeStringLiteral(that.pos, JCDiagnostic.Factory.instance(context)
+									.fragment("esc.undefined.call.throws", calleeMethodSym).toString());
+						}
 						if (racPreconditionFailed != null) {
 							addStat(treeutils.makeAssignStat(that.pos, copy(racPreconditionFailed), treeutils.makeNot(that.pos, copy(combinedPrecondition))));
 						}
@@ -14810,6 +14815,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			String msg = utils.qualifiedMethodSig(calleeMethodSym) + ", returning to "
 					+ utils.qualifiedMethodSig(methodDecl.sym);
 			ListBuffer<JCStatement> check5 = pushBlock();
+			// Before the initializers of an anonymous class, only what its superclass constructor establishes holds
+			ClassSymbol establishedClass = initializesHere(that) ? (ClassSymbol) types.supertype(calleeClass.type).tsym : calleeClass;
 			if (!nodoTranslations && !(convertedReceiver instanceof JCLambda)) {
 
 				currentStatements
@@ -14824,7 +14831,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// and the caller is a constructor
 					// (They are just assumptions, so they are not enabled for rac or inference)
 					if (!isHelper(calleeMethodSym)) {
-						addNonNullChecks(true, that, calleeClass.type, newThisExpr, calleeMethodSym.isConstructor(), calleeMethodSym.isStatic());
+						addNonNullChecks(true, that, establishedClass.type, newThisExpr, calleeMethodSym.isConstructor(), calleeMethodSym.isStatic());
 					}
 				}
 
@@ -14843,7 +14850,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									comment(classDecl, "Assuming invariants for caller fields after exiting the callee "
 											+ utils.qualifiedMethodSig(calleeMethodSym), null));
 							freshnessReferenceCount = preAllocCounter;
-							assumeFieldInvariants((ClassSymbol) calleeMethodSym.owner,
+							assumeFieldInvariants(establishedClass,
 									utils.isJMLStatic(calleeMethodSym), true); // FIXME - do parent classes also?
 						}
 					} finally {
@@ -14857,12 +14864,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				
 				assumeKeptInvariants(that, new java.util.ArrayList<>(linkedObjects.values()));
 				if (!isHelper(calleeMethodSym) && !isObjectConstructor) {
-					addInvariants(that, calleeClass.type, newThisExpr, currentStatements, false,
+					addInvariants(that, establishedClass.type, newThisExpr, currentStatements, false,
 							calleeMethodSym, false, true, true,
 							Label.INVARIANT_EXIT_ASSUMED, msg);
 				}
                 if (print) Utils.debugOut().println("APPLYHELPER-WB " + calleeMethodSym.owner + " " + calleeMethodSym);
-				addConstraintInitiallyChecks(that, calleeClass, newThisExpr, currentStatements, false,
+				addConstraintInitiallyChecks(that, establishedClass, newThisExpr, currentStatements, false,
 						calleeMethodSym.isConstructor(), false, isHelper(calleeMethodSym), true, true, null, msg);
                 if (print) Utils.debugOut().println("APPLYHELPER-WC " + calleeMethodSym.owner + " " + calleeMethodSym);
 
@@ -16312,6 +16319,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		} finally {
 			popMapSymbols(saved);
 		}
+		if (initializesHere(that)) {
+			JCExpression obj = eresult;
+			initializeAnonymousObject((JmlNewClass) that, obj);
+			result = eresult = copy(obj);
+		}
+	}
+
+	/** True if the initializers of the anonymous class that is instantiated, if any, are translated at 'that' */
+	protected boolean initializesHere(JCExpression that) {
+		return esc && !translatingJML && that instanceof JmlNewClass nc && nc.def instanceof JmlClassDecl cd && needsInitialization(cd);
 	}
 
 	Map<Symbol, WellDefined> wellDefinedCheck = new HashMap<Symbol, WellDefined>();
@@ -22025,10 +22042,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		VarSymbol result = enclosingClassFieldSymbols.get(sym);
 		if (result != null)
 			return result;
-		Symbol owner = sym.owner;
-		while (owner instanceof MethodSymbol) {
-			owner = owner.owner;
-		}
+		Symbol owner = utils.enclosingClassOrPackage(sym);
 		if (esc && owner instanceof ClassSymbol && !sym.isStatic()) {
 			// FIXME - this modeling of the enclosing this is not complete and likely not
 			// right.
@@ -22054,7 +22068,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     public void visitClassDef(JCClassDecl jcthat) {
 	    JmlClassDecl that = (JmlClassDecl)jcthat;
 
-		JmlOptions.instance(context).pushOptions(that.mods);
+		JmlOptions.instance(context).pushOptions(that);
+		// For skiprac, Java fields and initializer blocks are kept without checks, as are Java methods (cf. visitMethodDef);
+		// ghost fields and model fields and methods are translated because specifications elsewhere may use them.
+		boolean skipRac = rac && JmlOption.SKIPRAC.isSet(context);
 
 		JmlMethodDecl savedMethodDecl = this.methodDecl;
 		JmlClassDecl savedClassDecl = this.classDecl;
@@ -22134,7 +22151,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// However, for rac, we potentially modify each declaration, in order, so all
 			// declarations are scanned here.
 			for (JCTree t : that.defs) {
-				if (t instanceof JmlClassDecl 
+				if (skipRac && (t instanceof JCBlock || (t instanceof JmlVariableDecl vd && !Utils.isJML(vd.mods)))) {
+					JmlCompiler.removeJML(t);
+					this.classDefs.add(t);
+				} else if (t instanceof JmlClassDecl 
 				        || t instanceof JmlMethodDecl
 				        || (rac && (t instanceof JmlVariableDecl || t instanceof JmlBlock))
 				        ) {
@@ -22165,15 +22185,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					scan(clinit);
 				}
 			}
+			if (esc) translateRemainingClasses(that);
 
 			// FIXME - need to fixup RAC and ESC check of static initialization
 			if (discoveredFields == null) {
 				pushBlock();
 				discoveredFields = popBlock(that);
 			}
-			JCBlock bl = checkStaticInitialization();
+			JCBlock bl = skipRac ? null : checkStaticInitialization();
 			if (bl != null) this.classDefs.add(bl);
-			if (rac) {
+			if (rac && !skipRac) {
 				// Last among the instance initializers, so it runs at the end of each constructor's prelude (#774)
 				bl = checkInstanceInitialization();
 				if (bl != null) this.classDefs.add(bl);
@@ -22233,6 +22254,104 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.currentEnv = this.currentEnv.popEnv();
 			this.enclosingExpr = null;
 			JmlOptions.instance(context).popOptions();
+		}
+	}
+
+	/** Anonymous classes translated apart from the code that creates them, which is not itself translated; their
+	 *  initializers are checked by proving their constructors (#1322) */
+	public final java.util.Set<ClassSymbol> separateAnonymousClasses = new java.util.HashSet<>();
+
+	/** Translates the local and anonymous classes in cd that were not translated with their containing code, because
+	 *  that code is not translated: the static initialization of an enum (#1322) or the body of a lambda (#1337).
+	 *  Those within an unselected method are skipped with it; skipesc applies to the methods of each class. */
+	protected void translateRemainingClasses(JmlClassDecl cd) {
+		JmlTreeScanner finder = new JmlTreeScanner() {
+			@Override public void visitClassDef(JCClassDecl d) {
+				if (d.sym == null || classBiMap.getf((JmlClassDecl) d) != null) return;
+				if (d.sym.isAnonymous() && !JmlOption.SKIPESC.isSet(JmlAssertionAdder.this.context)
+						&& needsInitialization((JmlClassDecl) d)) separateAnonymousClasses.add(d.sym);
+				JmlAssertionAdder.this.scan(d);
+			}
+			@Override public void visitMethodDef(JCMethodDecl m) {
+				if (utils.filter(m) != null) return;
+				JmlOptions.instance(JmlAssertionAdder.this.context).pushOptions((JmlMethodDecl) m);
+				try {
+					super.visitMethodDef(m);
+				} finally {
+					JmlOptions.instance(JmlAssertionAdder.this.context).popOptions();
+				}
+			}
+		};
+		for (JCTree t : cd.defs) finder.scan(t);
+	}
+
+	/** True if creating an object of anonymous class cd does more than its superclass constructor does: it has
+	 *  instance fields, initializer blocks, or invariants or initially clauses of its own */
+	protected boolean needsInitialization(JmlClassDecl cd) {
+		for (JCTree t : cd.defs) {
+			if (t instanceof JCBlock b && !b.isStatic()) return true;
+			if (t instanceof JmlVariableDecl vd && vd.sym != null && !utils.isJMLStatic(vd.sym) && !isModel(vd.sym)
+					&& !attr.isCaptured(vd)) return true;
+		}
+		JmlSpecs.TypeSpecs tspecs = specs.getAttrSpecs(cd.sym);
+		if (tspecs != null) for (JmlTypeClause t : tspecs.clauses) {
+			if ((t.clauseType == invariantClause || t.clauseType == initiallyClause) && !utils.isJMLStatic(t.modifiers, cd.sym)) return true;
+		}
+		return false;
+	}
+
+	/** For ESC, after the superclass constructor's effect: the field initializers and initializer blocks of the
+	 *  anonymous class of 'that', as part of the code that creates the object obj. They run there, so they may use
+	 *  what is known there, and their writes and exceptions are those of that code. Then the class's non-null fields,
+	 *  invariants and initially clauses are checked. */
+	protected void initializeAnonymousObject(JmlNewClass that, JCExpression obj) {
+		JmlClassDecl cd = (JmlClassDecl) that.def;
+		JmlClassDecl savedClassDecl = classDecl;
+		ClassSymbol savedEnclosingClass = enclosingClass;
+		currentEnv = currentEnv.pushEnvCopy();
+		try (var text = inTextOf(null)) {
+			currentEnv.currentReceiver = obj;
+			classDecl = cd;
+			enclosingClass = cd.sym;
+			addStat(comment(that, "Initializing the fields of anonymous class " + cd.sym, null));
+			for (JCTree t : cd.defs) {
+				// A final field has one value, that of its initializer
+				if (!(t instanceof JmlVariableDecl vd) || vd.sym == null || utils.isJMLStatic(vd.sym) || isModel(vd.sym)
+						|| isFinal(vd.sym) || attr.isCaptured(vd)) continue;
+				JCExpression field = treeutils.makeSelect(vd.pos, copy(obj), vd.sym);
+				addStat(treeutils.makeAssignStat(vd.pos, field, convertJML(treeutils.makeZeroEquivalentLit(vd, vd.type))));
+			}
+			changeState(that, List.<StoreRefGroup>nil());
+			for (JCTree t : cd.defs) {
+				if (continuation != Continuation.CONTINUE) return;
+				if (t instanceof JCBlock b && !b.isStatic()) {
+					convert(b);
+				} else if (t instanceof JmlVariableDecl vd && vd.sym != null && vd.init != null && !utils.isJMLStatic(vd.sym)
+						&& !isModel(vd.sym) && !attr.isCaptured(vd)) {
+					if (isFinal(vd.sym)) {
+						JCExpression e = addImplicitConversion(vd.init, vd.type, convertExpr(vd.init));
+						addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, treeutils.makeSelect(vd.pos, copy(obj), vd.sym), e);
+					} else {
+						convert(treeutils.makeAssignStat(vd.pos, treeutils.makeIdent(vd.pos, vd.sym), vd.init));
+					}
+				}
+			}
+			for (JCTree t : cd.defs) {
+				if (!(t instanceof JmlVariableDecl vd) || vd.sym == null || utils.isJMLStatic(vd.sym) || isModel(vd.sym)
+						|| utils.isJavaOrJmlPrimitiveType(vd.sym.type) || !specs.isNonNull(vd.sym, vd)) continue;
+				addAssert(vd.sourcefile, vd, Label.NULL_FIELD,
+						treeutils.makeNotNull(vd.pos, treeutils.makeSelect(vd.pos, copy(obj), vd.sym)), null, null);
+			}
+			MethodSymbol ctor = (MethodSymbol) that.constructor;
+			String msg = utils.qualifiedMethodSig(ctor);
+			addInvariants(that, cd.sym.type, obj, currentStatements, true, ctor, false, true, false, Label.INVARIANT_EXIT, msg);
+			addConstraintInitiallyChecks(that, cd.sym, obj, currentStatements, true, true, false, isHelper(ctor), true, false, null, msg);
+			addInvariants(that, cd.sym.type, obj, currentStatements, false, ctor, false, true, true, Label.INVARIANT_EXIT_ASSUMED, msg);
+			addConstraintInitiallyChecks(that, cd.sym, obj, currentStatements, false, true, false, isHelper(ctor), true, true, null, msg);
+		} finally {
+			currentEnv = currentEnv.popEnv();
+			classDecl = savedClassDecl;
+			enclosingClass = savedEnclosingClass;
 		}
 	}
 
@@ -24013,7 +24132,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// body would make it call itself (#848)
 		boolean userEmpty = rac && that.name.toString().equals("empty") && that.params.isEmpty()
 		        && (that.mods.flags & Flags.STATIC) != 0 && jmltypes.isUserJmlType(that.sym.owner.type);
-		if (rac && (JmlEsc.instance(context).skipRac(that) || that.body == null || userEmpty)) {
+		boolean skipRac = rac && JmlEsc.instance(context).skipRac(that);
+		if (skipRac) JmlCompiler.removeJML(that);
+		if (skipRac || (rac && (that.body == null || userEmpty))) {
 			if (that.body == null && that.sym.owner.isInterface() && (that.mods.flags & Flags.DEFAULT) != 0) {
 				// A default was put on a method with no body, presumably because it was a model
 				// method in an interface
