@@ -1,0 +1,34 @@
+Proving methods in TestMalformedInputException
+Starting proof of TestMalformedInputException.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMalformedInputException.construct() with prover !!!! - no warnings
+Starting proof of TestMalformedInputException.negative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMalformedInputException.negative() with prover !!!! - no warnings
+Starting proof of TestMalformedInputException.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-MalformedInputException/TestMalformedInputException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check e.getInputLength() != 3;
+            ^
+Completed proof of TestMalformedInputException.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestMalformedInputException.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-MalformedInputException/TestMalformedInputException.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestMalformedInputException.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestMalformedInputException.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-MalformedInputException/TestMalformedInputException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check msg == null;
+            ^
+Completed proof of TestMalformedInputException.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestMalformedInputException.wrong_construct_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-MalformedInputException/TestMalformedInputException.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+        //@ check thrown;
+            ^
+Completed proof of TestMalformedInputException.wrong_construct_4() with prover !!!! - with warnings
+Starting proof of TestMalformedInputException.wrong_negative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-MalformedInputException/TestMalformedInputException.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_negative
+        //@ check e.getInputLength() != -1;
+            ^
+Completed proof of TestMalformedInputException.wrong_negative() with prover !!!! - with warnings
+Completed proving methods in TestMalformedInputException
+5 verification failures

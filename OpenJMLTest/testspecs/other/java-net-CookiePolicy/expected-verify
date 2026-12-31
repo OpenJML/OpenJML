@@ -1,0 +1,14 @@
+Proving methods in java.net.CookiePolicy
+Proving methods in java.net.CookiePolicy.1
+Skipping proof of java.net.CookiePolicy.1.shouldAccept(java.net.URI,java.net.HttpCookie) (Skipping java.net.CookiePolicy.1.shouldAccept because it does not match .*CookiePolicy\.(shouldAccept)\(.*)
+Completed proving methods in java.net.CookiePolicy.1
+Proving methods in java.net.CookiePolicy.3
+Skipping proof of java.net.CookiePolicy.3.shouldAccept(java.net.URI,java.net.HttpCookie) (Skipping java.net.CookiePolicy.3.shouldAccept because it does not match .*CookiePolicy\.(shouldAccept)\(.*)
+Completed proving methods in java.net.CookiePolicy.3
+Proving methods in java.net.CookiePolicy.5
+Skipping proof of java.net.CookiePolicy.5.shouldAccept(java.net.URI,java.net.HttpCookie) (Skipping java.net.CookiePolicy.5.shouldAccept because it does not match .*CookiePolicy\.(shouldAccept)\(.*)
+Completed proving methods in java.net.CookiePolicy.5
+Starting proof of java.net.CookiePolicy.shouldAccept(java.net.@Nullable URI,java.net.@Nullable HttpCookie) with prover !!!!
+Completed proof of java.net.CookiePolicy.shouldAccept(java.net.@Nullable URI,java.net.@Nullable HttpCookie) with prover !!!! - no warnings
+Skipping proof of java.net.CookiePolicy.<clinit>() (Skipping java.net.CookiePolicy.<clinit> because it does not match .*CookiePolicy\.(shouldAccept)\(.*)
+Completed proving methods in java.net.CookiePolicy

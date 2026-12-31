@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-attribute-AttributeView/TestAttributeView.java:20: verify: JML assertion is false
+        //@ check !(s.length() > 0);
+            ^
+DONE
+
+ERR:

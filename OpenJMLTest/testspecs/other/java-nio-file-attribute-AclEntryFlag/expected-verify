@@ -1,0 +1,5 @@
+Proving methods in java.nio.file.attribute.AclEntryFlag
+Starting proof of java.nio.file.attribute.AclEntryFlag.AclEntryFlag() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.attribute.AclEntryFlag.AclEntryFlag() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.attribute.AclEntryFlag

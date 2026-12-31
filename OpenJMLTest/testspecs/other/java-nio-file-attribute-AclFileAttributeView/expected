@@ -1,0 +1,16 @@
+Proving methods in TestAclFileAttributeView
+Starting proof of TestAclFileAttributeView.view(java.nio.file.attribute.AclFileAttributeView) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAclFileAttributeView.view(java.nio.file.attribute.AclFileAttributeView) with prover !!!! - no warnings
+Starting proof of TestAclFileAttributeView.wrong_view_1(java.nio.file.attribute.AclFileAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclFileAttributeView/TestAclFileAttributeView.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_view_1
+        //@ check !(s.equals("acl"));
+            ^
+Completed proof of TestAclFileAttributeView.wrong_view_1(java.nio.file.attribute.AclFileAttributeView) with prover !!!! - with warnings
+Starting proof of TestAclFileAttributeView.wrong_view_2(java.nio.file.attribute.AclFileAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclFileAttributeView/TestAclFileAttributeView.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_view_2
+        //@ check !b;
+            ^
+Completed proof of TestAclFileAttributeView.wrong_view_2(java.nio.file.attribute.AclFileAttributeView) with prover !!!! - with warnings
+Completed proving methods in TestAclFileAttributeView
+2 verification failures

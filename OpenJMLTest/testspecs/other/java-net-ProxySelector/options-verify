@@ -1,0 +1,3 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.net\.ProxySelector\.StaticProxySelector\.<clinit>\(.*;java\.net\.ProxySelector\.StaticProxySelector\.select\(.*

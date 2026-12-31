@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*Authenticator\.(Authenticator|getPasswordAuthentication|getRequestingHost|getRequestingPort|getRequestingPrompt|getRequestingProtocol|getRequestingScheme|getRequestingSite|getRequestingURL|getRequestorType|requestPasswordAuthenticationInstance|reset)\(.*

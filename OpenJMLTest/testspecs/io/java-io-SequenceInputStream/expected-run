@@ -1,0 +1,7 @@
+OUT:
+testspecs/io/java-io-SequenceInputStream/TestSequenceInputStream.java:71: verify: JML assertion is false
+        //@ check n == 0;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-text-CollationKey/TestCollationKey.java:37: verify: JML assertion is false
+        //@ check k.getSourceString() != s;
+            ^
+testspecs/other/java-text-CollationKey/TestCollationKey.java:43: verify: JML assertion is false
+        //@ check b == null;
+            ^
+testspecs/other/java-text-CollationKey/TestCollationKey.java:50: verify: JML assertion is false
+        //@ check c != 0;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-io-IOError/TestIOError.java:37: verify: JML assertion is false
+        //@ check msg0 == null;
+            ^
+testspecs/other/java-io-IOError/TestIOError.java:43: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-io-IOError/TestIOError.java:52: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-io-IOError/TestIOError.java:63: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-io-IOError/TestIOError.java:73: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

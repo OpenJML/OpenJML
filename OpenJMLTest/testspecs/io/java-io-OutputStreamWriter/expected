@@ -218,5 +218,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStre
         //@ check !(r == null);
             ^
 Completed proof of TestOutputStreamWriter.wrong_closed_getEncoding() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.openCharsets(java.io.OutputStream,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.openCharsets(java.io.OutputStream,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.openName(java.io.OutputStream,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.openName(java.io.OutputStream,String) with prover !!!! - no warnings
 Completed proving methods in TestOutputStreamWriter
 30 verification failures

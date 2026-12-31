@@ -1,0 +1,21 @@
+Proving methods in TestStandardSocketOptions
+Starting proof of TestStandardSocketOptions.names() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStandardSocketOptions.names() with prover !!!! - no warnings
+Starting proof of TestStandardSocketOptions.wrong_names_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-StandardSocketOptions/TestStandardSocketOptions.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_names_1
+        //@ check !(s.equals("SO_KEEPALIVE"));
+            ^
+Completed proof of TestStandardSocketOptions.wrong_names_1() with prover !!!! - with warnings
+Starting proof of TestStandardSocketOptions.wrong_names_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-StandardSocketOptions/TestStandardSocketOptions.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_names_2
+        //@ check !(t.equals("TCP_NODELAY"));
+            ^
+Completed proof of TestStandardSocketOptions.wrong_names_2() with prover !!!! - with warnings
+Starting proof of TestStandardSocketOptions.wrong_names_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-StandardSocketOptions/TestStandardSocketOptions.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_names_3
+        //@ check !(u.equals("IP_MULTICAST_IF"));
+            ^
+Completed proof of TestStandardSocketOptions.wrong_names_3() with prover !!!! - with warnings
+Completed proving methods in TestStandardSocketOptions
+3 verification failures

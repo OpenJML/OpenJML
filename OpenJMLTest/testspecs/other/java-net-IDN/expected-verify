@@ -1,0 +1,38 @@
+Proving methods in java.net.IDN
+Skipping proof of java.net.IDN.toASCII(String,int) (Skipping java.net.IDN.toASCII because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Starting proof of java.net.IDN.toASCII(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.IDN.toASCII(String) with prover !!!! - no warnings
+Skipping proof of java.net.IDN.toUnicode(String,int) (Skipping java.net.IDN.toUnicode because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Starting proof of java.net.IDN.toUnicode(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.IDN.toUnicode(String) with prover !!!! - no warnings
+Proving methods in java.net.IDN.1
+Skipping proof of java.net.IDN.1.run() (Skipping java.net.IDN.1.run because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Completed proving methods in java.net.IDN.1
+Starting proof of java.net.IDN.IDN() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.IDN.IDN() with prover !!!! - no warnings
+Skipping proof of java.net.IDN.toASCIIInternal(String,int) (Skipping java.net.IDN.toASCIIInternal because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Skipping proof of java.net.IDN.toUnicodeInternal(String,int) (Skipping java.net.IDN.toUnicodeInternal because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Starting proof of java.net.IDN.isNonLDHAsciiCodePoint(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.IDN.isNonLDHAsciiCodePoint(int) with prover !!!! - no warnings
+Skipping proof of java.net.IDN.searchDots(String,int) (Skipping java.net.IDN.searchDots because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Starting proof of java.net.IDN.isRootLabel(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.IDN.isRootLabel(String) with prover !!!! - no warnings
+Starting proof of java.net.IDN.isLabelSeparator(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.IDN.isLabelSeparator(char) with prover !!!! - no warnings
+Starting proof of java.net.IDN.isAllASCII(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.IDN.isAllASCII(String) with prover !!!! - no warnings
+Skipping proof of java.net.IDN.startsWithACEPrefix(StringBuffer) (Skipping java.net.IDN.startsWithACEPrefix because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Starting proof of java.net.IDN.toASCIILower(char) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.net.IDN.toASCIILower(char) with prover !!!! - no warnings
+Skipping proof of java.net.IDN.toASCIILower(StringBuffer) (Skipping java.net.IDN.toASCIILower because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Skipping proof of java.net.IDN.<clinit>() (Skipping java.net.IDN.<clinit> because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Completed proving methods in java.net.IDN

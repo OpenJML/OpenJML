@@ -1,0 +1,7 @@
+Proving methods in java.nio.charset.UnmappableCharacterException
+Skipping proof of java.nio.charset.UnmappableCharacterException.UnmappableCharacterException(int) (Skipping java.nio.charset.UnmappableCharacterException.UnmappableCharacterException because it matches the exclusion UnmappableCharacterException)
+Starting proof of java.nio.charset.UnmappableCharacterException.getInputLength() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.UnmappableCharacterException.getInputLength() with prover !!!! - no warnings
+Skipping proof of java.nio.charset.UnmappableCharacterException.getMessage() (Skipping java.nio.charset.UnmappableCharacterException.getMessage because it matches the exclusion getMessage)
+Completed proving methods in java.nio.charset.UnmappableCharacterException

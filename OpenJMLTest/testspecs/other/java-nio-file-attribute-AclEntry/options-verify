@@ -1,0 +1,3 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.nio\.file\.attribute\.AclEntry\.Builder\.build\(.*;java\.nio\.file\.attribute\.AclEntry\.Builder\.checkSet\(.*;java\.nio\.file\.attribute\.AclEntry\.Builder\.setFlags\(.*;java\.nio\.file\.attribute\.AclEntry\.Builder\.setPermissions\(.*

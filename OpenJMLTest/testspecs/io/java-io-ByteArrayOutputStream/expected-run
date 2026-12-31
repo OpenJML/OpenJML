@@ -52,6 +52,9 @@ testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:316: v
 testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:333: verify: JML assertion is false
         //@ check thrown;
             ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:427: verify: JML assertion is false
+        //@ check a.length == 2;
+            ^
 END
 
 ERR:

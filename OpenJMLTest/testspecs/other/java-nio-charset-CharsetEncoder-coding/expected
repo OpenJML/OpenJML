@@ -1,0 +1,27 @@
+Proving methods in TestCharsetEncoderCoding
+Starting proof of TestCharsetEncoderCoding.steps(java.nio.charset.CharsetEncoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetEncoderCoding.steps(java.nio.charset.CharsetEncoder) with prover !!!! - no warnings
+Starting proof of TestCharsetEncoderCoding.badFlush(java.nio.charset.CharsetEncoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetEncoderCoding.badFlush(java.nio.charset.CharsetEncoder) with prover !!!! - no warnings
+Starting proof of TestCharsetEncoderCoding.whole(java.nio.charset.CharsetEncoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetEncoderCoding.whole(java.nio.charset.CharsetEncoder) with prover !!!! - no warnings
+Starting proof of TestCharsetEncoderCoding.wrong_badFlush(java.nio.charset.CharsetEncoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetEncoder-coding/TestCharsetEncoderCoding.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_badFlush
+        //@ check !thrown;
+            ^
+Completed proof of TestCharsetEncoderCoding.wrong_badFlush(java.nio.charset.CharsetEncoder) with prover !!!! - with warnings
+Starting proof of TestCharsetEncoderCoding.wrong_steps(java.nio.charset.CharsetEncoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetEncoder-coding/TestCharsetEncoderCoding.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_steps
+        //@ check p == 0;
+            ^
+Completed proof of TestCharsetEncoderCoding.wrong_steps(java.nio.charset.CharsetEncoder) with prover !!!! - with warnings
+Starting proof of TestCharsetEncoderCoding.wrong_whole(java.nio.charset.CharsetEncoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetEncoder-coding/TestCharsetEncoderCoding.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_whole
+        //@ check n == 1;
+            ^
+Completed proof of TestCharsetEncoderCoding.wrong_whole(java.nio.charset.CharsetEncoder) with prover !!!! - with warnings
+Completed proving methods in TestCharsetEncoderCoding
+3 verification failures

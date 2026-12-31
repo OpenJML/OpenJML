@@ -1,0 +1,7 @@
+OUT:
+testspecs/io/java-io-SerializablePermission/TestSerializablePermission.java:19: verify: JML assertion is false
+        //@ check p == q;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,4 @@
+Proving methods in java.nio.file.attribute.AttributeView
+Starting proof of java.nio.file.attribute.AttributeView.name() with prover !!!!
+Completed proof of java.nio.file.attribute.AttributeView.name() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.attribute.AttributeView

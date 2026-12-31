@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-net-ProxySelector/TestProxySelector.java:44: verify: JML assertion is false
+        //@ check q != p;
+            ^
+testspecs/other/java-net-ProxySelector/TestProxySelector.java:52: verify: JML assertion is false
+        //@ check q != null;
+            ^
+testspecs/other/java-net-ProxySelector/TestProxySelector.java:58: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-ProxySelector/TestProxySelector.java:72: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

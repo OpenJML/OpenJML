@@ -1,0 +1,34 @@
+Proving methods in TestFilterWriter
+Proving methods in TestFilterWriter.Sub
+Starting proof of TestFilterWriter.Sub.Sub(java.io.Writer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterWriter.Sub.Sub(java.io.Writer) with prover !!!! - no warnings
+Completed proving methods in TestFilterWriter.Sub
+Starting proof of TestFilterWriter.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterWriter.open() with prover !!!! - no warnings
+Starting proof of TestFilterWriter.close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterWriter.close() with prover !!!! - no warnings
+Starting proof of TestFilterWriter.wrong_open_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterWriter/TestFilterWriter.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //-RAC@ check !w.isOpen;
+                ^
+Completed proof of TestFilterWriter.wrong_open_1() with prover !!!! - with warnings
+Starting proof of TestFilterWriter.wrong_open_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterWriter/TestFilterWriter.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //-RAC@ check !w.isOpen;
+                ^
+Completed proof of TestFilterWriter.wrong_open_2() with prover !!!! - with warnings
+Starting proof of TestFilterWriter.wrong_close_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterWriter/TestFilterWriter.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_close_1
+        //-RAC@ check w.isOpen;
+                ^
+Completed proof of TestFilterWriter.wrong_close_1() with prover !!!! - with warnings
+Starting proof of TestFilterWriter.wrong_close_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterWriter/TestFilterWriter.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_close_2
+        //-RAC@ check u.isOpen;
+                ^
+Completed proof of TestFilterWriter.wrong_close_2() with prover !!!! - with warnings
+Completed proving methods in TestFilterWriter
+4 verification failures

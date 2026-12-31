@@ -1,0 +1,61 @@
+Proving methods in java.text.BreakIterator
+Starting proof of java.text.BreakIterator.BreakIterator() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.BreakIterator.BreakIterator() with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.clone() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.BreakIterator.clone() with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.first() with prover !!!!
+Completed proof of java.text.BreakIterator.first() with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.last() with prover !!!!
+Completed proof of java.text.BreakIterator.last() with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.next(int) with prover !!!!
+Completed proof of java.text.BreakIterator.next(int) with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.next() with prover !!!!
+Completed proof of java.text.BreakIterator.next() with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.previous() with prover !!!!
+Completed proof of java.text.BreakIterator.previous() with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.following(int) with prover !!!!
+Completed proof of java.text.BreakIterator.following(int) with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.preceding(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.BreakIterator.preceding(int) with prover !!!! - no warnings
+Skipping proof of java.text.BreakIterator.isBoundary(int) (Skipping java.text.BreakIterator.isBoundary because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Starting proof of java.text.BreakIterator.current() with prover !!!!
+Completed proof of java.text.BreakIterator.current() with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.getText() with prover !!!!
+Completed proof of java.text.BreakIterator.getText() with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.setText(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.BreakIterator.setText(String) with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.setText(java.text.CharacterIterator) with prover !!!!
+Completed proof of java.text.BreakIterator.setText(java.text.CharacterIterator) with prover !!!! - no warnings
+Starting proof of java.text.BreakIterator.getWordInstance() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.BreakIterator.getWordInstance() with prover !!!! - no warnings
+Skipping proof of java.text.BreakIterator.getWordInstance(java.util.Locale) (Skipping java.text.BreakIterator.getWordInstance because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Starting proof of java.text.BreakIterator.getLineInstance() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.BreakIterator.getLineInstance() with prover !!!! - no warnings
+Skipping proof of java.text.BreakIterator.getLineInstance(java.util.Locale) (Skipping java.text.BreakIterator.getLineInstance because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Starting proof of java.text.BreakIterator.getCharacterInstance() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.BreakIterator.getCharacterInstance() with prover !!!! - no warnings
+Skipping proof of java.text.BreakIterator.getCharacterInstance(java.util.Locale) (Skipping java.text.BreakIterator.getCharacterInstance because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Starting proof of java.text.BreakIterator.getSentenceInstance() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.BreakIterator.getSentenceInstance() with prover !!!! - no warnings
+Skipping proof of java.text.BreakIterator.getSentenceInstance(java.util.Locale) (Skipping java.text.BreakIterator.getSentenceInstance because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Skipping proof of java.text.BreakIterator.getBreakInstance(java.util.Locale,int) (Skipping java.text.BreakIterator.getBreakInstance because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Starting proof of java.text.BreakIterator.createBreakInstance(java.util.Locale,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.BreakIterator.createBreakInstance(java.util.Locale,int) with prover !!!! - no warnings
+Skipping proof of java.text.BreakIterator.createBreakInstance(sun.util.locale.provider.LocaleProviderAdapter,java.util.Locale,int) (Skipping java.text.BreakIterator.createBreakInstance because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Skipping proof of java.text.BreakIterator.getAvailableLocales() (Skipping java.text.BreakIterator.getAvailableLocales because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Proving methods in java.text.BreakIterator.BreakIteratorCache
+Skipping proof of java.text.BreakIterator.BreakIteratorCache.BreakIteratorCache(java.util.Locale,java.text.BreakIterator) (Skipping java.text.BreakIterator.BreakIteratorCache.BreakIteratorCache because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Skipping proof of java.text.BreakIterator.BreakIteratorCache.getLocale() (Skipping java.text.BreakIterator.BreakIteratorCache.getLocale because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Skipping proof of java.text.BreakIterator.BreakIteratorCache.createBreakInstance() (Skipping java.text.BreakIterator.BreakIteratorCache.createBreakInstance because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Completed proving methods in java.text.BreakIterator.BreakIteratorCache
+Skipping proof of java.text.BreakIterator.<clinit>() (Skipping java.text.BreakIterator.<clinit> because it does not match .*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\))
+Completed proving methods in java.text.BreakIterator

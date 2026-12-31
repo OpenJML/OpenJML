@@ -1,0 +1,109 @@
+Proving methods in TestInvalidPathException
+Starting proof of TestInvalidPathException.indexed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPathException.indexed() with prover !!!! - no warnings
+Starting proof of TestInvalidPathException.noIndex() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPathException.noIndex() with prover !!!! - no warnings
+Starting proof of TestInvalidPathException.nullInput() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPathException.nullInput() with prover !!!! - no warnings
+Starting proof of TestInvalidPathException.nullReason() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPathException.nullReason() with prover !!!! - no warnings
+Starting proof of TestInvalidPathException.nullInput2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPathException.nullInput2() with prover !!!! - no warnings
+Starting proof of TestInvalidPathException.nullReason2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPathException.nullReason2() with prover !!!! - no warnings
+Starting proof of TestInvalidPathException.badIndex() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPathException.badIndex() with prover !!!! - no warnings
+Starting proof of TestInvalidPathException.wrong_indexed_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_indexed_1
+        //@ check e.getInput() != "i";
+            ^
+Completed proof of TestInvalidPathException.wrong_indexed_1() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_indexed_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_indexed_2
+        //@ check e.getReason() != "r";
+            ^
+Completed proof of TestInvalidPathException.wrong_indexed_2() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_indexed_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_indexed_3
+        //@ check e.getIndex() != 5;
+            ^
+Completed proof of TestInvalidPathException.wrong_indexed_3() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_indexed_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_indexed_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestInvalidPathException.wrong_indexed_4() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_indexed_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_indexed_5
+        //@ check msg == null;
+            ^
+Completed proof of TestInvalidPathException.wrong_indexed_5() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_indexed_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_indexed_6
+        //@ check thrown;
+            ^
+Completed proof of TestInvalidPathException.wrong_indexed_6() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_noIndex_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_noIndex_1
+        //@ check e.getInput() != "i";
+            ^
+Completed proof of TestInvalidPathException.wrong_noIndex_1() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_noIndex_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_noIndex_2
+        //@ check e.getReason() != "r";
+            ^
+Completed proof of TestInvalidPathException.wrong_noIndex_2() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_noIndex_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_noIndex_3
+        //@ check e.getIndex() != -1;
+            ^
+Completed proof of TestInvalidPathException.wrong_noIndex_3() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_noIndex_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_noIndex_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestInvalidPathException.wrong_noIndex_4() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_noIndex_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_noIndex_5
+        //@ check msg == null;
+            ^
+Completed proof of TestInvalidPathException.wrong_noIndex_5() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_noIndex_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_noIndex_6
+        //@ check thrown;
+            ^
+Completed proof of TestInvalidPathException.wrong_noIndex_6() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_nullInput() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_nullInput
+        //@ check !thrown;
+            ^
+Completed proof of TestInvalidPathException.wrong_nullInput() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_nullReason() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_nullReason
+        //@ check !thrown;
+            ^
+Completed proof of TestInvalidPathException.wrong_nullReason() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_nullInput2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_nullInput2
+        //@ check !thrown;
+            ^
+Completed proof of TestInvalidPathException.wrong_nullInput2() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_nullReason2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_nullReason2
+        //@ check !thrown;
+            ^
+Completed proof of TestInvalidPathException.wrong_nullReason2() with prover !!!! - with warnings
+Starting proof of TestInvalidPathException.wrong_badIndex() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_badIndex
+        //@ check !thrown;
+            ^
+Completed proof of TestInvalidPathException.wrong_badIndex() with prover !!!! - with warnings
+Completed proving methods in TestInvalidPathException
+17 verification failures

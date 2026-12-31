@@ -1,0 +1,16 @@
+Proving methods in TestFilePermission
+Starting proof of TestFilePermission.make() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilePermission.make() with prover !!!! - no warnings
+Starting proof of TestFilePermission.wrong_equal(java.io.FilePermission,java.io.FilePermission) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilePermission/TestFilePermission.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_equal
+        //@ check b;
+            ^
+Completed proof of TestFilePermission.wrong_equal(java.io.FilePermission,java.io.FilePermission) with prover !!!! - with warnings
+Starting proof of TestFilePermission.wrong_implies(java.io.FilePermission,java.io.FilePermission) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilePermission/TestFilePermission.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_implies
+        //@ check b;
+            ^
+Completed proof of TestFilePermission.wrong_implies(java.io.FilePermission,java.io.FilePermission) with prover !!!! - with warnings
+Completed proving methods in TestFilePermission
+2 verification failures

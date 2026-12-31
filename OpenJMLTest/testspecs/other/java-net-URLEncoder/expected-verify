@@ -1,0 +1,11 @@
+Proving methods in java.net.URLEncoder
+Starting proof of java.net.URLEncoder.URLEncoder() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.URLEncoder.URLEncoder() with prover !!!! - no warnings
+Skipping proof of java.net.URLEncoder.encode(String) (Skipping java.net.URLEncoder.encode because it does not match .*java\.net\.URLEncoder\.(URLEncoder)\(.*;.*java\.net\.URLEncoder\.encode\((java\.lang\.)?String,(java\.lang\.)?String\))
+Starting proof of java.net.URLEncoder.encode(String,String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.URLEncoder.encode(String,String) with prover !!!! - no warnings
+Skipping proof of java.net.URLEncoder.encode(String,java.nio.charset.Charset) (Skipping java.net.URLEncoder.encode because it does not match .*java\.net\.URLEncoder\.(URLEncoder)\(.*;.*java\.net\.URLEncoder\.encode\((java\.lang\.)?String,(java\.lang\.)?String\))
+Skipping proof of java.net.URLEncoder.<clinit>() (Skipping java.net.URLEncoder.<clinit> because it does not match .*java\.net\.URLEncoder\.(URLEncoder)\(.*;.*java\.net\.URLEncoder\.encode\((java\.lang\.)?String,(java\.lang\.)?String\))
+Completed proving methods in java.net.URLEncoder

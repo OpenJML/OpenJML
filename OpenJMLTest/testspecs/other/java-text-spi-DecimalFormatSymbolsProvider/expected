@@ -1,0 +1,13 @@
+Proving methods in TestDecimalFormatSymbolsProvider
+Proving methods in TestDecimalFormatSymbolsProvider.Provider
+Starting proof of TestDecimalFormatSymbolsProvider.Provider.Provider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormatSymbolsProvider.Provider.Provider() with prover !!!! - no warnings
+Starting proof of TestDecimalFormatSymbolsProvider.Provider.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDecimalFormatSymbolsProvider.Provider.getAvailableLocales() with prover !!!! - no warnings
+Completed proving methods in TestDecimalFormatSymbolsProvider.Provider
+Starting proof of TestDecimalFormatSymbolsProvider.instance(java.text.spi.DecimalFormatSymbolsProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormatSymbolsProvider.instance(java.text.spi.DecimalFormatSymbolsProvider) with prover !!!! - no warnings
+Completed proving methods in TestDecimalFormatSymbolsProvider

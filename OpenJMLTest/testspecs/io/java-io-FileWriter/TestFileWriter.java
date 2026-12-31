@@ -474,6 +474,40 @@ public class TestFileWriter {
         wrong_closed_close(f);
         closed_getEncoding(f);
         wrong_closed_getEncoding(f);
+        openNames(temp().getPath(), java.nio.charset.StandardCharsets.UTF_8);
+        openFiles(temp(), java.nio.charset.StandardCharsets.UTF_8);
+        openDescriptor(new FileDescriptor());
         System.out.println("END");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static File temp() throws IOException {
+        File f = File.createTempFile("TestFileWriter", null);
+        f.deleteOnExit();
+        return f;
+    }
+
+    public static void openNames(String n, java.nio.charset.Charset c) throws IOException {
+        FileWriter r = new FileWriter(n), s = new FileWriter(n, true), t = new FileWriter(n, c), u = new FileWriter(n, c, true);
+        //-RAC@ check r.isOpen & s.isOpen & t.isOpen & u.isOpen;
+        r.close();
+        //-RAC@ check !r.isOpen & s.isOpen;
+        s.close();
+        t.close();
+        u.close();
+    }
+
+    public static void openFiles(File f, java.nio.charset.Charset c) throws IOException {
+        FileWriter s = new FileWriter(f, true), t = new FileWriter(f, c), u = new FileWriter(f, c, true);
+        //-RAC@ check s.isOpen & t.isOpen & u.isOpen;
+        s.close();
+        t.close();
+        u.close();
+        //-RAC@ check !s.isOpen & !t.isOpen & !u.isOpen;
+    }
+
+    public static void openDescriptor(FileDescriptor d) throws IOException {
+        FileWriter s = new FileWriter(d);
+        //-RAC@ check s.isOpen;
     }
 }

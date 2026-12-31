@@ -1,0 +1,31 @@
+Proving methods in java.io.CharArrayWriter
+Starting proof of java.io.CharArrayWriter.CharArrayWriter() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.CharArrayWriter.CharArrayWriter() with prover !!!! - no warnings
+Skipping proof of java.io.CharArrayWriter.CharArrayWriter(int) (Skipping java.io.CharArrayWriter.CharArrayWriter because it does not match .*CharArrayWriter\.(flush|reset|size|toCharArray|writeTo)\(.*;.*CharArrayWriter\.CharArrayWriter\(\);.*CharArrayWriter\.append\(char\))
+Skipping proof of java.io.CharArrayWriter.write(int) (Skipping java.io.CharArrayWriter.write because it does not match .*CharArrayWriter\.(flush|reset|size|toCharArray|writeTo)\(.*;.*CharArrayWriter\.CharArrayWriter\(\);.*CharArrayWriter\.append\(char\))
+Skipping proof of java.io.CharArrayWriter.write(char[],int,int) (Skipping java.io.CharArrayWriter.write because it does not match .*CharArrayWriter\.(flush|reset|size|toCharArray|writeTo)\(.*;.*CharArrayWriter\.CharArrayWriter\(\);.*CharArrayWriter\.append\(char\))
+Skipping proof of java.io.CharArrayWriter.write(String,int,int) (Skipping java.io.CharArrayWriter.write because it does not match .*CharArrayWriter\.(flush|reset|size|toCharArray|writeTo)\(.*;.*CharArrayWriter\.CharArrayWriter\(\);.*CharArrayWriter\.append\(char\))
+Starting proof of java.io.CharArrayWriter.writeTo(java.io.Writer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.CharArrayWriter.writeTo(java.io.Writer) with prover !!!! - no warnings
+Skipping proof of java.io.CharArrayWriter.append(@Nullable CharSequence) (Skipping java.io.CharArrayWriter.append because it does not match .*CharArrayWriter\.(flush|reset|size|toCharArray|writeTo)\(.*;.*CharArrayWriter\.CharArrayWriter\(\);.*CharArrayWriter\.append\(char\))
+Skipping proof of java.io.CharArrayWriter.append(@Nullable CharSequence,int,int) (Skipping java.io.CharArrayWriter.append because it does not match .*CharArrayWriter\.(flush|reset|size|toCharArray|writeTo)\(.*;.*CharArrayWriter\.CharArrayWriter\(\);.*CharArrayWriter\.append\(char\))
+Starting proof of java.io.CharArrayWriter.append(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.CharArrayWriter.append(char) with prover !!!! - no warnings
+Starting proof of java.io.CharArrayWriter.reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.CharArrayWriter.reset() with prover !!!! - no warnings
+Starting proof of java.io.CharArrayWriter.toCharArray() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.CharArrayWriter.toCharArray() with prover !!!! - no warnings
+Starting proof of java.io.CharArrayWriter.size() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.CharArrayWriter.size() with prover !!!! - no warnings
+Skipping proof of java.io.CharArrayWriter.toString() (Skipping java.io.CharArrayWriter.toString because it does not match .*CharArrayWriter\.(flush|reset|size|toCharArray|writeTo)\(.*;.*CharArrayWriter\.CharArrayWriter\(\);.*CharArrayWriter\.append\(char\))
+Starting proof of java.io.CharArrayWriter.flush() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.CharArrayWriter.flush() with prover !!!! - no warnings
+Skipping proof of java.io.CharArrayWriter.close() (Skipping java.io.CharArrayWriter.close because it does not match .*CharArrayWriter\.(flush|reset|size|toCharArray|writeTo)\(.*;.*CharArrayWriter\.CharArrayWriter\(\);.*CharArrayWriter\.append\(char\))
+Completed proving methods in java.io.CharArrayWriter

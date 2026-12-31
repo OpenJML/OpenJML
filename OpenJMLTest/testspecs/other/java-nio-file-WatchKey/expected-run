@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-file-WatchKey/TestWatchKey.java:28: verify: JML assertion is false
+        //@ check w != k.watchable();
+            ^
+testspecs/other/java-nio-file-WatchKey/TestWatchKey.java:34: verify: JML assertion is false
+        //@ check l == null;
+            ^
+testspecs/other/java-nio-file-WatchKey/TestWatchKey.java:41: verify: JML assertion is false
+        //@ check b != k.isValid();
+            ^
+testspecs/other/java-nio-file-WatchKey/TestWatchKey.java:49: verify: JML assertion is false
+        //@ check k.isValid();
+            ^
+DONE
+
+ERR:

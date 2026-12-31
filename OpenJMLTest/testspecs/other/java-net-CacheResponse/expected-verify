@@ -1,0 +1,9 @@
+Proving methods in java.net.CacheResponse
+Starting proof of java.net.CacheResponse.CacheResponse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.CacheResponse.CacheResponse() with prover !!!! - no warnings
+Starting proof of java.net.CacheResponse.getHeaders() with prover !!!!
+Completed proof of java.net.CacheResponse.getHeaders() with prover !!!! - no warnings
+Starting proof of java.net.CacheResponse.getBody() with prover !!!!
+Completed proof of java.net.CacheResponse.getBody() with prover !!!! - no warnings
+Completed proving methods in java.net.CacheResponse

@@ -31,6 +31,10 @@ public class TestStringCharacterIterator {
         wrong_equality_2();
         exceptions();
         wrong_exceptions();
+        copy();
+        wrong_copy();
+        nullText(new StringCharacterIterator("a"));
+        sameHash(new StringCharacterIterator("abc"));
         System.out.println("DONE");
     }
 
@@ -258,5 +262,30 @@ public class TestStringCharacterIterator {
         } catch (IllegalArgumentException e) {
         }
         //@ check it.getIndex() != 0;
+    }
+
+    public static void copy() {
+        StringCharacterIterator it = new StringCharacterIterator("abcd", 2);
+        CharacterIterator c = (CharacterIterator)it.clone();
+        //@ check c != it;
+        //@ check c.getIndex() == 2 & c.getEndIndex() == 4;
+    }
+
+    public static void wrong_copy() {
+        StringCharacterIterator it = new StringCharacterIterator("abcd", 2);
+        CharacterIterator c = (CharacterIterator)it.clone();
+        //@ check c.getIndex() == 1; // ERROR
+    }
+
+    public static void nullText(StringCharacterIterator i) {
+        boolean t = false;
+        try { i.setText(null); } catch (NullPointerException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void sameHash(StringCharacterIterator x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

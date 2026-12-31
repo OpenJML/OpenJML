@@ -1,0 +1,50 @@
+Proving methods in TestPushbackInputStream
+Starting proof of TestPushbackInputStream.readUnread() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.readUnread() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.unreadTwo() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.unreadTwo() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.unreadAny(java.io.InputStream,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.unreadAny(java.io.InputStream,int) with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.unreadArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.unreadArray() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.full() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.full() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.arrayTooLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.arrayTooLong() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.rangeTooLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.rangeTooLong() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.badSize(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.badSize(int) with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.noMarks() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.noMarks() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.closed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.closed() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.readRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.readRange() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.nullArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackInputStream.nullArray() with prover !!!! - no warnings
+Starting proof of TestPushbackInputStream.wrong_available() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackInputStream/TestPushbackInputStream.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_available
+        //@ check n < 3;
+            ^
+Completed proof of TestPushbackInputStream.wrong_available() with prover !!!! - with warnings
+Starting proof of TestPushbackInputStream.wrong_unreadAfterSkip() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackInputStream/TestPushbackInputStream.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_unreadAfterSkip
+        //@ check n < 2;
+            ^
+Completed proof of TestPushbackInputStream.wrong_unreadAfterSkip() with prover !!!! - with warnings
+Completed proving methods in TestPushbackInputStream
+2 verification failures

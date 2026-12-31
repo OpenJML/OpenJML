@@ -1,0 +1,46 @@
+OUT:
+testspecs/other/java-net-Proxy/TestProxy.java:73: verify: JML assertion is false
+        //@ check Proxy.NO_PROXY.type() != Proxy.Type.DIRECT;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:77: verify: JML assertion is false
+        //@ check Proxy.NO_PROXY.address() != null;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:83: verify: JML assertion is false
+        //@ check p.type() != Proxy.Type.HTTP;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:89: verify: JML assertion is false
+        //@ check p.address() != a;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:96: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:102: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:108: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:116: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:125: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:135: verify: JML assertion is false
+        //@ check d;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:146: verify: JML assertion is false
+        //@ check e;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:158: verify: JML assertion is false
+        //@ check h != k;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:170: verify: JML assertion is false
+        //@ check a.length != 3;
+            ^
+testspecs/other/java-net-Proxy/TestProxy.java:176: verify: JML assertion is false
+        //@ check t == null;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-file-FileStore/TestFileStore.java:54: verify: JML assertion is false
+        //@ check !(n != null & t != null);
+            ^
+testspecs/other/java-nio-file-FileStore/TestFileStore.java:61: verify: JML assertion is false
+        //@ check !(a >= 0);
+            ^
+testspecs/other/java-nio-file-FileStore/TestFileStore.java:69: verify: JML assertion is false
+        //@ check !(u >= 0);
+            ^
+testspecs/other/java-nio-file-FileStore/TestFileStore.java:78: verify: JML assertion is false
+        //@ check !(v >= 0);
+            ^
+testspecs/other/java-nio-file-FileStore/TestFileStore.java:88: verify: JML assertion is false
+        //@ check !(b > 0);
+            ^
+testspecs/other/java-nio-file-FileStore/TestFileStore.java:101: verify: JML assertion is false
+        //@ check o == null;
+            ^
+testspecs/other/java-nio-file-FileStore/TestFileStore.java:114: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+DONE
+
+ERR:

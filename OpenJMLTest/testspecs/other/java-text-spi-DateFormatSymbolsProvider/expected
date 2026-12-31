@@ -1,0 +1,13 @@
+Proving methods in TestDateFormatSymbolsProvider
+Proving methods in TestDateFormatSymbolsProvider.Provider
+Starting proof of TestDateFormatSymbolsProvider.Provider.Provider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDateFormatSymbolsProvider.Provider.Provider() with prover !!!! - no warnings
+Starting proof of TestDateFormatSymbolsProvider.Provider.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDateFormatSymbolsProvider.Provider.getAvailableLocales() with prover !!!! - no warnings
+Completed proving methods in TestDateFormatSymbolsProvider.Provider
+Starting proof of TestDateFormatSymbolsProvider.instance(java.text.spi.DateFormatSymbolsProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDateFormatSymbolsProvider.instance(java.text.spi.DateFormatSymbolsProvider) with prover !!!! - no warnings
+Completed proving methods in TestDateFormatSymbolsProvider

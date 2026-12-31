@@ -1,0 +1,198 @@
+Proving methods in TestCharArrayReader
+Starting proof of TestCharArrayReader.read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.read() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.readSymbolic(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.readSymbolic(char[]) with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.range() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.range() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.longRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.longRange() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.readArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.readArray() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.readArrayBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.readArrayBadRange() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.readBuffer(java.nio.CharBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.readBuffer(java.nio.CharBuffer) with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.skip(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.skip(long) with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.ready() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.ready() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.markReset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.markReset() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.resetToStart() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.resetToStart() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.badOffset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.badOffset() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.badLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.badLength() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.closed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.closed() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.closed_ready() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayReader.closed_ready() with prover !!!! - no warnings
+Starting proof of TestCharArrayReader.wrong_read_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
+        //@ check !(a == 'a');
+            ^
+Completed proof of TestCharArrayReader.wrong_read_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_read_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
+        //@ check !(b == 'b');
+            ^
+Completed proof of TestCharArrayReader.wrong_read_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_read_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_read_3
+        //@ check c != -1;
+            ^
+Completed proof of TestCharArrayReader.wrong_read_3() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readSymbolic(char[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:207: verify: The prover cannot establish an assertion (Assert) in method wrong_readSymbolic
+        //@ check c != data[1];
+            ^
+Completed proof of TestCharArrayReader.wrong_readSymbolic(char[]) with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_range_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_range_1
+        //@ check !(a == 'b');
+            ^
+Completed proof of TestCharArrayReader.wrong_range_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_range_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:219: verify: The prover cannot establish an assertion (Assert) in method wrong_range_2
+        //@ check !(b == 'c');
+            ^
+Completed proof of TestCharArrayReader.wrong_range_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_range_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_range_3
+        //@ check c != -1;
+            ^
+Completed proof of TestCharArrayReader.wrong_range_3() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_longRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:232: verify: The prover cannot establish an assertion (Assert) in method wrong_longRange
+        //@ check c != -1;
+            ^
+Completed proof of TestCharArrayReader.wrong_longRange() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readArray_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_readArray_1
+        //@ check n != 3;
+            ^
+Completed proof of TestCharArrayReader.wrong_readArray_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readArray_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_readArray_2
+        //@ check buf[0] != 0;
+            ^
+Completed proof of TestCharArrayReader.wrong_readArray_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readArray_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_readArray_3
+        //@ check !(buf[1] == 'a');
+            ^
+Completed proof of TestCharArrayReader.wrong_readArray_3() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readArray_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_readArray_4
+        //@ check !(buf[3] == 'c');
+            ^
+Completed proof of TestCharArrayReader.wrong_readArray_4() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readArray_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:268: verify: The prover cannot establish an assertion (Assert) in method wrong_readArray_5
+        //@ check m != -1;
+            ^
+Completed proof of TestCharArrayReader.wrong_readArray_5() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readArray_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_readArray_6
+        //@ check z != 0;
+            ^
+Completed proof of TestCharArrayReader.wrong_readArray_6() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readArrayBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:284: verify: The prover cannot establish an assertion (Assert) in method wrong_readArrayBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestCharArrayReader.wrong_readArrayBadRange() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_readBuffer(java.nio.CharBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:290: verify: The prover cannot establish an assertion (Assert) in method wrong_readBuffer
+        //@ check !(n >= -1);
+            ^
+Completed proof of TestCharArrayReader.wrong_readBuffer(java.nio.CharBuffer) with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_skip_1(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:297: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_1
+        //@ check k != n;
+            ^
+Completed proof of TestCharArrayReader.wrong_skip_1(long) with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_skip_2(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:305: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_2
+        //@ check !(rest == 3 - n);
+            ^
+Completed proof of TestCharArrayReader.wrong_skip_2(long) with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_skip_3(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:314: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_3
+        //@ check none != 0;
+            ^
+Completed proof of TestCharArrayReader.wrong_skip_3(long) with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_ready_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:320: verify: The prover cannot establish an assertion (Assert) in method wrong_ready_1
+        //@ check !before;
+            ^
+Completed proof of TestCharArrayReader.wrong_ready_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_ready_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:328: verify: The prover cannot establish an assertion (Assert) in method wrong_ready_2
+        //@ check after;
+            ^
+Completed proof of TestCharArrayReader.wrong_ready_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_markReset_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:334: verify: The prover cannot establish an assertion (Assert) in method wrong_markReset_1
+        //@ check !s;
+            ^
+Completed proof of TestCharArrayReader.wrong_markReset_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_markReset_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:345: verify: The prover cannot establish an assertion (Assert) in method wrong_markReset_2
+        //@ check !(c == 'b');
+            ^
+Completed proof of TestCharArrayReader.wrong_markReset_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_resetToStart() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:353: verify: The prover cannot establish an assertion (Assert) in method wrong_resetToStart
+        //@ check !(c == 'b');
+            ^
+Completed proof of TestCharArrayReader.wrong_resetToStart() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_badOffset() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:359: verify: The prover cannot establish an assertion (Assert) in method wrong_badOffset
+        //@ check !thrown;
+            ^
+Completed proof of TestCharArrayReader.wrong_badOffset() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_badLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:365: verify: The prover cannot establish an assertion (Assert) in method wrong_badLength
+        //@ check !thrown;
+            ^
+Completed proof of TestCharArrayReader.wrong_badLength() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_closed_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:370: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_1
+        //-RAC@ check !r.isOpen;
+                ^
+Completed proof of TestCharArrayReader.wrong_closed_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_closed_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:376: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_2
+        //-RAC@ check r.isOpen;
+                ^
+Completed proof of TestCharArrayReader.wrong_closed_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_closed_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:384: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_3
+        //@ check !thrown;
+            ^
+Completed proof of TestCharArrayReader.wrong_closed_3() with prover !!!! - with warnings
+Starting proof of TestCharArrayReader.wrong_closed_ready() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:393: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_ready
+        //@ check !thrown;
+            ^
+Completed proof of TestCharArrayReader.wrong_closed_ready() with prover !!!! - with warnings
+Completed proving methods in TestCharArrayReader
+30 verification failures

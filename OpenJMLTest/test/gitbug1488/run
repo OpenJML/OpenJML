@@ -1,0 +1,59 @@
+#! /usr/bin/env bash
+
+## Model fields of a class A that is compiled separately from the class B that uses them. Whether A has code
+## for them is known only when the program is run, so the output depends on the A that is used then (#1488).
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+## compileA <dir> <options> : compiles A into out/<dir>
+compileA() { local d=out/$1; shift; mkdir -p $d; expect_exit 0 openjml "$@" -d $d lib/A.java; }
+## compileB <dir> <dir of A> <options> : compiles B and S into out/<dir>, given only the class file of A
+compileB() { local d=out/$1 a=out/$2; shift 2; mkdir -p $d; expect_exit 0 openjml --rac -cp $a --specs-path specs -d $d "$@" use/B.java set/S.java; }
+compileBoth() { mkdir -p out/both; expect_exit 0 openjml --rac -d out/both lib/A.java use/B.java; }
+## Runs the given commands, which are independent, at the same time; then shows their outputs in order
+parallel() {
+    local i=0 c n=$#
+    for c in "$@"; do i=$((i+1)); (eval "$c") > out/log$i 2>&1 & done
+    wait
+    for ((i=1; i<=n; i++)); do cat out/log$i; done
+}
+## runs <exit code> <class> <dir of B> <dir of A>
+## (without the stack traces, which contain line numbers of the runtime library)
+runs() { expect_exit $1 openjml-java -cp out/$3:out/$4 $2 2>&1 | grep -vE '^\s+(at |\.\.\. )'; }
+
+rm -rf out actual; mkdir out
+(
+echo "## Compile"
+parallel "compileA rac --rac" "compileA racskip --rac --rac-missing-model-rep=skip" "compileA plain --compile"
+parallel "compileB withrac rac" "compileB withplain plain" "compileB skip plain --rac-missing-model-rep=skip" \
+    "compileB zero plain --rac-missing-model-rep=zero" "compileBoth"
+mkdir out/bothB; mv out/both/B*.class out/bothB
+
+echo "## Compiled together"
+runs 0 B bothB both
+echo "## Compiled together, but run with an A compiled without RAC"
+runs 0 B bothB plain
+echo "## Both with RAC, separately"
+runs 0 B withrac rac
+echo "## Compiled with an A without RAC, run with one with RAC"
+runs 0 B withplain rac
+echo "## Both with RAC, A with skip: the option for B counts"
+runs 0 B withrac racskip
+echo "## A without RAC"
+runs 0 B withplain plain
+echo "## A without RAC, B with skip: nothing is reported"
+runs 0 B skip plain
+echo "## A without RAC, B with zero: as with fail"
+runs 0 B zero plain
+echo "## B with skip, A with RAC: norep is not reported"
+runs 0 B skip rac
+
+echo "## set statement: A with RAC"
+runs 0 S withrac rac
+echo "## set statement: A without RAC; the program ends"
+runs 1 S withrac plain
+echo "## set statement: A without RAC, S with skip; the program ends"
+runs 1 S skip plain
+) >& actual
+diff actual RUN.out && rm -rf actual out

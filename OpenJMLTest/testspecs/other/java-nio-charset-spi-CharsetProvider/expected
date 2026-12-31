@@ -1,0 +1,22 @@
+Proving methods in TestCharsetProvider
+Proving methods in TestCharsetProvider.MyProvider
+Starting proof of TestCharsetProvider.MyProvider.MyProvider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetProvider.MyProvider.MyProvider() with prover !!!! - no warnings
+Starting proof of TestCharsetProvider.MyProvider.charsets() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCharsetProvider.MyProvider.charsets() with prover !!!! - no warnings
+Starting proof of TestCharsetProvider.MyProvider.charsetForName(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCharsetProvider.MyProvider.charsetForName(String) with prover !!!! - no warnings
+Completed proving methods in TestCharsetProvider.MyProvider
+Starting proof of TestCharsetProvider.provider(java.nio.charset.spi.CharsetProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetProvider.provider(java.nio.charset.spi.CharsetProvider) with prover !!!! - no warnings
+Starting proof of TestCharsetProvider.wrong_provider(java.nio.charset.spi.CharsetProvider) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-spi-CharsetProvider/TestCharsetProvider.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_provider
+        //@ check i == null;
+            ^
+Completed proof of TestCharsetProvider.wrong_provider(java.nio.charset.spi.CharsetProvider) with prover !!!! - with warnings
+Completed proving methods in TestCharsetProvider
+1 verification failure

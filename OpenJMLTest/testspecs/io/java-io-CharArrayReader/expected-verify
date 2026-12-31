@@ -1,0 +1,30 @@
+Proving methods in java.io.CharArrayReader
+Skipping proof of java.io.CharArrayReader.CharArrayReader(char[]) (Skipping java.io.CharArrayReader.CharArrayReader because it does not match .*CharArrayReader\.(ensureOpen|mark|markSupported|ready|reset|skip)\(.*;.*CharArrayReader\.read\(\))
+Skipping proof of java.io.CharArrayReader.CharArrayReader(char[],int,int) (Skipping java.io.CharArrayReader.CharArrayReader because it does not match .*CharArrayReader\.(ensureOpen|mark|markSupported|ready|reset|skip)\(.*;.*CharArrayReader\.read\(\))
+Starting proof of java.io.CharArrayReader.ensureOpen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.CharArrayReader.ensureOpen() with prover !!!! - no warnings
+Starting proof of java.io.CharArrayReader.read() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.io.CharArrayReader.read() with prover !!!! - no warnings
+Skipping proof of java.io.CharArrayReader.read(char[],int,int) (Skipping java.io.CharArrayReader.read because it does not match .*CharArrayReader\.(ensureOpen|mark|markSupported|ready|reset|skip)\(.*;.*CharArrayReader\.read\(\))
+Skipping proof of java.io.CharArrayReader.read(java.nio.CharBuffer) (Skipping java.io.CharArrayReader.read because it does not match .*CharArrayReader\.(ensureOpen|mark|markSupported|ready|reset|skip)\(.*;.*CharArrayReader\.read\(\))
+Starting proof of java.io.CharArrayReader.skip(long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.io.CharArrayReader.skip(long) with prover !!!! - no warnings
+Starting proof of java.io.CharArrayReader.ready() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.CharArrayReader.ready() with prover !!!! - no warnings
+Starting proof of java.io.CharArrayReader.markSupported() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.CharArrayReader.markSupported() with prover !!!! - no warnings
+Starting proof of java.io.CharArrayReader.mark(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.CharArrayReader.mark(int) with prover !!!! - no warnings
+Starting proof of java.io.CharArrayReader.reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.CharArrayReader.reset() with prover !!!! - no warnings
+Skipping proof of java.io.CharArrayReader.close() (Skipping java.io.CharArrayReader.close because it does not match .*CharArrayReader\.(ensureOpen|mark|markSupported|ready|reset|skip)\(.*;.*CharArrayReader\.read\(\))
+Completed proving methods in java.io.CharArrayReader

@@ -1,0 +1,9 @@
+## Sourced by test scripts.
+## expect_exit <code> <command>: runs the command; prints nothing more if its exit code is <code>. Otherwise it
+## says so in the output, so that comparing the output fails, and returns 1.
+expect_exit() {
+    local expected=$1; shift
+    "$@"
+    local e=$?
+    [ $e = "$expected" ] || { echo "exit $e (expected $expected): $*"; return 1; }
+}

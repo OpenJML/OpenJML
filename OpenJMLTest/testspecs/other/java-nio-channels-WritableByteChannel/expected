@@ -1,0 +1,11 @@
+Proving methods in TestWritableByteChannel
+Starting proof of TestWritableByteChannel.write(java.nio.channels.WritableByteChannel,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWritableByteChannel.write(java.nio.channels.WritableByteChannel,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestWritableByteChannel.wrong_write(java.nio.channels.WritableByteChannel,java.nio.ByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-WritableByteChannel/TestWritableByteChannel.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_write
+        //@ check !(0 <= n <= 8);
+            ^
+Completed proof of TestWritableByteChannel.wrong_write(java.nio.channels.WritableByteChannel,java.nio.ByteBuffer) with prover !!!! - with warnings
+Completed proving methods in TestWritableByteChannel
+1 verification failure

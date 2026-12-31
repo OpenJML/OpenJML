@@ -1,0 +1,79 @@
+OUT:
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:173: verify: JML assertion is false
+        //@ check a != -1;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:180: verify: JML assertion is false
+        //@ check b != 255;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:188: verify: JML assertion is false
+        //@ check !c;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:197: verify: JML assertion is false
+        //@ check e;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:203: verify: JML assertion is false
+        //@ check a != -254;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:210: verify: JML assertion is false
+        //@ check b != 65282;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:218: verify: JML assertion is false
+        //@ check !(c == 'a');
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:224: verify: JML assertion is false
+        //@ check a != 66051;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:231: verify: JML assertion is false
+        //@ check b != -1;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:237: verify: JML assertion is false
+        //@ check a != 4294967298L;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:246: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:253: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:260: verify: JML assertion is false
+        //@ check b[0] != 1;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:267: verify: JML assertion is false
+        //@ check b[1] != 2;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:274: verify: JML assertion is false
+        //@ check c[0] != 0;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:281: verify: JML assertion is false
+        //@ check c[2] != 2;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:288: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:295: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:301: verify: JML assertion is false
+        //@ check !(0 <= n <= 2);
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:308: verify: JML assertion is false
+        //@ check m != 0;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:314: verify: JML assertion is false
+        //@ check !(-1 <= n <= 2);
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:321: verify: JML assertion is false
+        //@ check !(-1 <= m <= 1);
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:327: verify: JML assertion is false
+        //@ check !(s.length() <= 2);
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:334: verify: JML assertion is false
+        //@ check t == null;
+            ^
+testspecs/io/java-io-DataInputStream/TestDataInputStream.java:341: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

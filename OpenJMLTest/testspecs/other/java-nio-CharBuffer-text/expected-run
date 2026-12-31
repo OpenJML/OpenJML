@@ -1,0 +1,73 @@
+OUT:
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:113: verify: JML assertion is false
+        //@ check !(e & !f);
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:120: verify: JML assertion is false
+        //@ check !(-1 <= m <= 3);
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:126: verify: JML assertion is false
+        //@ check !(b.length() == 3 & !b.isEmpty());
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:133: verify: JML assertion is false
+        //@ check !(c == 'c');
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:141: verify: JML assertion is false
+        //@ check !(t.position() == 2 & t.length() == 2);
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:150: verify: JML assertion is false
+        //@ check !(d == 'c');
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:155: verify: JML assertion is false
+        //@ check !(b.isReadOnly() & b.position() == 1 & b.limit() == 3);
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:161: verify: JML assertion is false
+        //@ check s.length() != 2;
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:167: verify: JML assertion is false
+        //@ check b.position() != 5;
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:174: verify: JML assertion is false
+        //@ check !(b.position() == p + s.length());
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:181: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:187: verify: JML assertion is false
+        //@ check n != 2;
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:193: verify: JML assertion is false
+        //@ check m != -1;
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:250: verify: JML assertion is false
+        //@ check !(b.position() == 0 & b.limit() == 4 & b.capacity() == 4);
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:255: verify: JML assertion is false
+        //@ check !b.isReadOnly();
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:261: verify: JML assertion is false
+        //@ check n != s.length();
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:268: verify: JML assertion is false
+        //@ check r != b;
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:276: verify: JML assertion is false
+        //@ check !(q == p + 2);
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:283: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:290: verify: JML assertion is false
+        //@ check r != b;
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:298: verify: JML assertion is false
+        //@ check !(q == p + 3);
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:306: verify: JML assertion is false
+        //@ check !(q == p + 2);
+            ^
+testspecs/other/java-nio-CharBuffer-text/TestCharBufferText.java:313: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

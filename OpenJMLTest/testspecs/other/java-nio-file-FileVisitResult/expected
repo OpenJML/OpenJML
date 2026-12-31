@@ -1,0 +1,47 @@
+Proving methods in TestFileVisitResult
+Starting proof of TestFileVisitResult.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileVisitResult.constants() with prover !!!! - no warnings
+Starting proof of TestFileVisitResult.ordinals() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileVisitResult.ordinals() with prover !!!! - no warnings
+Starting proof of TestFileVisitResult.valueOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileVisitResult.valueOf() with prover !!!! - no warnings
+Starting proof of TestFileVisitResult.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
+        //@ check v.length != 4;
+            ^
+Completed proof of TestFileVisitResult.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestFileVisitResult.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
+        //@ check v[0] != FileVisitResult.CONTINUE;
+            ^
+Completed proof of TestFileVisitResult.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestFileVisitResult.wrong_constants_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_3
+        //@ check v[3] != FileVisitResult.SKIP_SIBLINGS;
+            ^
+Completed proof of TestFileVisitResult.wrong_constants_3() with prover !!!! - with warnings
+Starting proof of TestFileVisitResult.wrong_constants_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_4
+        //@ check FileVisitResult.CONTINUE == FileVisitResult.SKIP_SIBLINGS;
+            ^
+Completed proof of TestFileVisitResult.wrong_constants_4() with prover !!!! - with warnings
+Starting proof of TestFileVisitResult.wrong_ordinals_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_1
+        //@ check FileVisitResult.CONTINUE.ordinal() != 0;
+            ^
+Completed proof of TestFileVisitResult.wrong_ordinals_1() with prover !!!! - with warnings
+Starting proof of TestFileVisitResult.wrong_ordinals_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_2
+        //@ check FileVisitResult.SKIP_SIBLINGS.ordinal() != 3;
+            ^
+Completed proof of TestFileVisitResult.wrong_ordinals_2() with prover !!!! - with warnings
+Starting proof of TestFileVisitResult.wrong_valueOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOf
+        //@ check e == null;
+            ^
+Completed proof of TestFileVisitResult.wrong_valueOf() with prover !!!! - with warnings
+Completed proving methods in TestFileVisitResult
+7 verification failures

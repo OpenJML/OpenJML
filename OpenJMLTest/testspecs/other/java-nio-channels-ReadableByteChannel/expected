@@ -1,0 +1,11 @@
+Proving methods in TestReadableByteChannel
+Starting proof of TestReadableByteChannel.read(java.nio.channels.ReadableByteChannel,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReadableByteChannel.read(java.nio.channels.ReadableByteChannel,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestReadableByteChannel.wrong_read(java.nio.channels.ReadableByteChannel,java.nio.ByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ReadableByteChannel/TestReadableByteChannel.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_read
+        //@ check !(-1 <= n <= 8);
+            ^
+Completed proof of TestReadableByteChannel.wrong_read(java.nio.channels.ReadableByteChannel,java.nio.ByteBuffer) with prover !!!! - with warnings
+Completed proving methods in TestReadableByteChannel
+1 verification failure

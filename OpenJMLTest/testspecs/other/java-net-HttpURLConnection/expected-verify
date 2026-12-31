@@ -1,0 +1,50 @@
+Proving methods in java.net.HttpURLConnection
+Starting proof of java.net.HttpURLConnection.setAuthenticator(java.net.Authenticator) with prover !!!!
+Completed proof of java.net.HttpURLConnection.setAuthenticator(java.net.Authenticator) with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.getHeaderFieldKey(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpURLConnection.getHeaderFieldKey(int) with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.setFixedLengthStreamingMode(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpURLConnection.setFixedLengthStreamingMode(int) with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.setFixedLengthStreamingMode(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpURLConnection.setFixedLengthStreamingMode(long) with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.setChunkedStreamingMode(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpURLConnection.setChunkedStreamingMode(int) with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.getHeaderField(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpURLConnection.getHeaderField(int) with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.HttpURLConnection(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpURLConnection.HttpURLConnection(java.net.URL) with prover !!!! - no warnings
+Skipping proof of java.net.HttpURLConnection.setFollowRedirects(boolean) (Skipping java.net.HttpURLConnection.setFollowRedirects because it does not match .*HttpURLConnection\.(HttpURLConnection|disconnect|getErrorStream|getFollowRedirects|getHeaderField|getHeaderFieldKey|getInstanceFollowRedirects|getRequestMethod|getResponseMessage|setAuthenticator|setChunkedStreamingMode|setFixedLengthStreamingMode|setInstanceFollowRedirects|usingProxy)\(.*)
+Starting proof of java.net.HttpURLConnection.getFollowRedirects() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpURLConnection.getFollowRedirects() with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.setInstanceFollowRedirects(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpURLConnection.setInstanceFollowRedirects(boolean) with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.getInstanceFollowRedirects() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpURLConnection.getInstanceFollowRedirects() with prover !!!! - no warnings
+Skipping proof of java.net.HttpURLConnection.setRequestMethod(String) (Skipping java.net.HttpURLConnection.setRequestMethod because it does not match .*HttpURLConnection\.(HttpURLConnection|disconnect|getErrorStream|getFollowRedirects|getHeaderField|getHeaderFieldKey|getInstanceFollowRedirects|getRequestMethod|getResponseMessage|setAuthenticator|setChunkedStreamingMode|setFixedLengthStreamingMode|setInstanceFollowRedirects|usingProxy)\(.*)
+Starting proof of java.net.HttpURLConnection.getRequestMethod() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpURLConnection.getRequestMethod() with prover !!!! - no warnings
+Skipping proof of java.net.HttpURLConnection.getResponseCode() (Skipping java.net.HttpURLConnection.getResponseCode because it does not match .*HttpURLConnection\.(HttpURLConnection|disconnect|getErrorStream|getFollowRedirects|getHeaderField|getHeaderFieldKey|getInstanceFollowRedirects|getRequestMethod|getResponseMessage|setAuthenticator|setChunkedStreamingMode|setFixedLengthStreamingMode|setInstanceFollowRedirects|usingProxy)\(.*)
+Starting proof of java.net.HttpURLConnection.getResponseMessage() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpURLConnection.getResponseMessage() with prover !!!! - no warnings
+Skipping proof of java.net.HttpURLConnection.getHeaderFieldDate(@Nullable String,long) (Skipping java.net.HttpURLConnection.getHeaderFieldDate because it does not match .*HttpURLConnection\.(HttpURLConnection|disconnect|getErrorStream|getFollowRedirects|getHeaderField|getHeaderFieldKey|getInstanceFollowRedirects|getRequestMethod|getResponseMessage|setAuthenticator|setChunkedStreamingMode|setFixedLengthStreamingMode|setInstanceFollowRedirects|usingProxy)\(.*)
+Starting proof of java.net.HttpURLConnection.disconnect() with prover !!!!
+Completed proof of java.net.HttpURLConnection.disconnect() with prover !!!! - no warnings
+Starting proof of java.net.HttpURLConnection.usingProxy() with prover !!!!
+Completed proof of java.net.HttpURLConnection.usingProxy() with prover !!!! - no warnings
+Skipping proof of java.net.HttpURLConnection.getPermission() (Skipping java.net.HttpURLConnection.getPermission because it does not match .*HttpURLConnection\.(HttpURLConnection|disconnect|getErrorStream|getFollowRedirects|getHeaderField|getHeaderFieldKey|getInstanceFollowRedirects|getRequestMethod|getResponseMessage|setAuthenticator|setChunkedStreamingMode|setFixedLengthStreamingMode|setInstanceFollowRedirects|usingProxy)\(.*)
+Starting proof of java.net.HttpURLConnection.getErrorStream() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpURLConnection.getErrorStream() with prover !!!! - no warnings
+Skipping proof of java.net.HttpURLConnection.<clinit>() (Skipping java.net.HttpURLConnection.<clinit> because it does not match .*HttpURLConnection\.(HttpURLConnection|disconnect|getErrorStream|getFollowRedirects|getHeaderField|getHeaderFieldKey|getInstanceFollowRedirects|getRequestMethod|getResponseMessage|setAuthenticator|setChunkedStreamingMode|setFixedLengthStreamingMode|setInstanceFollowRedirects|usingProxy)\(.*)
+Completed proving methods in java.net.HttpURLConnection

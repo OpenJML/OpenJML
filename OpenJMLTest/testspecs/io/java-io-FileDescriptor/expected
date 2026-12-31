@@ -1,0 +1,32 @@
+Proving methods in TestFileDescriptor
+Starting proof of TestFileDescriptor.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileDescriptor.construct() with prover !!!! - no warnings
+Starting proof of TestFileDescriptor.standard() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileDescriptor.standard() with prover !!!! - no warnings
+Starting proof of TestFileDescriptor.sync() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileDescriptor.sync() with prover !!!! - no warnings
+Starting proof of TestFileDescriptor.wrong_construct() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileDescriptor/TestFileDescriptor.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check d.valid();
+            ^
+Completed proof of TestFileDescriptor.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestFileDescriptor.wrong_standard_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileDescriptor/TestFileDescriptor.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_standard_1
+        //@ check FileDescriptor.in == FileDescriptor.out;
+            ^
+Completed proof of TestFileDescriptor.wrong_standard_1() with prover !!!! - with warnings
+Starting proof of TestFileDescriptor.wrong_standard_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileDescriptor/TestFileDescriptor.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_standard_2
+        //@ check FileDescriptor.out == FileDescriptor.err;
+            ^
+Completed proof of TestFileDescriptor.wrong_standard_2() with prover !!!! - with warnings
+Starting proof of TestFileDescriptor.wrong_sync() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileDescriptor/TestFileDescriptor.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_sync
+        //@ check d.valid();
+            ^
+Completed proof of TestFileDescriptor.wrong_sync() with prover !!!! - with warnings
+Completed proving methods in TestFileDescriptor
+4 verification failures

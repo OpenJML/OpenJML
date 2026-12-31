@@ -1,0 +1,37 @@
+OUT:
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:103: verify: JML assertion is false
+        //@ check !(c == 'x' & b.position() == 4);
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:111: verify: JML assertion is false
+        //@ check !(i == 1234 & b.position() == 8);
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:118: verify: JML assertion is false
+        //@ check !(l == 98765L & b.position() == 8);
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:125: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 4);
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:134: verify: JML assertion is false
+        //@ check g != f;
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:145: verify: JML assertion is false
+        //@ check !(g == f & b.position() == 4);
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:152: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 8);
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:161: verify: JML assertion is false
+        //@ check !(e == d & b.position() == 8);
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:168: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:175: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:182: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

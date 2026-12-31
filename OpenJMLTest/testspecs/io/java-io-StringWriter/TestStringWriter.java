@@ -483,6 +483,64 @@ public class TestStringWriter {
         wrong_closed_appendBadRange();
         closed_close();
         wrong_closed_close();
+        contents();
+        contentsChar('q');
+        contentsArray('a', 'b');
+        contentsNull();
+        buffer();
+        wrong_contents(new StringWriter());
         System.out.println("END");
+    }
+
+    public static void contents() throws IOException {
+        StringWriter s = new StringWriter();
+        s.write("ab");
+        s.append('c').append("de", 1, 2);
+        s.write("xyz", 1, 1);
+        String t = s.toString();
+        //@ check t.length() == 5;
+        //@ check t.charAt(0) == 'a' & t.charAt(1) == 'b' & t.charAt(2) == 'c' & t.charAt(3) == 'e' & t.charAt(4) == 'y';
+    }
+
+    public static void contentsChar(char c) throws IOException {
+        StringWriter s = new StringWriter();
+        String e = s.toString();
+        s.write(c);
+        String t = s.toString();
+        //@ check e.length() == 0 & t.length() == 1;
+        //@ check t.charAt(0) == c;
+    }
+
+    public static void contentsArray(char a, char b) throws IOException {
+        StringWriter s = new StringWriter();
+        s.write(new char[]{ a, b }, 1, 1);
+        String t = s.toString();
+        //@ check t.length() == 1;
+        //@ check t.charAt(0) == b;
+    }
+
+    public static void contentsNull() throws IOException {
+        StringWriter s = new StringWriter();
+        s.append(null);
+        String t = s.toString();
+        //@ check t.length() == 4;
+        //@ check t.charAt(0) == 'n';
+    }
+
+    public static void buffer() throws IOException {
+        StringWriter s = new StringWriter();
+        s.write("ab");
+        StringBuffer b = s.getBuffer();
+        b.append('c'); // also written to s
+        String t = s.toString();
+        StringBuffer c = s.getBuffer();
+        //@ check b == c & t.length() == 3;
+        //@ check t.charAt(2) == 'c';
+    }
+
+    public static void wrong_contents(StringWriter s) throws IOException {
+        s.write("ab");
+        String t = s.toString();
+        //@ check t.length() == 3;
     }
 }

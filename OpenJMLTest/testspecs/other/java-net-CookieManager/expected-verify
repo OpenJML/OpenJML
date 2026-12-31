@@ -1,0 +1,20 @@
+Proving methods in java.net.CookieManager
+Starting proof of java.net.CookieManager.CookieManager() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.CookieManager.CookieManager() with prover !!!! - no warnings
+Skipping proof of java.net.CookieManager.CookieManager(java.net.@Nullable CookieStore,java.net.@Nullable CookiePolicy) (Skipping java.net.CookieManager.CookieManager because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Skipping proof of java.net.CookieManager.setCookiePolicy(java.net.@Nullable CookiePolicy) (Skipping java.net.CookieManager.setCookiePolicy because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Starting proof of java.net.CookieManager.getCookieStore() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.CookieManager.getCookieStore() with prover !!!! - no warnings
+Skipping proof of java.net.CookieManager.get(java.net.URI,java.util.Map<String,java.util.List<String>>) (Skipping java.net.CookieManager.get because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Skipping proof of java.net.CookieManager.put(java.net.URI,java.util.Map<String,java.util.List<String>>) (Skipping java.net.CookieManager.put because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Skipping proof of java.net.CookieManager.shouldAcceptInternal(java.net.URI,java.net.HttpCookie) (Skipping java.net.CookieManager.shouldAcceptInternal because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Skipping proof of java.net.CookieManager.isInPortList(String,int) (Skipping java.net.CookieManager.isInPortList because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Skipping proof of java.net.CookieManager.pathMatches(String,String) (Skipping java.net.CookieManager.pathMatches because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Skipping proof of java.net.CookieManager.sortByPathAndAge(java.util.List<java.net.HttpCookie>) (Skipping java.net.CookieManager.sortByPathAndAge because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Proving methods in java.net.CookieManager.CookieComparator
+Skipping proof of java.net.CookieManager.CookieComparator.CookieComparator() (Skipping java.net.CookieManager.CookieComparator.CookieComparator because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Skipping proof of java.net.CookieManager.CookieComparator.compare(java.net.HttpCookie,java.net.HttpCookie) (Skipping java.net.CookieManager.CookieComparator.compare because it does not match .*CookieManager\.(getCookieStore)\(.*;.*CookieManager\.CookieManager\(\))
+Completed proving methods in java.net.CookieManager.CookieComparator
+Completed proving methods in java.net.CookieManager

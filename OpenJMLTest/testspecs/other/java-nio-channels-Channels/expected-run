@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-channels-Channels/TestChannels.java:42: verify: JML assertion is false
+        //@ check !c.isOpen();
+            ^
+testspecs/other/java-nio-channels-Channels/TestChannels.java:55: verify: JML assertion is false
+        //@ check !w.isOpen();
+            ^
+DONE
+
+ERR:

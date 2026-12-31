@@ -1,0 +1,29 @@
+Proving methods in java.io.Console
+Starting proof of java.io.Console.Console() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.Console.Console() with prover !!!! - no warnings
+Skipping proof of java.io.Console.writer() (Skipping java.io.Console.writer because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.reader() (Skipping java.io.Console.reader because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.format(String,@Nullable Object...) (Skipping java.io.Console.format because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.printf(String,@Nullable Object...) (Skipping java.io.Console.printf because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.readLine(String,@Nullable Object...) (Skipping java.io.Console.readLine because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.readLine() (Skipping java.io.Console.readLine because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.readPassword(String,@Nullable Object...) (Skipping java.io.Console.readPassword because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.readPassword() (Skipping java.io.Console.readPassword because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.flush() (Skipping java.io.Console.flush because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Skipping proof of java.io.Console.charset() (Skipping java.io.Console.charset because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Starting proof of java.io.Console.newUnsupportedOperationException() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.Console.newUnsupportedOperationException() with prover !!!! - no warnings
+Starting proof of java.io.Console.encoding() with prover !!!!
+Completed proof of java.io.Console.encoding() with prover !!!! - no warnings
+Proving methods in java.io.Console.1
+Skipping proof of java.io.Console.1.console() (Skipping java.io.Console.1.console because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Completed proving methods in java.io.Console.1
+Starting proof of java.io.Console.instantiateConsole(boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.Console.instantiateConsole(boolean) with prover !!!! - no warnings
+Starting proof of java.io.Console.istty() with prover !!!!
+Completed proof of java.io.Console.istty() with prover !!!! - no warnings
+Skipping proof of java.io.Console.<clinit>() (Skipping java.io.Console.<clinit> because it does not match .*Console\.(Console|encoding|instantiateConsole|istty|newUnsupportedOperationException)\(.*)
+Completed proving methods in java.io.Console

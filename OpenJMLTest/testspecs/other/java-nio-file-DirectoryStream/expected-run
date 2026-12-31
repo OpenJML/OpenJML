@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-file-DirectoryStream/TestDirectoryStream.java:28: verify: JML assertion is false
+        //@ check i == null;
+            ^
+testspecs/other/java-nio-file-DirectoryStream/TestDirectoryStream.java:34: verify: JML assertion is false
+        //@ check !(b || !b);
+            ^
+DONE
+
+ERR:

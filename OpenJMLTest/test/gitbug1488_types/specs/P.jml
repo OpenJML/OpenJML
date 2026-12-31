@@ -1,0 +1,4 @@
+public class P {
+    //@ model public int pf;
+    protected int p; //@ in pf;
+}

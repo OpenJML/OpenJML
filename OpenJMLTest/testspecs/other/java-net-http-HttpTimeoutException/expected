@@ -1,0 +1,31 @@
+Proving methods in TestHttpTimeoutException
+Starting proof of TestHttpTimeoutException.construct_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpTimeoutException.construct_String() with prover !!!! - no warnings
+Starting proof of TestHttpTimeoutException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check !(msg0.equals("m"));
+            ^
+Completed proof of TestHttpTimeoutException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestHttpTimeoutException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestHttpTimeoutException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestHttpTimeoutException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestHttpTimeoutException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestHttpTimeoutException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check msg1 != null;
+            ^
+Completed proof of TestHttpTimeoutException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestHttpTimeoutException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestHttpTimeoutException.wrong_construct_String_5() with prover !!!! - with warnings
+Completed proving methods in TestHttpTimeoutException
+5 verification failures

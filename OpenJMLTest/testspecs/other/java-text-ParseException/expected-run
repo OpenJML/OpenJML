@@ -1,0 +1,22 @@
+OUT:
+testspecs/other/java-text-ParseException/TestParseException.java:38: verify: JML assertion is false
+        //@ check e.getErrorOffset() != 4;
+            ^
+testspecs/other/java-text-ParseException/TestParseException.java:43: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-text-ParseException/TestParseException.java:49: verify: JML assertion is false
+        //@ check !(msg.equals("m"));
+            ^
+testspecs/other/java-text-ParseException/TestParseException.java:56: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-text-ParseException/TestParseException.java:61: verify: JML assertion is false
+        //@ check e.getErrorOffset() != -1;
+            ^
+testspecs/other/java-text-ParseException/TestParseException.java:67: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+DONE
+
+ERR:

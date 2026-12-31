@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-ProtocolFamily/TestProtocolFamily.java:19: verify: JML assertion is false
+        //@ check s == null;
+            ^
+DONE
+
+ERR:

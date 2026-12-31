@@ -1,0 +1,66 @@
+OUT:
+two
+test/gitbug1488_case/A.java:35: verify: JML model field or method has no implementation; the specification case is skipped: A.big
+        two(3);
+           ^
+test/gitbug1488_case/A.java:6: verify: Associated declaration: test/gitbug1488_case/A.java:35:
+    //@   requires big(i);
+                      ^
+    (see the option --rac-missing-model-rep)
+two, negative argument
+test/gitbug1488_case/A.java:37: verify: JML postcondition is false
+        two(-3);
+           ^
+test/gitbug1488_case/A.java:10: verify: Associated declaration: test/gitbug1488_case/A.java:37:
+    //@   ensures \result == 2;
+          ^
+both
+test/gitbug1488_case/A.java:39: verify: JML precondition is false
+        both(3);
+            ^
+test/gitbug1488_case/A.java:16: verify: Associated declaration: test/gitbug1488_case/A.java:39:
+    public static int both(int i) { return 5; }
+                      ^
+test/gitbug1488_case/A.java:13: verify: JML precondition is false
+    //@ requires i < 0; // false, whatever big(i) is
+        ^
+post
+test/gitbug1488_case/A.java:21: verify: JML model field or method has no implementation; the clause is skipped: A.big
+    public static int post(int i) { return 5; }
+                      ^
+test/gitbug1488_case/A.java:19: verify: Associated declaration: test/gitbug1488_case/A.java:21:
+    //@ ensures big(i);
+        ^
+test/gitbug1488_case/A.java:21: verify: JML postcondition is false
+    public static int post(int i) { return 5; }
+                      ^
+test/gitbug1488_case/A.java:20: verify: Associated declaration: test/gitbug1488_case/A.java:21:
+    //@ ensures \result == 1; // still checked
+        ^
+test/gitbug1488_case/A.java:41: verify: JML postcondition is false
+        post(3);
+            ^
+test/gitbug1488_case/A.java:20: verify: Associated declaration: test/gitbug1488_case/A.java:41:
+    //@ ensures \result == 1; // still checked
+        ^
+guarded
+test/gitbug1488_case/A.java:26: verify: JML postcondition is false
+    public static int guarded(int i) { return 5; }
+                      ^
+test/gitbug1488_case/A.java:25: verify: Associated declaration: test/gitbug1488_case/A.java:26:
+    //@     ensures \result == 1; // false
+            ^
+test/gitbug1488_case/A.java:43: verify: JML postcondition is false
+        guarded(3);
+               ^
+test/gitbug1488_case/A.java:25: verify: Associated declaration: test/gitbug1488_case/A.java:43:
+    //@     ensures \result == 1; // false
+            ^
+guardedCase
+statements
+test/gitbug1488_case/A.java:48: verify: JML model field or method has no implementation; the clause is skipped: A.big
+            //@ check big(i);
+                ^
+END
+
+ERR:

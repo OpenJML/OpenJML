@@ -1,0 +1,19 @@
+Proving methods in java.net.ProxySelector
+Starting proof of java.net.ProxySelector.ProxySelector() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.ProxySelector.ProxySelector() with prover !!!! - no warnings
+Skipping proof of java.net.ProxySelector.getDefault() (Skipping java.net.ProxySelector.getDefault because it does not match .*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*)
+Skipping proof of java.net.ProxySelector.setDefault(java.net.@Nullable ProxySelector) (Skipping java.net.ProxySelector.setDefault because it does not match .*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*)
+Starting proof of java.net.ProxySelector.select(java.net.URI) with prover !!!!
+Completed proof of java.net.ProxySelector.select(java.net.URI) with prover !!!! - no warnings
+Starting proof of java.net.ProxySelector.connectFailed(java.net.URI,java.net.SocketAddress,java.io.IOException) with prover !!!!
+Completed proof of java.net.ProxySelector.connectFailed(java.net.URI,java.net.SocketAddress,java.io.IOException) with prover !!!! - no warnings
+Skipping proof of java.net.ProxySelector.of(java.net.@Nullable InetSocketAddress) (Skipping java.net.ProxySelector.of because it does not match .*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*)
+Proving methods in java.net.ProxySelector.StaticProxySelector
+Skipping proof of java.net.ProxySelector.StaticProxySelector.StaticProxySelector(java.net.InetSocketAddress) (Skipping java.net.ProxySelector.StaticProxySelector.StaticProxySelector because it does not match .*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*)
+Skipping proof of java.net.ProxySelector.StaticProxySelector.connectFailed(java.net.URI,java.net.SocketAddress,java.io.IOException) (Skipping java.net.ProxySelector.StaticProxySelector.connectFailed because it does not match .*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*)
+Skipping proof of java.net.ProxySelector.StaticProxySelector.select(java.net.URI) (Skipping java.net.ProxySelector.StaticProxySelector.select because it does not match .*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*)
+Skipping proof of java.net.ProxySelector.StaticProxySelector.<clinit>() (Skipping java.net.ProxySelector.StaticProxySelector.<clinit> because it does not match .*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*)
+Completed proving methods in java.net.ProxySelector.StaticProxySelector
+Skipping proof of java.net.ProxySelector.<clinit>() (Skipping java.net.ProxySelector.<clinit> because it does not match .*java\.net\.ProxySelector\.(ProxySelector|connectFailed|select)\(.*)
+Completed proving methods in java.net.ProxySelector

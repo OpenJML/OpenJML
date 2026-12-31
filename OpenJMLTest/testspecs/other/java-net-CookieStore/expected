@@ -1,0 +1,31 @@
+Proving methods in TestCookieStore
+Starting proof of TestCookieStore.use(java.net.CookieStore,java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookieStore.use(java.net.CookieStore,java.net.URI) with prover !!!! - no warnings
+Starting proof of TestCookieStore.wrong_use_1(java.net.CookieStore,java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieStore/TestCookieStore.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_use_1
+        //@ check c.getName() != "n";
+            ^
+Completed proof of TestCookieStore.wrong_use_1(java.net.CookieStore,java.net.URI) with prover !!!! - with warnings
+Starting proof of TestCookieStore.wrong_use_2(java.net.CookieStore,java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieStore/TestCookieStore.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_use_2
+        //@ check l == null;
+            ^
+Completed proof of TestCookieStore.wrong_use_2(java.net.CookieStore,java.net.URI) with prover !!!! - with warnings
+Starting proof of TestCookieStore.wrong_use_3(java.net.CookieStore,java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieStore/TestCookieStore.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_use_3
+        //@ check l == null;
+            ^
+Completed proof of TestCookieStore.wrong_use_3(java.net.CookieStore,java.net.URI) with prover !!!! - with warnings
+Starting proof of TestCookieStore.wrong_use_4(java.net.CookieStore,java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieStore/TestCookieStore.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_use_4
+        //@ check m == null;
+            ^
+Completed proof of TestCookieStore.wrong_use_4(java.net.CookieStore,java.net.URI) with prover !!!! - with warnings
+Starting proof of TestCookieStore.wrong_use_5(java.net.CookieStore,java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieStore/TestCookieStore.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_use_5
+        //@ check c.getName() != "n";
+            ^
+Completed proof of TestCookieStore.wrong_use_5(java.net.CookieStore,java.net.URI) with prover !!!! - with warnings
+Completed proving methods in TestCookieStore
+5 verification failures

@@ -1,0 +1,108 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+test/gitbug1503/Test.java:5: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug1503/Test.jml:26:) in method Test
+    public Test() { f = -1; }
+           ^
+test/gitbug1503/Test.jml:26: verify: Associated declaration: test/gitbug1503/Test.java:5:
+    //@ public invariant f >= 0;
+               ^
+
+TRACE of Test.Test()
+test/gitbug1503/Test.jml:32: 	Specification case: precondition holds
+test/gitbug1503/Test.java:5: 	super()
+test/gitbug1503/Test.java:5: 	Precondition assertion for super(): always true
+test/gitbug1503/Test.java:5: 	f = -1
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.java:5: 	InvariantExit assertion: _JML__tmp`8
+test/gitbug1503/Test.java:5: Invalid assertion (InvariantExit)
+test/gitbug1503/Test.jml:26: Associated location
+
+Completed proof of Test.Test() with prover !!!! - with warnings
+Starting proof of Test.ens(int) with prover !!!!
+test/gitbug1503/Test.java:8: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1503/Test.jml:41:) in method ens
+        return i;
+        ^
+test/gitbug1503/Test.jml:41: verify: Associated declaration: test/gitbug1503/Test.java:8:
+    //@   ensures \result == k;
+          ^
+
+TRACE of Test.ens(int)
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.jml:39: 	Specification case: precondition holds
+test/gitbug1503/Test.jml:38: 	old //@ int k = i + 1
+test/gitbug1503/Test.jml:39: 	requires i > 0; 
+test/gitbug1503/Test.java:8: 	return i;
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.java:7: 	InvariantExit assertion: _JML__tmp`6
+test/gitbug1503/Test.jml:27: 	//@ public constraint f >= \old(f); 
+test/gitbug1503/Test.java:7: 	Constraint assertion: _JML__tmp`7
+test/gitbug1503/Test.jml:41: 	ensures \result == k; 
+test/gitbug1503/Test.java:8: Invalid assertion (Postcondition)
+test/gitbug1503/Test.jml:41: Associated location
+
+Completed proof of Test.ens(int) with prover !!!! - with warnings
+Starting proof of Test.sig(int) with prover !!!!
+test/gitbug1503/Test.java:12: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1503/Test.jml:47:) in method sig
+        throw new RuntimeException();
+        ^
+test/gitbug1503/Test.jml:47: verify: Associated declaration: test/gitbug1503/Test.java:12:
+    //@   signals (RuntimeException e) i < 0;
+          ^
+
+TRACE of Test.sig(int)
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.jml:45: 	Specification case: precondition holds
+test/gitbug1503/Test.jml:45: 	requires i > 0; 
+test/gitbug1503/Test.java:12: 	throw new RuntimeException();
+test/gitbug1503/Test.java:12: 	Precondition assertion for new RuntimeException(): always true
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.java:11: 	InvariantExit assertion: _JML__tmp`38
+test/gitbug1503/Test.jml:27: 	//@ public constraint f >= \old(f); 
+test/gitbug1503/Test.java:11: 	Constraint assertion: _JML__tmp`39
+test/gitbug1503/Test.jml:47: 	Terminated with exception
+test/gitbug1503/Test.jml:47: 	signals (RuntimeException e) i < 0; 
+test/gitbug1503/Test.java:11: 	ExceptionalPostcondition assertion: !true || _JML__tmp`41
+test/gitbug1503/Test.java:12: Invalid assertion (ExceptionalPostcondition)
+test/gitbug1503/Test.jml:47: Associated location
+
+Completed proof of Test.sig(int) with prover !!!! - with warnings
+Starting proof of Test.inv() with prover !!!!
+test/gitbug1503/Test.java:15: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug1503/Test.jml:26:) in method inv
+    public void inv() {
+                ^
+test/gitbug1503/Test.jml:26: verify: Associated declaration: test/gitbug1503/Test.java:15:
+    //@ public invariant f >= 0;
+               ^
+
+TRACE of Test.inv()
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.jml:50: 	Specification case: precondition holds
+test/gitbug1503/Test.java:16: 	f = -1
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.java:15: 	InvariantExit assertion: _JML__tmp`5
+test/gitbug1503/Test.java:15: Invalid assertion (InvariantExit)
+test/gitbug1503/Test.jml:26: Associated location
+
+Completed proof of Test.inv() with prover !!!! - with warnings
+Starting proof of Test.con() with prover !!!!
+test/gitbug1503/Test.java:19: verify: The prover cannot establish an assertion (Constraint: test/gitbug1503/Test.jml:27:) in method con
+    public void con() {
+                ^
+test/gitbug1503/Test.jml:27: verify: Associated declaration: test/gitbug1503/Test.java:19:
+    //@ public constraint f >= \old(f);
+               ^
+
+TRACE of Test.con()
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.jml:54: 	Specification case: precondition holds
+test/gitbug1503/Test.java:20: 	f = 0
+test/gitbug1503/Test.jml:26: 	//@ public invariant f >= 0; // sourcefile: SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/gitbug1503/Test.jml]
+test/gitbug1503/Test.java:19: 	InvariantExit assertion: _JML__tmp`5
+test/gitbug1503/Test.jml:27: 	//@ public constraint f >= \old(f); 
+test/gitbug1503/Test.java:19: 	Constraint assertion: _JML__tmp`6
+test/gitbug1503/Test.java:19: Invalid assertion (Constraint)
+test/gitbug1503/Test.jml:27: Associated location
+
+Completed proof of Test.con() with prover !!!! - with warnings
+Completed proving methods in Test
+10 verification failures

@@ -1,0 +1,34 @@
+OUT:
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:50: verify: JML assertion is false
+        //@ check v.length != 14;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:55: verify: JML assertion is false
+        //@ check v[0] != AclEntryPermission.READ_DATA;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:60: verify: JML assertion is false
+        //@ check v[13] != AclEntryPermission.SYNCHRONIZE;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:65: verify: JML assertion is false
+        //@ check AclEntryPermission.READ_DATA == AclEntryPermission.SYNCHRONIZE;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:69: verify: JML assertion is false
+        //@ check AclEntryPermission.READ_DATA.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:73: verify: JML assertion is false
+        //@ check AclEntryPermission.SYNCHRONIZE.ordinal() != 13;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:78: verify: JML assertion is false
+        //@ check e == null;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:82: verify: JML assertion is false
+        //@ check AclEntryPermission.LIST_DIRECTORY != AclEntryPermission.READ_DATA;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:86: verify: JML assertion is false
+        //@ check AclEntryPermission.ADD_FILE != AclEntryPermission.WRITE_DATA;
+            ^
+testspecs/other/java-nio-file-attribute-AclEntryPermission/TestAclEntryPermission.java:90: verify: JML assertion is false
+        //@ check AclEntryPermission.ADD_SUBDIRECTORY != AclEntryPermission.APPEND_DATA;
+            ^
+DONE
+
+ERR:
