@@ -129,6 +129,22 @@ test/gitbug1239/TestJava.java:110: verify: The prover cannot establish an assert
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.library(Throwable) with prover !!!! - with warnings
+Proving methods in TestJava.S
+Starting proof of TestJava.S.S() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.S.S() with prover !!!! - no warnings
+Completed proving methods in TestJava.S
+Proving methods in TestJava.I
+Completed proving methods in TestJava.I
+Proving methods in TestJava.14
+Completed proving methods in TestJava.14
+Proving methods in TestJava.15
+Completed proving methods in TestJava.15
+Starting proof of TestJava.defaults() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.defaults() with prover !!!! - no warnings
 Completed proving methods in TestJava
 Proving methods in q.B
 Starting proof of q.B.B(int) with prover !!!!

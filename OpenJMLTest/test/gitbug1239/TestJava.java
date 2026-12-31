@@ -109,4 +109,13 @@ public class TestJava {
         //@ check n != null && n.equals("n"); // OK
         //@ check false; // ERROR
     }
+
+    // default constructors throw no exception (item 23 of #1451)
+    static class S { }
+    interface I { }
+    //@ public normal_behavior
+    public static void defaults() { // OK
+        S s = new S() { };
+        I i = new I() { };
+    }
 }
