@@ -765,4 +765,43 @@ public class escgeneric extends EscBase {
                 """
                 );
     }
+
+    @Test
+    public void testAssignableTypeVarWildcard() {
+        // assignable t.* for a parameter of type-variable type crashed ESC
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava<T> {
+                  //@ public normal_behavior
+                  //@   assignable t.*;
+                  public void set(T t) { }
+
+                  public static void client(TestJava<Object> u, Object o) {
+                    u.set(o);
+                  }
+                }
+                """
+                );
+    }
+
+    @Test
+    public void testAssignableBoundedTypeVarWildcard() {
+        // The locations of t.* are the fields of the type variable's bound
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                class A { int x; }
+                public class TestJava<T extends A> {
+                  //@ public normal_behavior
+                  //@   assignable t.*;
+                  public void set(T t) { t.x = 1; }
+
+                  public static void client(TestJava<A> u, A a) {
+                    u.set(a);
+                  }
+                }
+                """
+                );
+    }
 }
