@@ -1,0 +1,14 @@
+Proving methods in java.security.cert.CertStoreException
+Starting proof of java.security.cert.CertStoreException.CertStoreException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertStoreException.CertStoreException() with prover !!!! - no warnings
+Starting proof of java.security.cert.CertStoreException.CertStoreException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertStoreException.CertStoreException(String) with prover !!!! - no warnings
+Starting proof of java.security.cert.CertStoreException.CertStoreException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertStoreException.CertStoreException(Throwable) with prover !!!! - no warnings
+Starting proof of java.security.cert.CertStoreException.CertStoreException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertStoreException.CertStoreException(String,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.security.cert.CertStoreException

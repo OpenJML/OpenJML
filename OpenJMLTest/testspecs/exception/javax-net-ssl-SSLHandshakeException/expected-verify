@@ -1,0 +1,8 @@
+Proving methods in javax.net.ssl.SSLHandshakeException
+Starting proof of javax.net.ssl.SSLHandshakeException.SSLHandshakeException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.net.ssl.SSLHandshakeException.SSLHandshakeException(String) with prover !!!! - no warnings
+Starting proof of javax.net.ssl.SSLHandshakeException.SSLHandshakeException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.net.ssl.SSLHandshakeException.SSLHandshakeException(String,Throwable) with prover !!!! - no warnings
+Completed proving methods in javax.net.ssl.SSLHandshakeException

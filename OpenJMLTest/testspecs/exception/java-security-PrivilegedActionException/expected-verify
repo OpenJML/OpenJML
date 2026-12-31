@@ -1,0 +1,14 @@
+Proving methods in java.security.PrivilegedActionException
+Starting proof of java.security.PrivilegedActionException.PrivilegedActionException(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.PrivilegedActionException.PrivilegedActionException(Exception) with prover !!!! - no warnings
+Skipping proof of java.security.PrivilegedActionException.getException() (Skipping java.security.PrivilegedActionException.getException because it matches the exclusion java.security.PrivilegedActionException.getException())
+Starting proof of java.security.PrivilegedActionException.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.PrivilegedActionException.toString() with prover !!!! - no warnings
+Skipping proof of java.security.PrivilegedActionException.readObject(java.io.ObjectInputStream) (Skipping java.security.PrivilegedActionException.readObject because it matches the exclusion readObject)
+Skipping proof of java.security.PrivilegedActionException.writeObject(java.io.ObjectOutputStream) (Skipping java.security.PrivilegedActionException.writeObject because it matches the exclusion writeObject)
+Starting proof of java.security.PrivilegedActionException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.PrivilegedActionException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in java.security.PrivilegedActionException
