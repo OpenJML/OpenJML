@@ -1163,15 +1163,17 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1488_case", "test/gitbug1488_case", "A");
     }
 
-    // Model fields declared only in library specs: reported for the user's clauses and for those of the library specs
+    // Model fields declared only in library specs: reported for the user's clauses and for those of the library specs,
+    // here in test/gitbug1488_lib/specs, since the actual library specs mark such clauses //-RAC@
     @Test
     public void gitbug1488_lib() {
-        helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A");
+        helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A", "--specs-path", "test/gitbug1488_lib/specs" + z + specsdir);
     }
 
     @Test
     public void gitbug1488_libSkip() {
-        helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip");
+        helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip",
+                "--specs-path", "test/gitbug1488_lib/specs" + z + specsdir);
     }
 
     // A non-null field or method has no zero-equivalent value
@@ -1280,5 +1282,29 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1459_specs() {
         helpRac("test/gitbug1459_specs/TestJava.java", "test/gitbug1459_specs", "TestJava");
+    }
+
+    // skiprac and @SkipRac on each kind of method and class
+    @Test
+    public void skipRac() {
+        helpRac("test/skipRac/Test.java", "test/skipRac", "Test");
+    }
+
+    // skiprac in @Options, turned off again in inner scopes
+    @Test
+    public void skipOptions() {
+        helpRac("test/skipOptions/Test.java", "test/skipOptions", "Test");
+    }
+
+    // skiprac in a .jml file
+    @Test
+    public void skipJml() {
+        helpRac("test/skipJml/Test.java", "test/skipJml", "Test", "--specs-path=test/skipJml:../../Specs/specs");
+    }
+
+    // The variable of a signals clause of a method in another class, at a call and inherited by an override (#1464)
+    @Test
+    public void gitbug1464() {
+        helpRac("test/gitbug1464/TestJava.java", "test/gitbug1464", "TestJava");
     }
 }

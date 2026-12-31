@@ -1,0 +1,32 @@
+OUT:
+methods
+A P[i=1]
+classes
+not skipped
+test/skipRac/Test.java:6: verify: JML assertion is false
+    void bad() { //@ check false; // BAD
+                     ^
+test/skipRac/Test.java:27: verify: JML assertion is false
+        default void bad() { //@ check false; // BAD
+                                 ^
+11
+test/skipRac/Test.java:131: verify: JML assertion is false
+            void m() { //@ check c == 4; // BAD
+                           ^
+test/skipRac/Test.java:164: verify: JML assertion is false
+        //@ check g.g == 4; // BAD
+            ^
+test/skipRac/Test.java:165: verify: JML assertion is false
+        //@ check g.mf == 4; // BAD
+            ^
+test/skipRac/Test.java:166: verify: JML assertion is false
+        //@ check g.q() == 3; // BAD
+            ^
+test/skipRac/Test.java:167: verify: JML postcondition is false
+        g.m(); // BAD: the caller checks the postcondition
+           ^
+test/skipRac/Test.java:111: verify: Associated declaration: test/skipRac/Test.java:167:
+        //@ ensures p == 2;
+            ^
+
+ERR:

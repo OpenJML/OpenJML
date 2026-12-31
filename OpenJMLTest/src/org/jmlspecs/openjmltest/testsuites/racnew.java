@@ -644,13 +644,14 @@ public class racnew extends RacBase {
                     public static void main(String[] args) {
                         byte[] src = new byte[16];
                         byte[] dst = new byte[16];
-                        for (int i = 0; i < 3; i++) System.arraycopy(src, 0, dst, 0, src.length);
+                        for (int i = 0; i < 3; i++) {
+                            //@ check java.util.Arrays.equalArrays(src, dst);
+                        }
                         System.out.println("END");
                     }
                 }
                 """
-                ,"/tt/TestJava.java:6: JML model field or method has no implementation; the clause is skipped: java.util.Arrays.equalArrays (not compiled with RAC)"
-                ,"$SPECS/java/lang/System.jml:275: Associated declaration: /tt/TestJava.java:6:"
+                ,"/tt/TestJava.java:7: JML model field or method has no implementation; the clause is skipped: java.util.Arrays.equalArrays (not compiled with RAC)"
                 ,"    (see the option --rac-missing-model-rep)"
                 ,"END"
                 );

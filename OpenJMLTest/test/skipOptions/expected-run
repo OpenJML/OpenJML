@@ -1,0 +1,18 @@
+OUT:
+test/skipOptions/Test.java:19: verify: JML assertion is false
+    static void bad() { //@ check false; // BAD
+                            ^
+test/skipOptions/Test.java:27: verify: JML assertion is false
+        static void bad() { //@ check false; // BAD
+                                ^
+test/skipOptions/Test.java:37: verify: JML assertion is false
+            static void bad() { //@ check false; // BAD
+                                    ^
+test/skipOptions/Test.java:48: verify: JML assertion is false
+        static void bad() { //@ check false; // BAD
+                                ^
+test/skipOptions/Test.java:53: verify: JML assertion is false
+    static void bad2() { //@ check false; // BAD
+                             ^
+
+ERR:

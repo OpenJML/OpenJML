@@ -2127,7 +2127,7 @@ public class escnew extends EscBase {
                 }
                 """
                 ,"/tt/TestJava.java:6: warning: A non-spec_pure method is being called where it is not permitted: tt.TestJava.mm(int)", 17
-                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: /tt/TestJava.java:5:) in method m1",17
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: /tt/TestJava.java:5:) in method m1: the specification of mm(int) permits an exception, so this call is undefined",17
                 ,"/tt/TestJava.java:5: verify: Associated declaration: /tt/TestJava.java:6:",17
                 ,"/tt/TestJava.java:8: verify: Associated method exit",7
                 );

@@ -428,6 +428,13 @@ public class escsf3 extends SFBugsBase {
         helpEscSimple();
     }
     
+    /** An undefined call in a specification says when the cause is that the callee may throw */
+    @Test
+    public void gitbug1510() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
     @Test
     public void rise4fun() {
         helpTGNoOptions("--check-feasibility=precondition,exit");

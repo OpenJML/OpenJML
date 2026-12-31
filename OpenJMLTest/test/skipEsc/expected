@@ -1,0 +1,131 @@
+Proving methods in Test
+Starting proof of Test.bad() with prover !!!!
+test/skipEsc/Test.java:8: verify: The prover cannot establish an assertion (Postcondition: test/skipEsc/Test.java:7:) in method bad
+    int bad() { return 0; } // ERROR
+                ^
+test/skipEsc/Test.java:7: verify: Associated declaration: test/skipEsc/Test.java:8:
+    //@ ensures \result == 1;
+        ^
+Completed proof of Test.bad() with prover !!!! - with warnings
+Skipping proof of Test.m1() (excluded by skipesc)
+Skipping proof of Test.m2() (excluded by skipesc)
+Skipping proof of Test.m3() (excluded by skipesc)
+Skipping proof of Test.Test() (excluded by skipesc)
+Proving methods in Test.I
+Skipping proof of Test.I.d() (excluded by skipesc)
+Skipping proof of Test.I.s() (excluded by skipesc)
+Starting proof of Test.I.bad() with prover !!!!
+test/skipEsc/Test.java:32: verify: The prover cannot establish an assertion (Postcondition: test/skipEsc/Test.java:31:) in method bad
+        default int bad() { return 0; } // ERROR
+                            ^
+test/skipEsc/Test.java:31: verify: Associated declaration: test/skipEsc/Test.java:32:
+        //@ ensures \result == 1;
+            ^
+Completed proof of Test.I.bad() with prover !!!! - with warnings
+Completed proving methods in Test.I
+Proving methods in Test.N
+Skipping proof of Test.N.N() (excluded by skipesc)
+Proving methods in Local
+Skipping proof of Local.Local() (excluded by skipesc)
+Skipping proof of Local.m() (excluded by skipesc)
+Completed proving methods in Local
+Skipping proof of Test.N.m() (excluded by skipesc)
+Proving methods in Test.N.NN
+Skipping proof of Test.N.NN.NN() (excluded by skipesc)
+Skipping proof of Test.N.NN.m() (excluded by skipesc)
+Completed proving methods in Test.N.NN
+Proving methods in Test.N.1
+Skipping proof of Test.N.1.run() (excluded by skipesc)
+Completed proving methods in Test.N.1
+Skipping proof of Test.N.<clinit>() (excluded by skipesc)
+Completed proving methods in Test.N
+Proving methods in Test.NI
+Skipping proof of Test.NI.d() (excluded by skipesc)
+Completed proving methods in Test.NI
+Proving methods in Test.E
+Skipping proof of Test.E.E() (excluded by skipesc)
+Proving methods in Test.E.1
+Skipping proof of Test.E.1.m() (excluded by skipesc)
+Completed proving methods in Test.E.1
+Skipping proof of Test.E.m() (excluded by skipesc)
+Completed proving methods in Test.E
+Proving methods in Test.R
+Skipping proof of Test.R.R(int) (excluded by skipesc)
+Skipping proof of Test.R.m() (excluded by skipesc)
+Skipping proof of Test.R.i() (excluded by skipesc)
+Completed proving methods in Test.R
+Proving methods in Test.M
+Skipping proof of Test.M.M() (excluded by skipesc)
+Skipping proof of Test.M.m() (excluded by skipesc)
+Completed proving methods in Test.M
+Proving methods in L
+Skipping proof of L.L() (excluded by skipesc)
+Skipping proof of L.m() (excluded by skipesc)
+Completed proving methods in L
+Proving methods in Bad
+Starting proof of Bad.Bad() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Bad.Bad() with prover !!!! - no warnings
+Starting proof of Bad.m() with prover !!!!
+test/skipEsc/Test.java:91: verify: The prover cannot establish an assertion (Postcondition: test/skipEsc/Test.java:90:) in method m
+            int m() { return 0; } // ERROR
+                      ^
+test/skipEsc/Test.java:90: verify: Associated declaration: test/skipEsc/Test.java:91:
+            //@ ensures \result == 1;
+                ^
+Completed proof of Bad.m() with prover !!!! - with warnings
+Completed proving methods in Bad
+Starting proof of Test.local() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.local() with prover !!!! - no warnings
+Proving methods in On
+Starting proof of On.On() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of On.On() with prover !!!! - no warnings
+Starting proof of On.bad() with prover !!!!
+test/skipEsc/Test.java:100: verify: The prover cannot establish an assertion (Assert) in method bad
+            void bad() { //@ check false; // ERROR
+                             ^
+Completed proof of On.bad() with prover !!!! - with warnings
+Completed proving methods in On
+Proving methods in Off
+Skipping proof of Off.Off() (excluded by skipesc)
+Skipping proof of Off.m() (excluded by skipesc)
+Completed proving methods in Off
+Skipping proof of Test.on() (excluded by skipesc)
+Proving methods in Test.Sub
+Starting proof of Test.Sub.Sub() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Sub.Sub() with prover !!!! - no warnings
+Starting proof of Test.Sub.m() with prover !!!!
+test/skipEsc/Test.java:113: verify: The prover cannot establish an assertion (Postcondition: test/skipEsc/Test.java:41:) in method m
+        int m() { return 0; } // ERROR
+                  ^
+test/skipEsc/Test.java:41: verify: Associated declaration: test/skipEsc/Test.java:113:
+        //@ ensures \result == 1;
+            ^
+Completed proof of Test.Sub.m() with prover !!!! - with warnings
+Completed proving methods in Test.Sub
+Starting proof of Test.caller() with prover !!!!
+test/skipEsc/Test.java:119: verify: The prover cannot establish an assertion (Assert) in method caller
+        //@ check k == 2; // ERROR
+            ^
+Completed proof of Test.caller() with prover !!!! - with warnings
+Completed proving methods in Test
+Proving methods in Top1
+Skipping proof of Top1.Top1() (excluded by skipesc)
+Skipping proof of Top1.m() (excluded by skipesc)
+Proving methods in Top1.Nested
+Skipping proof of Top1.Nested.Nested() (excluded by skipesc)
+Skipping proof of Top1.Nested.m() (excluded by skipesc)
+Completed proving methods in Top1.Nested
+Completed proving methods in Top1
+Proving methods in Top2
+Skipping proof of Top2.Top2() (excluded by skipesc)
+Skipping proof of Top2.m() (excluded by skipesc)
+Completed proving methods in Top2
+10 verification failures

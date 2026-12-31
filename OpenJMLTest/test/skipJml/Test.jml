@@ -1,0 +1,21 @@
+public class Test {
+    //@ skipesc skiprac
+    static void m();
+    static void bad();
+    /*@ skipesc skiprac */ static class N {
+        static void m();
+    }
+    static class B {
+        static void bad();
+    }
+    public static void main(String... args);
+}
+/*@ skipesc skiprac */ class Top {
+    static void m();
+    static class N {
+        static void m();
+    }
+}
+@org.jmlspecs.annotation.Options({"--skipesc","--skiprac"}) class Top2 {
+    static void m();
+}

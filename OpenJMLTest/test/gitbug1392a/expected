@@ -22,7 +22,7 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of U.p(int) with prover !!!! - no warnings
 Starting proof of U.m1() with prover !!!!
-test/gitbug1392a/U.java:14: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1392a/U.java:6:) in method m1
+test/gitbug1392a/U.java:14: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1392a/U.java:6:) in method m1: the specification of e(java.lang.Object) permits an exception, so this call is undefined
     //@ ensures e(this) != null; // ERROR: undefined
                  ^
 test/gitbug1392a/U.java:6: verify: Associated declaration: test/gitbug1392a/U.java:14:

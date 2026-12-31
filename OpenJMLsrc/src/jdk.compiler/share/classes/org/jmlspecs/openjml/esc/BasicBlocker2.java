@@ -2139,6 +2139,12 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
                 //copyEndPosition(expr,right);
                 newStatement = addAssume(statement.getStartPosition(),Label.ASSIGNMENT,expr,currentBlock.statements);
                 newExpr = newid;
+            } else if (isFinal(sym) && !methodDecl.sym.isConstructor()) {
+                // In an initializer block of an anonymous class, translated where the object is created. Outside
+                // constructors a final field has a single name, so the write determines its value.
+                scan(left);
+                newExpr = result;
+                newStatement = addAssume(sp,Label.ASSIGNMENT,treeutils.makeEquality(pos,newExpr,right),currentBlock.statements);
             } else {
                 JCFieldAccess fa = (JCFieldAccess)left;
                 scan(fa.selected);
