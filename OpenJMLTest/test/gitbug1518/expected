@@ -1,0 +1,40 @@
+Proving methods in A
+Starting proof of A.A() with prover !!!!
+Completed proof of A.A() with prover !!!! - no warnings
+Starting proof of A.ok(Early) with prover !!!!
+Completed proof of A.ok(Early) with prover !!!! - no warnings
+Starting proof of A.bad() with prover !!!!
+test/gitbug1518/listed/A.java:13: verify: The prover cannot establish an assertion (Assert) in method bad
+        //@ assert i > 10; // ERROR
+            ^
+Completed proof of A.bad() with prover !!!! - with warnings
+Completed proving methods in A
+Proving methods in Other
+Starting proof of Other.Other() with prover !!!!
+Completed proof of Other.Other() with prover !!!! - no warnings
+Starting proof of Other.bad() with prover !!!!
+test/gitbug1518/listed/A.java:20: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1518/listed/A.java:19:) in method bad
+    public int bad() { return -1; } // ERROR
+                       ^
+test/gitbug1518/listed/A.java:19: verify: Associated declaration: test/gitbug1518/listed/A.java:20:
+    //@ ensures \result > 0;
+        ^
+Completed proof of Other.bad() with prover !!!! - with warnings
+Completed proving methods in Other
+Proving methods in M
+Starting proof of M.M() with prover !!!!
+Completed proof of M.M() with prover !!!! - no warnings
+Completed proving methods in M
+Proving methods in InJml
+Starting proof of InJml.InJml() with prover !!!!
+Completed proof of InJml.InJml() with prover !!!! - no warnings
+Starting proof of InJml.bad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/test/gitbug1518/listed/M.jml:5: verify: The prover cannot establish an assertion (Postcondition: $ROOT/OpenJML/OpenJMLTest/test/gitbug1518/listed/M.jml:4:) in method bad
+      public int bad() { return -1; } // ERROR
+                         ^
+$ROOT/OpenJML/OpenJMLTest/test/gitbug1518/listed/M.jml:4: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/test/gitbug1518/listed/M.jml:5:
+      ensures \result > 0;
+      ^
+Completed proof of InJml.bad() with prover !!!! - with warnings
+Completed proving methods in InJml
+5 verification failures

@@ -1236,6 +1236,13 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--trace");
     }
 
+    // Only the classes of listed files are verified; the specifications of other source files are used (#1518)
+    @Test
+    public void gitbug1518() {
+        helpEscFile("test/gitbug1518/listed", "test/gitbug1518", "-classpath", "test/gitbug1518/listed",
+                "-sourcepath", "test/gitbug1518/lib");
+    }
+
     // \nonnullelements of the built-in types \seq, \array, \set and \map (#1361)
     @Test
     public void gitbug1361() {
