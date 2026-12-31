@@ -1,0 +1,20 @@
+Proving methods in javax.sql.rowset.RowSetWarning
+Starting proof of javax.sql.rowset.RowSetWarning.RowSetWarning(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.RowSetWarning.RowSetWarning(String) with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.RowSetWarning.RowSetWarning() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.RowSetWarning.RowSetWarning() with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.RowSetWarning.RowSetWarning(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.RowSetWarning.RowSetWarning(String,String) with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.RowSetWarning.RowSetWarning(String,String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.RowSetWarning.RowSetWarning(String,String,int) with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.RowSetWarning.getNextWarning() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.sql.rowset.RowSetWarning.getNextWarning() with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.RowSetWarning.setNextWarning(javax.sql.rowset.RowSetWarning) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.RowSetWarning.setNextWarning(javax.sql.rowset.RowSetWarning) with prover !!!! - no warnings
+Completed proving methods in javax.sql.rowset.RowSetWarning

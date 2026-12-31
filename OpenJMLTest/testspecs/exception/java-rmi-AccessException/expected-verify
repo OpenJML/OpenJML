@@ -1,0 +1,8 @@
+Proving methods in java.rmi.AccessException
+Starting proof of java.rmi.AccessException.AccessException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.AccessException.AccessException(String) with prover !!!! - no warnings
+Starting proof of java.rmi.AccessException.AccessException(String,Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.AccessException.AccessException(String,Exception) with prover !!!! - no warnings
+Completed proving methods in java.rmi.AccessException

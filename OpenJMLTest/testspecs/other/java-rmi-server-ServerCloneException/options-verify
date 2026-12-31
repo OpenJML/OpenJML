@@ -1,0 +1,2 @@
+# See the FIXME comments in the .jml
+--exclude=readObject,writeObject,readObjectNoData,readResolve,writeReplace,getMessage,ServerCloneException

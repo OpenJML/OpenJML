@@ -1,0 +1,11 @@
+Proving methods in TestRoleInfoNotFoundException
+Starting proof of TestRoleInfoNotFoundException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRoleInfoNotFoundException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestRoleInfoNotFoundException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRoleInfoNotFoundException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRoleInfoNotFoundException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRoleInfoNotFoundException.constant() with prover !!!! - no warnings
+Completed proving methods in TestRoleInfoNotFoundException

@@ -1,0 +1,11 @@
+Proving methods in TestInvalidDnDOperationException
+Starting proof of TestInvalidDnDOperationException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidDnDOperationException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestInvalidDnDOperationException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidDnDOperationException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestInvalidDnDOperationException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidDnDOperationException.constant() with prover !!!! - no warnings
+Completed proving methods in TestInvalidDnDOperationException

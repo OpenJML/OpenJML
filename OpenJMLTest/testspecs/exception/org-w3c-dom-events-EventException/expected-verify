@@ -1,0 +1,5 @@
+Proving methods in org.w3c.dom.events.EventException
+Starting proof of org.w3c.dom.events.EventException.EventException(short,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.w3c.dom.events.EventException.EventException(short,String) with prover !!!! - no warnings
+Completed proving methods in org.w3c.dom.events.EventException

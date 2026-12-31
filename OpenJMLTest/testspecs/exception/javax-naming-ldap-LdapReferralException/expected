@@ -1,0 +1,33 @@
+Proving methods in TestLdapReferralException
+Proving methods in TestLdapReferralException.Sub
+Starting proof of TestLdapReferralException.Sub.Sub(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLdapReferralException.Sub.Sub(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLdapReferralException.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLdapReferralException.Sub.Sub() with prover !!!! - no warnings
+Completed proving methods in TestLdapReferralException.Sub
+Proving methods in TestLdapReferralException.SubAll
+Starting proof of TestLdapReferralException.SubAll.SubAll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLdapReferralException.SubAll.SubAll() with prover !!!! - no warnings
+Starting proof of TestLdapReferralException.SubAll.getReferralInfo() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLdapReferralException.SubAll.getReferralInfo() with prover !!!! - no warnings
+Starting proof of TestLdapReferralException.SubAll.getReferralContext() with prover !!!!
+Completed proof of TestLdapReferralException.SubAll.getReferralContext() with prover !!!! - no warnings
+Starting proof of TestLdapReferralException.SubAll.getReferralContext(java.util.Hashtable<?,?>) with prover !!!!
+Completed proof of TestLdapReferralException.SubAll.getReferralContext(java.util.Hashtable<?,?>) with prover !!!! - no warnings
+Starting proof of TestLdapReferralException.SubAll.getReferralContext(java.util.Hashtable<?,?>,javax.naming.ldap.Control[]) with prover !!!!
+Completed proof of TestLdapReferralException.SubAll.getReferralContext(java.util.Hashtable<?,?>,javax.naming.ldap.Control[]) with prover !!!! - no warnings
+Starting proof of TestLdapReferralException.SubAll.skipReferral() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLdapReferralException.SubAll.skipReferral() with prover !!!! - no warnings
+Starting proof of TestLdapReferralException.SubAll.retryReferral() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLdapReferralException.SubAll.retryReferral() with prover !!!! - no warnings
+Completed proving methods in TestLdapReferralException.SubAll
+Starting proof of TestLdapReferralException.calls(javax.naming.ldap.LdapReferralException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLdapReferralException.calls(javax.naming.ldap.LdapReferralException) with prover !!!! - no warnings
+Completed proving methods in TestLdapReferralException

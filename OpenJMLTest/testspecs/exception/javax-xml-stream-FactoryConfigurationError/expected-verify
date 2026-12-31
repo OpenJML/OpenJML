@@ -1,0 +1,18 @@
+Proving methods in javax.xml.stream.FactoryConfigurationError
+Starting proof of javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError() with prover !!!! - no warnings
+Skipping proof of javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(Exception) (Skipping javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError because it matches the exclusion javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(java.lang.Exception))
+Skipping proof of javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(Exception,String) (Skipping javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError because it matches the exclusion javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(java.lang.Exception,java.lang.String))
+Skipping proof of javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(String,Exception) (Skipping javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError because it matches the exclusion javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(java.lang.String,java.lang.Exception))
+Starting proof of javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(String) with prover !!!! - no warnings
+Starting proof of javax.xml.stream.FactoryConfigurationError.getException() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.xml.stream.FactoryConfigurationError.getException() with prover !!!! - no warnings
+Starting proof of javax.xml.stream.FactoryConfigurationError.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.xml.stream.FactoryConfigurationError.getCause() with prover !!!! - no warnings
+Skipping proof of javax.xml.stream.FactoryConfigurationError.getMessage() (Skipping javax.xml.stream.FactoryConfigurationError.getMessage because it matches the exclusion javax.xml.stream.FactoryConfigurationError.getMessage())
+Completed proving methods in javax.xml.stream.FactoryConfigurationError

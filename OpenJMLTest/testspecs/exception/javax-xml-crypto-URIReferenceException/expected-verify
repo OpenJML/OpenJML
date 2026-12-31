@@ -1,0 +1,32 @@
+Proving methods in javax.xml.crypto.URIReferenceException
+Starting proof of javax.xml.crypto.URIReferenceException.URIReferenceException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.crypto.URIReferenceException.URIReferenceException() with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.URIReferenceException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.crypto.URIReferenceException.URIReferenceException(String) with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.URIReferenceException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.crypto.URIReferenceException.URIReferenceException(String,Throwable) with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.URIReferenceException(String,Throwable,javax.xml.crypto.URIReference) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.crypto.URIReferenceException.URIReferenceException(String,Throwable,javax.xml.crypto.URIReference) with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.URIReferenceException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.crypto.URIReferenceException.URIReferenceException(Throwable) with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.getURIReference() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.xml.crypto.URIReferenceException.getURIReference() with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.xml.crypto.URIReferenceException.getCause() with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.printStackTrace() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.crypto.URIReferenceException.printStackTrace() with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.printStackTrace(java.io.@NonNull PrintStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.crypto.URIReferenceException.printStackTrace(java.io.@NonNull PrintStream) with prover !!!! - no warnings
+Starting proof of javax.xml.crypto.URIReferenceException.printStackTrace(java.io.@NonNull PrintWriter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.crypto.URIReferenceException.printStackTrace(java.io.@NonNull PrintWriter) with prover !!!! - no warnings
+Completed proving methods in javax.xml.crypto.URIReferenceException

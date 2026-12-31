@@ -84,7 +84,7 @@ fi
 ## (PARTS= for none); a suite in it must select its tests with SpecsFolders.part. The names of tests do not change.
 ## The number of parts is such that each takes 5-20 minutes. Not with coverage, whose files are named by suite.
 if [ $numjobs -gt 1 ] && [ -z "${COV++}${COV_BY_TEST++}" ]; then
-    parts=${PARTS-"SpecsEscIo=5 SpecsEscUtil=5 SpecsEscLang=4 SpecsEscOther=4 SpecsEscException=2 SpecsVerify=3"}
+    parts=${PARTS-"SpecsEscIo=5 SpecsEscUtil=5 SpecsEscLang=4 SpecsEscOther=4 SpecsEscException=4 SpecsVerify=4"}
     list=""
     for d in $testlist; do
         n=1

@@ -1,0 +1,8 @@
+Proving methods in javax.sound.sampled.UnsupportedAudioFileException
+Starting proof of javax.sound.sampled.UnsupportedAudioFileException.UnsupportedAudioFileException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sound.sampled.UnsupportedAudioFileException.UnsupportedAudioFileException() with prover !!!! - no warnings
+Starting proof of javax.sound.sampled.UnsupportedAudioFileException.UnsupportedAudioFileException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sound.sampled.UnsupportedAudioFileException.UnsupportedAudioFileException(String) with prover !!!! - no warnings
+Completed proving methods in javax.sound.sampled.UnsupportedAudioFileException

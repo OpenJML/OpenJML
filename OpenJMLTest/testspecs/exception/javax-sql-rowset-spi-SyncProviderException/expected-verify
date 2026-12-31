@@ -1,0 +1,15 @@
+Proving methods in javax.sql.rowset.spi.SyncProviderException
+Starting proof of javax.sql.rowset.spi.SyncProviderException.SyncProviderException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.spi.SyncProviderException.SyncProviderException() with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.spi.SyncProviderException.SyncProviderException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.spi.SyncProviderException.SyncProviderException(String) with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.spi.SyncProviderException.SyncProviderException(javax.sql.rowset.spi.SyncResolver) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.spi.SyncProviderException.SyncProviderException(javax.sql.rowset.spi.SyncResolver) with prover !!!! - no warnings
+Skipping proof of javax.sql.rowset.spi.SyncProviderException.getSyncResolver() (Skipping javax.sql.rowset.spi.SyncProviderException.getSyncResolver because it matches the exclusion javax.sql.rowset.spi.SyncProviderException.getSyncResolver())
+Starting proof of javax.sql.rowset.spi.SyncProviderException.setSyncResolver(javax.sql.rowset.spi.SyncResolver) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.spi.SyncProviderException.setSyncResolver(javax.sql.rowset.spi.SyncResolver) with prover !!!! - no warnings
+Completed proving methods in javax.sql.rowset.spi.SyncProviderException

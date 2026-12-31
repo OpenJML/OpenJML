@@ -1,0 +1,8 @@
+Proving methods in java.rmi.ConnectIOException
+Starting proof of java.rmi.ConnectIOException.ConnectIOException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.ConnectIOException.ConnectIOException(String) with prover !!!! - no warnings
+Starting proof of java.rmi.ConnectIOException.ConnectIOException(String,Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.ConnectIOException.ConnectIOException(String,Exception) with prover !!!! - no warnings
+Completed proving methods in java.rmi.ConnectIOException

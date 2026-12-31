@@ -1,0 +1,43 @@
+Proving methods in java.sql.BatchUpdateException
+Skipping proof of java.sql.BatchUpdateException.BatchUpdateException(String,String,int,int[]) (Skipping java.sql.BatchUpdateException.BatchUpdateException because it matches the exclusion java.sql.BatchUpdateException.BatchUpdateException(java.lang.String,java.lang.String,int,int[]))
+Starting proof of java.sql.BatchUpdateException.BatchUpdateException(String,String,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.BatchUpdateException.BatchUpdateException(String,String,int[]) with prover !!!! - no warnings
+Starting proof of java.sql.BatchUpdateException.BatchUpdateException(String,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.BatchUpdateException.BatchUpdateException(String,int[]) with prover !!!! - no warnings
+Starting proof of java.sql.BatchUpdateException.BatchUpdateException(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.BatchUpdateException.BatchUpdateException(int[]) with prover !!!! - no warnings
+Starting proof of java.sql.BatchUpdateException.BatchUpdateException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.BatchUpdateException.BatchUpdateException() with prover !!!! - no warnings
+Starting proof of java.sql.BatchUpdateException.BatchUpdateException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.BatchUpdateException.BatchUpdateException(Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.BatchUpdateException.BatchUpdateException(int[],Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.BatchUpdateException.BatchUpdateException(int[],Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.BatchUpdateException.BatchUpdateException(String,int[],Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.BatchUpdateException.BatchUpdateException(String,int[],Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.BatchUpdateException.BatchUpdateException(String,String,int[],Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.BatchUpdateException.BatchUpdateException(String,String,int[],Throwable) with prover !!!! - no warnings
+Skipping proof of java.sql.BatchUpdateException.BatchUpdateException(String,String,int,int[],Throwable) (Skipping java.sql.BatchUpdateException.BatchUpdateException because it matches the exclusion java.sql.BatchUpdateException.BatchUpdateException(java.lang.String,java.lang.String,int,int[],java.lang.Throwable))
+Starting proof of java.sql.BatchUpdateException.getUpdateCounts() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.BatchUpdateException.getUpdateCounts() with prover !!!! - no warnings
+Skipping proof of java.sql.BatchUpdateException.BatchUpdateException(String,String,int,long[],Throwable) (Skipping java.sql.BatchUpdateException.BatchUpdateException because it matches the exclusion java.sql.BatchUpdateException.BatchUpdateException(java.lang.String,java.lang.String,int,long[],java.lang.Throwable))
+Starting proof of java.sql.BatchUpdateException.getLargeUpdateCounts() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.BatchUpdateException.getLargeUpdateCounts() with prover !!!! - no warnings
+Skipping proof of java.sql.BatchUpdateException.copyUpdateCount(int[]) (Skipping java.sql.BatchUpdateException.copyUpdateCount because it matches the exclusion java.sql.BatchUpdateException.copyUpdateCount(int[]))
+Skipping proof of java.sql.BatchUpdateException.copyUpdateCount(long[]) (Skipping java.sql.BatchUpdateException.copyUpdateCount because it matches the exclusion java.sql.BatchUpdateException.copyUpdateCount(long[]))
+Skipping proof of java.sql.BatchUpdateException.readObject(java.io.ObjectInputStream) (Skipping java.sql.BatchUpdateException.readObject because it matches the exclusion readObject)
+Skipping proof of java.sql.BatchUpdateException.writeObject(java.io.ObjectOutputStream) (Skipping java.sql.BatchUpdateException.writeObject because it matches the exclusion writeObject)
+Starting proof of java.sql.BatchUpdateException.countsAre(int[]) with prover !!!!
+Completed proof of java.sql.BatchUpdateException.countsAre(int[]) with prover !!!! - no warnings
+Starting proof of java.sql.BatchUpdateException.countsAre(long[]) with prover !!!!
+Completed proof of java.sql.BatchUpdateException.countsAre(long[]) with prover !!!! - no warnings
+Completed proving methods in java.sql.BatchUpdateException

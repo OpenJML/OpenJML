@@ -1,0 +1,23 @@
+Proving methods in java.sql.DataTruncation
+Starting proof of java.sql.DataTruncation.DataTruncation(int,boolean,boolean,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.DataTruncation.DataTruncation(int,boolean,boolean,int,int) with prover !!!! - no warnings
+Starting proof of java.sql.DataTruncation.DataTruncation(int,boolean,boolean,int,int,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.DataTruncation.DataTruncation(int,boolean,boolean,int,int,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.DataTruncation.getIndex() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.DataTruncation.getIndex() with prover !!!! - no warnings
+Starting proof of java.sql.DataTruncation.getParameter() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.DataTruncation.getParameter() with prover !!!! - no warnings
+Starting proof of java.sql.DataTruncation.getRead() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.DataTruncation.getRead() with prover !!!! - no warnings
+Starting proof of java.sql.DataTruncation.getDataSize() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.DataTruncation.getDataSize() with prover !!!! - no warnings
+Starting proof of java.sql.DataTruncation.getTransferSize() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.DataTruncation.getTransferSize() with prover !!!! - no warnings
+Completed proving methods in java.sql.DataTruncation

@@ -1,0 +1,5 @@
+Proving methods in java.awt.AWTException
+Starting proof of java.awt.AWTException.AWTException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.AWTException.AWTException(String) with prover !!!! - no warnings
+Completed proving methods in java.awt.AWTException

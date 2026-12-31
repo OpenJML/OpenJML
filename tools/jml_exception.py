@@ -41,6 +41,9 @@ others as hand work.
    E.g. ExceptionInInitializerError.
 7. Superclass that is itself one of these: the spec must follow the superclass's constructor spec (--jml does that).
    E.g. java.rmi.NoSuchObjectException(s) extends RemoteException, which has already set the cause.
+8. getCause() returns a field of the class, but the constructors leave Throwable's cause unset and initCause() is not
+   overridden: then initCause() succeeds without changing getCause(). Use standardThrowableOwnCause, which says nothing
+   about initCause. E.g. javax.management.MBeanException.
 Methods that cannot be verified against the JDK code get a FIXME comment with the reason in the .jml, and an --exclude in
 options-verify. In --exclude, an item is also a regular expression on the method's name, in which () matches nothing: so
 X.X() excludes every constructor of X, not only the one without parameters (#1536).
@@ -61,7 +64,14 @@ VALUES = {'String': '"m"', 'Throwable': 'new RuntimeException("c")', 'Exception'
           'int': '5', 'short': '(short) 5', 'long': '5L', 'boolean': 'true', 'char': "'x'", 'float': '1.5f', 'double': '1.5',
           'int[]': 'new int[]{ 1, 2 }', 'long[]': 'new long[]{ 1L, 2L }', 'boolean[]': 'new boolean[]{ true }',
           'Callback': 'new javax.security.auth.callback.NameCallback("p")',
+          'DataFlavor': 'java.awt.datatransfer.DataFlavor.stringFlavor',
+          'PropertyChangeEvent': 'new java.beans.PropertyChangeEvent("s", "p", "a", "b")',
+          'TreeExpansionEvent': 'new javax.swing.event.TreeExpansionEvent("s", new javax.swing.tree.TreePath("p"))',
+          'Locator': 'new org.xml.sax.helpers.LocatorImpl()', 'ValueExp': 'javax.management.Query.value("v")',
           'Method': 'Object.class.getMethods()[0]',
+          'Location': 'new javax.xml.stream.Location() { public int getLineNumber() { return 1; } public int getColumnNumber() { return 2; }'
+                      ' public int getCharacterOffset() { return 3; } public String getPublicId() { return "p"; } public String getSystemId() { return "s"; } }',
+          'URIReference': 'new javax.xml.crypto.URIReference() { public String getURI() { return "u"; } public String getType() { return "t"; } }',
           'List': 'new java.util.ArrayList<>()',
           'Map': 'new java.util.HashMap<>()', 'Hashtable': 'new java.util.Hashtable<>()', 'Class': 'Override.class'}
 PRIMITIVE = {'int', 'short', 'long', 'boolean', 'char', 'float', 'double', 'byte'}
@@ -165,7 +175,11 @@ def checks(spec, params, getters, fields, todo):
             m = re.fullmatch(r'(standardThrowable\w*)\((.*)\)', c)
             if m:
                 kind, args = m.group(1), split_args(m.group(2))
-                if kind == 'standardThrowableUnspecifiedMessage':
+                if kind == 'standardThrowableOwnCause':
+                    cause(cond, args[0], None)
+                    if '_cause' in getters:
+                        add(cond, f'obj.{getters["_cause"]}() == {args[0]}')
+                elif kind == 'standardThrowableUnspecifiedMessage':
                     cause(cond, args[0] if args else 'null', bool(args))
                 elif not args:
                     add(cond, 'msg0 == null')
@@ -226,6 +240,9 @@ def generate(specs, tdir, fq, force):
     text = open(path).read()
     abstract, sup, ctors, methods = parse_jml(path, cls, True)
     getters = dict(x for x in re.findall(r'ensures\s+\\result == (?:this\.)?(\w+);\s*\n(?:\s*//@ spec_pure[^\n]*\n|(?=\s*public /\*@ spec_pure))\s*public [^;\n]*?\b(\w+)\s*\(\s*\);', text) if x[1] != 'getCause')
+    own = re.search(r'represents _cause = (\w+);', text)
+    if own and own.group(1) in getters:
+        getters['_cause'] = getters[own.group(1)]
     fields = dict((n, m) for m, n in re.findall(r'^    ((?:public |protected |private |final |transient |volatile )*)[\w.]+(?:<[^;=()]*>)?(?:\[\])* (\w+);', text, re.M))
     constants = re.findall(r'^    public static final \w+ (\w+)', text, re.M)
     todo, calls, bodies, subctors, novalue = [], [], [], [], set()

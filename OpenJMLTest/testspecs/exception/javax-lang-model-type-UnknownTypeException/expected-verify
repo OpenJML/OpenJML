@@ -1,0 +1,11 @@
+Proving methods in javax.lang.model.type.UnknownTypeException
+Starting proof of javax.lang.model.type.UnknownTypeException.UnknownTypeException(javax.lang.model.type.TypeMirror,Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.lang.model.type.UnknownTypeException.UnknownTypeException(javax.lang.model.type.TypeMirror,Object) with prover !!!! - no warnings
+Starting proof of javax.lang.model.type.UnknownTypeException.getUnknownType() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.lang.model.type.UnknownTypeException.getUnknownType() with prover !!!! - no warnings
+Starting proof of javax.lang.model.type.UnknownTypeException.getArgument() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.lang.model.type.UnknownTypeException.getArgument() with prover !!!! - no warnings
+Completed proving methods in javax.lang.model.type.UnknownTypeException

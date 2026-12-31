@@ -1,0 +1,8 @@
+Proving methods in java.rmi.UnexpectedException
+Starting proof of java.rmi.UnexpectedException.UnexpectedException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.UnexpectedException.UnexpectedException(String) with prover !!!! - no warnings
+Starting proof of java.rmi.UnexpectedException.UnexpectedException(String,Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.UnexpectedException.UnexpectedException(String,Exception) with prover !!!! - no warnings
+Completed proving methods in java.rmi.UnexpectedException

@@ -1,0 +1,8 @@
+Proving methods in javax.naming.ConfigurationException
+Starting proof of javax.naming.ConfigurationException.ConfigurationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ConfigurationException.ConfigurationException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.ConfigurationException.ConfigurationException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ConfigurationException.ConfigurationException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.ConfigurationException

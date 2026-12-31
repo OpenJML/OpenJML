@@ -1,0 +1,8 @@
+Proving methods in java.rmi.server.ServerCloneException
+Skipping proof of java.rmi.server.ServerCloneException.ServerCloneException(String) (Skipping java.rmi.server.ServerCloneException.ServerCloneException because it matches the exclusion ServerCloneException)
+Skipping proof of java.rmi.server.ServerCloneException.ServerCloneException(String,Exception) (Skipping java.rmi.server.ServerCloneException.ServerCloneException because it matches the exclusion ServerCloneException)
+Skipping proof of java.rmi.server.ServerCloneException.getMessage() (Skipping java.rmi.server.ServerCloneException.getMessage because it matches the exclusion getMessage)
+Starting proof of java.rmi.server.ServerCloneException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.rmi.server.ServerCloneException.getCause() with prover !!!! - no warnings
+Completed proving methods in java.rmi.server.ServerCloneException

@@ -1,0 +1,8 @@
+Proving methods in javax.naming.NameAlreadyBoundException
+Starting proof of javax.naming.NameAlreadyBoundException.NameAlreadyBoundException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NameAlreadyBoundException.NameAlreadyBoundException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.NameAlreadyBoundException.NameAlreadyBoundException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NameAlreadyBoundException.NameAlreadyBoundException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.NameAlreadyBoundException

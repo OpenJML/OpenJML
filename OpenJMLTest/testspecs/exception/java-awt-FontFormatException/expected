@@ -1,0 +1,8 @@
+Proving methods in TestFontFormatException
+Starting proof of TestFontFormatException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFontFormatException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestFontFormatException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFontFormatException.constant() with prover !!!! - no warnings
+Completed proving methods in TestFontFormatException

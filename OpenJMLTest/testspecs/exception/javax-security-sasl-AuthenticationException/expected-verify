@@ -1,0 +1,11 @@
+Proving methods in javax.security.sasl.AuthenticationException
+Starting proof of javax.security.sasl.AuthenticationException.AuthenticationException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.sasl.AuthenticationException.AuthenticationException() with prover !!!! - no warnings
+Starting proof of javax.security.sasl.AuthenticationException.AuthenticationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.sasl.AuthenticationException.AuthenticationException(String) with prover !!!! - no warnings
+Starting proof of javax.security.sasl.AuthenticationException.AuthenticationException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.sasl.AuthenticationException.AuthenticationException(String,Throwable) with prover !!!! - no warnings
+Completed proving methods in javax.security.sasl.AuthenticationException

@@ -1,0 +1,8 @@
+Proving methods in java.net.http.HttpConnectTimeoutException
+Starting proof of java.net.http.HttpConnectTimeoutException.HttpConnectTimeoutException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.http.HttpConnectTimeoutException.HttpConnectTimeoutException(String) with prover !!!! - no warnings
+Starting proof of java.net.http.HttpConnectTimeoutException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.http.HttpConnectTimeoutException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in java.net.http.HttpConnectTimeoutException

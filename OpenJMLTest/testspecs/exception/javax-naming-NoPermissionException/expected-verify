@@ -1,0 +1,8 @@
+Proving methods in javax.naming.NoPermissionException
+Starting proof of javax.naming.NoPermissionException.NoPermissionException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NoPermissionException.NoPermissionException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.NoPermissionException.NoPermissionException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NoPermissionException.NoPermissionException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.NoPermissionException
