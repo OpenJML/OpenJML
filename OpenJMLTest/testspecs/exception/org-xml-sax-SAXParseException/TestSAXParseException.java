@@ -21,6 +21,8 @@ public class TestSAXParseException {
         construct_String_String_String_int_int_Exception("m", "m", null, 5, 5, new Exception("c"));
         construct_String_String_String_int_int_Exception("m", "m", "m", 5, 5, null);
         constant();
+        string("m", "p", "s", 5, 6);
+        string(null, null, null, -1, -1);
         System.out.println("DONE");
     }
 
@@ -88,5 +90,13 @@ public class TestSAXParseException {
         SAXException obj = new SAXParseException("abc", (Locator) null);
         /*@ nullable */ String msg0 = obj.getMessage();
         //@ check msg0 != null && msg0.equals("abc") && msg0.length() == 3;
+    }
+
+    public static void string(/*@ nullable */ String message, /*@ nullable */ String publicId, /*@ nullable */ String systemId, int lineNumber, int columnNumber) {
+        SAXParseException obj = new SAXParseException(message, publicId, systemId, lineNumber, columnNumber);
+        String s = obj.toString();
+        //@ check s != null;
+        //@ check obj.getPublicId() == publicId && obj.getSystemId() == systemId;
+        //@ check obj.getLineNumber() == lineNumber && obj.getColumnNumber() == columnNumber;
     }
 }
