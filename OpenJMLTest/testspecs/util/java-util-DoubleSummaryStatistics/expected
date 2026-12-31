@@ -1,0 +1,44 @@
+Proving methods in TestDoubleSummaryStatistics
+Starting proof of TestDoubleSummaryStatistics.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.empty() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.accumulate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.accumulate() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.one(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.one(double) with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.averageOfNone() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.averageOfNone() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.average() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.average() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.allNaN() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.allNaN() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.acceptNaN() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.acceptNaN() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.withValues() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.withValues() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.noValues() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.noValues() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.combine() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.combine() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.badCount() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.badCount() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.badBounds() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.badBounds() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.someNaN() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.someNaN() with prover !!!! - no warnings
+Starting proof of TestDoubleSummaryStatistics.combineNull(java.util.@Nullable DoubleSummaryStatistics) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleSummaryStatistics.combineNull(java.util.@Nullable DoubleSummaryStatistics) with prover !!!! - no warnings
+Completed proving methods in TestDoubleSummaryStatistics

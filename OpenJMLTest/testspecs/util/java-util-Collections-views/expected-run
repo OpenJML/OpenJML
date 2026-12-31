@@ -1,0 +1,11 @@
+OUT:
+testspecs/util/java-util-Collections-views/TestCollectionsViews.java:190: verify: JML model field or method has no implementation; the clause is skipped: java.util.ListIterator.cursor_position (not compiled with RAC)
+        boolean d = Collections.emptyListIterator().hasNext();
+                                                 ^
+$SPECS/java/util/ListIterator.jml:*: verify: Associated declaration: testspecs/util/java-util-Collections-views/TestCollectionsViews.java:190:
+    //@ public instance invariant 0 <= cursor_position;
+                        ^
+    (see the option --rac-missing-model-rep)
+DONE
+
+ERR:

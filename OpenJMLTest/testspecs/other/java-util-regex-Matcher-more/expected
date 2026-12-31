@@ -1,0 +1,98 @@
+Proving methods in TestMatcherMore
+Starting proof of TestMatcherMore.p1() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestMatcherMore.p1() with prover !!!! - no warnings
+Starting proof of TestMatcherMore.make(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.make(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.startNoMatch(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.startNoMatch(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.endNoMatch(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.endNoMatch(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.groupNoMatch(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.groupNoMatch(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.appendNoMatch(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.appendNoMatch(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.startNoMatchGroup(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.startNoMatchGroup(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.find(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.find(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.badGroup(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.badGroup(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.badStart(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.badStart(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.groupNull(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.groupNull(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.matches(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.matches(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.findNegative(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.findNegative(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.findTooFar(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.findTooFar(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.findFrom(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.findFrom(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.region(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.region(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.badRegion(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.badRegion(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.regionTooLong(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.regionTooLong(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.resetNull(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.resetNull(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.bounds(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.bounds(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.usePattern(java.util.regex.Matcher,java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.usePattern(java.util.regex.Matcher,java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.useNull(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.useNull(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.snapshot(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.snapshot(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.replace(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.replace(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.replaceAllNull(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.replaceAllNull(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.replaceAllNullFunction(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.replaceAllNullFunction(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.replaceFirstNull(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.replaceFirstNull(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.replaceFirstNullFunction(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.replaceFirstNullFunction(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.append(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.append(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.appendNull(java.util.regex.Matcher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.appendNull(java.util.regex.Matcher) with prover !!!! - no warnings
+Starting proof of TestMatcherMore.quoteNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatcherMore.quoteNull() with prover !!!! - no warnings
+Completed proving methods in TestMatcherMore

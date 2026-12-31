@@ -1,0 +1,61 @@
+Proving methods in TestResourceBundle
+Proving methods in TestResourceBundle.Bundle
+Starting proof of TestResourceBundle.Bundle.Bundle() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.Bundle.Bundle() with prover !!!! - no warnings
+Starting proof of TestResourceBundle.Bundle.getContents() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestResourceBundle.Bundle.getContents() with prover !!!! - no warnings
+Completed proving methods in TestResourceBundle.Bundle
+Starting proof of TestResourceBundle.getString(java.util.ResourceBundle,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.getString(java.util.ResourceBundle,String) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.missing(java.util.ResourceBundle,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.missing(java.util.ResourceBundle,String) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.missingString(java.util.ResourceBundle,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.missingString(java.util.ResourceBundle,String) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.getObjectNull(java.util.ResourceBundle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.getObjectNull(java.util.ResourceBundle) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.getStringNull(java.util.ResourceBundle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.getStringNull(java.util.ResourceBundle) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.containsKeyNull(java.util.ResourceBundle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.containsKeyNull(java.util.ResourceBundle) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.keys(java.util.ResourceBundle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.keys(java.util.ResourceBundle) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.find() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.find() with prover !!!! - no warnings
+Starting proof of TestResourceBundle.findNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.findNull() with prover !!!! - no warnings
+Starting proof of TestResourceBundle.findNullLocale(java.util.@Nullable Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.findNullLocale(java.util.@Nullable Locale) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.clearNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.clearNull() with prover !!!! - no warnings
+Starting proof of TestResourceBundle.control(java.util.ResourceBundle.Control) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.control(java.util.ResourceBundle.Control) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.controlNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.controlNull() with prover !!!! - no warnings
+Starting proof of TestResourceBundle.formatsNull(java.util.ResourceBundle.Control) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.formatsNull(java.util.ResourceBundle.Control) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.nameNull(java.util.ResourceBundle.Control) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.nameNull(java.util.ResourceBundle.Control) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.suffixNull(java.util.ResourceBundle.Control) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.suffixNull(java.util.ResourceBundle.Control) with prover !!!! - no warnings
+Starting proof of TestResourceBundle.timeNull(java.util.ResourceBundle.Control) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundle.timeNull(java.util.ResourceBundle.Control) with prover !!!! - no warnings
+Completed proving methods in TestResourceBundle

@@ -1,0 +1,216 @@
+$SPECS/java/lang/Float.jml:*: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
+           ^
+Proving methods in TestArraysRanges
+Starting proof of TestArraysRanges.searchByte(byte[],byte) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.searchByte(byte[],byte) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.missingByte(byte[],byte) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.missingByte(byte[],byte) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badSearchByte(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badSearchByte(byte[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.parallelSortByte(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.parallelSortByte(byte[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.searchShort(short[],short) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.searchShort(short[],short) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.missingShort(short[],short) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.missingShort(short[],short) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badSearchShort(short[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badSearchShort(short[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.parallelSortShort(short[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.parallelSortShort(short[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.searchChar(char[],char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.searchChar(char[],char) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.missingChar(char[],char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.missingChar(char[],char) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badSearchChar(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badSearchChar(char[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.parallelSortChar(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.parallelSortChar(char[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.searchInt(int[],int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.searchInt(int[],int) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.missingInt(int[],int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.missingInt(int[],int) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badSearchInt(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badSearchInt(int[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.parallelSortInt(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.parallelSortInt(int[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.searchLong(long[],long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.searchLong(long[],long) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.missingLong(long[],long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.missingLong(long[],long) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badSearchLong(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badSearchLong(long[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.parallelSortLong(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.parallelSortLong(long[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.searchFloat(float[],float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.searchFloat(float[],float) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badSearchFloat(float[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badSearchFloat(float[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.parallelSortFloat(float[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.parallelSortFloat(float[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.searchDouble(double[],double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.searchDouble(double[],double) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badSearchDouble(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badSearchDouble(double[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.parallelSortDouble(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.parallelSortDouble(double[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.equalRangesByte(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.equalRangesByte(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchByte(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchByte(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.sameByte(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.sameByte(byte[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badRangeByte(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badRangeByte(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchNullByte(byte[],byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchNullByte(byte[],byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.equalRangesShort(short[],short[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.equalRangesShort(short[],short[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchShort(short[],short[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchShort(short[],short[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.sameShort(short[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.sameShort(short[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badRangeShort(short[],short[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badRangeShort(short[],short[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchNullShort(short[],short @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchNullShort(short[],short @Nullable []) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.equalRangesChar(char[],char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.equalRangesChar(char[],char[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchChar(char[],char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchChar(char[],char[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.sameChar(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.sameChar(char[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badRangeChar(char[],char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badRangeChar(char[],char[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchNullChar(char[],char @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchNullChar(char[],char @Nullable []) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.equalRangesInt(int[],int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.equalRangesInt(int[],int[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchInt(int[],int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchInt(int[],int[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.sameInt(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.sameInt(int[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badRangeInt(int[],int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badRangeInt(int[],int[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchNullInt(int[],int @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchNullInt(int[],int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.equalRangesLong(long[],long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.equalRangesLong(long[],long[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchLong(long[],long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchLong(long[],long[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.sameLong(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.sameLong(long[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badRangeLong(long[],long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badRangeLong(long[],long[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchNullLong(long[],long @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchNullLong(long[],long @Nullable []) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.equalRangesFloat(float[],float[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.equalRangesFloat(float[],float[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchFloat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchFloat() with prover !!!! - no warnings
+Starting proof of TestArraysRanges.sameFloat(float[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.sameFloat(float[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badRangeFloat(float[],float[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badRangeFloat(float[],float[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchNullFloat(float[],float @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchNullFloat(float[],float @Nullable []) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.equalRangesDouble(double[],double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.equalRangesDouble(double[],double[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchDouble() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchDouble() with prover !!!! - no warnings
+Starting proof of TestArraysRanges.sameDouble(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.sameDouble(double[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badRangeDouble(double[],double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badRangeDouble(double[],double[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchNullDouble(double[],double @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchNullDouble(double[],double @Nullable []) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.equalRangesBoolean(boolean[],boolean[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.equalRangesBoolean(boolean[],boolean[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchBoolean(boolean[],boolean[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchBoolean(boolean[],boolean[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.sameBoolean(boolean[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.sameBoolean(boolean[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.badRangeBoolean(boolean[],boolean[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.badRangeBoolean(boolean[],boolean[]) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.mismatchNullBoolean(boolean[],boolean @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.mismatchNullBoolean(boolean[],boolean @Nullable []) with prover !!!! - no warnings
+Starting proof of TestArraysRanges.unsignedByte() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.unsignedByte() with prover !!!! - no warnings
+Starting proof of TestArraysRanges.unsignedShort() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.unsignedShort() with prover !!!! - no warnings
+Starting proof of TestArraysRanges.unsignedInt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.unsignedInt() with prover !!!! - no warnings
+Starting proof of TestArraysRanges.unsignedLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysRanges.unsignedLong() with prover !!!! - no warnings
+Completed proving methods in TestArraysRanges
+1 warning

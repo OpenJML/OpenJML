@@ -1,0 +1,47 @@
+Proving methods in TestCalendarBuilder
+Starting proof of TestCalendarBuilder.ofInstant(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.ofInstant(long) with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.fieldAfterInstant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.fieldAfterInstant() with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.instantAfterField() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.instantAfterField() with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.dateAfterInstant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.dateAfterInstant() with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.weekDate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.weekDate() with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.badField(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.badField(int) with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.oddFields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.oddFields() with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.badFields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.badFields() with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.zoneNull(java.util.Calendar.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.zoneNull(java.util.Calendar.Builder) with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.localeNull(java.util.Calendar.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.localeNull(java.util.Calendar.Builder) with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.typeNull(java.util.Calendar.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.typeNull(java.util.Calendar.Builder) with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.instantNull(java.util.Calendar.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.instantNull(java.util.Calendar.Builder) with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.badWeek(java.util.Calendar.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.badWeek(java.util.Calendar.Builder) with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.week(java.util.Calendar.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.week(java.util.Calendar.Builder) with prover !!!! - no warnings
+Starting proof of TestCalendarBuilder.type(java.util.Calendar.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarBuilder.type(java.util.Calendar.Builder) with prover !!!! - no warnings
+Completed proving methods in TestCalendarBuilder
