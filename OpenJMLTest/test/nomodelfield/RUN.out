@@ -1,1 +1,4 @@
-Skipping a specification clause because it contains an uncompiled model method: 'int P.`model$i
+T.java:4: verify: JML model field or method has no implementation; the clause is skipped: P.i (not compiled with RAC)
+    //@ assert i == 11;
+        ^
+    (see the option --rac-missing-model-rep)
