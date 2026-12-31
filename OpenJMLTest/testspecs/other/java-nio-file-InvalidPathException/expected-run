@@ -1,0 +1,55 @@
+OUT:
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:92: verify: JML assertion is false
+        //@ check e.getInput() != "i";
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:97: verify: JML assertion is false
+        //@ check e.getReason() != "r";
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:102: verify: JML assertion is false
+        //@ check e.getIndex() != 5;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:107: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:113: verify: JML assertion is false
+        //@ check msg == null;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:120: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:125: verify: JML assertion is false
+        //@ check e.getInput() != "i";
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:130: verify: JML assertion is false
+        //@ check e.getReason() != "r";
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:135: verify: JML assertion is false
+        //@ check e.getIndex() != -1;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:140: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:146: verify: JML assertion is false
+        //@ check msg == null;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:153: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:159: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:165: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:171: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:177: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-file-InvalidPathException/TestInvalidPathException.java:183: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

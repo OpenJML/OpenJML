@@ -1,0 +1,6 @@
+Proving methods in java.io.Externalizable
+Starting proof of java.io.Externalizable.writeExternal(java.io.ObjectOutput) with prover !!!!
+Completed proof of java.io.Externalizable.writeExternal(java.io.ObjectOutput) with prover !!!! - no warnings
+Starting proof of java.io.Externalizable.readExternal(java.io.ObjectInput) with prover !!!!
+Completed proof of java.io.Externalizable.readExternal(java.io.ObjectInput) with prover !!!! - no warnings
+Completed proving methods in java.io.Externalizable

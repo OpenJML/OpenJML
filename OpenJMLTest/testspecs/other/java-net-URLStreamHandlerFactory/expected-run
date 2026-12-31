@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-net-URLStreamHandlerFactory/TestURLStreamHandlerFactory.java:28: verify: JML assertion is false
+        //@ check h != null;
+            ^
+testspecs/other/java-net-URLStreamHandlerFactory/TestURLStreamHandlerFactory.java:38: verify: JML assertion is false
+        //@ check f == null;
+            ^
+DONE
+
+ERR:

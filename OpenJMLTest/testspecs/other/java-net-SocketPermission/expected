@@ -1,0 +1,11 @@
+Proving methods in TestSocketPermission
+Starting proof of TestSocketPermission.make() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketPermission.make() with prover !!!! - no warnings
+Starting proof of TestSocketPermission.wrong_implies(java.net.SocketPermission,java.net.SocketPermission) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketPermission/TestSocketPermission.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_implies
+        //@ check b;
+            ^
+Completed proof of TestSocketPermission.wrong_implies(java.net.SocketPermission,java.net.SocketPermission) with prover !!!! - with warnings
+Completed proving methods in TestSocketPermission
+1 verification failure

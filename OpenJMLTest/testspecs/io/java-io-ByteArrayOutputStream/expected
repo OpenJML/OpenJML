@@ -158,5 +158,24 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArr
         //@ check thrown;
             ^
 Completed proof of TestByteArrayOutputStream.wrong_closed_close() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.contents(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.contents(int) with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.contentsReset(byte[]) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.contentsReset(byte[]) with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.toByteArrayCopies() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.toByteArrayCopies() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_contents(java.io.ByteArrayOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:427: verify: The prover cannot establish an assertion (Assert) in method wrong_contents
+        //@ check a.length == 2;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_contents(java.io.ByteArrayOutputStream) with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.badSize(int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.badSize(int) with prover !!!! - no warnings
 Completed proving methods in TestByteArrayOutputStream
-21 verification failures
+22 verification failures

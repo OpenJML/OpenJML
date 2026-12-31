@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-channels-WritableByteChannel/TestWritableByteChannel.java:21: verify: JML assertion is false
+        //@ check !(0 <= n <= 8);
+            ^
+DONE
+
+ERR:

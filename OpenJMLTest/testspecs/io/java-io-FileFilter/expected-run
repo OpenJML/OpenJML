@@ -1,0 +1,7 @@
+OUT:
+testspecs/io/java-io-FileFilter/TestFileFilter.java:19: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

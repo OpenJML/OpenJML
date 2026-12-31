@@ -1,0 +1,27 @@
+Proving methods in java.nio.channels.AsynchronousChannelGroup
+Starting proof of java.nio.channels.AsynchronousChannelGroup.AsynchronousChannelGroup(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.AsynchronousChannelGroup.AsynchronousChannelGroup(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.provider() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.AsynchronousChannelGroup.provider() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.withFixedThreadPool(int,java.util.concurrent.ThreadFactory) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.AsynchronousChannelGroup.withFixedThreadPool(int,java.util.concurrent.ThreadFactory) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.withCachedThreadPool(java.util.concurrent.ExecutorService,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.AsynchronousChannelGroup.withCachedThreadPool(java.util.concurrent.ExecutorService,int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.withThreadPool(java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.AsynchronousChannelGroup.withThreadPool(java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.isShutdown() with prover !!!!
+Completed proof of java.nio.channels.AsynchronousChannelGroup.isShutdown() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.isTerminated() with prover !!!!
+Completed proof of java.nio.channels.AsynchronousChannelGroup.isTerminated() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.shutdown() with prover !!!!
+Completed proof of java.nio.channels.AsynchronousChannelGroup.shutdown() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.shutdownNow() with prover !!!!
+Completed proof of java.nio.channels.AsynchronousChannelGroup.shutdownNow() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousChannelGroup.awaitTermination(long,java.util.concurrent.TimeUnit) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousChannelGroup.awaitTermination(long,java.util.concurrent.TimeUnit) with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.AsynchronousChannelGroup

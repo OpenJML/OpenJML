@@ -1,0 +1,76 @@
+Proving methods in TestUncheckedIOException
+Starting proof of TestUncheckedIOException.construct_String_IOException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUncheckedIOException.construct_String_IOException() with prover !!!! - no warnings
+Starting proof of TestUncheckedIOException.nullMessage() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUncheckedIOException.nullMessage() with prover !!!! - no warnings
+Starting proof of TestUncheckedIOException.nullCause2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUncheckedIOException.nullCause2() with prover !!!! - no warnings
+Starting proof of TestUncheckedIOException.construct_IOException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUncheckedIOException.construct_IOException() with prover !!!! - no warnings
+Starting proof of TestUncheckedIOException.nullCause() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUncheckedIOException.nullCause() with prover !!!! - no warnings
+Starting proof of TestUncheckedIOException.unwrap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUncheckedIOException.unwrap() with prover !!!! - no warnings
+Starting proof of TestUncheckedIOException.wrong_construct_String_IOException_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_IOException_1
+        //@ check e.getCause() != c;
+            ^
+Completed proof of TestUncheckedIOException.wrong_construct_String_IOException_1() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_construct_String_IOException_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_IOException_2
+        //@ check !(msg.equals("m"));
+            ^
+Completed proof of TestUncheckedIOException.wrong_construct_String_IOException_2() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_construct_String_IOException_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_IOException_3
+        //@ check !thrown;
+            ^
+Completed proof of TestUncheckedIOException.wrong_construct_String_IOException_3() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_nullMessage_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_nullMessage_1
+        //@ check e.getCause() != c;
+            ^
+Completed proof of TestUncheckedIOException.wrong_nullMessage_1() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_nullMessage_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_nullMessage_2
+        //@ check msg != null;
+            ^
+Completed proof of TestUncheckedIOException.wrong_nullMessage_2() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_nullCause2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_nullCause2
+        //@ check !thrown;
+            ^
+Completed proof of TestUncheckedIOException.wrong_nullCause2() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_construct_IOException_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_IOException_1
+        //@ check e.getCause() != c;
+            ^
+Completed proof of TestUncheckedIOException.wrong_construct_IOException_1() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_construct_IOException_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_IOException_2
+        //@ check msg == null;
+            ^
+Completed proof of TestUncheckedIOException.wrong_construct_IOException_2() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_construct_IOException_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_IOException_3
+        //@ check !thrown;
+            ^
+Completed proof of TestUncheckedIOException.wrong_construct_IOException_3() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_nullCause() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_nullCause
+        //@ check !thrown;
+            ^
+Completed proof of TestUncheckedIOException.wrong_nullCause() with prover !!!! - with warnings
+Starting proof of TestUncheckedIOException.wrong_unwrap() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_unwrap
+        //@ check caught != c;
+            ^
+Completed proof of TestUncheckedIOException.wrong_unwrap() with prover !!!! - with warnings
+Completed proving methods in TestUncheckedIOException
+11 verification failures

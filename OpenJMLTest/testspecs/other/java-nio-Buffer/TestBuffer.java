@@ -23,6 +23,22 @@ public class TestBuffer {
         wrong_resetUnmarked();
         wrong_resetAfterClear();
         wrong_flip();
+        duplicateAny(ByteBuffer.allocate(5));
+        wrong_duplicateAny(ByteBuffer.allocate(5));
+        sliceAny(ByteBuffer.allocate(5));
+        wrong_sliceAny(ByteBuffer.allocate(5));
+        sliceRangeAny(ByteBuffer.allocate(5));
+        wrong_sliceRangeAny(ByteBuffer.allocate(5));
+        badSliceRange(ByteBuffer.allocate(5));
+        wrong_badSliceRange(ByteBuffer.allocate(5));
+        backing(ByteBuffer.allocate(5));
+        wrong_backing_1(ByteBuffer.allocate(5));
+        wrong_backing_2(ByteBuffer.allocate(5));
+        noArray(ByteBuffer.allocate(5).asReadOnlyBuffer());
+        wrong_noArray(ByteBuffer.allocate(5).asReadOnlyBuffer());
+        noArrayOffset(ByteBuffer.allocate(5).asReadOnlyBuffer());
+        wrong_noArrayOffset(ByteBuffer.allocate(5).asReadOnlyBuffer());
+        arrayReadOnly();
         System.out.println("DONE");
     }
 
@@ -180,5 +196,111 @@ public class TestBuffer {
         b.position(5);
         b.flip();
         //@ check b.limit() == 10;
+    }
+
+    public static void duplicateAny(Buffer b) throws Exception {
+        Buffer d = b.duplicate();
+        //@ check d != b & d.position() == b.position() & d.limit() == b.limit();
+        boolean direct = b.isDirect();
+    }
+
+    public static void sliceAny(Buffer b) throws Exception {
+        Buffer s = b.slice();
+        //@ check s != b & s.position() == 0 & s.capacity() == b.remaining();
+    }
+
+    public static void sliceRangeAny(Buffer b) throws Exception {
+        int n = b.limit();
+        Buffer t = b.slice(0, n);
+        //@ check t.capacity() == n;
+    }
+
+    public static void badSliceRange(Buffer b) throws Exception {
+        boolean thrown = false;
+        int n = b.limit();
+        try { b.slice(n, 1); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void backing(Buffer b) throws Exception {
+        if (!b.hasArray()) return;
+        Object a = b.array();
+        //@ check a != null;
+        int k = b.arrayOffset();
+        //@ check k == b.arrayOffset();
+    }
+
+    public static void noArray(Buffer b) throws Exception {
+        //@ assume !b.hasArray();
+        boolean thrown = false;
+        try { b.array(); } catch (UnsupportedOperationException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void noArrayOffset(Buffer b) throws Exception {
+        //@ assume !b.hasArray();
+        boolean thrown = false;
+        try { b.arrayOffset(); } catch (UnsupportedOperationException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_duplicateAny(Buffer b) throws Exception {
+        Buffer d = b.duplicate();
+        //@ check !(d != b & d.position() == b.position() & d.limit() == b.limit());
+        boolean direct = b.isDirect();
+    }
+
+    public static void wrong_sliceAny(Buffer b) throws Exception {
+        Buffer s = b.slice();
+        //@ check !(s != b & s.position() == 0 & s.capacity() == b.remaining());
+    }
+
+    public static void wrong_sliceRangeAny(Buffer b) throws Exception {
+        int n = b.limit();
+        Buffer t = b.slice(0, n);
+        //@ check t.capacity() != n;
+    }
+
+    public static void wrong_badSliceRange(Buffer b) throws Exception {
+        boolean thrown = false;
+        int n = b.limit();
+        try { b.slice(n, 1); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_backing_1(Buffer b) throws Exception {
+        if (!b.hasArray()) return;
+        Object a = b.array();
+        //@ check a == null;
+    }
+
+    public static void wrong_backing_2(Buffer b) throws Exception {
+        if (!b.hasArray()) return;
+        Object a = b.array();
+        int k = b.arrayOffset();
+        //@ check k != b.arrayOffset();
+    }
+
+    public static void wrong_noArray(Buffer b) throws Exception {
+        //@ assume !b.hasArray();
+        boolean thrown = false;
+        try { b.array(); } catch (UnsupportedOperationException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_noArrayOffset(Buffer b) throws Exception {
+        //@ assume !b.hasArray();
+        boolean thrown = false;
+        try { b.arrayOffset(); } catch (UnsupportedOperationException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void arrayReadOnly() throws Exception {
+        Buffer b = IntBuffer.allocate(2).asReadOnlyBuffer();
+        boolean t0 = false;
+        try { Object a = b.array(); } catch (UnsupportedOperationException e) { t0 = true; }
+        boolean t1 = false;
+        try { int o = b.arrayOffset(); } catch (UnsupportedOperationException e) { t1 = true; }
+        //@ check t0 & t1;
     }
 }

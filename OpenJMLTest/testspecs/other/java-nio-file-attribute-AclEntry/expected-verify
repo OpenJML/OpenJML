@@ -1,0 +1,34 @@
+Proving methods in java.nio.file.attribute.AclEntry
+Starting proof of java.nio.file.attribute.AclEntry.AclEntry(java.nio.file.attribute.AclEntryType,java.nio.file.attribute.UserPrincipal,java.util.Set<java.nio.file.attribute.AclEntryPermission>,java.util.Set<java.nio.file.attribute.AclEntryFlag>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.attribute.AclEntry.AclEntry(java.nio.file.attribute.AclEntryType,java.nio.file.attribute.UserPrincipal,java.util.Set<java.nio.file.attribute.AclEntryPermission>,java.util.Set<java.nio.file.attribute.AclEntryFlag>) with prover !!!! - no warnings
+Proving methods in java.nio.file.attribute.AclEntry.Builder
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.Builder(java.nio.file.attribute.AclEntryType,java.nio.file.attribute.UserPrincipal,java.util.Set<java.nio.file.attribute.AclEntryPermission>,java.util.Set<java.nio.file.attribute.AclEntryFlag>) (Skipping java.nio.file.attribute.AclEntry.Builder.Builder because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.build() (Skipping java.nio.file.attribute.AclEntry.Builder.build because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.setType(java.nio.file.attribute.AclEntryType) (Skipping java.nio.file.attribute.AclEntry.Builder.setType because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.setPrincipal(java.nio.file.attribute.UserPrincipal) (Skipping java.nio.file.attribute.AclEntry.Builder.setPrincipal because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.checkSet(java.util.Set<?>,Class<?>) (Skipping java.nio.file.attribute.AclEntry.Builder.checkSet because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.setPermissions(java.util.Set<java.nio.file.attribute.AclEntryPermission>) (Skipping java.nio.file.attribute.AclEntry.Builder.setPermissions because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.setPermissions(java.nio.file.attribute.AclEntryPermission...) (Skipping java.nio.file.attribute.AclEntry.Builder.setPermissions because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.setFlags(java.util.Set<java.nio.file.attribute.AclEntryFlag>) (Skipping java.nio.file.attribute.AclEntry.Builder.setFlags because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.Builder.setFlags(java.nio.file.attribute.AclEntryFlag...) (Skipping java.nio.file.attribute.AclEntry.Builder.setFlags because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Completed proving methods in java.nio.file.attribute.AclEntry.Builder
+Skipping proof of java.nio.file.attribute.AclEntry.newBuilder() (Skipping java.nio.file.attribute.AclEntry.newBuilder because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.newBuilder(java.nio.file.attribute.AclEntry) (Skipping java.nio.file.attribute.AclEntry.newBuilder because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Starting proof of java.nio.file.attribute.AclEntry.type() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.AclEntry.type() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.AclEntry.principal() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.AclEntry.principal() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.AclEntry.permissions() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.AclEntry.permissions() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.AclEntry.flags() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.AclEntry.flags() with prover !!!! - no warnings
+Skipping proof of java.nio.file.attribute.AclEntry.equals(@Nullable Object) (Skipping java.nio.file.attribute.AclEntry.equals because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.hash(int,Object) (Skipping java.nio.file.attribute.AclEntry.hash because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.hashCode() (Skipping java.nio.file.attribute.AclEntry.hashCode because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Skipping proof of java.nio.file.attribute.AclEntry.toString() (Skipping java.nio.file.attribute.AclEntry.toString because it does not match .*java\.nio\.file\.attribute\.AclEntry\.(AclEntry|flags|permissions|principal|type)\(.*)
+Completed proving methods in java.nio.file.attribute.AclEntry

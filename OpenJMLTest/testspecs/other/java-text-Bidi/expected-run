@@ -1,0 +1,58 @@
+OUT:
+testspecs/other/java-text-Bidi/TestBidi.java:66: verify: JML assertion is false
+        //@ check n != 3;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:74: verify: JML assertion is false
+        //@ check n != 2;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:79: verify: JML assertion is false
+        //@ check !(!(l & r));
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:84: verify: JML assertion is false
+        //@ check !(!(m & l));
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:90: verify: JML assertion is false
+        //@ check i != k;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:98: verify: JML assertion is false
+            //@ check !(s >= 0);
+                ^
+testspecs/other/java-text-Bidi/TestBidi.java:106: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:155: verify: JML assertion is false
+        //@ check n != 3;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:163: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:173: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:180: verify: JML assertion is false
+        //@ check n != 4;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:186: verify: JML assertion is false
+        //@ check !(l == (k % 2 == 0));
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:194: verify: JML assertion is false
+        //@ check !(e <= b.getLength());
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:202: verify: JML assertion is false
+        //@ check !(v >= 0);
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:211: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:217: verify: JML assertion is false
+        //@ check a.length != 3;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:225: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:235: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

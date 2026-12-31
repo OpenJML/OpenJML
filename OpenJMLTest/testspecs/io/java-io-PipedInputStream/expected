@@ -1,0 +1,67 @@
+Proving methods in TestPipedInputStream
+Proving methods in TestPipedInputStream.MyInput
+Starting proof of TestPipedInputStream.MyInput.MyInput(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.MyInput.MyInput(java.io.PipedOutputStream) with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.MyInput.accept(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.MyInput.accept(int) with prover !!!! - no warnings
+Completed proving methods in TestPipedInputStream.MyInput
+Starting proof of TestPipedInputStream.connect(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.connect(java.io.PipedOutputStream) with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.connectLater(java.io.PipedInputStream,java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.connectLater(java.io.PipedInputStream,java.io.PipedOutputStream) with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.badSize() with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.wrong_connect_1(java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_1
+        //-RAC@ check !a.isOpen;
+                ^
+Completed proof of TestPipedInputStream.wrong_connect_1(java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.wrong_connect_2(java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_2
+        //-RAC@ check a.isOpen;
+                ^
+Completed proof of TestPipedInputStream.wrong_connect_2(java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.wrong_connectLater(java.io.PipedInputStream,java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_connectLater
+        //-RAC@ check !a.isOpen;
+                ^
+Completed proof of TestPipedInputStream.wrong_connectLater(java.io.PipedInputStream,java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.wrong_badSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+        //@ check !thrown;
+            ^
+Completed proof of TestPipedInputStream.wrong_badSize() with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.sized(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.sized(java.io.PipedOutputStream) with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.badSizeOf(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.badSizeOf(java.io.PipedOutputStream) with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.receive(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.receive(java.io.PipedOutputStream) with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.wrong_sized(java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_sized
+        //-RAC@ check !a.isOpen;
+                ^
+Completed proof of TestPipedInputStream.wrong_sized(java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.wrong_badSizeOf(java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_badSizeOf
+        //@ check !thrown;
+            ^
+Completed proof of TestPipedInputStream.wrong_badSizeOf(java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.wrong_receive(java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_receive
+        //@ check a == null;
+            ^
+Completed proof of TestPipedInputStream.wrong_receive(java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.transfer(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.transfer(java.io.PipedOutputStream) with prover !!!! - no warnings
+Completed proving methods in TestPipedInputStream
+7 verification failures

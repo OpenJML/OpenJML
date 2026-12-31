@@ -68,6 +68,9 @@ testspecs/io/java-io-StringWriter/TestStringWriter.java:414: verify: JML asserti
 testspecs/io/java-io-StringWriter/TestStringWriter.java:431: verify: JML assertion is false
         //@ check thrown;
             ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:544: verify: JML assertion is false
+        //@ check t.length() == 3;
+            ^
 END
 
 ERR:

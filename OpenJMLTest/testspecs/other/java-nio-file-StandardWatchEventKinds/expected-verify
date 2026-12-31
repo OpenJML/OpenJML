@@ -1,0 +1,12 @@
+Proving methods in java.nio.file.StandardWatchEventKinds
+Starting proof of java.nio.file.StandardWatchEventKinds.StandardWatchEventKinds() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.StandardWatchEventKinds.StandardWatchEventKinds() with prover !!!! - no warnings
+Proving methods in java.nio.file.StandardWatchEventKinds.StdWatchEventKind
+Skipping proof of java.nio.file.StandardWatchEventKinds.StdWatchEventKind.StdWatchEventKind(String,Class<T>) (Skipping java.nio.file.StandardWatchEventKinds.StdWatchEventKind.StdWatchEventKind because it does not match .*StandardWatchEventKinds\.(StandardWatchEventKinds)\(.*)
+Skipping proof of java.nio.file.StandardWatchEventKinds.StdWatchEventKind.name() (Skipping java.nio.file.StandardWatchEventKinds.StdWatchEventKind.name because it does not match .*StandardWatchEventKinds\.(StandardWatchEventKinds)\(.*)
+Skipping proof of java.nio.file.StandardWatchEventKinds.StdWatchEventKind.type() (Skipping java.nio.file.StandardWatchEventKinds.StdWatchEventKind.type because it does not match .*StandardWatchEventKinds\.(StandardWatchEventKinds)\(.*)
+Skipping proof of java.nio.file.StandardWatchEventKinds.StdWatchEventKind.toString() (Skipping java.nio.file.StandardWatchEventKinds.StdWatchEventKind.toString because it does not match .*StandardWatchEventKinds\.(StandardWatchEventKinds)\(.*)
+Completed proving methods in java.nio.file.StandardWatchEventKinds.StdWatchEventKind
+Skipping proof of java.nio.file.StandardWatchEventKinds.<clinit>() (Skipping java.nio.file.StandardWatchEventKinds.<clinit> because it does not match .*StandardWatchEventKinds\.(StandardWatchEventKinds)\(.*)
+Completed proving methods in java.nio.file.StandardWatchEventKinds

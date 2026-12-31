@@ -1,0 +1,26 @@
+Proving methods in TestUserPrincipal
+Starting proof of TestUserPrincipal.query(java.nio.file.attribute.UserPrincipal) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUserPrincipal.query(java.nio.file.attribute.UserPrincipal) with prover !!!! - no warnings
+Starting proof of TestUserPrincipal.wrong_query_1(java.nio.file.attribute.UserPrincipal) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserPrincipal/TestUserPrincipal.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check n != p.getName();
+            ^
+Completed proof of TestUserPrincipal.wrong_query_1(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
+Starting proof of TestUserPrincipal.wrong_query_2(java.nio.file.attribute.UserPrincipal) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserPrincipal/TestUserPrincipal.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check s == null;
+            ^
+Completed proof of TestUserPrincipal.wrong_query_2(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
+Starting proof of TestUserPrincipal.wrong_query_3(java.nio.file.attribute.UserPrincipal) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserPrincipal/TestUserPrincipal.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check b;
+            ^
+Completed proof of TestUserPrincipal.wrong_query_3(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
+Starting proof of TestUserPrincipal.wrong_query_4(java.nio.file.attribute.UserPrincipal) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserPrincipal/TestUserPrincipal.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check !c;
+            ^
+Completed proof of TestUserPrincipal.wrong_query_4(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
+Completed proving methods in TestUserPrincipal
+4 verification failures

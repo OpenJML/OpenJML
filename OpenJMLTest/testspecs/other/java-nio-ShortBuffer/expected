@@ -1,0 +1,157 @@
+Proving methods in TestShortBuffer
+Starting proof of TestShortBuffer.allocate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.allocate() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.badAllocate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.badAllocate() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.wrap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.wrap() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.views() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.views() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.readOnly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.readOnly() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.getPut() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.getPut() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.ends() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.ends() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.getArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.getArray() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.putArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.putArray() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.putBuffer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.putBuffer() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.compact() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.compact() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.compare() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.compare() with prover !!!! - no warnings
+Starting proof of TestShortBuffer.wrong_allocate_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_1
+        //@ check !(b.position() == 0 & b.limit() == 4 & b.capacity() == 4);
+            ^
+Completed proof of TestShortBuffer.wrong_allocate_1() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_allocate_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_2
+        //@ check !(b.hasArray() & !b.isReadOnly() & !b.isDirect());
+            ^
+Completed proof of TestShortBuffer.wrong_allocate_2() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_badAllocate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_badAllocate
+        //@ check !thrown;
+            ^
+Completed proof of TestShortBuffer.wrong_badAllocate() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_wrap_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_1
+        //@ check !(b.position() == 2 & b.limit() == 5 & b.capacity() == 6);
+            ^
+Completed proof of TestShortBuffer.wrong_wrap_1() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_wrap_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_2
+        //@ check h != a;
+            ^
+Completed proof of TestShortBuffer.wrong_wrap_2() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_views_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_views_1
+        //@ check !(s.position() == 0 & s.capacity() == 4);
+            ^
+Completed proof of TestShortBuffer.wrong_views_1() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_views_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_views_2
+        //@ check !(d.position() == 2 & d.capacity() == 6);
+            ^
+Completed proof of TestShortBuffer.wrong_views_2() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_views_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_views_3
+        //@ check !(t.position() == 0 & t.capacity() == 3);
+            ^
+Completed proof of TestShortBuffer.wrong_views_3() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_views_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_views_4
+        //@ check !(x == (short)3 & y == (short)3);
+            ^
+Completed proof of TestShortBuffer.wrong_views_4() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_readOnly_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:232: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_1
+        //@ check !(b.isReadOnly() & !b.hasArray());
+            ^
+Completed proof of TestShortBuffer.wrong_readOnly_1() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_readOnly_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_2
+        //@ check !thrown;
+            ^
+Completed proof of TestShortBuffer.wrong_readOnly_2() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_getPut_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:245: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_1
+        //@ check b.position() != 1;
+            ^
+Completed proof of TestShortBuffer.wrong_getPut_1() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_getPut_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_2
+        //@ check !(x == (short)5 & y == (short)6);
+            ^
+Completed proof of TestShortBuffer.wrong_getPut_2() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_getPut_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_3
+        //@ check !(b.position() == 0 & b.limit() == 1);
+            ^
+Completed proof of TestShortBuffer.wrong_getPut_3() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_getPut_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_4
+        //@ check z != (short)5;
+            ^
+Completed proof of TestShortBuffer.wrong_getPut_4() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_ends_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_1
+        //@ check !thrown;
+            ^
+Completed proof of TestShortBuffer.wrong_ends_1() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_ends_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:287: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_2
+        //@ check !thrown;
+            ^
+Completed proof of TestShortBuffer.wrong_ends_2() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_ends_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:299: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_3
+        //@ check !thrown;
+            ^
+Completed proof of TestShortBuffer.wrong_ends_3() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_compare_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:305: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_1
+        //@ check !(e & !f);
+            ^
+Completed proof of TestShortBuffer.wrong_compare_1() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.wrong_compare_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ShortBuffer/TestShortBuffer.java:312: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_2
+        //@ check !(-1 <= m <= 3);
+            ^
+Completed proof of TestShortBuffer.wrong_compare_2() with prover !!!! - with warnings
+Starting proof of TestShortBuffer.compareSelf(java.nio.ShortBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.compareSelf(java.nio.ShortBuffer) with prover !!!! - no warnings
+Starting proof of TestShortBuffer.badWrap(short[],int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.badWrap(short[],int,int) with prover !!!! - no warnings
+Starting proof of TestShortBuffer.badSlice(java.nio.ShortBuffer,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.badSlice(java.nio.ShortBuffer,int,int) with prover !!!! - no warnings
+Starting proof of TestShortBuffer.putItself(java.nio.ShortBuffer) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.putItself(java.nio.ShortBuffer) with prover !!!! - no warnings
+Starting proof of TestShortBuffer.compactReadOnly(java.nio.ShortBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShortBuffer.compactReadOnly(java.nio.ShortBuffer) with prover !!!! - no warnings
+Completed proving methods in TestShortBuffer
+20 verification failures

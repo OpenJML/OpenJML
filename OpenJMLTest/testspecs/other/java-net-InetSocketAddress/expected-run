@@ -1,0 +1,73 @@
+OUT:
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:122: verify: JML assertion is false
+        //@ check a.getPort() != p;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:128: verify: JML assertion is false
+        //@ check a.getAddress() == null;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:134: verify: JML assertion is false
+        //@ check a.isUnresolved();
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:139: verify: JML assertion is false
+        //@ check a.getPort() != 80;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:144: verify: JML assertion is false
+        //@ check a.getAddress() != i;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:149: verify: JML assertion is false
+        //@ check a.isUnresolved();
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:154: verify: JML assertion is false
+        //@ check a.getAddress() == null;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:159: verify: JML assertion is false
+        //@ check a.getPort() != 80;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:164: verify: JML assertion is false
+        //@ check !(a.isUnresolved() == (a.getAddress() == null));
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:170: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:175: verify: JML assertion is false
+        //@ check !a.isUnresolved();
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:180: verify: JML assertion is false
+        //@ check a.getAddress() != null;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:185: verify: JML assertion is false
+        //@ check a.getPort() != 80;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:191: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:198: verify: JML assertion is false
+        //@ check t == null;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:204: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:210: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:216: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:222: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:228: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:235: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:243: verify: JML assertion is false
+        //@ check !d;
+            ^
+testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:252: verify: JML assertion is false
+        //@ check e;
+            ^
+DONE
+
+ERR:

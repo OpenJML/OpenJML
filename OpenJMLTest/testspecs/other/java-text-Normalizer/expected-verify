@@ -1,0 +1,10 @@
+Proving methods in java.text.Normalizer
+Starting proof of java.text.Normalizer.Normalizer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.Normalizer.Normalizer() with prover !!!! - no warnings
+Proving methods in java.text.Normalizer.Form
+Skipping proof of java.text.Normalizer.Form.Form() (Skipping java.text.Normalizer.Form.Form because it does not match .*Normalizer\.(Normalizer)\(.*)
+Completed proving methods in java.text.Normalizer.Form
+Skipping proof of java.text.Normalizer.normalize(CharSequence,java.text.Normalizer.Form) (Skipping java.text.Normalizer.normalize because it does not match .*Normalizer\.(Normalizer)\(.*)
+Skipping proof of java.text.Normalizer.isNormalized(CharSequence,java.text.Normalizer.Form) (Skipping java.text.Normalizer.isNormalized because it does not match .*Normalizer\.(Normalizer)\(.*)
+Completed proving methods in java.text.Normalizer

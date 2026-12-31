@@ -1,0 +1,8 @@
+Proving methods in java.io.InvalidObjectException
+Starting proof of java.io.InvalidObjectException.InvalidObjectException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.InvalidObjectException.InvalidObjectException(String) with prover !!!! - no warnings
+Starting proof of java.io.InvalidObjectException.InvalidObjectException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.InvalidObjectException.InvalidObjectException(String,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.io.InvalidObjectException

@@ -1,0 +1,58 @@
+OUT:
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:139: verify: JML assertion is false
+        //@ check r != b;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:148: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 2 & b.limit() == 6);
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:155: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 2 & b.limit() == 2);
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:163: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 2);
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:173: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 6);
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:180: verify: JML assertion is false
+        //@ check b.limit() != n;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:187: verify: JML assertion is false
+        //@ check !(b.position() == (p > n ? n : p));
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:195: verify: JML assertion is false
+        //@ check !(r == b & a[0] == 1 & a[1] == 8 & a[2] == 9 & a[3] == 4 & b.position() == 3);
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:204: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 3 & a[2] == 9 & a[3] == 6 & a[4] == 5);
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:215: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 3 & d[0] == 9 & d[1] == 6);
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:223: verify: JML assertion is false
+        //@ check d[0] != x;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:231: verify: JML assertion is false
+        //@ check n != 0;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:239: verify: JML assertion is false
+        //@ check k != 2;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:246: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:253: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:260: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:267: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer-operations/TestLongBufferOperations.java:274: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

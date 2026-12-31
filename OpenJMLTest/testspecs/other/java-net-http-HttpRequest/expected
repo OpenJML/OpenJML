@@ -1,0 +1,81 @@
+Proving methods in TestHttpRequest
+Proving methods in TestHttpRequest.MyRequest
+Starting proof of TestHttpRequest.MyRequest.MyRequest() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.MyRequest.MyRequest() with prover !!!! - no warnings
+Completed proving methods in TestHttpRequest.MyRequest
+Starting proof of TestHttpRequest.defaults(java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.defaults(java.net.URI) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.getSetURI(java.net.URI,java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.getSetURI(java.net.URI,java.net.URI) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.getSetMethod(java.net.URI,java.net.http.HttpRequest.BodyPublisher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.getSetMethod(java.net.URI,java.net.http.HttpRequest.BodyPublisher) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.methods(java.net.URI,java.net.http.HttpRequest.BodyPublisher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.methods(java.net.URI,java.net.http.HttpRequest.BodyPublisher) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.otherMethod(java.net.URI,java.net.http.HttpRequest.BodyPublisher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.otherMethod(java.net.URI,java.net.http.HttpRequest.BodyPublisher) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.getSetOthers(java.net.URI,java.time.Duration,java.time.Duration) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.getSetOthers(java.net.URI,java.time.Duration,java.time.Duration) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.copy(java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.copy(java.net.URI) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.headers(java.net.http.HttpRequest.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.headers(java.net.http.HttpRequest.Builder) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.getHeaders(java.net.http.HttpRequest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.getHeaders(java.net.http.HttpRequest) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.equality(java.net.http.HttpRequest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.equality(java.net.http.HttpRequest) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.badHeaders(java.net.http.HttpRequest.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.badHeaders(java.net.http.HttpRequest.Builder) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.badMethod(java.net.http.HttpRequest.Builder,java.net.http.HttpRequest.BodyPublisher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.badMethod(java.net.http.HttpRequest.Builder,java.net.http.HttpRequest.BodyPublisher) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.badTimeout(java.net.http.HttpRequest.Builder,java.time.Duration) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.badTimeout(java.net.http.HttpRequest.Builder,java.time.Duration) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.badURI(java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.badURI(java.net.URI) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.noURI() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.noURI() with prover !!!! - no warnings
+Starting proof of TestHttpRequest.filtered(java.net.http.HttpRequest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.filtered(java.net.http.HttpRequest) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.construct() with prover !!!! - no warnings
+Starting proof of TestHttpRequest.lengths(byte[],java.util.concurrent.Flow.Publisher<java.nio.ByteBuffer>) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.lengths(byte[],java.util.concurrent.Flow.Publisher<java.nio.ByteBuffer>) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.strings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.strings() with prover !!!! - no warnings
+Starting proof of TestHttpRequest.otherBodies(java.util.List<byte[]>,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.otherBodies(java.util.List<byte[]>,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.concat(java.net.http.HttpRequest.BodyPublisher) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.concat(java.net.http.HttpRequest.BodyPublisher) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.badLength(java.util.concurrent.Flow.Publisher<java.nio.ByteBuffer>,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.badLength(java.util.concurrent.Flow.Publisher<java.nio.ByteBuffer>,long) with prover !!!! - no warnings
+Starting proof of TestHttpRequest.badRange(byte[]) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRequest.badRange(byte[]) with prover !!!! - no warnings
+Completed proving methods in TestHttpRequest

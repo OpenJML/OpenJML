@@ -1,0 +1,5 @@
+Proving methods in java.nio.file.AccessMode
+Starting proof of java.nio.file.AccessMode.AccessMode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.AccessMode.AccessMode() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.AccessMode

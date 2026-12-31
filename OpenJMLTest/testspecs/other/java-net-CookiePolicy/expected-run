@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-net-CookiePolicy/TestCookiePolicy.java:39: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-net-CookiePolicy/TestCookiePolicy.java:44: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-CookiePolicy/TestCookiePolicy.java:49: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-CookiePolicy/TestCookiePolicy.java:53: verify: JML assertion is false
+        //@ check CookiePolicy.ACCEPT_ALL == CookiePolicy.ACCEPT_NONE;
+            ^
+DONE
+
+ERR:

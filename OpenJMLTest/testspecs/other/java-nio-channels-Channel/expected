@@ -1,0 +1,11 @@
+Proving methods in TestChannel
+Starting proof of TestChannel.close(java.nio.channels.Channel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChannel.close(java.nio.channels.Channel) with prover !!!! - no warnings
+Starting proof of TestChannel.wrong_close(java.nio.channels.Channel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channel/TestChannel.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_close
+        //@ check c.isOpen();
+            ^
+Completed proof of TestChannel.wrong_close(java.nio.channels.Channel) with prover !!!! - with warnings
+Completed proving methods in TestChannel
+1 verification failure

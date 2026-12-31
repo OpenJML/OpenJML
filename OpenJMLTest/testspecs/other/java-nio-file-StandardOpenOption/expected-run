@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:40: verify: JML assertion is false
+        //@ check v.length != 10;
+            ^
+testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:45: verify: JML assertion is false
+        //@ check v[0] != StandardOpenOption.READ;
+            ^
+testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:50: verify: JML assertion is false
+        //@ check v[9] != StandardOpenOption.DSYNC;
+            ^
+testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:55: verify: JML assertion is false
+        //@ check StandardOpenOption.READ == StandardOpenOption.DSYNC;
+            ^
+testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:59: verify: JML assertion is false
+        //@ check StandardOpenOption.READ.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:63: verify: JML assertion is false
+        //@ check StandardOpenOption.DSYNC.ordinal() != 9;
+            ^
+testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:68: verify: JML assertion is false
+        //@ check e == null;
+            ^
+DONE
+
+ERR:

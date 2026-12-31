@@ -1,0 +1,5 @@
+Proving methods in TestWebSocketHandshakeException
+Starting proof of TestWebSocketHandshakeException.construct(java.net.http.@Nullable HttpResponse<?>,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWebSocketHandshakeException.construct(java.net.http.@Nullable HttpResponse<?>,Throwable) with prover !!!! - no warnings
+Completed proving methods in TestWebSocketHandshakeException

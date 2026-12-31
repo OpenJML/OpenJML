@@ -1,0 +1,10 @@
+Proving methods in java.nio.ByteOrder
+Starting proof of java.nio.ByteOrder.ByteOrder(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.ByteOrder.ByteOrder(String) with prover !!!! - no warnings
+Skipping proof of java.nio.ByteOrder.nativeOrder() (Skipping java.nio.ByteOrder.nativeOrder because it does not match .*ByteOrder\.(ByteOrder|toString)\(.*)
+Starting proof of java.nio.ByteOrder.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.ByteOrder.toString() with prover !!!! - no warnings
+Skipping proof of java.nio.ByteOrder.<clinit>() (Skipping java.nio.ByteOrder.<clinit> because it does not match .*ByteOrder\.(ByteOrder|toString)\(.*)
+Completed proving methods in java.nio.ByteOrder

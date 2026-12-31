@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-SocketPermission/TestSocketPermission.java:25: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

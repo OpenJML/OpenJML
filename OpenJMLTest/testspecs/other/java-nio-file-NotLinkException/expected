@@ -1,0 +1,121 @@
+Proving methods in TestNotLinkException
+Starting proof of TestNotLinkException.file() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotLinkException.file() with prover !!!! - no warnings
+Starting proof of TestNotLinkException.fileNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotLinkException.fileNull() with prover !!!! - no warnings
+Starting proof of TestNotLinkException.files() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotLinkException.files() with prover !!!! - no warnings
+Starting proof of TestNotLinkException.filesNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotLinkException.filesNull() with prover !!!! - no warnings
+Starting proof of TestNotLinkException.reasonOnly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotLinkException.reasonOnly() with prover !!!! - no warnings
+Starting proof of TestNotLinkException.superclass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotLinkException.superclass() with prover !!!! - no warnings
+Starting proof of TestNotLinkException.wrong_file_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_file_1
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestNotLinkException.wrong_file_1() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_file_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_file_2
+        //@ check e.getOtherFile() != null;
+            ^
+Completed proof of TestNotLinkException.wrong_file_2() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_file_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_file_3
+        //@ check e.getReason() != null;
+            ^
+Completed proof of TestNotLinkException.wrong_file_3() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_file_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_file_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestNotLinkException.wrong_file_4() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_file_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_file_5
+        //@ check !(msg.equals("f"));
+            ^
+Completed proof of TestNotLinkException.wrong_file_5() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_file_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_file_6
+        //@ check thrown;
+            ^
+Completed proof of TestNotLinkException.wrong_file_6() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_fileNull_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_fileNull_1
+        //@ check e.getFile() != null;
+            ^
+Completed proof of TestNotLinkException.wrong_fileNull_1() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_fileNull_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_fileNull_2
+        //@ check msg != null;
+            ^
+Completed proof of TestNotLinkException.wrong_fileNull_2() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_files_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_files_1
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestNotLinkException.wrong_files_1() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_files_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_files_2
+        //@ check e.getOtherFile() != "g";
+            ^
+Completed proof of TestNotLinkException.wrong_files_2() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_files_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_files_3
+        //@ check e.getReason() != "r";
+            ^
+Completed proof of TestNotLinkException.wrong_files_3() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_files_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_files_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestNotLinkException.wrong_files_4() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_files_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_files_5
+        //@ check msg == null;
+            ^
+Completed proof of TestNotLinkException.wrong_files_5() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_files_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_files_6
+        //@ check thrown;
+            ^
+Completed proof of TestNotLinkException.wrong_files_6() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_filesNull_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_filesNull_1
+        //@ check e.getFile() != null;
+            ^
+Completed proof of TestNotLinkException.wrong_filesNull_1() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_filesNull_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_filesNull_2
+        //@ check e.getOtherFile() != null;
+            ^
+Completed proof of TestNotLinkException.wrong_filesNull_2() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_filesNull_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_filesNull_3
+        //@ check e.getReason() != null;
+            ^
+Completed proof of TestNotLinkException.wrong_filesNull_3() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_filesNull_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_filesNull_4
+        //@ check msg != null;
+            ^
+Completed proof of TestNotLinkException.wrong_filesNull_4() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_reasonOnly() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_reasonOnly
+        //@ check !(msg.equals("r"));
+            ^
+Completed proof of TestNotLinkException.wrong_reasonOnly() with prover !!!! - with warnings
+Starting proof of TestNotLinkException.wrong_superclass() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_superclass
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestNotLinkException.wrong_superclass() with prover !!!! - with warnings
+Completed proving methods in TestNotLinkException
+20 verification failures

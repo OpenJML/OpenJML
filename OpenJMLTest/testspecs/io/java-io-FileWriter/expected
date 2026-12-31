@@ -210,5 +210,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileWriter/TestFileWriter.java:41
         //@ check !(r == null);
             ^
 Completed proof of TestFileWriter.wrong_closed_getEncoding(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileWriter.openNames(String,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileWriter.openNames(String,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestFileWriter.openFiles(java.io.File,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileWriter.openFiles(java.io.File,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestFileWriter.openDescriptor(java.io.FileDescriptor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileWriter.openDescriptor(java.io.FileDescriptor) with prover !!!! - no warnings
 Completed proving methods in TestFileWriter
 29 verification failures

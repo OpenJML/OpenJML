@@ -1,0 +1,28 @@
+Proving methods in java.nio.file.attribute.PosixFilePermissions
+Starting proof of java.nio.file.attribute.PosixFilePermissions.PosixFilePermissions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.attribute.PosixFilePermissions.PosixFilePermissions() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.PosixFilePermissions.writeBits(StringBuilder,boolean,boolean,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.attribute.PosixFilePermissions.writeBits(StringBuilder,boolean,boolean,boolean) with prover !!!! - no warnings
+Skipping proof of java.nio.file.attribute.PosixFilePermissions.toString(java.util.Set<java.nio.file.attribute.PosixFilePermission>) (Skipping java.nio.file.attribute.PosixFilePermissions.toString because it does not match .*PosixFilePermissions\.(PosixFilePermissions|isR|isSet|isW|isX|writeBits)\(.*)
+Starting proof of java.nio.file.attribute.PosixFilePermissions.isSet(char,char) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.PosixFilePermissions.isSet(char,char) with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.PosixFilePermissions.isR(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.PosixFilePermissions.isR(char) with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.PosixFilePermissions.isW(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.PosixFilePermissions.isW(char) with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.PosixFilePermissions.isX(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.PosixFilePermissions.isX(char) with prover !!!! - no warnings
+Skipping proof of java.nio.file.attribute.PosixFilePermissions.fromString(String) (Skipping java.nio.file.attribute.PosixFilePermissions.fromString because it does not match .*PosixFilePermissions\.(PosixFilePermissions|isR|isSet|isW|isX|writeBits)\(.*)
+Proving methods in java.nio.file.attribute.PosixFilePermissions.1
+Skipping proof of java.nio.file.attribute.PosixFilePermissions.1.name() (Skipping java.nio.file.attribute.PosixFilePermissions.1.name because it does not match .*PosixFilePermissions\.(PosixFilePermissions|isR|isSet|isW|isX|writeBits)\(.*)
+Skipping proof of java.nio.file.attribute.PosixFilePermissions.1.value() (Skipping java.nio.file.attribute.PosixFilePermissions.1.value because it does not match .*PosixFilePermissions\.(PosixFilePermissions|isR|isSet|isW|isX|writeBits)\(.*)
+Completed proving methods in java.nio.file.attribute.PosixFilePermissions.1
+Skipping proof of java.nio.file.attribute.PosixFilePermissions.asFileAttribute(java.util.Set<java.nio.file.attribute.PosixFilePermission>) (Skipping java.nio.file.attribute.PosixFilePermissions.asFileAttribute because it does not match .*PosixFilePermissions\.(PosixFilePermissions|isR|isSet|isW|isX|writeBits)\(.*)
+Completed proving methods in java.nio.file.attribute.PosixFilePermissions

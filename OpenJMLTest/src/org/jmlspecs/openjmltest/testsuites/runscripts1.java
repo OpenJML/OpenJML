@@ -97,6 +97,10 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
+    @Test public void gitbug1497() {
+        doTest();
+    }
+
     @Test public void javaonly() {
         doTest();
     }
@@ -164,6 +168,7 @@ public class runscripts1 extends RunBase {
     @Test public void noSuchTestFolder() {
         try {
             doTest();
+            org.junit.Assert.fail("Did not fail to launch");
         } catch (AssertionError e) {
             org.junit.Assert.assertEquals("unexpected output", 
                 java.io.File.separatorChar == '\\' // Windows: the script runs in WSL (#1035)
@@ -194,6 +199,7 @@ public class runscripts1 extends RunBase {
     @Test public void runscriptBadExit() {
         try {
             doTest();
+            org.junit.Assert.fail("Did not report the failure exit code");
         } catch (AssertionError e) {
             org.junit.Assert.assertEquals("unexpected output", 
                     "Test runscriptBadExit: emitted a failure exit code: expected:<0> but was:<2>",

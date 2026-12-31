@@ -1,0 +1,24 @@
+Proving methods in TestAbstractSelector
+Proving methods in TestAbstractSelector.MySelector
+Starting proof of TestAbstractSelector.MySelector.MySelector(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractSelector.MySelector.MySelector(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Starting proof of TestAbstractSelector.MySelector.callAll(java.nio.channels.spi.AbstractSelectableChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractSelector.MySelector.callAll(java.nio.channels.spi.AbstractSelectableChannel) with prover !!!! - no warnings
+Completed proving methods in TestAbstractSelector.MySelector
+Starting proof of TestAbstractSelector.close(java.nio.channels.spi.AbstractSelector) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractSelector.close(java.nio.channels.spi.AbstractSelector) with prover !!!! - no warnings
+Starting proof of TestAbstractSelector.wrong_close_1(java.nio.channels.spi.AbstractSelector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelector/TestAbstractSelector.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_close_1
+        //@ check p != s.provider();
+            ^
+Completed proof of TestAbstractSelector.wrong_close_1(java.nio.channels.spi.AbstractSelector) with prover !!!! - with warnings
+Starting proof of TestAbstractSelector.wrong_close_2(java.nio.channels.spi.AbstractSelector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelector/TestAbstractSelector.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_close_2
+        //@ check b;
+            ^
+Completed proof of TestAbstractSelector.wrong_close_2(java.nio.channels.spi.AbstractSelector) with prover !!!! - with warnings
+Completed proving methods in TestAbstractSelector
+2 verification failures

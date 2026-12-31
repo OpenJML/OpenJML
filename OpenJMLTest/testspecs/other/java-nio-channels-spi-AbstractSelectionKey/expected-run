@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-channels-spi-AbstractSelectionKey/TestAbstractSelectionKey.java:35: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,28 @@
+OUT:
+testspecs/io/java-io-ObjectInput/TestObjectInput.java:59: verify: JML assertion is false
+        //@ check !(-1 <= n);
+            ^
+testspecs/io/java-io-ObjectInput/TestObjectInput.java:64: verify: JML assertion is false
+        //@ check !(n <= 255);
+            ^
+testspecs/io/java-io-ObjectInput/TestObjectInput.java:71: verify: JML assertion is false
+        //@ check !(n <= 2);
+            ^
+testspecs/io/java-io-ObjectInput/TestObjectInput.java:78: verify: JML assertion is false
+        //@ check b[0] != 1;
+            ^
+testspecs/io/java-io-ObjectInput/TestObjectInput.java:86: verify: JML assertion is false
+        //@ check !(n <= 3);
+            ^
+testspecs/io/java-io-ObjectInput/TestObjectInput.java:95: verify: JML assertion is false
+        //@ check !(k <= 5);
+            ^
+testspecs/io/java-io-ObjectInput/TestObjectInput.java:105: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/io/java-io-ObjectInput/TestObjectInput.java:117: verify: JML assertion is false
+        //@ check !(n >= -1);
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,32 @@
+Proving methods in TestSecureDirectoryStream
+Starting proof of TestSecureDirectoryStream.open(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.util.Set<java.nio.file.OpenOption>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecureDirectoryStream.open(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.util.Set<java.nio.file.OpenOption>) with prover !!!! - no warnings
+Starting proof of TestSecureDirectoryStream.change(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecureDirectoryStream.change(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestSecureDirectoryStream.views(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecureDirectoryStream.views(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestSecureDirectoryStream.wrong_open_1(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.util.Set<java.nio.file.OpenOption>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-SecureDirectoryStream/TestSecureDirectoryStream.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //@ check e == d;
+            ^
+Completed proof of TestSecureDirectoryStream.wrong_open_1(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.util.Set<java.nio.file.OpenOption>) with prover !!!! - with warnings
+Starting proof of TestSecureDirectoryStream.wrong_open_2(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.util.Set<java.nio.file.OpenOption>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-SecureDirectoryStream/TestSecureDirectoryStream.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //@ check !b;
+            ^
+Completed proof of TestSecureDirectoryStream.wrong_open_2(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.util.Set<java.nio.file.OpenOption>) with prover !!!! - with warnings
+Starting proof of TestSecureDirectoryStream.wrong_change(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-SecureDirectoryStream/TestSecureDirectoryStream.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_change
+        //@ check d == null;
+            ^
+Completed proof of TestSecureDirectoryStream.wrong_change(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestSecureDirectoryStream.wrong_views(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-SecureDirectoryStream/TestSecureDirectoryStream.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_views
+        //@ check d == null;
+            ^
+Completed proof of TestSecureDirectoryStream.wrong_views(java.nio.file.SecureDirectoryStream<java.nio.file.Path>,java.nio.file.Path) with prover !!!! - with warnings
+Completed proving methods in TestSecureDirectoryStream
+4 verification failures

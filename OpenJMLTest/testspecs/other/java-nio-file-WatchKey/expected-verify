@@ -1,0 +1,12 @@
+Proving methods in java.nio.file.WatchKey
+Starting proof of java.nio.file.WatchKey.isValid() with prover !!!!
+Completed proof of java.nio.file.WatchKey.isValid() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchKey.pollEvents() with prover !!!!
+Completed proof of java.nio.file.WatchKey.pollEvents() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchKey.reset() with prover !!!!
+Completed proof of java.nio.file.WatchKey.reset() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchKey.cancel() with prover !!!!
+Completed proof of java.nio.file.WatchKey.cancel() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchKey.watchable() with prover !!!!
+Completed proof of java.nio.file.WatchKey.watchable() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.WatchKey

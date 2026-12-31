@@ -1,0 +1,17 @@
+Proving methods in java.net.HttpRetryException
+Starting proof of java.net.HttpRetryException.HttpRetryException(String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpRetryException.HttpRetryException(String,int) with prover !!!! - no warnings
+Starting proof of java.net.HttpRetryException.HttpRetryException(String,int,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpRetryException.HttpRetryException(String,int,String) with prover !!!! - no warnings
+Starting proof of java.net.HttpRetryException.responseCode() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpRetryException.responseCode() with prover !!!! - no warnings
+Starting proof of java.net.HttpRetryException.getReason() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpRetryException.getReason() with prover !!!! - no warnings
+Starting proof of java.net.HttpRetryException.getLocation() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpRetryException.getLocation() with prover !!!! - no warnings
+Completed proving methods in java.net.HttpRetryException

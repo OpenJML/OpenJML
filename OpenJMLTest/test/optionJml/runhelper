@@ -1,26 +1,27 @@
 
 
 echo Test1a
-openjml A.java
+expect_exit 1 openjml A.java
 echo Test1b
-openjml -java A.java && rm -rf A.class
+expect_exit 0 openjml -java A.java
+rm -rf A.class
 echo Test1c
-openjml -jml A.java
+expect_exit 1 openjml -jml A.java
 echo Test1d
-openjml -no-jml A.java
+expect_exit 0 openjml -no-jml A.java
 
 echo Test2a
-openjml -jml --esc B.java
+expect_exit 6 openjml -jml --esc B.java
 echo Test2b
-openjml -no-jml --esc B.java
+expect_exit 0 openjml -no-jml --esc B.java
 
 echo Test3a
-openjml -java -verbose C.java
+expect_exit 2 openjml -java -verbose C.java
 echo Test3b
-openjml --check -verbose C.java
+expect_exit 2 openjml --check -verbose C.java
 
 echo Test4a
-openjml --check C.jml B.java
+expect_exit 0 openjml --check C.jml B.java
 
 echo Test4b
-openjml --check D.jml B.java
+expect_exit 0 openjml --check D.jml B.java

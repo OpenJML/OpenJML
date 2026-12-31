@@ -1,0 +1,19 @@
+Proving methods in TestFilenameFilter
+Proving methods in TestFilenameFilter.Suffix
+Starting proof of TestFilenameFilter.Suffix.Suffix() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilenameFilter.Suffix.Suffix() with prover !!!! - no warnings
+Starting proof of TestFilenameFilter.Suffix.accept(java.io.File,String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFilenameFilter.Suffix.accept(java.io.File,String) with prover !!!! - no warnings
+Completed proving methods in TestFilenameFilter.Suffix
+Starting proof of TestFilenameFilter.accept(TestFilenameFilter.Suffix) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilenameFilter.accept(TestFilenameFilter.Suffix) with prover !!!! - no warnings
+Starting proof of TestFilenameFilter.wrong_accept(java.io.FilenameFilter) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilenameFilter/TestFilenameFilter.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_accept
+        //@ check b;
+            ^
+Completed proof of TestFilenameFilter.wrong_accept(java.io.FilenameFilter) with prover !!!! - with warnings
+Completed proving methods in TestFilenameFilter
+1 verification failure

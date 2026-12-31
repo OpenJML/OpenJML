@@ -477,5 +477,29 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:
         //@ check !e;
             ^
 Completed proof of TestPrintWriter.wrong_closed_writeStringBadRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.openStreams(java.io.OutputStream,boolean,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.openStreams(java.io.OutputStream,boolean,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestPrintWriter.openWriter(java.io.Writer,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.openWriter(java.io.Writer,boolean) with prover !!!! - no warnings
+Starting proof of TestPrintWriter.openName(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.openName(String) with prover !!!! - no warnings
+Starting proof of TestPrintWriter.openNameEncoding(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.openNameEncoding(String,String) with prover !!!! - no warnings
+Starting proof of TestPrintWriter.openNameCharset(String,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.openNameCharset(String,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestPrintWriter.openFile(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.openFile(java.io.File) with prover !!!! - no warnings
+Starting proof of TestPrintWriter.openFileEncoding(java.io.File,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.openFileEncoding(java.io.File,String) with prover !!!! - no warnings
+Starting proof of TestPrintWriter.openFileCharset(java.io.File,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.openFileCharset(java.io.File,java.nio.charset.Charset) with prover !!!! - no warnings
 Completed proving methods in TestPrintWriter
 58 verification failures

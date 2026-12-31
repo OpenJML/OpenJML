@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-nio-channels-NetworkChannel/TestNetworkChannel.java:22: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-NetworkChannel/TestNetworkChannel.java:36: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-NetworkChannel/TestNetworkChannel.java:44: verify: JML assertion is false
+        //@ check s == null;
+            ^
+DONE
+
+ERR:

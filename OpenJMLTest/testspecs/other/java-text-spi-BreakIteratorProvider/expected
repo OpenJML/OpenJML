@@ -1,0 +1,13 @@
+Proving methods in TestBreakIteratorProvider
+Proving methods in TestBreakIteratorProvider.Provider
+Starting proof of TestBreakIteratorProvider.Provider.Provider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIteratorProvider.Provider.Provider() with prover !!!! - no warnings
+Starting proof of TestBreakIteratorProvider.Provider.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBreakIteratorProvider.Provider.getAvailableLocales() with prover !!!! - no warnings
+Completed proving methods in TestBreakIteratorProvider.Provider
+Starting proof of TestBreakIteratorProvider.instances(java.text.spi.BreakIteratorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBreakIteratorProvider.instances(java.text.spi.BreakIteratorProvider) with prover !!!! - no warnings
+Completed proving methods in TestBreakIteratorProvider

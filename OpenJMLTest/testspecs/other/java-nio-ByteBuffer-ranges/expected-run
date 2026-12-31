@@ -1,0 +1,70 @@
+OUT:
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:151: verify: JML assertion is false
+        //@ check !(b.isDirect() & b.position() == 0 & b.limit() == 8 & b.capacity() == 8 & !b.isReadOnly());
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:158: verify: JML assertion is false
+        //@ check x != 5;
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:165: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 3 & b.limit() == 3);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:173: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 3);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:182: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 8);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:193: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 4);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:200: verify: JML assertion is false
+        //@ check !(s.position() == 0 & s.limit() == 3 & s.capacity() == 3);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:208: verify: JML assertion is false
+        //@ check x != 4;
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:218: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:226: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & d[0] == 0 & d[1] == 3 & d[2] == 4 & d[3] == 0);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:235: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & a[0] == 8 & a[1] == 9 & a[2] == 3);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:243: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & s.position() == 0);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:251: verify: JML assertion is false
+        //@ check !(a[1] == 2 & a[2] == 8 & a[3] == 9);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:258: verify: JML assertion is false
+        //@ check !(v.position() == 0 & v.limit() == 8 & v.capacity() == 8 & !v.hasArray() & !v.isReadOnly() & b.position() == 1);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:265: verify: JML assertion is false
+        //@ check !(v.position() == 0 & v.limit() == 8 & v.capacity() == 8 & b.position() == 1);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:272: verify: JML assertion is false
+        //@ check !(v.position() == 0 & v.limit() == 4 & v.capacity() == 4 & b.position() == 1);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:279: verify: JML assertion is false
+        //@ check !(v.position() == 0 & v.limit() == 2 & v.capacity() == 2 & b.position() == 1);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:286: verify: JML assertion is false
+        //@ check !(v.position() == 0 & v.limit() == 2 & v.capacity() == 2 & b.position() == 1);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:291: verify: JML assertion is false
+        //@ check !(-1 <= k);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:296: verify: JML assertion is false
+        //@ check !(k <= n | k <= m);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:302: verify: JML assertion is false
+        //@ check !(0 <= k & k < 4);
+            ^
+testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:310: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

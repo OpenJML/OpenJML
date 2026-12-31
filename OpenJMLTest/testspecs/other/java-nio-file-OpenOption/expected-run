@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-OpenOption/TestOpenOption.java:19: verify: JML assertion is false
+        //@ check o != StandardOpenOption.READ;
+            ^
+DONE
+
+ERR:

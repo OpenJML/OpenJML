@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-file-attribute-PosixFilePermissions/TestPosixFilePermissions.java:40: verify: JML assertion is false
+        //@ check s.length() != 9;
+            ^
+testspecs/other/java-nio-file-attribute-PosixFilePermissions/TestPosixFilePermissions.java:46: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

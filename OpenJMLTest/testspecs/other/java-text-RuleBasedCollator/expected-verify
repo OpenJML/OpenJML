@@ -1,0 +1,16 @@
+Proving methods in java.text.RuleBasedCollator
+Skipping proof of java.text.RuleBasedCollator.RuleBasedCollator(String) (Skipping java.text.RuleBasedCollator.RuleBasedCollator because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.RuleBasedCollator(String,int) (Skipping java.text.RuleBasedCollator.RuleBasedCollator because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.RuleBasedCollator(java.text.RuleBasedCollator) (Skipping java.text.RuleBasedCollator.RuleBasedCollator because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.getRules() (Skipping java.text.RuleBasedCollator.getRules because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.getCollationElementIterator(String) (Skipping java.text.RuleBasedCollator.getCollationElementIterator because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.getCollationElementIterator(java.text.CharacterIterator) (Skipping java.text.RuleBasedCollator.getCollationElementIterator because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.compare(String,String) (Skipping java.text.RuleBasedCollator.compare because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.getCollationKey(String) (Skipping java.text.RuleBasedCollator.getCollationKey because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.clone() (Skipping java.text.RuleBasedCollator.clone because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.equals(@Nullable Object) (Skipping java.text.RuleBasedCollator.equals because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Skipping proof of java.text.RuleBasedCollator.hashCode() (Skipping java.text.RuleBasedCollator.hashCode because it does not match .*RuleBasedCollator\.(getTables)\(.*)
+Starting proof of java.text.RuleBasedCollator.getTables() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.RuleBasedCollator.getTables() with prover !!!! - no warnings
+Completed proving methods in java.text.RuleBasedCollator

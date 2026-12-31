@@ -1,0 +1,8 @@
+Proving methods in java.nio.file.DirectoryStream
+Proving methods in java.nio.file.DirectoryStream.Filter
+Starting proof of java.nio.file.DirectoryStream.Filter.accept(T) with prover !!!!
+Completed proof of java.nio.file.DirectoryStream.Filter.accept(T) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.DirectoryStream.Filter
+Starting proof of java.nio.file.DirectoryStream.iterator() with prover !!!!
+Completed proof of java.nio.file.DirectoryStream.iterator() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.DirectoryStream

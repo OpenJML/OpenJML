@@ -1,0 +1,16 @@
+OUT:
+testspecs/io/java-io-FileDescriptor/TestFileDescriptor.java:35: verify: JML assertion is false
+        //@ check d.valid();
+            ^
+testspecs/io/java-io-FileDescriptor/TestFileDescriptor.java:39: verify: JML assertion is false
+        //@ check FileDescriptor.in == FileDescriptor.out;
+            ^
+testspecs/io/java-io-FileDescriptor/TestFileDescriptor.java:43: verify: JML assertion is false
+        //@ check FileDescriptor.out == FileDescriptor.err;
+            ^
+testspecs/io/java-io-FileDescriptor/TestFileDescriptor.java:49: verify: JML assertion is false
+        //@ check d.valid();
+            ^
+DONE
+
+ERR:

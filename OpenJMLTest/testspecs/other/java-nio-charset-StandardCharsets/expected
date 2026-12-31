@@ -1,0 +1,11 @@
+Proving methods in TestStandardCharsets
+Starting proof of TestStandardCharsets.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStandardCharsets.constants() with prover !!!! - no warnings
+Starting proof of TestStandardCharsets.wrong_distinct() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-StandardCharsets/TestStandardCharsets.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_distinct
+        //@ check StandardCharsets.UTF_8 == StandardCharsets.US_ASCII;
+            ^
+Completed proof of TestStandardCharsets.wrong_distinct() with prover !!!! - with warnings
+Completed proving methods in TestStandardCharsets
+1 verification failure

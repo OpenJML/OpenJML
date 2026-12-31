@@ -1,0 +1,44 @@
+Proving methods in java.nio.channels.DatagramChannel
+Starting proof of java.nio.channels.DatagramChannel.DatagramChannel(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.DatagramChannel.DatagramChannel(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Skipping proof of java.nio.channels.DatagramChannel.open() (Skipping java.nio.channels.DatagramChannel.open because it does not match .*DatagramChannel\.(DatagramChannel|bind|connect|disconnect|getLocalAddress|getRemoteAddress|isConnected|read|receive|send|<T>setOption|socket|validOps|write)\(.*)
+Skipping proof of java.nio.channels.DatagramChannel.open(java.net.ProtocolFamily) (Skipping java.nio.channels.DatagramChannel.open because it does not match .*DatagramChannel\.(DatagramChannel|bind|connect|disconnect|getLocalAddress|getRemoteAddress|isConnected|read|receive|send|<T>setOption|socket|validOps|write)\(.*)
+Starting proof of java.nio.channels.DatagramChannel.validOps() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.DatagramChannel.validOps() with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.bind(java.net.@Nullable SocketAddress) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.bind(java.net.@Nullable SocketAddress) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.<T>setOption(java.net.SocketOption<T>,@Nullable T) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.<T>setOption(java.net.SocketOption<T>,@Nullable T) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.socket() with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.socket() with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.isConnected() with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.isConnected() with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.connect(java.net.SocketAddress) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.connect(java.net.SocketAddress) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.disconnect() with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.disconnect() with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.getRemoteAddress() with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.getRemoteAddress() with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.receive(java.nio.ByteBuffer) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.receive(java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.send(java.nio.ByteBuffer,java.net.SocketAddress) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.send(java.nio.ByteBuffer,java.net.SocketAddress) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.read(java.nio.ByteBuffer) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.read(java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.read(java.nio.ByteBuffer[],int,int) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.read(java.nio.ByteBuffer[],int,int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.read(java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.DatagramChannel.read(java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.write(java.nio.ByteBuffer) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.write(java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.write(java.nio.ByteBuffer[],int,int) with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.write(java.nio.ByteBuffer[],int,int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.write(java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.DatagramChannel.write(java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of java.nio.channels.DatagramChannel.getLocalAddress() with prover !!!!
+Completed proof of java.nio.channels.DatagramChannel.getLocalAddress() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.DatagramChannel

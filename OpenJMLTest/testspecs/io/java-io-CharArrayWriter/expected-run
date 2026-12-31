@@ -1,0 +1,88 @@
+OUT:
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:171: verify: JML assertion is false
+        //@ check w.size() != 0;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:177: verify: JML assertion is false
+        //@ check a.length != 0;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:184: verify: JML assertion is false
+        //@ check w.size() != 2;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:192: verify: JML assertion is false
+        //@ check a.length != 2;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:200: verify: JML assertion is false
+        //@ check !(a[0] == 'a');
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:208: verify: JML assertion is false
+        //@ check !(a[1] == 'b');
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:217: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:224: verify: JML assertion is false
+        //@ check !(a[0] == c && a[1] == d);
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:230: verify: JML assertion is false
+        //@ check w.size() != 2;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:237: verify: JML assertion is false
+        //@ check !(a[0] == 'b');
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:244: verify: JML assertion is false
+        //@ check !(a[1] == 'c');
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:250: verify: JML assertion is false
+        //@ check w.size() != 2;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:257: verify: JML assertion is false
+        //@ check !(a[0] == 'b');
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:264: verify: JML assertion is false
+        //@ check !(a[1] == 'c');
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:271: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:277: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:283: verify: JML assertion is false
+        //@ check r != w;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:289: verify: JML assertion is false
+        //@ check w.size() != 3;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:296: verify: JML assertion is false
+        //@ check w.size() != 7;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:304: verify: JML assertion is false
+        //@ check w.size() != 9;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:313: verify: JML assertion is false
+        //@ check w.size() != 11;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:320: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:328: verify: JML assertion is false
+        //@ check s.length() != 2;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:336: verify: JML assertion is false
+        //@ check !(s.charAt(0) == 'a');
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:343: verify: JML assertion is false
+        //@ check w.size() != 0;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:352: verify: JML assertion is false
+        //@ check !(a[0] == 'b');
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:360: verify: JML assertion is false
+        //@ check w.size() != 1;
+            ^
+testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:384: verify: JML assertion is false
+        //@ check w.size() != 2;
+            ^
+DONE
+
+ERR:

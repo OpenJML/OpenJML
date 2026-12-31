@@ -1,0 +1,50 @@
+Proving methods in TestPasswordAuthentication
+Starting proof of TestPasswordAuthentication.get(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPasswordAuthentication.get(char[]) with prover !!!! - no warnings
+Starting proof of TestPasswordAuthentication.nullUser() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPasswordAuthentication.nullUser() with prover !!!! - no warnings
+Starting proof of TestPasswordAuthentication.erase() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPasswordAuthentication.erase() with prover !!!! - no warnings
+Starting proof of TestPasswordAuthentication.nullPassword() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPasswordAuthentication.nullPassword() with prover !!!! - no warnings
+Starting proof of TestPasswordAuthentication.wrong_get_1(char[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_get_1
+        //@ check a.getUserName() != "me";
+            ^
+Completed proof of TestPasswordAuthentication.wrong_get_1(char[]) with prover !!!! - with warnings
+Starting proof of TestPasswordAuthentication.wrong_get_2(char[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_get_2
+        //@ check a.getPassword() == p;
+            ^
+Completed proof of TestPasswordAuthentication.wrong_get_2(char[]) with prover !!!! - with warnings
+Starting proof of TestPasswordAuthentication.wrong_get_3(char[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_get_3
+        //@ check a.getPassword().length != p.length;
+            ^
+Completed proof of TestPasswordAuthentication.wrong_get_3(char[]) with prover !!!! - with warnings
+Starting proof of TestPasswordAuthentication.wrong_get_4(char[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_get_4
+        //@ check a.getPassword()[1] != p[1];
+            ^
+Completed proof of TestPasswordAuthentication.wrong_get_4(char[]) with prover !!!! - with warnings
+Starting proof of TestPasswordAuthentication.wrong_nullUser() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_nullUser
+        //@ check a.getUserName() != null;
+            ^
+Completed proof of TestPasswordAuthentication.wrong_nullUser() with prover !!!! - with warnings
+Starting proof of TestPasswordAuthentication.wrong_erase() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_erase
+        //@ check !(a.getPassword()[0] == ' ');
+            ^
+Completed proof of TestPasswordAuthentication.wrong_erase() with prover !!!! - with warnings
+Starting proof of TestPasswordAuthentication.wrong_nullPassword() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-PasswordAuthentication/TestPasswordAuthentication.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_nullPassword
+        //@ check thrown;
+            ^
+Completed proof of TestPasswordAuthentication.wrong_nullPassword() with prover !!!! - with warnings
+Completed proving methods in TestPasswordAuthentication
+7 verification failures

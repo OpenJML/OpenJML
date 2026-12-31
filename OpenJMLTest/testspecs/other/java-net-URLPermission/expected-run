@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-URLPermission/TestURLPermission.java:23: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

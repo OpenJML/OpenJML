@@ -1,0 +1,3 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*java\.text\.DateFormat\.(clone|getCalendar|getInstance|getNumberFormat|getTimeZone|isLenient|parseObject|setCalendar|setNumberFormat|setTimeZone)\(.*;.*java\.text\.DateFormat\.format\(java\.util\.Date,(java\.lang\.)?StringBuffer,java\.text\.FieldPosition\);.*java\.text\.DateFormat\.get\(int,int,int,java\.util\.Locale\);.*java\.text\.DateFormat\.parse\((java\.lang\.)?String,java\.text\.ParsePosition\)
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.text\.DateFormat\.Field\.<clinit>\(.*;java\.text\.DateFormat\.Field\.Field\(.*;java\.text\.DateFormat\.Field\.ofCalendarField\(.*

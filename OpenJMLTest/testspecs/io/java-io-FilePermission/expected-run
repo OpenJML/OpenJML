@@ -1,0 +1,10 @@
+OUT:
+testspecs/io/java-io-FilePermission/TestFilePermission.java:28: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/io/java-io-FilePermission/TestFilePermission.java:33: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

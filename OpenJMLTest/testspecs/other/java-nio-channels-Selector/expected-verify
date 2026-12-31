@@ -1,0 +1,28 @@
+Proving methods in java.nio.channels.Selector
+Skipping proof of java.nio.channels.Selector.Selector() (Skipping java.nio.channels.Selector.Selector because it does not match .*Selector\.(close|isOpen|keys|provider|selectedKeys|wakeup)\(.*;.*Selector\.select\(long\);.*Selector\.select\(\);.*Selector\.select\(java\.util\.function\.Consumer<java\.nio\.channels\.SelectionKey>\);.*Selector\.selectNow\(\))
+Skipping proof of java.nio.channels.Selector.open() (Skipping java.nio.channels.Selector.open because it does not match .*Selector\.(close|isOpen|keys|provider|selectedKeys|wakeup)\(.*;.*Selector\.select\(long\);.*Selector\.select\(\);.*Selector\.select\(java\.util\.function\.Consumer<java\.nio\.channels\.SelectionKey>\);.*Selector\.selectNow\(\))
+Starting proof of java.nio.channels.Selector.isOpen() with prover !!!!
+Completed proof of java.nio.channels.Selector.isOpen() with prover !!!! - no warnings
+Starting proof of java.nio.channels.Selector.provider() with prover !!!!
+Completed proof of java.nio.channels.Selector.provider() with prover !!!! - no warnings
+Starting proof of java.nio.channels.Selector.keys() with prover !!!!
+Completed proof of java.nio.channels.Selector.keys() with prover !!!! - no warnings
+Starting proof of java.nio.channels.Selector.selectedKeys() with prover !!!!
+Completed proof of java.nio.channels.Selector.selectedKeys() with prover !!!! - no warnings
+Starting proof of java.nio.channels.Selector.selectNow() with prover !!!!
+Completed proof of java.nio.channels.Selector.selectNow() with prover !!!! - no warnings
+Starting proof of java.nio.channels.Selector.select(long) with prover !!!!
+Completed proof of java.nio.channels.Selector.select(long) with prover !!!! - no warnings
+Starting proof of java.nio.channels.Selector.select() with prover !!!!
+Completed proof of java.nio.channels.Selector.select() with prover !!!! - no warnings
+Skipping proof of java.nio.channels.Selector.select(java.util.function.Consumer<java.nio.channels.SelectionKey>,long) (Skipping java.nio.channels.Selector.select because it does not match .*Selector\.(close|isOpen|keys|provider|selectedKeys|wakeup)\(.*;.*Selector\.select\(long\);.*Selector\.select\(\);.*Selector\.select\(java\.util\.function\.Consumer<java\.nio\.channels\.SelectionKey>\);.*Selector\.selectNow\(\))
+Starting proof of java.nio.channels.Selector.select(java.util.function.Consumer<java.nio.channels.SelectionKey>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.Selector.select(java.util.function.Consumer<java.nio.channels.SelectionKey>) with prover !!!! - no warnings
+Skipping proof of java.nio.channels.Selector.selectNow(java.util.function.Consumer<java.nio.channels.SelectionKey>) (Skipping java.nio.channels.Selector.selectNow because it does not match .*Selector\.(close|isOpen|keys|provider|selectedKeys|wakeup)\(.*;.*Selector\.select\(long\);.*Selector\.select\(\);.*Selector\.select\(java\.util\.function\.Consumer<java\.nio\.channels\.SelectionKey>\);.*Selector\.selectNow\(\))
+Skipping proof of java.nio.channels.Selector.doSelect(java.util.function.Consumer<java.nio.channels.SelectionKey>,long) (Skipping java.nio.channels.Selector.doSelect because it does not match .*Selector\.(close|isOpen|keys|provider|selectedKeys|wakeup)\(.*;.*Selector\.select\(long\);.*Selector\.select\(\);.*Selector\.select\(java\.util\.function\.Consumer<java\.nio\.channels\.SelectionKey>\);.*Selector\.selectNow\(\))
+Starting proof of java.nio.channels.Selector.wakeup() with prover !!!!
+Completed proof of java.nio.channels.Selector.wakeup() with prover !!!! - no warnings
+Starting proof of java.nio.channels.Selector.close() with prover !!!!
+Completed proof of java.nio.channels.Selector.close() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.Selector

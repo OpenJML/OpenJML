@@ -1,0 +1,30 @@
+Proving methods in TestConsole
+Starting proof of TestConsole.use(java.io.@Nullable Console) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestConsole.use(java.io.@Nullable Console) with prover !!!! - no warnings
+Starting proof of TestConsole.wrong_use_1(java.io.@Nullable Console) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Console/TestConsole.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_use_1
+        //@ check !(w == c.writer() & r == c.reader());
+            ^
+Completed proof of TestConsole.wrong_use_1(java.io.@Nullable Console) with prover !!!! - with warnings
+Starting proof of TestConsole.wrong_use_2(java.io.@Nullable Console) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Console/TestConsole.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_use_2
+        //@ check d != c;
+            ^
+Completed proof of TestConsole.wrong_use_2(java.io.@Nullable Console) with prover !!!! - with warnings
+Starting proof of TestConsole.wrong_use_3(java.io.@Nullable Console) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Console/TestConsole.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_use_3
+        //@ check d != c;
+            ^
+Completed proof of TestConsole.wrong_use_3(java.io.@Nullable Console) with prover !!!! - with warnings
+Starting proof of TestConsole.read(java.io.Console) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConsole.read(java.io.Console) with prover !!!! - no warnings
+Starting proof of TestConsole.wrong_read(java.io.Console) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Console/TestConsole.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_read
+        //@ check k != c.charset();
+            ^
+Completed proof of TestConsole.wrong_read(java.io.Console) with prover !!!! - with warnings
+Completed proving methods in TestConsole
+4 verification failures

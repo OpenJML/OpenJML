@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-channels-spi-AbstractInterruptibleChannel/TestAbstractInterruptibleChannel.java:48: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-channels-spi-AbstractInterruptibleChannel/TestAbstractInterruptibleChannel.java:54: verify: JML assertion is false
+        //@ check c == null;
+            ^
+DONE
+
+ERR:

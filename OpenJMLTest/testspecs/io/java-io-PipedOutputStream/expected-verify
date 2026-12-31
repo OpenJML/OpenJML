@@ -1,0 +1,11 @@
+Proving methods in java.io.PipedOutputStream
+Skipping proof of java.io.PipedOutputStream.PipedOutputStream(java.io.PipedInputStream) (Skipping java.io.PipedOutputStream.PipedOutputStream because it does not match .*PipedOutputStream\.(flush)\(.*)
+Skipping proof of java.io.PipedOutputStream.PipedOutputStream() (Skipping java.io.PipedOutputStream.PipedOutputStream because it does not match .*PipedOutputStream\.(flush)\(.*)
+Skipping proof of java.io.PipedOutputStream.connect(java.io.PipedInputStream) (Skipping java.io.PipedOutputStream.connect because it does not match .*PipedOutputStream\.(flush)\(.*)
+Skipping proof of java.io.PipedOutputStream.write(int) (Skipping java.io.PipedOutputStream.write because it does not match .*PipedOutputStream\.(flush)\(.*)
+Skipping proof of java.io.PipedOutputStream.write(byte[],int,int) (Skipping java.io.PipedOutputStream.write because it does not match .*PipedOutputStream\.(flush)\(.*)
+Starting proof of java.io.PipedOutputStream.flush() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedOutputStream.flush() with prover !!!! - no warnings
+Skipping proof of java.io.PipedOutputStream.close() (Skipping java.io.PipedOutputStream.close because it does not match .*PipedOutputStream\.(flush)\(.*)
+Completed proving methods in java.io.PipedOutputStream

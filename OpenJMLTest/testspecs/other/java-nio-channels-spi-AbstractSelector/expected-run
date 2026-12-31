@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-channels-spi-AbstractSelector/TestAbstractSelector.java:42: verify: JML assertion is false
+        //@ check p != s.provider();
+            ^
+testspecs/other/java-nio-channels-spi-AbstractSelector/TestAbstractSelector.java:49: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

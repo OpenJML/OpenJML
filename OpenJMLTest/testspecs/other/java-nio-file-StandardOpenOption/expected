@@ -1,0 +1,47 @@
+Proving methods in TestStandardOpenOption
+Starting proof of TestStandardOpenOption.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStandardOpenOption.constants() with prover !!!! - no warnings
+Starting proof of TestStandardOpenOption.ordinals() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStandardOpenOption.ordinals() with prover !!!! - no warnings
+Starting proof of TestStandardOpenOption.valueOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStandardOpenOption.valueOf() with prover !!!! - no warnings
+Starting proof of TestStandardOpenOption.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
+        //@ check v.length != 10;
+            ^
+Completed proof of TestStandardOpenOption.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestStandardOpenOption.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
+        //@ check v[0] != StandardOpenOption.READ;
+            ^
+Completed proof of TestStandardOpenOption.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestStandardOpenOption.wrong_constants_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_3
+        //@ check v[9] != StandardOpenOption.DSYNC;
+            ^
+Completed proof of TestStandardOpenOption.wrong_constants_3() with prover !!!! - with warnings
+Starting proof of TestStandardOpenOption.wrong_constants_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_4
+        //@ check StandardOpenOption.READ == StandardOpenOption.DSYNC;
+            ^
+Completed proof of TestStandardOpenOption.wrong_constants_4() with prover !!!! - with warnings
+Starting proof of TestStandardOpenOption.wrong_ordinals_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_1
+        //@ check StandardOpenOption.READ.ordinal() != 0;
+            ^
+Completed proof of TestStandardOpenOption.wrong_ordinals_1() with prover !!!! - with warnings
+Starting proof of TestStandardOpenOption.wrong_ordinals_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_2
+        //@ check StandardOpenOption.DSYNC.ordinal() != 9;
+            ^
+Completed proof of TestStandardOpenOption.wrong_ordinals_2() with prover !!!! - with warnings
+Starting proof of TestStandardOpenOption.wrong_valueOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardOpenOption/TestStandardOpenOption.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOf
+        //@ check e == null;
+            ^
+Completed proof of TestStandardOpenOption.wrong_valueOf() with prover !!!! - with warnings
+Completed proving methods in TestStandardOpenOption
+7 verification failures

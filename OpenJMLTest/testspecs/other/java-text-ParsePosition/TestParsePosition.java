@@ -17,6 +17,7 @@ public class TestParsePosition {
         wrong_equality_3();
         wrong_equality_4();
         wrong_equality_5();
+        text(1);
         System.out.println("DONE");
     }
 
@@ -124,5 +125,14 @@ public class TestParsePosition {
         e = p.equals(null);
         e = p.equals("x");
         //@ check e;
+    }
+
+    public static void text(int n) {
+        ParsePosition p = new ParsePosition(n);
+        String s = p.toString();
+        p.setIndex(2);
+        String t = p.toString();
+        int i = p.getIndex();
+        //@ check i == 2 & t != null;
     }
 }

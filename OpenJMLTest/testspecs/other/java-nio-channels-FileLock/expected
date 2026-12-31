@@ -1,0 +1,84 @@
+Proving methods in TestFileLock
+Proving methods in TestFileLock.BadLock
+Starting proof of TestFileLock.BadLock.BadLock(java.nio.channels.FileChannel,long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.BadLock.BadLock(java.nio.channels.FileChannel,long,long) with prover !!!! - no warnings
+Completed proving methods in TestFileLock.BadLock
+Proving methods in TestFileLock.MyLock
+Starting proof of TestFileLock.MyLock.MyLock(java.nio.channels.FileChannel,long,long,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.MyLock.MyLock(java.nio.channels.FileChannel,long,long,boolean) with prover !!!! - no warnings
+Starting proof of TestFileLock.MyLock.MyLock(java.nio.channels.AsynchronousFileChannel,long,long,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.MyLock.MyLock(java.nio.channels.AsynchronousFileChannel,long,long,boolean) with prover !!!! - no warnings
+Starting proof of TestFileLock.MyLock.isValid() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileLock.MyLock.isValid() with prover !!!! - no warnings
+Starting proof of TestFileLock.MyLock.release() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.MyLock.release() with prover !!!! - no warnings
+Completed proving methods in TestFileLock.MyLock
+Starting proof of TestFileLock.overlap(java.nio.channels.FileLock) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.overlap(java.nio.channels.FileLock) with prover !!!! - no warnings
+Starting proof of TestFileLock.release(java.nio.channels.FileLock) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.release(java.nio.channels.FileLock) with prover !!!! - no warnings
+Starting proof of TestFileLock.wrong_overlap_1(java.nio.channels.FileLock) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_overlap_1
+        //@ check !(p >= 0 & n >= 0);
+            ^
+Completed proof of TestFileLock.wrong_overlap_1(java.nio.channels.FileLock) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_overlap_2(java.nio.channels.FileLock) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_overlap_2
+        //@ check !(!a & b);
+            ^
+Completed proof of TestFileLock.wrong_overlap_2(java.nio.channels.FileLock) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_overlap_3(java.nio.channels.FileLock) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_overlap_3
+        //@ check !(c & !d);
+            ^
+Completed proof of TestFileLock.wrong_overlap_3(java.nio.channels.FileLock) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_release(java.nio.channels.FileLock) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_release
+        //@ check v;
+            ^
+Completed proof of TestFileLock.wrong_release(java.nio.channels.FileLock) with prover !!!! - with warnings
+Starting proof of TestFileLock.subclass(java.nio.channels.FileChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.subclass(java.nio.channels.FileChannel) with prover !!!! - no warnings
+Starting proof of TestFileLock.subclassAsynchronous(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.subclassAsynchronous(java.nio.channels.AsynchronousFileChannel) with prover !!!! - no warnings
+Starting proof of TestFileLock.wrong_subclass_1(java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass_1
+        //@ check d != c;
+            ^
+Completed proof of TestFileLock.wrong_subclass_1(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_subclass_2(java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass_2
+        //@ check p != 3;
+            ^
+Completed proof of TestFileLock.wrong_subclass_2(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_subclass_3(java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass_3
+        //@ check s == null;
+            ^
+Completed proof of TestFileLock.wrong_subclass_3(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_subclassAsynchronous_1(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_subclassAsynchronous_1
+        //@ check d != c;
+            ^
+Completed proof of TestFileLock.wrong_subclassAsynchronous_1(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_subclassAsynchronous_2(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_subclassAsynchronous_2
+        //@ check n != 4;
+            ^
+Completed proof of TestFileLock.wrong_subclassAsynchronous_2(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
+Starting proof of TestFileLock.badRange(java.nio.channels.FileChannel,long,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.badRange(java.nio.channels.FileChannel,long,long) with prover !!!! - no warnings
+Completed proving methods in TestFileLock
+9 verification failures

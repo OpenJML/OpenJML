@@ -1,0 +1,38 @@
+Proving methods in TestCharBufferExceptions
+Starting proof of TestCharBufferExceptions.compareSelf(java.nio.CharBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.compareSelf(java.nio.CharBuffer) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.badWrap(char[],int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.badWrap(char[],int,int) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.badSlice(java.nio.CharBuffer,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.badSlice(java.nio.CharBuffer,int,int) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.putItself(java.nio.CharBuffer) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.putItself(java.nio.CharBuffer) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.compactReadOnly(java.nio.CharBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.compactReadOnly(java.nio.CharBuffer) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.badText(java.nio.CharBuffer,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.badText(java.nio.CharBuffer,int) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.badCharAt(java.nio.CharBuffer,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.badCharAt(java.nio.CharBuffer,int) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.badWrapText(String,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.badWrapText(String,int,int) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.readItself(java.nio.CharBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.readItself(java.nio.CharBuffer) with prover !!!! - no warnings
+Starting proof of TestCharBufferExceptions.readIntoReadOnly(java.nio.CharBuffer,java.nio.CharBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferExceptions.readIntoReadOnly(java.nio.CharBuffer,java.nio.CharBuffer) with prover !!!! - no warnings
+Completed proving methods in TestCharBufferExceptions

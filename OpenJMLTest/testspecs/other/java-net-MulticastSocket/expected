@@ -1,0 +1,64 @@
+Proving methods in TestMulticastSocket
+Starting proof of TestMulticastSocket.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.construct() with prover !!!! - no warnings
+Starting proof of TestMulticastSocket.ttl(java.net.MulticastSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.ttl(java.net.MulticastSocket) with prover !!!! - no warnings
+Starting proof of TestMulticastSocket.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check !(s.isBound() & !s.isClosed());
+            ^
+Completed proof of TestMulticastSocket.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestMulticastSocket.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check t.isBound();
+            ^
+Completed proof of TestMulticastSocket.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestMulticastSocket.wrong_ttl_1(java.net.MulticastSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_ttl_1
+        //@ check !(0 <= n <= 255);
+            ^
+Completed proof of TestMulticastSocket.wrong_ttl_1(java.net.MulticastSocket) with prover !!!! - with warnings
+Starting proof of TestMulticastSocket.wrong_ttl_2(java.net.MulticastSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_ttl_2
+        //@ check !thrown;
+            ^
+Completed proof of TestMulticastSocket.wrong_ttl_2(java.net.MulticastSocket) with prover !!!! - with warnings
+Starting proof of TestMulticastSocket.onPort(java.net.NetworkInterface) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.onPort(java.net.NetworkInterface) with prover !!!! - no warnings
+Starting proof of TestMulticastSocket.wrong_onPort(java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_onPort
+        //@ check m == null;
+            ^
+Completed proof of TestMulticastSocket.wrong_onPort(java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestMulticastSocket.oldTtl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.oldTtl() with prover !!!! - no warnings
+Starting proof of TestMulticastSocket.oldInterface() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.oldInterface() with prover !!!! - no warnings
+Starting proof of TestMulticastSocket.notMulticast(java.net.MulticastSocket,java.net.DatagramPacket,java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.notMulticast(java.net.MulticastSocket,java.net.DatagramPacket,java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestMulticastSocket.wrong_oldTtl(java.net.MulticastSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_oldTtl
+        //@ check b == 6;
+            ^
+Completed proof of TestMulticastSocket.wrong_oldTtl(java.net.MulticastSocket) with prover !!!! - with warnings
+Starting proof of TestMulticastSocket.setTtl(java.net.MulticastSocket,int,byte) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.setTtl(java.net.MulticastSocket,int,byte) with prover !!!! - no warnings
+Starting proof of TestMulticastSocket.badTtl(java.net.MulticastSocket,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.badTtl(java.net.MulticastSocket,int) with prover !!!! - no warnings
+Starting proof of TestMulticastSocket.notGroup(java.net.MulticastSocket,java.net.SocketAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastSocket.notGroup(java.net.MulticastSocket,java.net.SocketAddress) with prover !!!! - no warnings
+Completed proving methods in TestMulticastSocket
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+6 verification failures

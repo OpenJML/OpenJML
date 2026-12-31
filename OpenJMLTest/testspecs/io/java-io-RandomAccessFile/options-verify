@@ -1,0 +1,3 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.io\.RandomAccessFile\.1\.close\(.*

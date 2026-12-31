@@ -1,0 +1,49 @@
+OUT:
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:85: verify: JML assertion is false
+        //@ check !c.isOpen();
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:91: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:98: verify: JML assertion is false
+        //@ check c.isOpen();
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:105: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:167: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:175: verify: JML assertion is false
+        //@ check p != c.provider();
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:180: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:186: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:192: verify: JML assertion is false
+        //@ check f == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:198: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:204: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:209: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:214: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:219: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:225: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

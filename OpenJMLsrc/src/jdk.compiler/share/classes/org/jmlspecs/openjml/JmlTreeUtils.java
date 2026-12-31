@@ -2379,6 +2379,11 @@ public class JmlTreeUtils {
             map.put(((Type.WildcardType)formal).tsym, targetType);
             return;
         }
+        if (formal instanceof Type.ArrayType && targetType instanceof Type.ArrayType) {
+            // The type arguments of an array type are those of its element type, which may differ in number (#1481)
+            accumulateTypeInstantiations(types.elemtype(formal), types.elemtype(targetType), map);
+            return;
+        }
         if (targetType.tsym.isSubClass(formal.tsym, types)) {
             // The type arguments of the target as a 'formal', which may differ from its own (#1379)
             Type base = formal instanceof Type.ClassType ? types.asSuper(targetType, formal.tsym) : targetType;

@@ -1,0 +1,30 @@
+Proving methods in TestFileAttribute
+Proving methods in TestFileAttribute.Attr
+Starting proof of TestFileAttribute.Attr.Attr(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileAttribute.Attr.Attr(String) with prover !!!! - no warnings
+Starting proof of TestFileAttribute.Attr.name() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileAttribute.Attr.name() with prover !!!! - no warnings
+Starting proof of TestFileAttribute.Attr.value() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileAttribute.Attr.value() with prover !!!! - no warnings
+Completed proving methods in TestFileAttribute.Attr
+Starting proof of TestFileAttribute.get(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileAttribute.get(String) with prover !!!! - no warnings
+Starting proof of TestFileAttribute.wrong_value(java.nio.file.attribute.FileAttribute<String>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileAttribute/TestFileAttribute.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_value
+        //@ check v.equals("y");
+            ^
+Completed proof of TestFileAttribute.wrong_value(java.nio.file.attribute.FileAttribute<String>) with prover !!!! - with warnings
+Starting proof of TestFileAttribute.name(java.nio.file.attribute.FileAttribute<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileAttribute.name(java.nio.file.attribute.FileAttribute<String>) with prover !!!! - no warnings
+Starting proof of TestFileAttribute.wrong_name(java.nio.file.attribute.FileAttribute<String>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileAttribute/TestFileAttribute.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_name
+        //@ check n.length() == 0;
+            ^
+Completed proof of TestFileAttribute.wrong_name(java.nio.file.attribute.FileAttribute<String>) with prover !!!! - with warnings
+Completed proving methods in TestFileAttribute
+2 verification failures

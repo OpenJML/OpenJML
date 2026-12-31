@@ -1,0 +1,4 @@
+Proving methods in java.io.ObjectInputValidation
+Starting proof of java.io.ObjectInputValidation.validateObject() with prover !!!!
+Completed proof of java.io.ObjectInputValidation.validateObject() with prover !!!! - no warnings
+Completed proving methods in java.io.ObjectInputValidation

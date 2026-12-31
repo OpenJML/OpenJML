@@ -1,0 +1,7 @@
+OUT:
+testspecs/io/java-io-LineNumberInputStream/TestLineNumberInputStream.java:61: verify: JML assertion is false
+        //@ check n == 1;
+            ^
+DONE
+
+ERR:

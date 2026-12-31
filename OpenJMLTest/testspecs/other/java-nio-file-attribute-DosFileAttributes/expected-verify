@@ -1,0 +1,10 @@
+Proving methods in java.nio.file.attribute.DosFileAttributes
+Starting proof of java.nio.file.attribute.DosFileAttributes.isReadOnly() with prover !!!!
+Completed proof of java.nio.file.attribute.DosFileAttributes.isReadOnly() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.DosFileAttributes.isHidden() with prover !!!!
+Completed proof of java.nio.file.attribute.DosFileAttributes.isHidden() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.DosFileAttributes.isArchive() with prover !!!!
+Completed proof of java.nio.file.attribute.DosFileAttributes.isArchive() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.DosFileAttributes.isSystem() with prover !!!!
+Completed proof of java.nio.file.attribute.DosFileAttributes.isSystem() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.attribute.DosFileAttributes

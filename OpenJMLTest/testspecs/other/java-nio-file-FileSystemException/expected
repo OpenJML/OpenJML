@@ -1,0 +1,113 @@
+Proving methods in TestFileSystemException
+Starting proof of TestFileSystemException.file() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemException.file() with prover !!!! - no warnings
+Starting proof of TestFileSystemException.fileNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemException.fileNull() with prover !!!! - no warnings
+Starting proof of TestFileSystemException.files() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemException.files() with prover !!!! - no warnings
+Starting proof of TestFileSystemException.filesNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemException.filesNull() with prover !!!! - no warnings
+Starting proof of TestFileSystemException.reasonOnly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemException.reasonOnly() with prover !!!! - no warnings
+Starting proof of TestFileSystemException.wrong_file_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_file_1
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestFileSystemException.wrong_file_1() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_file_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_file_2
+        //@ check e.getOtherFile() != null;
+            ^
+Completed proof of TestFileSystemException.wrong_file_2() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_file_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_file_3
+        //@ check e.getReason() != null;
+            ^
+Completed proof of TestFileSystemException.wrong_file_3() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_file_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_file_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestFileSystemException.wrong_file_4() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_file_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_file_5
+        //@ check !(msg.equals("f"));
+            ^
+Completed proof of TestFileSystemException.wrong_file_5() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_file_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_file_6
+        //@ check thrown;
+            ^
+Completed proof of TestFileSystemException.wrong_file_6() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_fileNull_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_fileNull_1
+        //@ check e.getFile() != null;
+            ^
+Completed proof of TestFileSystemException.wrong_fileNull_1() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_fileNull_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_fileNull_2
+        //@ check msg != null;
+            ^
+Completed proof of TestFileSystemException.wrong_fileNull_2() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_files_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_files_1
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestFileSystemException.wrong_files_1() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_files_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_files_2
+        //@ check e.getOtherFile() != "g";
+            ^
+Completed proof of TestFileSystemException.wrong_files_2() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_files_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_files_3
+        //@ check e.getReason() != "r";
+            ^
+Completed proof of TestFileSystemException.wrong_files_3() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_files_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_files_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestFileSystemException.wrong_files_4() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_files_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_files_5
+        //@ check msg == null;
+            ^
+Completed proof of TestFileSystemException.wrong_files_5() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_files_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_files_6
+        //@ check thrown;
+            ^
+Completed proof of TestFileSystemException.wrong_files_6() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_filesNull_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_filesNull_1
+        //@ check e.getFile() != null;
+            ^
+Completed proof of TestFileSystemException.wrong_filesNull_1() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_filesNull_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_filesNull_2
+        //@ check e.getOtherFile() != null;
+            ^
+Completed proof of TestFileSystemException.wrong_filesNull_2() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_filesNull_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_filesNull_3
+        //@ check e.getReason() != null;
+            ^
+Completed proof of TestFileSystemException.wrong_filesNull_3() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_filesNull_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_filesNull_4
+        //@ check msg != null;
+            ^
+Completed proof of TestFileSystemException.wrong_filesNull_4() with prover !!!! - with warnings
+Starting proof of TestFileSystemException.wrong_reasonOnly() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_reasonOnly
+        //@ check !(msg.equals("r"));
+            ^
+Completed proof of TestFileSystemException.wrong_reasonOnly() with prover !!!! - with warnings
+Completed proving methods in TestFileSystemException
+19 verification failures

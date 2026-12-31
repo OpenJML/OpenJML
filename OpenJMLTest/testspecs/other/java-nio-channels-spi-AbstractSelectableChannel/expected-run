@@ -1,25 +1,15 @@
 OUT:
-testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:25: verify: JML model field or method has no implementation; the clause is skipped: java.nio.channels.spi.AbstractSelectableChannel._isOpen (not compiled with RAC)
-        c.close();
-               ^
-$SPECS/java/nio/channels/Channel.jml:17: verify: Associated declaration: testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:25:
-    //@   ensures !_isOpen;
-          ^
-    (see the option --rac-missing-model-rep)
-testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:25: verify: JML model field or method has no implementation; the clause is skipped: java.nio.channels.spi.AbstractSelectableChannel._isOpen (not compiled with RAC)
-        c.close();
-               ^
-$SPECS/java/nio/channels/spi/AbstractInterruptibleChannel.jml:19: verify: Associated declaration: testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:25:
-    //@   ensures !_isOpen;
-          ^
-testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:37: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:55: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:66: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:84: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:73: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:91: verify: JML assertion is false
         //@ check b;
+            ^
+testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:102: verify: JML assertion is false
+        //@ check c == null;
             ^
 DONE
 

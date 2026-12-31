@@ -1,0 +1,112 @@
+OUT:
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:153: verify: JML assertion is false
+        //@ check !s.isBound();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:158: verify: JML assertion is false
+        //@ check s.isConnected();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:163: verify: JML assertion is false
+        //@ check s.isClosed();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:169: verify: JML assertion is false
+        //@ check p != -1;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:176: verify: JML assertion is false
+        //@ check a != null;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:184: verify: JML assertion is false
+        //@ check !s.isClosed();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:193: verify: JML assertion is false
+        //@ check p != -1;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:198: verify: JML assertion is false
+        //@ check s.isBound();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:204: verify: JML assertion is false
+        //@ check p != 0;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:211: verify: JML assertion is false
+        //@ check !s.isBound();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:217: verify: JML assertion is false
+        //@ check !s.isConnected();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:224: verify: JML assertion is false
+        //@ check b == null;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:232: verify: JML assertion is false
+        //@ check s.isConnected();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:240: verify: JML assertion is false
+        //@ check s.isClosed();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:246: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:252: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:258: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:269: verify: JML assertion is false
+        //@ check b.length != 10;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:279: verify: JML assertion is false
+        //@ check t != s;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:289: verify: JML assertion is false
+        //@ check s.isClosed();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:355: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:363: verify: JML assertion is false
+        //@ check r != null;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:374: verify: JML assertion is false
+        //@ check l != null;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:386: verify: JML assertion is false
+        //@ check m != null;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:392: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:398: verify: JML assertion is false
+        //@ check s.isClosed();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:405: verify: JML assertion is false
+        //@ check o == null;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:413: verify: JML assertion is false
+        //@ check s.isClosed();
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:419: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:426: verify: JML assertion is false
+        //@ check r == null;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:432: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:438: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:500: verify: JML assertion is false
+        //@ check n == 5;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:514: verify: JML assertion is false
+        //@ check k == n + 1;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:528: verify: JML assertion is false
+        //@ check k == n + 1;
+            ^
+testspecs/other/java-net-DatagramSocket/TestDatagramSocket.java:542: verify: JML assertion is false
+        //@ check k == n + 1;
+            ^
+DONE
+
+ERR:

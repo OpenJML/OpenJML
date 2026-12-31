@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-file-SimpleFileVisitor/TestSimpleFileVisitor.java:61: verify: JML assertion is false
+        //@ check r == null;
+            ^
+testspecs/other/java-nio-file-SimpleFileVisitor/TestSimpleFileVisitor.java:67: verify: JML assertion is false
+        //@ check r == null;
+            ^
+testspecs/other/java-nio-file-SimpleFileVisitor/TestSimpleFileVisitor.java:74: verify: JML assertion is false
+        //@ check r == null;
+            ^
+testspecs/other/java-nio-file-SimpleFileVisitor/TestSimpleFileVisitor.java:82: verify: JML assertion is false
+        //@ check r == null;
+            ^
+DONE
+
+ERR:

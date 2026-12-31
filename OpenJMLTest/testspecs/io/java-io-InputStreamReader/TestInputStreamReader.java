@@ -424,6 +424,30 @@ public class TestInputStreamReader {
         wrong_closed_markSupported();
         closed_getEncoding();
         wrong_closed_getEncoding();
+        openCharsets(new ByteArrayInputStream(new byte[]{ 65 }), java.nio.charset.StandardCharsets.UTF_8);
+        openDecoder(new ByteArrayInputStream(new byte[]{ 65 }), java.nio.charset.StandardCharsets.UTF_8.newDecoder());
+        openName(new ByteArrayInputStream(new byte[]{ 65 }), "UTF-8");
         System.out.println("END");
+    }
+
+    public static void openCharsets(InputStream i, java.nio.charset.Charset c) throws IOException {
+        InputStreamReader r = new InputStreamReader(i, c);
+        //-RAC@ check r.isOpen & r.underlyingStream == i;
+        boolean m = r.markSupported();
+        //@ check !m;
+    }
+
+    public static void openDecoder(InputStream i, java.nio.charset.CharsetDecoder d) throws IOException {
+        InputStreamReader r = new InputStreamReader(i, d);
+        //-RAC@ check r.isOpen & r.underlyingStream == i;
+        boolean m = r.markSupported();
+        //@ check !m;
+    }
+
+    public static void openName(InputStream i, String n) throws IOException {
+        InputStreamReader r = new InputStreamReader(i, n);
+        //-RAC@ check r.isOpen & r.underlyingStream == i;
+        boolean m = r.markSupported();
+        //@ check !m;
     }
 }

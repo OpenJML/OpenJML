@@ -1,0 +1,35 @@
+Proving methods in TestCacheRequest
+Proving methods in TestCacheRequest.Request
+Starting proof of TestCacheRequest.Request.Request() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCacheRequest.Request.Request() with prover !!!! - no warnings
+Starting proof of TestCacheRequest.Request.getBody() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCacheRequest.Request.getBody() with prover !!!! - no warnings
+Starting proof of TestCacheRequest.Request.abort() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCacheRequest.Request.abort() with prover !!!! - no warnings
+Completed proving methods in TestCacheRequest.Request
+Starting proof of TestCacheRequest.abort() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCacheRequest.abort() with prover !!!! - no warnings
+Starting proof of TestCacheRequest.wrong_abort_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CacheRequest/TestCacheRequest.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_abort_1
+        //@ check !r.aborted;
+            ^
+Completed proof of TestCacheRequest.wrong_abort_1() with prover !!!! - with warnings
+Starting proof of TestCacheRequest.wrong_abort_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CacheRequest/TestCacheRequest.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_abort_2
+        //@ check o == null;
+            ^
+Completed proof of TestCacheRequest.wrong_abort_2() with prover !!!! - with warnings
+Starting proof of TestCacheRequest.use(java.net.CacheRequest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCacheRequest.use(java.net.CacheRequest) with prover !!!! - no warnings
+Starting proof of TestCacheRequest.wrong_use(java.net.CacheRequest) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CacheRequest/TestCacheRequest.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_use
+        //@ check o == null;
+            ^
+Completed proof of TestCacheRequest.wrong_use(java.net.CacheRequest) with prover !!!! - with warnings
+Completed proving methods in TestCacheRequest
+3 verification failures

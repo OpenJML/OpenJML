@@ -1,0 +1,5 @@
+Proving methods in TestByteChannel
+Starting proof of TestByteChannel.close(java.nio.channels.ByteChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteChannel.close(java.nio.channels.ByteChannel) with prover !!!! - no warnings
+Completed proving methods in TestByteChannel

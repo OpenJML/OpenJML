@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-file-StandardCopyOption/TestStandardCopyOption.java:40: verify: JML assertion is false
+        //@ check v.length != 3;
+            ^
+testspecs/other/java-nio-file-StandardCopyOption/TestStandardCopyOption.java:45: verify: JML assertion is false
+        //@ check v[0] != StandardCopyOption.REPLACE_EXISTING;
+            ^
+testspecs/other/java-nio-file-StandardCopyOption/TestStandardCopyOption.java:50: verify: JML assertion is false
+        //@ check v[2] != StandardCopyOption.ATOMIC_MOVE;
+            ^
+testspecs/other/java-nio-file-StandardCopyOption/TestStandardCopyOption.java:55: verify: JML assertion is false
+        //@ check StandardCopyOption.REPLACE_EXISTING == StandardCopyOption.ATOMIC_MOVE;
+            ^
+testspecs/other/java-nio-file-StandardCopyOption/TestStandardCopyOption.java:59: verify: JML assertion is false
+        //@ check StandardCopyOption.REPLACE_EXISTING.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-StandardCopyOption/TestStandardCopyOption.java:63: verify: JML assertion is false
+        //@ check StandardCopyOption.ATOMIC_MOVE.ordinal() != 2;
+            ^
+testspecs/other/java-nio-file-StandardCopyOption/TestStandardCopyOption.java:68: verify: JML assertion is false
+        //@ check e == null;
+            ^
+DONE
+
+ERR:

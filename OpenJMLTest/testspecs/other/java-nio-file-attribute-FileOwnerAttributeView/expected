@@ -1,0 +1,16 @@
+Proving methods in TestFileOwnerAttributeView
+Starting proof of TestFileOwnerAttributeView.name(java.nio.file.attribute.FileOwnerAttributeView) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileOwnerAttributeView.name(java.nio.file.attribute.FileOwnerAttributeView) with prover !!!! - no warnings
+Starting proof of TestFileOwnerAttributeView.wrong_name_1(java.nio.file.attribute.FileOwnerAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileOwnerAttributeView/TestFileOwnerAttributeView.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_name_1
+        //@ check !(s.length() > 0);
+            ^
+Completed proof of TestFileOwnerAttributeView.wrong_name_1(java.nio.file.attribute.FileOwnerAttributeView) with prover !!!! - with warnings
+Starting proof of TestFileOwnerAttributeView.wrong_name_2(java.nio.file.attribute.FileOwnerAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileOwnerAttributeView/TestFileOwnerAttributeView.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_name_2
+        //@ check b == null;
+            ^
+Completed proof of TestFileOwnerAttributeView.wrong_name_2(java.nio.file.attribute.FileOwnerAttributeView) with prover !!!! - with warnings
+Completed proving methods in TestFileOwnerAttributeView
+2 verification failures

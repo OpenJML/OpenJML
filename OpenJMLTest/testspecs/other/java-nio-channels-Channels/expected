@@ -1,0 +1,75 @@
+Proving methods in TestChannels
+Starting proof of TestChannels.convert() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChannels.convert() with prover !!!! - no warnings
+Starting proof of TestChannels.wrong_convert_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_1
+        //@ check !c.isOpen();
+            ^
+Completed proof of TestChannels.wrong_convert_1() with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_convert_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_2
+        //-RAC@ check !i.isOpen;
+                ^
+Completed proof of TestChannels.wrong_convert_2() with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_convert_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_3
+        //@ check !w.isOpen();
+            ^
+Completed proof of TestChannels.wrong_convert_3() with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_convert_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_4
+        //-RAC@ check !o.isOpen;
+                ^
+Completed proof of TestChannels.wrong_convert_4() with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_convert_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_5
+        //-RAC@ check !x.isOpen;
+                ^
+Completed proof of TestChannels.wrong_convert_5() with prover !!!! - with warnings
+Starting proof of TestChannels.streams(java.nio.channels.AsynchronousByteChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChannels.streams(java.nio.channels.AsynchronousByteChannel) with prover !!!! - no warnings
+Starting proof of TestChannels.readers(java.nio.channels.ReadableByteChannel,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChannels.readers(java.nio.channels.ReadableByteChannel,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestChannels.writers(java.nio.channels.WritableByteChannel,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChannels.writers(java.nio.channels.WritableByteChannel,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestChannels.wrong_streams_1(java.nio.channels.AsynchronousByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_streams_1
+        //-RAC@ check !i.isOpen;
+                ^
+Completed proof of TestChannels.wrong_streams_1(java.nio.channels.AsynchronousByteChannel) with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_streams_2(java.nio.channels.AsynchronousByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_streams_2
+        //-RAC@ check !o.isOpen;
+                ^
+Completed proof of TestChannels.wrong_streams_2(java.nio.channels.AsynchronousByteChannel) with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_readers_1(java.nio.channels.ReadableByteChannel,java.nio.charset.Charset) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_readers_1
+        //-RAC@ check !r.isOpen;
+                ^
+Completed proof of TestChannels.wrong_readers_1(java.nio.channels.ReadableByteChannel,java.nio.charset.Charset) with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_readers_2(java.nio.channels.ReadableByteChannel,java.nio.charset.Charset) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_readers_2
+        //-RAC@ check !r.isOpen;
+                ^
+Completed proof of TestChannels.wrong_readers_2(java.nio.channels.ReadableByteChannel,java.nio.charset.Charset) with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_readers_3(java.nio.channels.ReadableByteChannel,java.nio.charset.Charset) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_readers_3
+        //-RAC@ check !r.isOpen;
+                ^
+Completed proof of TestChannels.wrong_readers_3(java.nio.channels.ReadableByteChannel,java.nio.charset.Charset) with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_writers_1(java.nio.channels.WritableByteChannel,java.nio.charset.Charset) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_writers_1
+        //-RAC@ check !w.isOpen;
+                ^
+Completed proof of TestChannels.wrong_writers_1(java.nio.channels.WritableByteChannel,java.nio.charset.Charset) with prover !!!! - with warnings
+Starting proof of TestChannels.wrong_writers_2(java.nio.channels.WritableByteChannel,java.nio.charset.Charset) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Channels/TestChannels.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_writers_2
+        //-RAC@ check !w.isOpen;
+                ^
+Completed proof of TestChannels.wrong_writers_2(java.nio.channels.WritableByteChannel,java.nio.charset.Charset) with prover !!!! - with warnings
+Completed proving methods in TestChannels
+12 verification failures

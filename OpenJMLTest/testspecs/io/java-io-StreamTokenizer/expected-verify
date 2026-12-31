@@ -1,0 +1,46 @@
+Proving methods in java.io.StreamTokenizer
+Starting proof of java.io.StreamTokenizer.StreamTokenizer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.StreamTokenizer() with prover !!!! - no warnings
+Skipping proof of java.io.StreamTokenizer.StreamTokenizer(java.io.InputStream) (Skipping java.io.StreamTokenizer.StreamTokenizer because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Skipping proof of java.io.StreamTokenizer.StreamTokenizer(java.io.Reader) (Skipping java.io.StreamTokenizer.StreamTokenizer because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Skipping proof of java.io.StreamTokenizer.resetSyntax() (Skipping java.io.StreamTokenizer.resetSyntax because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Skipping proof of java.io.StreamTokenizer.wordChars(int,int) (Skipping java.io.StreamTokenizer.wordChars because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Skipping proof of java.io.StreamTokenizer.whitespaceChars(int,int) (Skipping java.io.StreamTokenizer.whitespaceChars because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Skipping proof of java.io.StreamTokenizer.ordinaryChars(int,int) (Skipping java.io.StreamTokenizer.ordinaryChars because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Starting proof of java.io.StreamTokenizer.ordinaryChar(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.ordinaryChar(int) with prover !!!! - no warnings
+Starting proof of java.io.StreamTokenizer.commentChar(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.commentChar(int) with prover !!!! - no warnings
+Starting proof of java.io.StreamTokenizer.quoteChar(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.quoteChar(int) with prover !!!! - no warnings
+Skipping proof of java.io.StreamTokenizer.parseNumbers() (Skipping java.io.StreamTokenizer.parseNumbers because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Starting proof of java.io.StreamTokenizer.eolIsSignificant(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.eolIsSignificant(boolean) with prover !!!! - no warnings
+Starting proof of java.io.StreamTokenizer.slashStarComments(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.slashStarComments(boolean) with prover !!!! - no warnings
+Starting proof of java.io.StreamTokenizer.slashSlashComments(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.slashSlashComments(boolean) with prover !!!! - no warnings
+Starting proof of java.io.StreamTokenizer.lowerCaseMode(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.lowerCaseMode(boolean) with prover !!!! - no warnings
+Starting proof of java.io.StreamTokenizer.read() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.io.StreamTokenizer.read() with prover !!!! - no warnings
+Skipping proof of java.io.StreamTokenizer.nextToken() (Skipping java.io.StreamTokenizer.nextToken because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Starting proof of java.io.StreamTokenizer.pushBack() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamTokenizer.pushBack() with prover !!!! - no warnings
+Starting proof of java.io.StreamTokenizer.lineno() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.StreamTokenizer.lineno() with prover !!!! - no warnings
+Skipping proof of java.io.StreamTokenizer.toString() (Skipping java.io.StreamTokenizer.toString because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Skipping proof of java.io.StreamTokenizer.<clinit>() (Skipping java.io.StreamTokenizer.<clinit> because it does not match .*StreamTokenizer\.(commentChar|eolIsSignificant|lineno|lowerCaseMode|ordinaryChar|pushBack|quoteChar|read|slashSlashComments|slashStarComments)\(.*;.*StreamTokenizer\.StreamTokenizer\(\))
+Completed proving methods in java.io.StreamTokenizer

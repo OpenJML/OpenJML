@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*BreakIterator\.(BreakIterator|clone|current|first|following|getText|last|next|preceding|previous|setText)\(.*;.*BreakIterator\.createBreakInstance\(java\.util\.Locale,int\);.*BreakIterator\.getCharacterInstance\(\);.*BreakIterator\.getLineInstance\(\);.*BreakIterator\.getSentenceInstance\(\);.*BreakIterator\.getWordInstance\(\)

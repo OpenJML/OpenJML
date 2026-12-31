@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-file-StandardWatchEventKinds/TestStandardWatchEventKinds.java:23: verify: JML assertion is false
+        //@ check StandardWatchEventKinds.ENTRY_CREATE == StandardWatchEventKinds.ENTRY_DELETE;
+            ^
+testspecs/other/java-nio-file-StandardWatchEventKinds/TestStandardWatchEventKinds.java:27: verify: JML assertion is false
+        //@ check StandardWatchEventKinds.ENTRY_CREATE == StandardWatchEventKinds.ENTRY_MODIFY;
+            ^
+testspecs/other/java-nio-file-StandardWatchEventKinds/TestStandardWatchEventKinds.java:31: verify: JML assertion is false
+        //@ check StandardWatchEventKinds.ENTRY_DELETE == StandardWatchEventKinds.ENTRY_MODIFY;
+            ^
+testspecs/other/java-nio-file-StandardWatchEventKinds/TestStandardWatchEventKinds.java:35: verify: JML assertion is false
+        //@ check (Object)StandardWatchEventKinds.OVERFLOW == StandardWatchEventKinds.ENTRY_MODIFY;
+            ^
+DONE
+
+ERR:

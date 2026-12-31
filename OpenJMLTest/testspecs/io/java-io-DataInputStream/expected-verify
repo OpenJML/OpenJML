@@ -1,0 +1,28 @@
+Proving methods in java.io.DataInputStream
+Skipping proof of java.io.DataInputStream.DataInputStream(java.io.InputStream) (Skipping java.io.DataInputStream.DataInputStream because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.read(byte[]) (Skipping java.io.DataInputStream.read because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.read(byte[],int,int) (Skipping java.io.DataInputStream.read because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Starting proof of java.io.DataInputStream.readFully(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.DataInputStream.readFully(byte[]) with prover !!!! - no warnings
+Skipping proof of java.io.DataInputStream.readFully(byte[],int,int) (Skipping java.io.DataInputStream.readFully because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.skipBytes(int) (Skipping java.io.DataInputStream.skipBytes because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Starting proof of java.io.DataInputStream.readBoolean() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.DataInputStream.readBoolean() with prover !!!! - no warnings
+Skipping proof of java.io.DataInputStream.readByte() (Skipping java.io.DataInputStream.readByte because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readUnsignedByte() (Skipping java.io.DataInputStream.readUnsignedByte because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readShort() (Skipping java.io.DataInputStream.readShort because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readUnsignedShort() (Skipping java.io.DataInputStream.readUnsignedShort because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readChar() (Skipping java.io.DataInputStream.readChar because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readInt() (Skipping java.io.DataInputStream.readInt because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readLong() (Skipping java.io.DataInputStream.readLong because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readFloat() (Skipping java.io.DataInputStream.readFloat because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readDouble() (Skipping java.io.DataInputStream.readDouble because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readLine() (Skipping java.io.DataInputStream.readLine because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readUTF() (Skipping java.io.DataInputStream.readUTF because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Skipping proof of java.io.DataInputStream.readUTF(java.io.DataInput) (Skipping java.io.DataInputStream.readUTF because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Starting proof of java.io.DataInputStream.unsigned(byte) with prover !!!!
+Completed proof of java.io.DataInputStream.unsigned(byte) with prover !!!! - no warnings
+Skipping proof of java.io.DataInputStream.<clinit>() (Skipping java.io.DataInputStream.<clinit> because it does not match .*DataInputStream\.(readBoolean|unsigned)\(.*;.*DataInputStream\.readFully\(byte\[\]\))
+Completed proving methods in java.io.DataInputStream

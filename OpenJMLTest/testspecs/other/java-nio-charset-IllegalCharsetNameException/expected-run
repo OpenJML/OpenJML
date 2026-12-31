@@ -1,0 +1,22 @@
+OUT:
+testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:38: verify: JML assertion is false
+        //@ check e.getCharsetName() != "n";
+            ^
+testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:43: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:49: verify: JML assertion is false
+        //@ check !(msg.equals("n"));
+            ^
+testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:56: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:61: verify: JML assertion is false
+        //@ check e.getCharsetName() != null;
+            ^
+testspecs/other/java-nio-charset-IllegalCharsetNameException/TestIllegalCharsetNameException.java:67: verify: JML assertion is false
+        //@ check !(msg.equals("null"));
+            ^
+DONE
+
+ERR:
