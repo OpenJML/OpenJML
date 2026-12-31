@@ -2,14 +2,14 @@ OUT:
 test/gitbug1488_lib/A.java:17: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
         X509EncodedKeySpec k = new X509EncodedKeySpec(new byte[]{1,2});
                                ^
-$SPECS/java/security/spec/X509EncodedKeySpec.jml:*: verify: Associated declaration: test/gitbug1488_lib/A.java:17:
+test/gitbug1488_lib/specs/java/security/spec/X509EncodedKeySpec.jml:9: verify: Associated declaration: test/gitbug1488_lib/A.java:17:
     //@   ensures _bytes.length == bytes.length;
           ^
     (see the option --rac-missing-model-rep)
 test/gitbug1488_lib/A.java:17: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
         X509EncodedKeySpec k = new X509EncodedKeySpec(new byte[]{1,2});
                                ^
-$SPECS/java/security/spec/X509EncodedKeySpec.jml:*: verify: Associated declaration: test/gitbug1488_lib/A.java:17:
+test/gitbug1488_lib/specs/java/security/spec/X509EncodedKeySpec.jml:10: verify: Associated declaration: test/gitbug1488_lib/A.java:17:
     //@   ensures java.util.Arrays.equalArrays(_bytes,bytes);
           ^
 test/gitbug1488_lib/A.java:18: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
@@ -27,7 +27,7 @@ test/gitbug1488_lib/A.java:9: verify: Associated declaration: test/gitbug1488_li
 test/gitbug1488_lib/A.java:11: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
     static void m(X509EncodedKeySpec k) { System.out.println("m " + k.getEncoded().length); }
                                                                                 ^
-$SPECS/java/security/spec/EncodedKeySpec.jml:*: verify: Associated declaration: test/gitbug1488_lib/A.java:11:
+test/gitbug1488_lib/specs/java/security/spec/EncodedKeySpec.jml:16: verify: Associated declaration: test/gitbug1488_lib/A.java:11:
     //@   ensures java.util.Arrays.equalArrays(\result,_bytes);
           ^
 m 2

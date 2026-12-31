@@ -1163,15 +1163,17 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1488_case", "test/gitbug1488_case", "A");
     }
 
-    // Model fields declared only in library specs: reported for the user's clauses and for those of the library specs
+    // Model fields declared only in library specs: reported for the user's clauses and for those of the library specs,
+    // here in test/gitbug1488_lib/specs, since the actual library specs mark such clauses //-RAC@
     @Test
     public void gitbug1488_lib() {
-        helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A");
+        helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A", "--specs-path", "test/gitbug1488_lib/specs" + z + specsdir);
     }
 
     @Test
     public void gitbug1488_libSkip() {
-        helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip");
+        helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip",
+                "--specs-path", "test/gitbug1488_lib/specs" + z + specsdir);
     }
 
     // A non-null field or method has no zero-equivalent value
