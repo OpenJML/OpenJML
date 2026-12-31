@@ -1,17 +1,4 @@
 OUT:
-testspecs/util/java-util-Map-of/TestMapOf.java:69: verify: JML model field or method has no implementation; the clause is skipped: java.util.Map$Entry.abstractKey (not compiled with RAC)
-        String x = e.getKey();
-                           ^
-$SPECS/java/util/Map.jml:*: verify: Associated declaration: testspecs/util/java-util-Map-of/TestMapOf.java:69:
-          @     ensures \result == abstractKey;
-                ^
-    (see the option --rac-missing-model-rep)
-testspecs/util/java-util-Map-of/TestMapOf.java:70: verify: JML model field or method has no implementation; the clause is skipped: java.util.Map$Entry.abstractValue (not compiled with RAC)
-        Integer y = e.getValue();
-                              ^
-$SPECS/java/util/Map.jml:*: verify: Associated declaration: testspecs/util/java-util-Map-of/TestMapOf.java:70:
-          @     ensures \result == abstractValue;
-                ^
 DONE
 
 ERR:

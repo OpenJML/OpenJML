@@ -1,11 +1,4 @@
 OUT:
-testspecs/other/java-util-concurrent-ArrayBlockingQueue/TestArrayBlockingQueue.java:168: verify: JML model field or method has no implementation; the clause is skipped: java.util.concurrent.ArrayBlockingQueue.containsObject (not compiled with RAC)
-        Object[] x = q.toArray();
-                              ^
-$SPECS/java/util/Collection.jml:*: verify: Associated declaration: testspecs/other/java-util-concurrent-ArrayBlockingQueue/TestArrayBlockingQueue.java:168:
-    //@       ensures (\forall int i; 0 <= i < \result.length; containsObject(\result[i]));
-              ^
-    (see the option --rac-missing-model-rep)
 DONE
 
 ERR:

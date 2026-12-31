@@ -164,12 +164,5 @@ testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:957: verify
 testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:968: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:986: verify: JML model field or method has no implementation; the clause is skipped: java.util.ListIterator.cursor_position (not compiled with RAC)
-        ListIterator<String> i = v.listIterator();
-                                               ^
-$SPECS/java/util/ListIterator.jml:*: verify: Associated declaration: testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:986:
-    //@ public instance invariant 0 <= cursor_position;
-                        ^
-    (see the option --rac-missing-model-rep)
 
 ERR:

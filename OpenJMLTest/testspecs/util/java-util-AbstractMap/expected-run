@@ -1,41 +1,4 @@
 OUT:
-testspecs/util/java-util-AbstractMap/TestAbstractMap.java:22: verify: JML model field or method has no implementation; the clause is skipped: java.util.AbstractMap$SimpleEntry.abstractKey (not compiled with RAC)
-        String a = e.getKey();
-                           ^
-$SPECS/java/util/Map.jml:*: verify: Associated declaration: testspecs/util/java-util-AbstractMap/TestAbstractMap.java:22:
-          @     ensures \result == abstractKey;
-                ^
-    (see the option --rac-missing-model-rep)
-testspecs/util/java-util-AbstractMap/TestAbstractMap.java:23: verify: JML model field or method has no implementation; the clause is skipped: java.util.AbstractMap$SimpleEntry.abstractValue (not compiled with RAC)
-        String b = e.getValue();
-                             ^
-$SPECS/java/util/Map.jml:*: verify: Associated declaration: testspecs/util/java-util-AbstractMap/TestAbstractMap.java:23:
-          @     ensures \result == abstractValue;
-                ^
-testspecs/util/java-util-AbstractMap/TestAbstractMap.java:53: verify: JML model field or method has no implementation; the clause is skipped: java.util.AbstractMap$SimpleImmutableEntry.abstractKey (not compiled with RAC)
-        String a = e.getKey();
-                           ^
-$SPECS/java/util/Map.jml:*: verify: Associated declaration: testspecs/util/java-util-AbstractMap/TestAbstractMap.java:53:
-          @     ensures \result == abstractKey;
-                ^
-testspecs/util/java-util-AbstractMap/TestAbstractMap.java:54: verify: JML model field or method has no implementation; the clause is skipped: java.util.AbstractMap$SimpleImmutableEntry.abstractValue (not compiled with RAC)
-        String b = e.getValue();
-                             ^
-$SPECS/java/util/Map.jml:*: verify: Associated declaration: testspecs/util/java-util-AbstractMap/TestAbstractMap.java:54:
-          @     ensures \result == abstractValue;
-                ^
-testspecs/util/java-util-AbstractMap/TestAbstractMap.java:84: verify: JML model field or method has no implementation; the clause is skipped: java.util.AbstractMap$SimpleEntry.abstractValue (not compiled with RAC)
-        String a = e.setValue(w);
-                             ^
-$SPECS/java/util/Map.jml:*: verify: Associated declaration: testspecs/util/java-util-AbstractMap/TestAbstractMap.java:84:
-          @     ensures \result == \old(this.abstractValue);
-                ^
-testspecs/util/java-util-AbstractMap/TestAbstractMap.java:84: verify: JML model field or method has no implementation; the clause is skipped: java.util.AbstractMap$SimpleEntry.abstractValue (not compiled with RAC)
-        String a = e.setValue(w);
-                             ^
-$SPECS/java/util/Map.jml:*: verify: Associated declaration: testspecs/util/java-util-AbstractMap/TestAbstractMap.java:84:
-          @     ensures this.abstractValue == value;
-                ^
 DONE
 
 ERR:

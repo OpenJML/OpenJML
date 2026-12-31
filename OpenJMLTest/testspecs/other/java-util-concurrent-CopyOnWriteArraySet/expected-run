@@ -1,11 +1,4 @@
 OUT:
-testspecs/other/java-util-concurrent-CopyOnWriteArraySet/TestCopyOnWriteArraySet.java:51: verify: JML model field or method has no implementation; the clause is skipped: java.util.concurrent.CopyOnWriteArraySet.containsObject (not compiled with RAC)
-        Object[] a = s.toArray();
-                              ^
-$SPECS/java/util/Collection.jml:*: verify: Associated declaration: testspecs/other/java-util-concurrent-CopyOnWriteArraySet/TestCopyOnWriteArraySet.java:51:
-    //@       ensures (\forall int i; 0 <= i < \result.length; containsObject(\result[i]));
-              ^
-    (see the option --rac-missing-model-rep)
 DONE
 
 ERR:
