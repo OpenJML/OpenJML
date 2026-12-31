@@ -1,0 +1,20 @@
+Proving methods in TestJarFile
+Starting proof of TestJarFile.entries(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarFile.entries(java.io.File) with prover !!!! - no warnings
+Starting proof of TestJarFile.closed(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarFile.closed(java.io.File) with prover !!!! - no warnings
+Starting proof of TestJarFile.badMode(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarFile.badMode(java.io.File) with prover !!!! - no warnings
+Starting proof of TestJarFile.nullFile(java.io.@Nullable File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarFile.nullFile(java.io.@Nullable File) with prover !!!! - no warnings
+Starting proof of TestJarFile.nullName(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarFile.nullName(java.io.File) with prover !!!! - no warnings
+Starting proof of TestJarFile.open(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarFile.open(java.io.File) with prover !!!! - no warnings
+Completed proving methods in TestJarFile

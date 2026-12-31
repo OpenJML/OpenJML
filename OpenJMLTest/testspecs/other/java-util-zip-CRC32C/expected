@@ -1,0 +1,29 @@
+Proving methods in TestCRC32C
+Starting proof of TestCRC32C.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.create() with prover !!!! - no warnings
+Starting proof of TestCRC32C.update(java.util.zip.CRC32C,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.update(java.util.zip.CRC32C,byte[]) with prover !!!! - no warnings
+Starting proof of TestCRC32C.nothing(java.util.zip.CRC32C,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.nothing(java.util.zip.CRC32C,byte[]) with prover !!!! - no warnings
+Starting proof of TestCRC32C.reset(java.util.zip.CRC32C) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.reset(java.util.zip.CRC32C) with prover !!!! - no warnings
+Starting proof of TestCRC32C.buffer(java.util.zip.CRC32C,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.buffer(java.util.zip.CRC32C,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestCRC32C.badRange(java.util.zip.CRC32C,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.badRange(java.util.zip.CRC32C,byte[]) with prover !!!! - no warnings
+Starting proof of TestCRC32C.negative(java.util.zip.CRC32C,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.negative(java.util.zip.CRC32C,byte[]) with prover !!!! - no warnings
+Starting proof of TestCRC32C.nullArray(java.util.zip.CRC32C,byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.nullArray(java.util.zip.CRC32C,byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestCRC32C.nullBuffer(java.util.zip.CRC32C,java.nio.@Nullable ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32C.nullBuffer(java.util.zip.CRC32C,java.nio.@Nullable ByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestCRC32C
