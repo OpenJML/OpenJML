@@ -2,7 +2,7 @@ OUT:
 testspecs/lang/java-lang-Short-parse/TestShortParse.java:34: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Short.parseable (not compiled with RAC)
             Short.parseShort("12");
                             ^
-$SPECS/java/lang/Short.jml:94: verify: Associated declaration: testspecs/lang/java-lang-Short-parse/TestShortParse.java:34:
+$SPECS/java/lang/Short.jml:*: verify: Associated declaration: testspecs/lang/java-lang-Short-parse/TestShortParse.java:34:
       @      requires parseable(s,10) else NumberFormatException;
                                ^
     (see the option --rac-missing-model-rep)
@@ -24,7 +24,7 @@ testspecs/lang/java-lang-Short-parse/TestShortParse.java:128: verify: JML assert
 testspecs/lang/java-lang-Short-parse/TestShortParse.java:134: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Short.parseable (not compiled with RAC)
             Short.valueOf("x1");
                          ^
-$SPECS/java/lang/Short.jml:120: verify: Associated declaration: testspecs/lang/java-lang-Short-parse/TestShortParse.java:134:
+$SPECS/java/lang/Short.jml:*: verify: Associated declaration: testspecs/lang/java-lang-Short-parse/TestShortParse.java:134:
       @   requires parseable(s,10) else NumberFormatException;
                             ^
 testspecs/lang/java-lang-Short-parse/TestShortParse.java:148: verify: JML assertion is false
@@ -33,7 +33,7 @@ testspecs/lang/java-lang-Short-parse/TestShortParse.java:148: verify: JML assert
 testspecs/lang/java-lang-Short-parse/TestShortParse.java:154: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Short.decodeable (not compiled with RAC)
             Short.decode("#F");
                         ^
-$SPECS/java/lang/Short.jml:127: verify: Associated declaration: testspecs/lang/java-lang-Short-parse/TestShortParse.java:154:
+$SPECS/java/lang/Short.jml:*: verify: Associated declaration: testspecs/lang/java-lang-Short-parse/TestShortParse.java:154:
       @   requires decodeable(nm) else NumberFormatException;
                              ^
 testspecs/lang/java-lang-Short-parse/TestShortParse.java:168: verify: JML assertion is false
@@ -48,7 +48,7 @@ testspecs/lang/java-lang-Short-parse/TestShortParse.java:208: verify: JML assert
 testspecs/lang/java-lang-Short-parse/TestShortParse.java:212: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Short.parseable (not compiled with RAC)
         String s = Short.toString((short) -7);
                                  ^
-$SPECS/java/lang/Short.jml:73: verify: Associated declaration: testspecs/lang/java-lang-Short-parse/TestShortParse.java:212:
+$SPECS/java/lang/Short.jml:*: verify: Associated declaration: testspecs/lang/java-lang-Short-parse/TestShortParse.java:212:
       @    ensures \result != null && \result.length() >= 2 && parseable(\result,10) &&  (\result.charAt(0) == '-' & \result.charAt(1) != '0')
            ^
 testspecs/lang/java-lang-Short-parse/TestShortParse.java:218: verify: JML assertion is false

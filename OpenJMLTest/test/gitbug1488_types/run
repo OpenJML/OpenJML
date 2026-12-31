@@ -11,8 +11,8 @@ parallel() {
     wait
     for ((i=1; i<=n; i++)); do cat out/log$i; done
 }
-compile() { local d=out/$1; shift; mkdir -p $d; openjml -d $d "$@"; echo "$d exit $?"; }
-runs() { openjml-java -cp $1 U; echo "run exit $?"; }
+compile() { local d=out/$1; shift; mkdir -p $d; expect_exit 0 openjml -d $d "$@"; }
+runs() { expect_exit 0 openjml-java -cp $1 U; }
 
 rm -rf out actual; mkdir out
 (

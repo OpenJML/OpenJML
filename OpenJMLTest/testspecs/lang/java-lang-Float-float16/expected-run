@@ -2,14 +2,14 @@ OUT:
 testspecs/lang/java-lang-Float-float16/TestFloat16.java:36: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Float.isPositiveZero (not compiled with RAC)
         short s = Float.floatToFloat16(f);
                                       ^
-$SPECS/java/lang/Float.jml:485: verify: Associated declaration: testspecs/lang/java-lang-Float-float16/TestFloat16.java:36:
+$SPECS/java/lang/Float.jml:*: verify: Associated declaration: testspecs/lang/java-lang-Float-float16/TestFloat16.java:36:
       @   requires isPositiveZero(f) || 0.0f < f <= 2.9802322E-8f;
                                      ^
     (see the option --rac-missing-model-rep)
 testspecs/lang/java-lang-Float-float16/TestFloat16.java:36: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Float.isNegativeZero (not compiled with RAC)
         short s = Float.floatToFloat16(f);
                                       ^
-$SPECS/java/lang/Float.jml:488: verify: Associated declaration: testspecs/lang/java-lang-Float-float16/TestFloat16.java:36:
+$SPECS/java/lang/Float.jml:*: verify: Associated declaration: testspecs/lang/java-lang-Float-float16/TestFloat16.java:36:
       @   requires isNegativeZero(f) || -2.9802322E-8f <= f < 0.0f;
                                      ^
 testspecs/lang/java-lang-Float-float16/TestFloat16.java:48: verify: JML assertion is false

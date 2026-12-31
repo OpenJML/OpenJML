@@ -2,7 +2,7 @@ OUT:
 Byte.parseByte: test/gitbug1353_rac/TestJava.java:35: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
         run("Byte.parseByte", () -> { Byte.parseByte("12"); });
                                                     ^
-$SPECS/java/lang/Byte.jml:94: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:35:
+$SPECS/java/lang/Byte.jml:*: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:35:
       @      requires parseable(s, 10) else NumberFormatException;
                                ^
     (see the option --rac-missing-model-rep)
@@ -11,21 +11,21 @@ Byte.parseByte bad: NumberFormatException
 Byte.decode: test/gitbug1353_rac/TestJava.java:37: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.decodeable (not compiled with RAC)
         run("Byte.decode", () -> { Byte.decode("0x12"); });
                                               ^
-$SPECS/java/lang/Byte.jml:131: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:37:
+$SPECS/java/lang/Byte.jml:*: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:37:
       @   requires decodeable(nm) else NumberFormatException;
                              ^
 no exception
 Short.parseShort: test/gitbug1353_rac/TestJava.java:38: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Short.parseable (not compiled with RAC)
         run("Short.parseShort", () -> { Short.parseShort("12"); });
                                                         ^
-$SPECS/java/lang/Short.jml:94: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:38:
+$SPECS/java/lang/Short.jml:*: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:38:
       @      requires parseable(s,10) else NumberFormatException;
                                ^
 no exception
 Short.decode bad: test/gitbug1353_rac/TestJava.java:39: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Short.decodeable (not compiled with RAC)
         run("Short.decode bad", () -> { Short.decode("x"); });
                                                     ^
-$SPECS/java/lang/Short.jml:127: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:39:
+$SPECS/java/lang/Short.jml:*: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:39:
       @   requires decodeable(nm) else NumberFormatException;
                              ^
 NumberFormatException

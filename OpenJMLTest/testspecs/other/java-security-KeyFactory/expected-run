@@ -8,14 +8,14 @@ testspecs/other/java-security-KeyFactory/TestKeyFactory.java:35: verify: JML ass
 testspecs/other/java-security-KeyFactory/TestKeyFactory.java:41: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
         X509EncodedKeySpec s = new X509EncodedKeySpec(b);
                                ^
-$SPECS/java/security/spec/X509EncodedKeySpec.jml:9: verify: Associated declaration: testspecs/other/java-security-KeyFactory/TestKeyFactory.java:41:
+$SPECS/java/security/spec/X509EncodedKeySpec.jml:*: verify: Associated declaration: testspecs/other/java-security-KeyFactory/TestKeyFactory.java:41:
     //@   ensures _bytes.length == bytes.length;
           ^
     (see the option --rac-missing-model-rep)
 testspecs/other/java-security-KeyFactory/TestKeyFactory.java:41: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
         X509EncodedKeySpec s = new X509EncodedKeySpec(b);
                                ^
-$SPECS/java/security/spec/X509EncodedKeySpec.jml:10: verify: Associated declaration: testspecs/other/java-security-KeyFactory/TestKeyFactory.java:41:
+$SPECS/java/security/spec/X509EncodedKeySpec.jml:*: verify: Associated declaration: testspecs/other/java-security-KeyFactory/TestKeyFactory.java:41:
     //@   ensures java.util.Arrays.equalArrays(_bytes,bytes);
           ^
 testspecs/other/java-security-KeyFactory/TestKeyFactory.java:48: verify: JML assertion is false

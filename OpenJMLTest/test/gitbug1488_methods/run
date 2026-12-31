@@ -5,9 +5,10 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
 ## Model methods of classes compiled separately from the class that uses them (#1488; the fields are in gitbug1488)
-compile() { local d=out/$1; shift; mkdir -p $d; openjml -d $d "$@"; echo "$d exit $?"; }
+compile() { local d=out/$1; shift; mkdir -p $d; expect_exit 0 openjml -d $d "$@"; }
+## runs <exit code> <dir of B> <dir of A and D> [option]
 ## (without the stack traces, which contain line numbers of the runtime library)
-runs() { openjml-java $3 -cp out/$1:out/$2 B > out/log 2>&1; local e=$?; grep -vE '^\s+(at |\.\.\. )' out/log; echo "run exit $e"; }
+runs() { expect_exit $1 openjml-java $4 -cp out/$2:out/$3 B 2>&1 | grep -vE '^\s+(at |\.\.\. )'; }
 
 rm -rf out actual; mkdir out
 (
@@ -18,14 +19,14 @@ wait; cat out/log1 out/log2 out/log3
 mkdir out/B out/Bskip out/mixed; cp out/both/B.class out/B; cp out/skip/B.class out/Bskip
 cp out/both/A.class out/plain/D.class out/mixed
 echo "## With RAC"
-runs B both
+runs 0 B both
 echo "## Without RAC"
-runs B plain
+runs 1 B plain
 echo "## Without RAC, failures reported by exceptions: only the set statement throws one"
-runs B plain -Dorg.jmlspecs.openjml.rac=exception
+runs 1 B plain -Dorg.jmlspecs.openjml.rac=exception
 echo "## Without RAC, B with skip"
-runs Bskip plain
+runs 1 Bskip plain
 echo "## A with RAC, D without: abs is abstract"
-runs B mixed
+runs 0 B mixed
 ) >& actual
 diff actual RUN.out && rm -rf actual out
