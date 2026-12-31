@@ -1,0 +1,36 @@
+## -java
+Early.class
+Late.class
+T.class
+## -java -implicit:class
+Early.class
+Late.class
+T.class
+## -java -implicit:none
+T.class
+## --compile
+Early.class
+Late.class
+T.class
+## --compile -implicit:class
+Early.class
+Late.class
+T.class
+## --compile -implicit:none
+T.class
+## --rac
+Early.class
+Late.class
+T.class
+## --rac -implicit:class
+Early.class
+Late.class
+T.class
+## --rac -implicit:none
+T.class
+## --esc 
+Proving methods in T
+## --esc -implicit:class
+Proving methods in T
+## --esc -implicit:none
+Proving methods in T
