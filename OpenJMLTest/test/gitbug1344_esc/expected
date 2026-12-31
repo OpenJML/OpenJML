@@ -1,0 +1,69 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.S
+Starting proof of TestJava.S.S() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.S.S() with prover !!!! - no warnings
+Starting proof of TestJava.S.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.S.get() with prover !!!! - no warnings
+Completed proving methods in TestJava.S
+Proving methods in TestJava.1
+Starting proof of TestJava.1.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.1.get() with prover !!!! - no warnings
+Completed proving methods in TestJava.1
+Proving methods in TestJava.2
+Starting proof of TestJava.2.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.2.get() with prover !!!! - no warnings
+Completed proving methods in TestJava.2
+Starting proof of TestJava.namesInMethod() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.namesInMethod() with prover !!!! - no warnings
+Proving methods in TestJava.3
+Starting proof of TestJava.3.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.3.get() with prover !!!! - no warnings
+Completed proving methods in TestJava.3
+Proving methods in TestJava.4
+Starting proof of TestJava.4.get() with prover !!!!
+test/gitbug1344_esc/TestJava.java:42: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug1344_esc/TestJava.java:4:) in method get
+            return 0;
+            ^
+test/gitbug1344_esc/TestJava.java:4: verify: Associated declaration: test/gitbug1344_esc/TestJava.java:42:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.4.get() with prover !!!! - with warnings
+Completed proving methods in TestJava.4
+Proving methods in TestJava.5
+Starting proof of TestJava.5.get() with prover !!!!
+test/gitbug1344_esc/TestJava.java:50: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug1344_esc/TestJava.java:4:) in method get
+                return 0;
+                ^
+test/gitbug1344_esc/TestJava.java:4: verify: Associated declaration: test/gitbug1344_esc/TestJava.java:50:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.5.get() with prover !!!! - with warnings
+Completed proving methods in TestJava.5
+Starting proof of TestJava.wrong_invariantInMethod() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.wrong_invariantInMethod() with prover !!!! - no warnings
+Proving methods in TestJava.6
+Starting proof of TestJava.6.get() with prover !!!!
+test/gitbug1344_esc/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method get
+            //@ assert TestJava.this.k == 5;
+                ^
+Completed proof of TestJava.6.get() with prover !!!! - with warnings
+Completed proving methods in TestJava.6
+Completed proving methods in TestJava
+5 verification failures
