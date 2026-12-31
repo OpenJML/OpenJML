@@ -17,7 +17,7 @@ import org.jmlspecs.lang.*;
 import org.jmlspecs.annotation.NonNull;
 import org.jmlspecs.annotation.Nullable;
 import org.jmlspecs.runtime.JmlAssertionError.Precondition;
-import org.jmlspecs.lang.internal.TYPE;
+import org.jmlspecs.lang.internal.*;
 
 /** 
  * This class contains utility methods used in internal translations for both
@@ -1002,4 +1002,17 @@ public class Utils {
         System.out.println();
     }
     
+
+    /** Whether no element of a \seq, \array, \set or \map is null; the elements of a \map are its keys and values (#1361) */
+    public static boolean nonnullElementsOfJmlType(Object v) {
+        if (v instanceof seq<?> s) return !s.contains(null);
+        if (v instanceof array<?> a) return a.value() == null || !Arrays.asList(a.value()).contains(null);
+        if (v instanceof set<?> s) return !s.contains(null);
+        if (v instanceof map<?,?> m) return nonnullEntries(m);
+        throw new IllegalArgumentException("nonnullElementsOfJmlType: " + v);
+    }
+
+    private static <K,V> boolean nonnullEntries(map<K,V> m) {
+        return !m.has(null) && m.keys().filter(k -> m.get(k) == null).isEmpty();
+    }
 }

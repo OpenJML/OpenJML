@@ -52,6 +52,7 @@ makeTYPE0(java.lang.Class<?>)
 noImplementation(java.lang.String)
 noNullElements(java.lang.Object,int)
 nonnullElementCheck(java.lang.Object[])
+nonnullElementsOfJmlType(java.lang.Object)
 numVerificationErrors
 print(java.lang.String)
 racExitCodeString
