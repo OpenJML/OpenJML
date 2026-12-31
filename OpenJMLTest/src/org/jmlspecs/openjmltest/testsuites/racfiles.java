@@ -1176,6 +1176,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1488_represents", "test/gitbug1488_represents", "A");
     }
 
+    // Boolean's model field theBoolean, and the library clauses that use it
+    @Test
+    public void gitbug1548() {
+        helpRac("test/gitbug1548", "test/gitbug1548", "A");
+    }
+
     @Test
     public void gitbug1488_libSkip() {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip",

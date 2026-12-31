@@ -1269,4 +1269,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1344_esc() {
         helpEscSimple();
     }
+
+    // The values of Boolean.TRUE and Boolean.FALSE, by booleanValue() and theBoolean (#1548)
+    @Test
+    public void gitbug1548_esc() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
 }
