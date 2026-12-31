@@ -1,0 +1,11 @@
+OUT:
+testspecs/other/java-util-concurrent-LinkedTransferQueue/TestLinkedTransferQueue.java:166: verify: JML model field or method has no implementation; the clause is skipped: java.util.concurrent.LinkedTransferQueue.containsObject (not compiled with RAC)
+        Object[] x = q.toArray();
+                              ^
+$SPECS/java/util/Collection.jml:*: verify: Associated declaration: testspecs/other/java-util-concurrent-LinkedTransferQueue/TestLinkedTransferQueue.java:166:
+    //@       ensures (\forall int i; 0 <= i < \result.length; containsObject(\result[i]));
+              ^
+    (see the option --rac-missing-model-rep)
+DONE
+
+ERR:
