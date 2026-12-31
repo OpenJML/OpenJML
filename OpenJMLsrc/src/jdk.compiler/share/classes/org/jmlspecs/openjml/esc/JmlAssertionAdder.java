@@ -20363,7 +20363,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			aa.setType(rac ? that.type : convertType(that.type));
 			if (print) Utils.debugOut().println("INDEXED TYPE " + aa.type);
 			aa.arraysId = that instanceof JmlBBArrayAccess ? ((JmlBBArrayAccess) that).arraysId : null;
-			JCExpression save = (translatingJML || convertingAssignable) && !translatingFrame ? aa : newTemp(aa);
+			// As in visitSelect: the element is that of the current label's state (#1512). An element of a value type
+			// (\seq, \map, ...) does not depend on the state.
+			JCExpression elem = esc && currentEnv.stateLabel != null && !translatingLHS && !convertingAssignable
+					&& that.indexed.type instanceof Type.ArrayType ? makeOld(that.pos, aa, currentEnv.stateLabel) : aa;
+			JCExpression save = (translatingJML || convertingAssignable) && !translatingFrame ? elem : newTemp(elem);
 
 			if (types.isJmlType(that.indexed.type)) {
 			    // continue

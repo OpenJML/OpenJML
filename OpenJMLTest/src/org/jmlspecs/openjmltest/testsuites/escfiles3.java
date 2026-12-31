@@ -1193,4 +1193,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1511() {
         helpEscSimple();
     }
+
+    // \old of a pure method that reads array elements uses the elements of the pre-state (#1512)
+    @Test
+    public void gitbug1512() {
+        helpEscSimple("--check-feasibility=return");
+    }
 }
