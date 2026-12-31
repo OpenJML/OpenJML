@@ -1,0 +1,8 @@
+Proving methods in TestPrivilegedActionException
+Starting proof of TestPrivilegedActionException.construct_Exception(@Nullable Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrivilegedActionException.construct_Exception(@Nullable Exception) with prover !!!! - no warnings
+Starting proof of TestPrivilegedActionException.exception(@Nullable Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrivilegedActionException.exception(@Nullable Exception) with prover !!!! - no warnings
+Completed proving methods in TestPrivilegedActionException

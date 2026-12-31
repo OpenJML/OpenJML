@@ -1,0 +1,9 @@
+Proving methods in java.awt.print.PrinterIOException
+Skipping proof of java.awt.print.PrinterIOException.PrinterIOException(java.io.IOException) (Skipping java.awt.print.PrinterIOException.PrinterIOException because it matches the exclusion java.awt.print.PrinterIOException.PrinterIOException(java.io.IOException))
+Starting proof of java.awt.print.PrinterIOException.getIOException() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.awt.print.PrinterIOException.getIOException() with prover !!!! - no warnings
+Starting proof of java.awt.print.PrinterIOException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.awt.print.PrinterIOException.getCause() with prover !!!! - no warnings
+Completed proving methods in java.awt.print.PrinterIOException

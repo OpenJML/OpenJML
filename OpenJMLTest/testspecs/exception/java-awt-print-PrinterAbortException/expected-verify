@@ -1,0 +1,8 @@
+Proving methods in java.awt.print.PrinterAbortException
+Starting proof of java.awt.print.PrinterAbortException.PrinterAbortException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.print.PrinterAbortException.PrinterAbortException() with prover !!!! - no warnings
+Starting proof of java.awt.print.PrinterAbortException.PrinterAbortException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.print.PrinterAbortException.PrinterAbortException(String) with prover !!!! - no warnings
+Completed proving methods in java.awt.print.PrinterAbortException

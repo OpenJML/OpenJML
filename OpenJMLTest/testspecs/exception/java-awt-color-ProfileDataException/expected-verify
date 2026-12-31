@@ -1,0 +1,5 @@
+Proving methods in java.awt.color.ProfileDataException
+Starting proof of java.awt.color.ProfileDataException.ProfileDataException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.color.ProfileDataException.ProfileDataException(String) with prover !!!! - no warnings
+Completed proving methods in java.awt.color.ProfileDataException

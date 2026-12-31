@@ -1,0 +1,8 @@
+Proving methods in java.awt.geom.IllegalPathStateException
+Starting proof of java.awt.geom.IllegalPathStateException.IllegalPathStateException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.geom.IllegalPathStateException.IllegalPathStateException() with prover !!!! - no warnings
+Starting proof of java.awt.geom.IllegalPathStateException.IllegalPathStateException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.geom.IllegalPathStateException.IllegalPathStateException(String) with prover !!!! - no warnings
+Completed proving methods in java.awt.geom.IllegalPathStateException

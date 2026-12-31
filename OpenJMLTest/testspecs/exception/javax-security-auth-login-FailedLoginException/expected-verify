@@ -1,0 +1,8 @@
+Proving methods in javax.security.auth.login.FailedLoginException
+Starting proof of javax.security.auth.login.FailedLoginException.FailedLoginException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.login.FailedLoginException.FailedLoginException() with prover !!!! - no warnings
+Starting proof of javax.security.auth.login.FailedLoginException.FailedLoginException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.login.FailedLoginException.FailedLoginException(String) with prover !!!! - no warnings
+Completed proving methods in javax.security.auth.login.FailedLoginException

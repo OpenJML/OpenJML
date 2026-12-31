@@ -1,0 +1,18 @@
+Proving methods in javax.naming.ReferralException
+Starting proof of javax.naming.ReferralException.ReferralException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ReferralException.ReferralException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.ReferralException.ReferralException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ReferralException.ReferralException() with prover !!!! - no warnings
+Starting proof of javax.naming.ReferralException.getReferralInfo() with prover !!!!
+Completed proof of javax.naming.ReferralException.getReferralInfo() with prover !!!! - no warnings
+Starting proof of javax.naming.ReferralException.getReferralContext() with prover !!!!
+Completed proof of javax.naming.ReferralException.getReferralContext() with prover !!!! - no warnings
+Starting proof of javax.naming.ReferralException.getReferralContext(java.util.Hashtable<?,?>) with prover !!!!
+Completed proof of javax.naming.ReferralException.getReferralContext(java.util.Hashtable<?,?>) with prover !!!! - no warnings
+Starting proof of javax.naming.ReferralException.skipReferral() with prover !!!!
+Completed proof of javax.naming.ReferralException.skipReferral() with prover !!!! - no warnings
+Starting proof of javax.naming.ReferralException.retryReferral() with prover !!!!
+Completed proof of javax.naming.ReferralException.retryReferral() with prover !!!! - no warnings
+Completed proving methods in javax.naming.ReferralException

@@ -1,0 +1,20 @@
+Proving methods in TestTransformerFactoryConfigurationError
+Starting proof of TestTransformerFactoryConfigurationError.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTransformerFactoryConfigurationError.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestTransformerFactoryConfigurationError.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTransformerFactoryConfigurationError.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestTransformerFactoryConfigurationError.construct_Exception(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTransformerFactoryConfigurationError.construct_Exception(Exception) with prover !!!! - no warnings
+Starting proof of TestTransformerFactoryConfigurationError.null_Exception(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTransformerFactoryConfigurationError.null_Exception(Exception) with prover !!!! - no warnings
+Starting proof of TestTransformerFactoryConfigurationError.construct_Exception_String(@Nullable Exception,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTransformerFactoryConfigurationError.construct_Exception_String(@Nullable Exception,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestTransformerFactoryConfigurationError.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTransformerFactoryConfigurationError.constant() with prover !!!! - no warnings
+Completed proving methods in TestTransformerFactoryConfigurationError

@@ -1,0 +1,14 @@
+Proving methods in TestXPathFunctionException
+Starting proof of TestXPathFunctionException.construct_String(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXPathFunctionException.construct_String(String) with prover !!!! - no warnings
+Starting proof of TestXPathFunctionException.null_String(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXPathFunctionException.null_String(String) with prover !!!! - no warnings
+Starting proof of TestXPathFunctionException.construct_Throwable(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXPathFunctionException.construct_Throwable(Throwable) with prover !!!! - no warnings
+Starting proof of TestXPathFunctionException.null_Throwable(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXPathFunctionException.null_Throwable(Throwable) with prover !!!! - no warnings
+Completed proving methods in TestXPathFunctionException

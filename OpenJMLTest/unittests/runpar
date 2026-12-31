@@ -70,7 +70,7 @@ fi
 ## With several jobs, start the longest-running suites first, so that they do not finish last
 ## (the list can be set with LONGSUITES="suite1 suite2 ...")
 if [ $numjobs -gt 1 ]; then
-    long=${LONGSUITES-"SpecsEscIo SpecsEscUtil SpecsEscLang SpecsEscOther SpecsVerify escfiles2 escfiles3 escfiles4 escfiles5 escfileslist3 SpecsEscBigdecimal escsf3 escfp"}
+    long=${LONGSUITES-"SpecsEscIo SpecsEscUtil SpecsEscLang SpecsEscOther SpecsEscException SpecsVerify escfiles2 escfiles3 escfiles4 escfiles5 escfileslist3 SpecsEscBigdecimal escsf3 escfp"}
     testlist=$(echo $testlist)
     first=""
     rest=""
@@ -84,7 +84,7 @@ fi
 ## (PARTS= for none); a suite in it must select its tests with SpecsFolders.part. The names of tests do not change.
 ## The number of parts is such that each takes 5-20 minutes. Not with coverage, whose files are named by suite.
 if [ $numjobs -gt 1 ] && [ -z "${COV++}${COV_BY_TEST++}" ]; then
-    parts=${PARTS-"SpecsEscIo=5 SpecsEscUtil=5 SpecsEscLang=4 SpecsEscOther=4 SpecsVerify=3"}
+    parts=${PARTS-"SpecsEscIo=5 SpecsEscUtil=5 SpecsEscLang=4 SpecsEscOther=4 SpecsEscException=4 SpecsVerify=4"}
     list=""
     for d in $testlist; do
         n=1

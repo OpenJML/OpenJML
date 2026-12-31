@@ -1,0 +1,17 @@
+Proving methods in TestGSSException
+Starting proof of TestGSSException.construct_int(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGSSException.construct_int(int) with prover !!!! - no warnings
+Starting proof of TestGSSException.construct_int_int_String(int,int,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGSSException.construct_int_int_String(int,int,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestGSSException.codes(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGSSException.codes(int) with prover !!!! - no warnings
+Starting proof of TestGSSException.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGSSException.constants() with prover !!!! - no warnings
+Starting proof of TestGSSException.minor(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGSSException.minor(String) with prover !!!! - no warnings
+Completed proving methods in TestGSSException

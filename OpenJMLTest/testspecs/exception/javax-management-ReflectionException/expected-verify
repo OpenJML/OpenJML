@@ -1,0 +1,14 @@
+Proving methods in javax.management.ReflectionException
+Starting proof of javax.management.ReflectionException.ReflectionException(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.ReflectionException.ReflectionException(Exception) with prover !!!! - no warnings
+Starting proof of javax.management.ReflectionException.ReflectionException(Exception,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.ReflectionException.ReflectionException(Exception,String) with prover !!!! - no warnings
+Starting proof of javax.management.ReflectionException.getTargetException() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.ReflectionException.getTargetException() with prover !!!! - no warnings
+Starting proof of javax.management.ReflectionException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.ReflectionException.getCause() with prover !!!! - no warnings
+Completed proving methods in javax.management.ReflectionException

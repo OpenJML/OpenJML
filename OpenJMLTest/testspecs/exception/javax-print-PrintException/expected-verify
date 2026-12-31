@@ -1,0 +1,14 @@
+Proving methods in javax.print.PrintException
+Starting proof of javax.print.PrintException.PrintException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.print.PrintException.PrintException() with prover !!!! - no warnings
+Starting proof of javax.print.PrintException.PrintException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.print.PrintException.PrintException(String) with prover !!!! - no warnings
+Starting proof of javax.print.PrintException.PrintException(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.print.PrintException.PrintException(Exception) with prover !!!! - no warnings
+Starting proof of javax.print.PrintException.PrintException(String,Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.print.PrintException.PrintException(String,Exception) with prover !!!! - no warnings
+Completed proving methods in javax.print.PrintException

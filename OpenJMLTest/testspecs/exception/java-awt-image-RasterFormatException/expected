@@ -1,0 +1,8 @@
+Proving methods in TestRasterFormatException
+Starting proof of TestRasterFormatException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRasterFormatException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRasterFormatException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRasterFormatException.constant() with prover !!!! - no warnings
+Completed proving methods in TestRasterFormatException

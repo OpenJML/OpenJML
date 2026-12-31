@@ -1,0 +1,8 @@
+Proving methods in TestBadStringOperationException
+Starting proof of TestBadStringOperationException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBadStringOperationException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestBadStringOperationException.strings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBadStringOperationException.strings() with prover !!!! - no warnings
+Completed proving methods in TestBadStringOperationException

@@ -1,0 +1,8 @@
+Proving methods in javax.naming.directory.NoSuchAttributeException
+Starting proof of javax.naming.directory.NoSuchAttributeException.NoSuchAttributeException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.NoSuchAttributeException.NoSuchAttributeException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.directory.NoSuchAttributeException.NoSuchAttributeException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.directory.NoSuchAttributeException.NoSuchAttributeException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.directory.NoSuchAttributeException

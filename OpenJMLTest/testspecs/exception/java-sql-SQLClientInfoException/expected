@@ -1,0 +1,32 @@
+Proving methods in TestSQLClientInfoException
+Starting proof of TestSQLClientInfoException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.construct_Map(java.util.@Nullable Map<String,java.sql.ClientInfoStatus>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_Map(java.util.@Nullable Map<String,java.sql.ClientInfoStatus>) with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.construct_Map_Throwable(java.util.@Nullable Map<String,java.sql.ClientInfoStatus>,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_Map_Throwable(java.util.@Nullable Map<String,java.sql.ClientInfoStatus>,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.construct_String_Map(@Nullable String,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_String_Map(@Nullable String,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>) with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.construct_String_Map_Throwable(@Nullable String,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_String_Map_Throwable(@Nullable String,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.construct_String_String_Map(@Nullable String,@Nullable String,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_String_String_Map(@Nullable String,@Nullable String,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>) with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.construct_String_String_Map_Throwable(@Nullable String,@Nullable String,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_String_String_Map_Throwable(@Nullable String,@Nullable String,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.construct_String_String_int_Map(@Nullable String,@Nullable String,int,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_String_String_int_Map(@Nullable String,@Nullable String,int,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>) with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.construct_String_String_int_Map_Throwable(@Nullable String,@Nullable String,int,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.construct_String_String_int_Map_Throwable(@Nullable String,@Nullable String,int,java.util.@Nullable Map<String,java.sql.ClientInfoStatus>,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSQLClientInfoException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLClientInfoException.constant() with prover !!!! - no warnings
+Completed proving methods in TestSQLClientInfoException

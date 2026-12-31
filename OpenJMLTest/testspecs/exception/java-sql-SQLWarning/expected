@@ -1,0 +1,32 @@
+Proving methods in TestSQLWarning
+Starting proof of TestSQLWarning.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestSQLWarning.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestSQLWarning.construct_String_String(@Nullable String,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.construct_String_String(@Nullable String,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestSQLWarning.construct_String_String_int(@Nullable String,@Nullable String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.construct_String_String_int(@Nullable String,@Nullable String,int) with prover !!!! - no warnings
+Starting proof of TestSQLWarning.construct_Throwable(@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.construct_Throwable(@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSQLWarning.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSQLWarning.construct_String_String_Throwable(@Nullable String,@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.construct_String_String_Throwable(@Nullable String,@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSQLWarning.construct_String_String_int_Throwable(@Nullable String,@Nullable String,int,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.construct_String_String_int_Throwable(@Nullable String,@Nullable String,int,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSQLWarning.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.constant() with prover !!!! - no warnings
+Starting proof of TestSQLWarning.chain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSQLWarning.chain() with prover !!!! - no warnings
+Completed proving methods in TestSQLWarning

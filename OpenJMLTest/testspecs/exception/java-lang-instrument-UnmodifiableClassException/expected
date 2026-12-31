@@ -1,0 +1,11 @@
+Proving methods in TestUnmodifiableClassException
+Starting proof of TestUnmodifiableClassException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnmodifiableClassException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestUnmodifiableClassException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnmodifiableClassException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestUnmodifiableClassException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnmodifiableClassException.constant() with prover !!!! - no warnings
+Completed proving methods in TestUnmodifiableClassException

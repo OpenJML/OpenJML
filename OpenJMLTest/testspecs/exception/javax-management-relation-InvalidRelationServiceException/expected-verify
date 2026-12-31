@@ -1,0 +1,8 @@
+Proving methods in javax.management.relation.InvalidRelationServiceException
+Starting proof of javax.management.relation.InvalidRelationServiceException.InvalidRelationServiceException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.InvalidRelationServiceException.InvalidRelationServiceException() with prover !!!! - no warnings
+Starting proof of javax.management.relation.InvalidRelationServiceException.InvalidRelationServiceException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.InvalidRelationServiceException.InvalidRelationServiceException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.relation.InvalidRelationServiceException

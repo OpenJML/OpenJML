@@ -1,0 +1,8 @@
+Proving methods in javax.xml.xpath.XPathFactoryConfigurationException
+Starting proof of javax.xml.xpath.XPathFactoryConfigurationException.XPathFactoryConfigurationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.xpath.XPathFactoryConfigurationException.XPathFactoryConfigurationException(String) with prover !!!! - no warnings
+Starting proof of javax.xml.xpath.XPathFactoryConfigurationException.XPathFactoryConfigurationException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.xpath.XPathFactoryConfigurationException.XPathFactoryConfigurationException(Throwable) with prover !!!! - no warnings
+Completed proving methods in javax.xml.xpath.XPathFactoryConfigurationException

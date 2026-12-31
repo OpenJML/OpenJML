@@ -1,0 +1,8 @@
+Proving methods in javax.management.JMException
+Starting proof of javax.management.JMException.JMException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.JMException.JMException() with prover !!!! - no warnings
+Starting proof of javax.management.JMException.JMException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.JMException.JMException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.JMException

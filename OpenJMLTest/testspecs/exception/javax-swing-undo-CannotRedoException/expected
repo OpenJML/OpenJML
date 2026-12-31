@@ -1,0 +1,5 @@
+Proving methods in TestCannotRedoException
+Starting proof of TestCannotRedoException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCannotRedoException.construct_noargs() with prover !!!! - no warnings
+Completed proving methods in TestCannotRedoException

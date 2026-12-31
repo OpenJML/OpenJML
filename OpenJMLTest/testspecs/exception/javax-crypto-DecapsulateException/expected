@@ -1,0 +1,11 @@
+Proving methods in TestDecapsulateException
+Starting proof of TestDecapsulateException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecapsulateException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestDecapsulateException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecapsulateException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestDecapsulateException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecapsulateException.constant() with prover !!!! - no warnings
+Completed proving methods in TestDecapsulateException

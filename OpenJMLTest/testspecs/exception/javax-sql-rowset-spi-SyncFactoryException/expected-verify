@@ -1,0 +1,8 @@
+Proving methods in javax.sql.rowset.spi.SyncFactoryException
+Starting proof of javax.sql.rowset.spi.SyncFactoryException.SyncFactoryException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.spi.SyncFactoryException.SyncFactoryException() with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.spi.SyncFactoryException.SyncFactoryException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.spi.SyncFactoryException.SyncFactoryException(String) with prover !!!! - no warnings
+Completed proving methods in javax.sql.rowset.spi.SyncFactoryException

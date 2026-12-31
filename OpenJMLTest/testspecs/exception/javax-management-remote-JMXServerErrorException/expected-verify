@@ -1,0 +1,8 @@
+Proving methods in javax.management.remote.JMXServerErrorException
+Starting proof of javax.management.remote.JMXServerErrorException.JMXServerErrorException(String,Error) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.remote.JMXServerErrorException.JMXServerErrorException(String,Error) with prover !!!! - no warnings
+Starting proof of javax.management.remote.JMXServerErrorException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.remote.JMXServerErrorException.getCause() with prover !!!! - no warnings
+Completed proving methods in javax.management.remote.JMXServerErrorException

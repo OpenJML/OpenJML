@@ -1,0 +1,11 @@
+Proving methods in javax.security.auth.callback.UnsupportedCallbackException
+Starting proof of javax.security.auth.callback.UnsupportedCallbackException.UnsupportedCallbackException(javax.security.auth.callback.Callback) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.callback.UnsupportedCallbackException.UnsupportedCallbackException(javax.security.auth.callback.Callback) with prover !!!! - no warnings
+Starting proof of javax.security.auth.callback.UnsupportedCallbackException.UnsupportedCallbackException(javax.security.auth.callback.Callback,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.callback.UnsupportedCallbackException.UnsupportedCallbackException(javax.security.auth.callback.Callback,String) with prover !!!! - no warnings
+Starting proof of javax.security.auth.callback.UnsupportedCallbackException.getCallback() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.security.auth.callback.UnsupportedCallbackException.getCallback() with prover !!!! - no warnings
+Completed proving methods in javax.security.auth.callback.UnsupportedCallbackException

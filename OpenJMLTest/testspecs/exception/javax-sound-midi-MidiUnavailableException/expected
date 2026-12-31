@@ -1,0 +1,11 @@
+Proving methods in TestMidiUnavailableException
+Starting proof of TestMidiUnavailableException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMidiUnavailableException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestMidiUnavailableException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMidiUnavailableException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestMidiUnavailableException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMidiUnavailableException.constant() with prover !!!! - no warnings
+Completed proving methods in TestMidiUnavailableException

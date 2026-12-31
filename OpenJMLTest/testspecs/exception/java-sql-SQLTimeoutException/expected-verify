@@ -1,0 +1,26 @@
+Proving methods in java.sql.SQLTimeoutException
+Starting proof of java.sql.SQLTimeoutException.SQLTimeoutException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTimeoutException.SQLTimeoutException() with prover !!!! - no warnings
+Starting proof of java.sql.SQLTimeoutException.SQLTimeoutException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTimeoutException.SQLTimeoutException(String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,String,int) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTimeoutException.SQLTimeoutException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTimeoutException.SQLTimeoutException(Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,String,int,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTimeoutException.SQLTimeoutException(String,String,int,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.sql.SQLTimeoutException
