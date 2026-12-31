@@ -1170,6 +1170,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A", "--specs-path", "test/gitbug1488_lib/specs" + z + specsdir);
     }
 
+    // Model fields of final library classes, with a represents clause in the library specs
+    @Test
+    public void gitbug1488_represents() {
+        helpRac("test/gitbug1488_represents", "test/gitbug1488_represents", "A");
+    }
+
     @Test
     public void gitbug1488_libSkip() {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip",

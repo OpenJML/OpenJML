@@ -46,15 +46,15 @@ test/gitbug1488_lib/A.java:7: verify: Associated declaration: test/gitbug1488_li
 test/gitbug1488_lib/A.java:23: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
         //@ loop_invariant k._bytes.length == 8;
             ^
-test/gitbug1488_lib/A.java:26: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Integer.theInteger (not compiled with RAC)
-        //@ check five.theInteger == 9;
+test/gitbug1488_lib/A.java:26: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Thread.dead (not compiled with RAC)
+        //@ check t.dead;
             ^
 test/gitbug1488_lib/A.java:27: verify: JML assertion is false
         //@ check java.security.MessageDigest.SHA256_SIZE == 10; // false: the value of a constant is known
             ^
-test/gitbug1488_lib/A.java:37: verify: JML model field or method has no implementation: java.lang.Integer.theInteger (not compiled with RAC)
-        //@ ghost int z = five.theInteger;
-                      ^
+test/gitbug1488_lib/A.java:37: verify: JML model field or method has no implementation: java.lang.Thread.dead (not compiled with RAC)
+        //@ ghost boolean z = t.dead;
+                          ^
 Caught class org.jmlspecs.runtime.JmlAssertionError
 
 ERR:

@@ -4815,6 +4815,29 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 	private final Map<Symbol, MethodSymbol> racModelFieldSymbols = new HashMap<>();
 
+	/** RAC: the translated represents expression of a model field of a library class, for the given translated receiver;
+	 *  null if there is none that can be used, and then racModelFieldSymbol is. Library classes are not compiled with RAC,
+	 *  so the clause in the library specs is evaluated in place, but only if no subclass can have another one (#1488). */
+	protected /* @nullable */ JCExpression racLibraryRepresentation(DiagnosticPosition pos, Symbol field, /* @nullable */ JCExpression receiver) {
+		if (!(field.owner instanceof ClassSymbol owner) || reps.contains(field)
+				|| !(utils.isJMLStatic(field) || (owner.flags() & Flags.FINAL) != 0)
+				|| JmlMemberEnter.instance(context).modelMethods.containsKey(field)) return null;
+		for (JmlTypeClause tc : specs.getAttrSpecs(owner).clauses) {
+			if (!(tc instanceof JmlTypeClauseRepresents rep) || rep.suchThat || !(rep.ident instanceof JCIdent id) || id.sym != field) continue;
+			if (!specs.isSystemSpecsFile(rep.source()) || racInaccessible(rep.expression, classDecl.sym) != null) return null;
+			JCExpression prev = currentEnv.currentReceiver;
+			currentEnv.currentReceiver = receiver;
+			reps.add(0, field);
+			try (var text = inTextOf(owner)) {
+				return addImplicitConversion(pos, field.type, convertExpr(copy(rep.expression)));
+			} finally {
+				reps.remove(field);
+				currentEnv.currentReceiver = prev;
+			}
+		}
+		return null;
+	}
+
 	/** RAC: the value of a model field that is a compile-time constant (final, with a constant initializer), which needs no
 	 *  code in its class; otherwise null */
 	private /* @nullable */ Object racModelConstant(Symbol sym) {
@@ -20653,6 +20676,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             if (racModelConstant(s) != null) {
                 result = eresult = treeutils.makeLit(that.pos, that.type.baseType(), racModelConstant(s));
             } else if (rac && utils.isModel(s)) {
+                result = eresult = racLibraryRepresentation(that, s, trexpr);
+                if (eresult != null) return;
                 JCFieldAccess recv = M.at(that.pos).Select(trexpr, names.fromString(Strings.modelFieldMethodPrefix + that.name.toString()));
                 recv.sym = racModelFieldSymbol(s);
                 if (print) Utils.debugOut().println("MODEL-A " + that + " " + s + " " + s.owner + " " + recv.sym);
@@ -21119,14 +21144,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				result = eresult = treeutils.makeLit(that.pos, that.type.baseType(), racModelConstant(sym));
 
 			} else if (rac && utils.isModel(sym) && sym instanceof VarSymbol && !convertingAssignable) {
-			    JCExpression recv = utils.isJMLStatic(sym) ? treeutils.makeType(that.pos, sym.owner.type)
-			            : currentEnv.currentReceiver != null ? copy(currentEnv.currentReceiver) : copy(that);
-                JCFieldAccess fcn = M.at(that.pos).Select(recv, names.fromString(Strings.modelFieldMethodPrefix + that.name.toString()));
-                fcn.sym = racModelFieldSymbol(sym);
-                fcn.type = fcn.sym.type;
-                result = eresult = M.at(that.pos).Apply(null, fcn, List.<JCExpression>nil());
-                eresult.type = that.type;
-			    
+				result = eresult = racLibraryRepresentation(that, sym, currentEnv.currentReceiver);
+				if (eresult == null) {
+					JCExpression recv = utils.isJMLStatic(sym) ? treeutils.makeType(that.pos, sym.owner.type)
+							: currentEnv.currentReceiver != null ? copy(currentEnv.currentReceiver) : copy(that);
+					JCFieldAccess fcn = M.at(that.pos).Select(recv, names.fromString(Strings.modelFieldMethodPrefix + that.name.toString()));
+					fcn.sym = racModelFieldSymbol(sym);
+					fcn.type = fcn.sym.type;
+					result = eresult = M.at(that.pos).Apply(null, fcn, List.<JCExpression>nil());
+					eresult.type = that.type;
+				}
+
 			} else if (sym instanceof Symbol.TypeSymbol) {
 				Type t = typevarValue(that.type, typevarMapping);
 				// The input id is a type, so we expand it to a FQ name
