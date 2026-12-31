@@ -20636,8 +20636,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			Type type = that.selected.type;
-			if (type instanceof Type.TypeVar)
-				type = ((Type.TypeVar) type).getUpperBound();
+			while (type instanceof Type.TypeVar tv) type = tv.getUpperBound(); // the bound may be a type variable too (#1534)
 			// result = eresult = treeutils.makeSelect(that.pos, selected, s);
 			// The following method sets result and eresult
 			if (s != null && !reps.contains(s)) {
@@ -30858,12 +30857,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             others = treeutils.makeAnd(p, others, treeutils.makeNeqObject(p, treeutils.makeIdent(p, d.sym), o));
             for (VarSymbol k : links) others = treeutils.makeAnd(p, others, notLinked(p, d.sym, k, o));
             // The objects that hold the elements of the same array; the elements of the array are havocked too, below
-            for (var link : arrayLinks()) if (link.f() == f) {
+            // Only if o can have the link: nothing is known about the viewedArray, a field of List, of a HashSet (#1533)
+            for (var link : arrayLinks()) if (link.f() == f && mayHaveLink(rcs, link.k())) {
                 var array = treeutils.makeSelect(p, copy(o), link.k());
                 others = treeutils.makeAnd(p, others, treeutils.makeOr(p, treeutils.makeEqNull(p, array), notLinked(p, d.sym, link.k(), array)));
             }
         }
         return unchangedFor(p, d, others, f, before.label);
+    }
+
+    /** Whether an object of static type cs may have the field link: cs is a subtype or a supertype of the type that declares it (#1533) */
+    private boolean mayHaveLink(ClassSymbol cs, VarSymbol link) {
+        Type t = jmltypes.erasure(cs.type), owner = jmltypes.erasure(link.owner.type);
+        return jmltypes.isSubtype(t, owner) || jmltypes.isSubtype(owner, t);
     }
 
     /** Whether item comes from a clause 'maps k[*] \\into f', for an o.f that is also among items: the havoc of o.f includes o.k[*]

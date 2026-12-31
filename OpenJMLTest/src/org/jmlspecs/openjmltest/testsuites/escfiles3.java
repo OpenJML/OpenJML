@@ -1205,4 +1205,40 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1513() {
         helpEscSimple("--check-feasibility=return");
     }
+
+    // remove(Object) of the collection classes compares with equals (#1520)
+    @Test
+    public void gitbug1520() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // Only some queues add an element at the end (#1521)
+    @Test
+    public void gitbug1521() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // addFirst and addLast of a set need not add an element (#1530)
+    @Test
+    public void gitbug1530() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // The postconditions of Set.removeAll are about the set (#1531)
+    @Test
+    public void gitbug1531() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // A change of one collection leaves the others unchanged (#1533)
+    @Test
+    public void gitbug1533() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // Model fields of a value whose type is a type variable bounded by another type variable (#1534)
+    @Test
+    public void gitbug1534() {
+        helpEscSimple("--check-feasibility=return");
+    }
 }
