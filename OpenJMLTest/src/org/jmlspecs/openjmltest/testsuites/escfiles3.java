@@ -1248,9 +1248,9 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
-    // Varargs constructors (#1239, #1451)
+    // Varargs constructors (#1546)
     @Test
-    public void gitbug1239_varargs() {
+    public void gitbug1546() {
         helpEscSimple();
     }
 }

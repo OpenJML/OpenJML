@@ -32,38 +32,38 @@ Feasibility check - at program exit : OK
 Completed proof of TestJava.I.I(int...) with prover !!!! - no warnings
 Completed proving methods in TestJava.I
 Starting proof of TestJava.length() with prover !!!!
-test/gitbug1239_varargs/TestJava.java:28: verify: The prover cannot establish an assertion (Assert) in method length
+test/gitbug1546/TestJava.java:28: verify: The prover cannot establish an assertion (Assert) in method length
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.length() with prover !!!! - with warnings
 Starting proof of TestJava.pre() with prover !!!!
-test/gitbug1239_varargs/TestJava.java:31: verify: The prover cannot establish an assertion (Precondition: test/gitbug1239_varargs/TestJava.java:8:) in method pre
+test/gitbug1546/TestJava.java:31: verify: The prover cannot establish an assertion (Precondition: test/gitbug1546/TestJava.java:8:) in method pre
         B b = new B("", 7, 8, 9); // ERROR
               ^
-test/gitbug1239_varargs/TestJava.java:8: verify: Associated declaration: test/gitbug1239_varargs/TestJava.java:31:
+test/gitbug1546/TestJava.java:8: verify: Associated declaration: test/gitbug1546/TestJava.java:31:
         public B(String s, int... a) { k = a.length; }
                ^
-test/gitbug1239_varargs/TestJava.java:5: verify: Precondition conjunct is false: a.length < 3
+test/gitbug1546/TestJava.java:5: verify: Precondition conjunct is false: a.length < 3
         //@ requires a.length < 3;
                               ^
 Completed proof of TestJava.pre() with prover !!!! - with warnings
 Starting proof of TestJava.one() with prover !!!!
-test/gitbug1239_varargs/TestJava.java:36: verify: The prover cannot establish an assertion (Assert) in method one
+test/gitbug1546/TestJava.java:36: verify: The prover cannot establish an assertion (Assert) in method one
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.one() with prover !!!! - with warnings
 Starting proof of TestJava.none() with prover !!!!
-test/gitbug1239_varargs/TestJava.java:41: verify: The prover cannot establish an assertion (Assert) in method none
+test/gitbug1546/TestJava.java:41: verify: The prover cannot establish an assertion (Assert) in method none
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.none() with prover !!!! - with warnings
 Starting proof of TestJava.array(int[]) with prover !!!!
-test/gitbug1239_varargs/TestJava.java:46: verify: The prover cannot establish an assertion (Assert) in method array
+test/gitbug1546/TestJava.java:46: verify: The prover cannot establish an assertion (Assert) in method array
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.array(int[]) with prover !!!! - with warnings
 Starting proof of TestJava.rec() with prover !!!!
-test/gitbug1239_varargs/TestJava.java:51: verify: The prover cannot establish an assertion (Assert) in method rec
+test/gitbug1546/TestJava.java:51: verify: The prover cannot establish an assertion (Assert) in method rec
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.rec() with prover !!!! - with warnings
@@ -72,29 +72,51 @@ Completed proving methods in TestJava.1
 Proving methods in TestJava.2
 Completed proving methods in TestJava.2
 Starting proof of TestJava.anonymous() with prover !!!!
-test/gitbug1239_varargs/TestJava.java:58: verify: The prover cannot establish an assertion (Assert) in method anonymous
+test/gitbug1546/TestJava.java:58: verify: The prover cannot establish an assertion (Assert) in method anonymous
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.anonymous() with prover !!!! - with warnings
 Proving methods in TestJava.3
 Completed proving methods in TestJava.3
 Starting proof of TestJava.anonymousPre() with prover !!!!
-test/gitbug1239_varargs/TestJava.java:61: verify: The prover cannot establish an assertion (Precondition: test/gitbug1239_varargs/TestJava.java:5:) in method anonymousPre
+test/gitbug1546/TestJava.java:61: verify: The prover cannot establish an assertion (Precondition: test/gitbug1546/TestJava.java:5:) in method anonymousPre
         B b = new B("", 7, 8, 9) { }; // ERROR
               ^
-test/gitbug1239_varargs/TestJava.java:5: verify: Associated declaration: test/gitbug1239_varargs/TestJava.java:61:
+test/gitbug1546/TestJava.java:5: verify: Associated declaration: test/gitbug1546/TestJava.java:61:
         //@ requires a.length < 3;
             ^
-test/gitbug1239_varargs/TestJava.java:5: verify: Precondition conjunct is false: a.length < 3
+test/gitbug1546/TestJava.java:5: verify: Precondition conjunct is false: a.length < 3
         //@ requires a.length < 3;
                               ^
 Completed proof of TestJava.anonymousPre() with prover !!!! - with warnings
 Proving methods in TestJava.4
 Completed proving methods in TestJava.4
 Starting proof of TestJava.qualified(TestJava) with prover !!!!
-test/gitbug1239_varargs/TestJava.java:68: verify: The prover cannot establish an assertion (Assert) in method qualified
+test/gitbug1546/TestJava.java:68: verify: The prover cannot establish an assertion (Assert) in method qualified
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.qualified(TestJava) with prover !!!! - with warnings
+Proving methods in TestJava.A
+Starting proof of TestJava.A.A(int...) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.A.A(int...) with prover !!!! - no warnings
+Completed proving methods in TestJava.A
+Starting proof of TestJava.nonEmpty() with prover !!!!
+test/gitbug1546/TestJava.java:83: verify: The prover cannot establish an assertion (Assert) in method nonEmpty
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.nonEmpty() with prover !!!! - with warnings
+Starting proof of TestJava.empty() with prover !!!!
+test/gitbug1546/TestJava.java:86: verify: The prover cannot establish an assertion (Precondition: test/gitbug1546/TestJava.java:76:) in method empty
+        A a = new A(); // ERROR
+              ^
+test/gitbug1546/TestJava.java:76: verify: Associated declaration: test/gitbug1546/TestJava.java:86:
+        public A(int... a) { k = a[0]; }
+               ^
+test/gitbug1546/TestJava.java:73: verify: Precondition conjunct is false: a.length > 0
+        //@ requires a.length > 0;
+                              ^
+Completed proof of TestJava.empty() with prover !!!! - with warnings
 Completed proving methods in TestJava
-13 verification failures
+17 verification failures

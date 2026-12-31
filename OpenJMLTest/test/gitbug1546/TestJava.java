@@ -1,4 +1,4 @@
-// The variable arguments of a constructor are collected into an array (#1239, item 17 of #1451)
+// The variable arguments of a constructor are collected into an array (#1546)
 public class TestJava {
     public static class B {
         public int k;
@@ -66,5 +66,23 @@ public class TestJava {
         I j = t.new I(1, 2, 3) { };
         //@ check j.k == 3; // OK
         //@ check false; // ERROR
+    }
+
+    public static class A {
+        public int k;
+        //@ requires a.length > 0;
+        //@ ensures k == a[0];
+        //@ pure
+        public A(int... a) { k = a[0]; }
+    }
+    public static void nonEmpty() {
+        A a = new A(4);
+        //@ check a.k == 4; // OK
+        A b = new A(5, 6);
+        //@ check b.k == 5; // OK
+        //@ check false; // ERROR
+    }
+    public static void empty() {
+        A a = new A(); // ERROR
     }
 }

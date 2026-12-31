@@ -1,4 +1,4 @@
-// RAC of varargs constructors (#1239, item 17 of #1451)
+// RAC of varargs constructors (#1546)
 public class TestJava {
     static class B {
         public int k;
@@ -22,5 +22,14 @@ public class TestJava {
         System.out.println(new O("a", 2) { }.k);
         System.out.println(new B("", 7, 8, 9).k); // precondition violated
         System.out.println(new B("", 7, 8, 9) { }.k); // precondition violated
+        System.out.println(new R().a().length + " " + new R(1).a().length + " " + new R(1, 2).a().length);
+        TestJava t = new TestJava();
+        System.out.println(t.new I().k + " " + t.new I(1).k + " " + t.new I(1, 2).k);
+    }
+    record R(int... a) { }
+    class I {
+        public int k;
+        //@ ensures k == a.length;
+        public I(int... a) { k = a.length; }
     }
 }
