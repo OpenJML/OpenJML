@@ -4768,9 +4768,12 @@ public class SMTTranslator extends JmlTreeScanner {
         }
     }
     
+    /** A name made from source text, which has no parentheses or quotes: unbalanced ones (the text may be shortened)
+     *  make jSMTLIB wait forever for the end of a solver's answer that contains the name (#1511) */
     protected String makeBarEnclosedString(JCTree tree) {
         String s = tree.toString();
-        return makeBarEnclosedString(s);
+        String plain = s.replaceAll("[()\"]", "_");
+        return makeBarEnclosedString(plain.equals(s) ? s : plain + "~" + digest(s));
     }
     protected static String makeBarEnclosedString(String s) {
         if (s.startsWith("arrays") && s.indexOf('~') < 0) return s; // with a ~ it is a program's variable

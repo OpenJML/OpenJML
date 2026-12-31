@@ -1187,4 +1187,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1503() {
         helpEscSimple("--trace");
     }
+
+    // Counterexamples with lambda expressions whose text has unbalanced parentheses or quotes (#1511)
+    @Test
+    public void gitbug1511() {
+        helpEscSimple();
+    }
 }
