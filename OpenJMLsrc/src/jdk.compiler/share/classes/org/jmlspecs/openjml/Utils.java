@@ -1765,92 +1765,95 @@ public class Utils {
         }
         String fullyQualifiedSig = uniqueSymbolName(methodDecl.sym);
 
-        // The --method items are matched first, even for a method that is then excluded, so that each item that
-        // selects some method is recorded as matched (cf. warnUnmatchedMethodItems)
+        boolean isConstructor = methodDecl.sym.isConstructor();
+
+        // The --method items are matched first, even for a method that is then excluded, and all of them are tried,
+        // so that each item that matches some method is recorded as matched (cf. warnUnmatchedMethodItems)
         String notSelected = null;
         String methodsToDo = JmlOption.METHOD.value(context);
         if (methodsToDo != null && !methodsToDo.isEmpty()) {
-            match: {
-                if (fullyQualifiedSig.equals(methodsToDo)) { // A hack to allow at least one signature-containing item in the methods list
-                    matchedMethodItems.add(methodsToDo);
-                    break match;
+            boolean selected = false;
+            for (String item: methodItems(methodsToDo)) {
+                if (matchItem(item, simpleName, fullyQualifiedName, fullyQualifiedSig, isConstructor) != ItemMatch.NONE) {
+                    matchedMethodItems.add(item);
+                    selected = true;
                 }
-                for (String methodToDo: methodItems(methodsToDo)) { //$NON-NLS-1$ 
-                    methodToDo = methodToDo.trim();
-                    if (methodToDo.isEmpty()) continue;
-                    // Match if methodToDo
-                    //    is the full FQN
-                    //    is just the name of the method
-                    //    contains a "." character before a "(" and is the same as the FQ signature
-                    //    does not contain a "." character before a "(" and is the tail of the FQ signature
-                    if (fullyQualifiedName.equals(methodToDo) ||
-                            methodToDo.equals(simpleName) ||
-                            ( methodToDo.contains(".") && methodToDo.contains("(") && methodToDo.indexOf(".") > methodToDo.indexOf("(") ? fullyQualifiedSig.equals(methodToDo) : fullyQualifiedSig.endsWith(methodToDo))) {
-                        matchedMethodItems.add(methodToDo);
-                        break match;
-                    }
-                    try {
-                        // Also check whether methodToDo, interpreted as a regular expression
-                        // matches either the signature or the name
-                        if (Pattern.matches(methodToDo,fullyQualifiedSig) || Pattern.matches(methodToDo,fullyQualifiedName)) {
-                            matchedMethodItems.add(methodToDo);
-                            break match;
-                        }
-                    } catch(PatternSyntaxException e) {
-                        // The methodToDo can be a regular string and does not
-                        // need to be legal Pattern expression
-                        // skip
-                        int x = 0;
-                    }
-                }
-                notSelected = ("Skipping " + fullyQualifiedName + " because it does not match " + methodsToDo);  //$NON-NLS-1$//$NON-NLS-2$
             }
+            if (!selected) notSelected = ("Skipping " + fullyQualifiedName + " because it does not match " + methodsToDo);  //$NON-NLS-1$//$NON-NLS-2$
         }
-        
 
         String excludes = JmlOption.EXCLUDE.value(context);
         if (excludes != null && !excludes.isEmpty()) {
-            String[] splits = excludes.contains("(") || excludes.contains(";") ? excludes.split(";") : excludes.split(",");
-            for (String exclude: splits) { //$NON-NLS-1$
-                if (exclude.equals("<init>") && methodDecl.sym.isConstructor()) {
-                    return ("Skipping " + fullyQualifiedName + " because it matches the exclusion " + exclude); //$NON-NLS-1$ //$NON-NLS-2$
-                }
-                if (fullyQualifiedName.equals(exclude) ||
-                        fullyQualifiedSig.equals(exclude) ||
-                        simpleName.equals(exclude)) {
-                    return ("Skipping " + fullyQualifiedName + " because it matches the exclusion " + exclude); //$NON-NLS-1$ //$NON-NLS-2$
-                }
-                try {
-                    if (Pattern.matches(exclude,fullyQualifiedName)) {
-                        return ("Skipping " + fullyQualifiedName + " because it matches the exclusion pattern " + exclude); //$NON-NLS-1$ //$NON-NLS-2$
-                    }
-                } catch(PatternSyntaxException e) {
-                    // The methodToDo can be a regular string and does not
-                    // need to be legal Pattern expression
-                    // skip
+            for (String item: methodItems(excludes)) {
+                switch (matchItem(item, simpleName, fullyQualifiedName, fullyQualifiedSig, isConstructor)) {
+                    case LITERAL: return ("Skipping " + fullyQualifiedName + " because it matches the exclusion " + item); //$NON-NLS-1$ //$NON-NLS-2$
+                    case PATTERN: return ("Skipping " + fullyQualifiedName + " because it matches the exclusion pattern " + item); //$NON-NLS-1$ //$NON-NLS-2$
+                    case NONE: break;
                 }
             }
         }
 
         return notSelected;
     }
-    
+
+    /** How an item of --method or --exclude matches a method: not at all, as a name or signature, or as a wildcard
+     * pattern or regular expression */
+    private enum ItemMatch { NONE, LITERAL, PATTERN }
+
+    /** A character of an identifier, for use within a character class of a regular expression */
+    private static final String ID = "\\p{javaJavaIdentifierPart}";
+
+    /** Matches any beginning of a signature that does not end inside an identifier */
+    private static final String SIGNATURE_BEGINNING = "(?:.*(?:(?<![" + ID + "])|(?![" + ID + "])))?";
+
+    /** Matches an item that has only the characters of a signature, and * */
+    private static final Pattern SIGNATURE_CHARS = Pattern.compile("(?:[" + ID + ".,()<>*]|\\[\\])*");
+
+    /** Finds a * where it would be invalid or useless in a regular expression */
+    private static final Pattern WILDCARD_STAR = Pattern.compile("(?:^|[" + ID + "(,<])\\*");
+
+    /** Matches an item of --method or --exclude against a method (#1536). An item matches if it is <ul>
+     * <li> the simple or fully-qualified name (the name of a constructor is that of its class, or &lt;init&gt;)
+     * <li> the fully-qualified signature, or an end of it that begins with a whole name, such as m(int)
+     * <li> one of the above with * standing for any characters, such as *A* or p.X.m(*)
+     * <li> a regular expression that matches the fully-qualified name or signature
+     * </ul> An item with a * is a wildcard pattern if it satisfies both SIGNATURE_CHARS and WILDCARD_STAR.
+     */
+    private static ItemMatch matchItem(String item, String simpleName, String qualifiedName, String signature, boolean isConstructor) {
+        if (isConstructor && item.equals("<init>")) return ItemMatch.LITERAL;
+        boolean isWildcard = SIGNATURE_CHARS.matcher(item).matches() && WILDCARD_STAR.matcher(item).find();
+        String regex = isWildcard ? Pattern.quote(item).replace("*", "\\E.*\\Q") : Pattern.quote(item);
+        if (item.contains("(") ? Pattern.matches(SIGNATURE_BEGINNING + regex, signature)
+                : Pattern.matches(regex, simpleName) || Pattern.matches(regex, qualifiedName)) {
+            return isWildcard ? ItemMatch.PATTERN : ItemMatch.LITERAL;
+        }
+        // As a regular expression, the () of a signature without parameters is an empty group, which would match every overload
+        if (isWildcard || item.endsWith("()")) return ItemMatch.NONE;
+        try {
+            if (Pattern.matches(item, signature) || Pattern.matches(item, qualifiedName)) return ItemMatch.PATTERN;
+        } catch (PatternSyntaxException e) {
+            // The item need not be a legal regular expression
+        }
+        return ItemMatch.NONE;
+    }
+
     /** The items of the --method option that have matched at least one method */
     private final java.util.Set<String> matchedMethodItems = new java.util.HashSet<>();
 
-    /** The items of a --method option value: separated by semicolons if any item is a signature, otherwise by commas */
-    private static String[] methodItems(String methodsToDo) {
-        return methodsToDo.contains("(") || methodsToDo.contains(";") ? methodsToDo.split(";") : methodsToDo.split(",");
+    /** The non-empty items of a --method or --exclude option value, trimmed: separated by semicolons if any item is a
+     * signature, otherwise by commas */
+    private static java.util.List<String> methodItems(String value) {
+        String separator = value.contains("(") || value.contains(";") ? ";" : ",";
+        return java.util.Arrays.stream(value.split(separator)).map(String::trim).filter(item -> !item.isEmpty()).toList();
     }
 
     /** Warns, as for a command-line problem, about each item of the --method option that matched no method,
      * so that a misspelled method name does not silently check nothing (#1012) */
     public void warnUnmatchedMethodItems() {
         String methodsToDo = JmlOption.METHOD.value(context);
-        if (methodsToDo == null || methodsToDo.isEmpty() || matchedMethodItems.contains(methodsToDo)) return;
+        if (methodsToDo == null || methodsToDo.isEmpty()) return;
         for (String item: methodItems(methodsToDo)) {
-            item = item.trim();
-            if (!item.isEmpty() && !matchedMethodItems.contains(item)) {
+            if (!matchedMethodItems.contains(item)) {
                 // A command-line warning: not attributed to whichever source file was processed last
                 JavaFileObject prev = log.useSource(null);
                 try {
