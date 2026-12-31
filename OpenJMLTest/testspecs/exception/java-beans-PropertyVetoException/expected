@@ -1,0 +1,8 @@
+Proving methods in TestPropertyVetoException
+Starting proof of TestPropertyVetoException.construct_String_PropertyChangeEvent(@Nullable String,java.beans.@Nullable PropertyChangeEvent) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyVetoException.construct_String_PropertyChangeEvent(@Nullable String,java.beans.@Nullable PropertyChangeEvent) with prover !!!! - no warnings
+Starting proof of TestPropertyVetoException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyVetoException.constant() with prover !!!! - no warnings
+Completed proving methods in TestPropertyVetoException

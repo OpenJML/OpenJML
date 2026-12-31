@@ -1,0 +1,8 @@
+Proving methods in TestUnsupportedLookAndFeelException
+Starting proof of TestUnsupportedLookAndFeelException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnsupportedLookAndFeelException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestUnsupportedLookAndFeelException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnsupportedLookAndFeelException.constant() with prover !!!! - no warnings
+Completed proving methods in TestUnsupportedLookAndFeelException

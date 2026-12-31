@@ -1,0 +1,8 @@
+Proving methods in TestAWTException
+Starting proof of TestAWTException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAWTException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestAWTException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAWTException.constant() with prover !!!! - no warnings
+Completed proving methods in TestAWTException

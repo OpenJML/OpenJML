@@ -1,0 +1,11 @@
+Proving methods in javax.management.JMRuntimeException
+Starting proof of javax.management.JMRuntimeException.JMRuntimeException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.JMRuntimeException.JMRuntimeException() with prover !!!! - no warnings
+Starting proof of javax.management.JMRuntimeException.JMRuntimeException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.JMRuntimeException.JMRuntimeException(String) with prover !!!! - no warnings
+Starting proof of javax.management.JMRuntimeException.JMRuntimeException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.JMRuntimeException.JMRuntimeException(String,Throwable) with prover !!!! - no warnings
+Completed proving methods in javax.management.JMRuntimeException

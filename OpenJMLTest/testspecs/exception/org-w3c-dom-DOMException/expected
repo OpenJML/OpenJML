@@ -1,0 +1,8 @@
+Proving methods in TestDOMException
+Starting proof of TestDOMException.construct_short_String(short,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDOMException.construct_short_String(short,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestDOMException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDOMException.constant() with prover !!!! - no warnings
+Completed proving methods in TestDOMException

@@ -1,0 +1,8 @@
+Proving methods in javax.xml.parsers.ParserConfigurationException
+Starting proof of javax.xml.parsers.ParserConfigurationException.ParserConfigurationException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.parsers.ParserConfigurationException.ParserConfigurationException() with prover !!!! - no warnings
+Starting proof of javax.xml.parsers.ParserConfigurationException.ParserConfigurationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.parsers.ParserConfigurationException.ParserConfigurationException(String) with prover !!!! - no warnings
+Completed proving methods in javax.xml.parsers.ParserConfigurationException

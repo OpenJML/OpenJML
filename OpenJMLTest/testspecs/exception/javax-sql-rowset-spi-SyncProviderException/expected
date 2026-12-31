@@ -1,0 +1,17 @@
+Proving methods in TestSyncProviderException
+Starting proof of TestSyncProviderException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSyncProviderException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestSyncProviderException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSyncProviderException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestSyncProviderException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSyncProviderException.constant() with prover !!!! - no warnings
+Starting proof of TestSyncProviderException.resolver(javax.sql.rowset.spi.SyncResolver,javax.sql.rowset.spi.SyncResolver) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSyncProviderException.resolver(javax.sql.rowset.spi.SyncResolver,javax.sql.rowset.spi.SyncResolver) with prover !!!! - no warnings
+Starting proof of TestSyncProviderException.defaultResolver() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSyncProviderException.defaultResolver() with prover !!!! - no warnings
+Completed proving methods in TestSyncProviderException

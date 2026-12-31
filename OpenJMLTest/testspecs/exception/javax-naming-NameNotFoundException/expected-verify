@@ -1,0 +1,8 @@
+Proving methods in javax.naming.NameNotFoundException
+Starting proof of javax.naming.NameNotFoundException.NameNotFoundException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NameNotFoundException.NameNotFoundException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.NameNotFoundException.NameNotFoundException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NameNotFoundException.NameNotFoundException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.NameNotFoundException

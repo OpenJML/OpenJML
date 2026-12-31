@@ -1,0 +1,7 @@
+public class M { }
+
+/*@ model class InJml { // The specification file of a listed file
+      ensures \result > 0;
+      public int bad() { return -1; } // ERROR
+    }
+*/

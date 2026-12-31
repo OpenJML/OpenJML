@@ -1,0 +1,8 @@
+Proving methods in javax.naming.ContextNotEmptyException
+Starting proof of javax.naming.ContextNotEmptyException.ContextNotEmptyException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ContextNotEmptyException.ContextNotEmptyException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.ContextNotEmptyException.ContextNotEmptyException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ContextNotEmptyException.ContextNotEmptyException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.ContextNotEmptyException

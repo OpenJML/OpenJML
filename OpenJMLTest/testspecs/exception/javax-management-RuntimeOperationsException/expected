@@ -1,0 +1,11 @@
+Proving methods in TestRuntimeOperationsException
+Starting proof of TestRuntimeOperationsException.construct_RuntimeException(@Nullable RuntimeException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeOperationsException.construct_RuntimeException(@Nullable RuntimeException) with prover !!!! - no warnings
+Starting proof of TestRuntimeOperationsException.construct_RuntimeException_String(@Nullable RuntimeException,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeOperationsException.construct_RuntimeException_String(@Nullable RuntimeException,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRuntimeOperationsException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeOperationsException.constant() with prover !!!! - no warnings
+Completed proving methods in TestRuntimeOperationsException

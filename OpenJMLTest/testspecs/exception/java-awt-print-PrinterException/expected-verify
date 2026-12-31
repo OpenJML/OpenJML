@@ -1,0 +1,8 @@
+Proving methods in java.awt.print.PrinterException
+Starting proof of java.awt.print.PrinterException.PrinterException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.print.PrinterException.PrinterException() with prover !!!! - no warnings
+Starting proof of java.awt.print.PrinterException.PrinterException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.print.PrinterException.PrinterException(String) with prover !!!! - no warnings
+Completed proving methods in java.awt.print.PrinterException

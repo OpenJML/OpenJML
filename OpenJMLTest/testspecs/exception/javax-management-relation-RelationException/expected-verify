@@ -1,0 +1,8 @@
+Proving methods in javax.management.relation.RelationException
+Starting proof of javax.management.relation.RelationException.RelationException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.RelationException.RelationException() with prover !!!! - no warnings
+Starting proof of javax.management.relation.RelationException.RelationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.RelationException.RelationException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.relation.RelationException

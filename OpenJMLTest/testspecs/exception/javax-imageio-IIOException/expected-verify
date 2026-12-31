@@ -1,0 +1,6 @@
+Proving methods in javax.imageio.IIOException
+Starting proof of javax.imageio.IIOException.IIOException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.imageio.IIOException.IIOException(String) with prover !!!! - no warnings
+Skipping proof of javax.imageio.IIOException.IIOException(String,Throwable) (Skipping javax.imageio.IIOException.IIOException because it matches the exclusion javax.imageio.IIOException.IIOException(java.lang.String,java.lang.Throwable))
+Completed proving methods in javax.imageio.IIOException

@@ -1,0 +1,11 @@
+Proving methods in TestUnrecoverableEntryException
+Starting proof of TestUnrecoverableEntryException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnrecoverableEntryException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestUnrecoverableEntryException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnrecoverableEntryException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestUnrecoverableEntryException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnrecoverableEntryException.constant() with prover !!!! - no warnings
+Completed proving methods in TestUnrecoverableEntryException

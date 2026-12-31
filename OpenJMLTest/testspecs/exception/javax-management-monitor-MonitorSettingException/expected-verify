@@ -1,0 +1,8 @@
+Proving methods in javax.management.monitor.MonitorSettingException
+Starting proof of javax.management.monitor.MonitorSettingException.MonitorSettingException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.monitor.MonitorSettingException.MonitorSettingException() with prover !!!! - no warnings
+Starting proof of javax.management.monitor.MonitorSettingException.MonitorSettingException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.monitor.MonitorSettingException.MonitorSettingException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.monitor.MonitorSettingException

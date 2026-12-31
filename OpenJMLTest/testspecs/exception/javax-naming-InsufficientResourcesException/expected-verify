@@ -1,0 +1,8 @@
+Proving methods in javax.naming.InsufficientResourcesException
+Starting proof of javax.naming.InsufficientResourcesException.InsufficientResourcesException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.InsufficientResourcesException.InsufficientResourcesException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.InsufficientResourcesException.InsufficientResourcesException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.InsufficientResourcesException.InsufficientResourcesException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.InsufficientResourcesException

@@ -1,0 +1,5 @@
+Proving methods in TestUnknownDirectiveException
+Starting proof of TestUnknownDirectiveException.construct_Directive_Object(javax.lang.model.element.ModuleElement.@Nullable Directive,@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnknownDirectiveException.construct_Directive_Object(javax.lang.model.element.ModuleElement.@Nullable Directive,@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestUnknownDirectiveException

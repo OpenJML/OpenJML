@@ -1,0 +1,11 @@
+Proving methods in TestUnsupportedCallbackException
+Starting proof of TestUnsupportedCallbackException.construct_Callback(javax.security.auth.callback.@Nullable Callback) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnsupportedCallbackException.construct_Callback(javax.security.auth.callback.@Nullable Callback) with prover !!!! - no warnings
+Starting proof of TestUnsupportedCallbackException.construct_Callback_String(javax.security.auth.callback.@Nullable Callback,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnsupportedCallbackException.construct_Callback_String(javax.security.auth.callback.@Nullable Callback,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestUnsupportedCallbackException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnsupportedCallbackException.constant() with prover !!!! - no warnings
+Completed proving methods in TestUnsupportedCallbackException

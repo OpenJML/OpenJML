@@ -1,0 +1,11 @@
+Proving methods in TestInstanceNotFoundException
+Starting proof of TestInstanceNotFoundException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInstanceNotFoundException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestInstanceNotFoundException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInstanceNotFoundException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestInstanceNotFoundException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInstanceNotFoundException.constant() with prover !!!! - no warnings
+Completed proving methods in TestInstanceNotFoundException

@@ -1,0 +1,8 @@
+Proving methods in javax.management.relation.InvalidRoleValueException
+Starting proof of javax.management.relation.InvalidRoleValueException.InvalidRoleValueException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.InvalidRoleValueException.InvalidRoleValueException() with prover !!!! - no warnings
+Starting proof of javax.management.relation.InvalidRoleValueException.InvalidRoleValueException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.InvalidRoleValueException.InvalidRoleValueException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.relation.InvalidRoleValueException

@@ -62,7 +62,7 @@ included; methods that override a supertype method inherit its specs):
   X1  ERROR   (exception classes: proper subclasses of Throwable) the class follows the exception template
               (OpenJMLTest/testspecs/README, tools/jml_exception.py): nullable_by_default; every constructor has a
               'normal_behavior' case marked pure whose postcondition uses standardThrowable or
-              standardThrowableUnspecifiedMessage (or states _message), on a //-RAC@ line
+              standardThrowableUnspecifiedMessage or standardThrowableOwnCause (or states _message), on a //-RAC@ line
   X2  REVIEW  (exception classes) a private field declared in the .jml without spec_public (the template
               exposes extra state with //@ spec_public rather than a model field)
 
@@ -285,7 +285,7 @@ def review(info, calls_by_file):
                 problems.append('no normal_behavior case')
             if 'pure' not in m.get('mods', []):
                 problems.append('not pure')
-            if not re.search(r'standardThrowable(UnspecifiedMessage)?\(|_message\b', spec):
+            if not re.search(r'standardThrowable(UnspecifiedMessage|OwnCause)?\(|_message\b|\bmessageOf\(', spec):
                 problems.append('no standardThrowable postcondition')
             if problems:
                 f.append(('ERROR', 'X1', m['name'], '; '.join(problems)))

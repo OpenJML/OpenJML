@@ -1,0 +1,5 @@
+Proving methods in java.nio.channels.ClosedChannelException
+Starting proof of java.nio.channels.ClosedChannelException.ClosedChannelException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.ClosedChannelException.ClosedChannelException() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.ClosedChannelException

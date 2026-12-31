@@ -1,0 +1,11 @@
+Proving methods in TestRefreshFailedException
+Starting proof of TestRefreshFailedException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRefreshFailedException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestRefreshFailedException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRefreshFailedException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRefreshFailedException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRefreshFailedException.constant() with prover !!!! - no warnings
+Completed proving methods in TestRefreshFailedException

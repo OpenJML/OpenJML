@@ -1,0 +1,11 @@
+Proving methods in TestRelationServiceNotRegisteredException
+Starting proof of TestRelationServiceNotRegisteredException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRelationServiceNotRegisteredException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestRelationServiceNotRegisteredException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRelationServiceNotRegisteredException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRelationServiceNotRegisteredException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRelationServiceNotRegisteredException.constant() with prover !!!! - no warnings
+Completed proving methods in TestRelationServiceNotRegisteredException

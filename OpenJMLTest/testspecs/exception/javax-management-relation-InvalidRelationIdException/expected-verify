@@ -1,0 +1,8 @@
+Proving methods in javax.management.relation.InvalidRelationIdException
+Starting proof of javax.management.relation.InvalidRelationIdException.InvalidRelationIdException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.InvalidRelationIdException.InvalidRelationIdException() with prover !!!! - no warnings
+Starting proof of javax.management.relation.InvalidRelationIdException.InvalidRelationIdException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.InvalidRelationIdException.InvalidRelationIdException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.relation.InvalidRelationIdException

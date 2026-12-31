@@ -1,0 +1,14 @@
+Proving methods in TestCannotProceedException
+Starting proof of TestCannotProceedException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCannotProceedException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestCannotProceedException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCannotProceedException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestCannotProceedException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCannotProceedException.constant() with prover !!!! - no warnings
+Starting proof of TestCannotProceedException.values(java.util.Hashtable<?,?>,javax.naming.Name,javax.naming.@Nullable Context) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCannotProceedException.values(java.util.Hashtable<?,?>,javax.naming.Name,javax.naming.@Nullable Context) with prover !!!! - no warnings
+Completed proving methods in TestCannotProceedException

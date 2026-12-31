@@ -1,0 +1,11 @@
+Proving methods in javax.management.BadBinaryOpValueExpException
+Starting proof of javax.management.BadBinaryOpValueExpException.BadBinaryOpValueExpException(javax.management.ValueExp) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.BadBinaryOpValueExpException.BadBinaryOpValueExpException(javax.management.ValueExp) with prover !!!! - no warnings
+Starting proof of javax.management.BadBinaryOpValueExpException.getExp() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.BadBinaryOpValueExpException.getExp() with prover !!!! - no warnings
+Starting proof of javax.management.BadBinaryOpValueExpException.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.BadBinaryOpValueExpException.toString() with prover !!!! - no warnings
+Completed proving methods in javax.management.BadBinaryOpValueExpException

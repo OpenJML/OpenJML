@@ -1,0 +1,39 @@
+Proving methods in javax.naming.NamingException
+Starting proof of javax.naming.NamingException.NamingException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NamingException.NamingException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.NamingException.NamingException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NamingException.NamingException() with prover !!!! - no warnings
+Starting proof of javax.naming.NamingException.getResolvedName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.NamingException.getResolvedName() with prover !!!! - no warnings
+Starting proof of javax.naming.NamingException.getRemainingName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.NamingException.getRemainingName() with prover !!!! - no warnings
+Starting proof of javax.naming.NamingException.getResolvedObj() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.NamingException.getResolvedObj() with prover !!!! - no warnings
+Starting proof of javax.naming.NamingException.getExplanation() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.NamingException.getExplanation() with prover !!!! - no warnings
+Skipping proof of javax.naming.NamingException.setResolvedName(javax.naming.Name) (Skipping javax.naming.NamingException.setResolvedName because it matches the exclusion javax.naming.NamingException.setResolvedName(javax.naming.Name))
+Skipping proof of javax.naming.NamingException.setRemainingName(javax.naming.Name) (Skipping javax.naming.NamingException.setRemainingName because it matches the exclusion javax.naming.NamingException.setRemainingName(javax.naming.Name))
+Starting proof of javax.naming.NamingException.setResolvedObj(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NamingException.setResolvedObj(Object) with prover !!!! - no warnings
+Skipping proof of javax.naming.NamingException.appendRemainingComponent(String) (Skipping javax.naming.NamingException.appendRemainingComponent because it matches the exclusion javax.naming.NamingException.appendRemainingComponent(java.lang.String))
+Skipping proof of javax.naming.NamingException.appendRemainingName(javax.naming.Name) (Skipping javax.naming.NamingException.appendRemainingName because it matches the exclusion javax.naming.NamingException.appendRemainingName(javax.naming.Name))
+Starting proof of javax.naming.NamingException.getRootCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.NamingException.getRootCause() with prover !!!! - no warnings
+Starting proof of javax.naming.NamingException.setRootCause(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NamingException.setRootCause(Throwable) with prover !!!! - no warnings
+Skipping proof of javax.naming.NamingException.getCause() (Skipping javax.naming.NamingException.getCause because it matches the exclusion javax.naming.NamingException.getCause())
+Starting proof of javax.naming.NamingException.initCause(Throwable) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.NamingException.initCause(Throwable) with prover !!!! - no warnings
+Skipping proof of javax.naming.NamingException.toString() (Skipping javax.naming.NamingException.toString because it matches the exclusion javax.naming.NamingException.toString())
+Skipping proof of javax.naming.NamingException.toString(boolean) (Skipping javax.naming.NamingException.toString because it matches the exclusion pattern javax.naming.NamingException.toString())
+Completed proving methods in javax.naming.NamingException

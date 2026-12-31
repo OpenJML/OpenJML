@@ -1,0 +1,9 @@
+Proving methods in java.awt.HeadlessException
+Starting proof of java.awt.HeadlessException.HeadlessException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.HeadlessException.HeadlessException() with prover !!!! - no warnings
+Starting proof of java.awt.HeadlessException.HeadlessException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.HeadlessException.HeadlessException(String) with prover !!!! - no warnings
+Skipping proof of java.awt.HeadlessException.getMessage() (Skipping java.awt.HeadlessException.getMessage because it matches the exclusion java.awt.HeadlessException.getMessage())
+Completed proving methods in java.awt.HeadlessException

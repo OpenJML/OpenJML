@@ -1,0 +1,11 @@
+Proving methods in TestRuntimeMBeanException
+Starting proof of TestRuntimeMBeanException.construct_RuntimeException(@Nullable RuntimeException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeMBeanException.construct_RuntimeException(@Nullable RuntimeException) with prover !!!! - no warnings
+Starting proof of TestRuntimeMBeanException.construct_RuntimeException_String(@Nullable RuntimeException,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeMBeanException.construct_RuntimeException_String(@Nullable RuntimeException,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRuntimeMBeanException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeMBeanException.constant() with prover !!!! - no warnings
+Completed proving methods in TestRuntimeMBeanException

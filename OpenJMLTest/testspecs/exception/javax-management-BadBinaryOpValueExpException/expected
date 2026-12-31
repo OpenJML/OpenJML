@@ -1,0 +1,8 @@
+Proving methods in TestBadBinaryOpValueExpException
+Starting proof of TestBadBinaryOpValueExpException.construct_ValueExp(javax.management.@Nullable ValueExp) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBadBinaryOpValueExpException.construct_ValueExp(javax.management.@Nullable ValueExp) with prover !!!! - no warnings
+Starting proof of TestBadBinaryOpValueExpException.strings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBadBinaryOpValueExpException.strings() with prover !!!! - no warnings
+Completed proving methods in TestBadBinaryOpValueExpException

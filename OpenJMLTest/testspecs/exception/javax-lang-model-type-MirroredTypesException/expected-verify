@@ -1,0 +1,8 @@
+Proving methods in javax.lang.model.type.MirroredTypesException
+Skipping proof of javax.lang.model.type.MirroredTypesException.MirroredTypesException(String,javax.lang.model.type.TypeMirror) (Skipping javax.lang.model.type.MirroredTypesException.MirroredTypesException because it matches the exclusion javax.lang.model.type.MirroredTypesException.MirroredTypesException(java.lang.String,javax.lang.model.type.TypeMirror))
+Skipping proof of javax.lang.model.type.MirroredTypesException.MirroredTypesException(java.util.List<? extends javax.lang.model.type.TypeMirror>) (Skipping javax.lang.model.type.MirroredTypesException.MirroredTypesException because it matches the exclusion javax.lang.model.type.MirroredTypesException.MirroredTypesException(java.util.List<? extends javax.lang.model.type.TypeMirror>))
+Starting proof of javax.lang.model.type.MirroredTypesException.getTypeMirrors() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.lang.model.type.MirroredTypesException.getTypeMirrors() with prover !!!! - no warnings
+Skipping proof of javax.lang.model.type.MirroredTypesException.readObject(java.io.ObjectInputStream) (Skipping javax.lang.model.type.MirroredTypesException.readObject because it matches the exclusion readObject)
+Completed proving methods in javax.lang.model.type.MirroredTypesException

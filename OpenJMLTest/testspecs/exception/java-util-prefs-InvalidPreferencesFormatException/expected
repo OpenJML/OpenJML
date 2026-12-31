@@ -1,0 +1,14 @@
+Proving methods in TestInvalidPreferencesFormatException
+Starting proof of TestInvalidPreferencesFormatException.construct_Throwable(@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPreferencesFormatException.construct_Throwable(@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestInvalidPreferencesFormatException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPreferencesFormatException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestInvalidPreferencesFormatException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPreferencesFormatException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestInvalidPreferencesFormatException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidPreferencesFormatException.constant() with prover !!!! - no warnings
+Completed proving methods in TestInvalidPreferencesFormatException

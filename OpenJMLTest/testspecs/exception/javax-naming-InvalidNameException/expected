@@ -1,0 +1,11 @@
+Proving methods in TestInvalidNameException
+Starting proof of TestInvalidNameException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidNameException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestInvalidNameException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidNameException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestInvalidNameException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidNameException.constant() with prover !!!! - no warnings
+Completed proving methods in TestInvalidNameException

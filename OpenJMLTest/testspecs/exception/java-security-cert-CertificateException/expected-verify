@@ -1,0 +1,14 @@
+Proving methods in java.security.cert.CertificateException
+Starting proof of java.security.cert.CertificateException.CertificateException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateException.CertificateException() with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateException.CertificateException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateException.CertificateException(String) with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateException.CertificateException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateException.CertificateException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateException.CertificateException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateException.CertificateException(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.security.cert.CertificateException
