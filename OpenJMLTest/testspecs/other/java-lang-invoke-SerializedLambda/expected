@@ -1,0 +1,11 @@
+Proving methods in TestSerializedLambda
+Starting proof of TestSerializedLambda.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSerializedLambda.create() with prover !!!! - no warnings
+Starting proof of TestSerializedLambda.argumentOut(invoke.SerializedLambda) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSerializedLambda.argumentOut(invoke.SerializedLambda) with prover !!!! - no warnings
+Starting proof of TestSerializedLambda.nullArguments(Object @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSerializedLambda.nullArguments(Object @Nullable []) with prover !!!! - no warnings
+Completed proving methods in TestSerializedLambda

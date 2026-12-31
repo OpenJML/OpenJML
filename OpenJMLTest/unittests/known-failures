@@ -114,6 +114,7 @@ esclambdas.testIdentity2
 escfiles4.gitbug812a
 
 SpecsEscUtil.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
+SpecsEscLang.testSpecificationFile[java-lang-Character-unicodeNames] ## Times out: feasibility checks with enums of many constants (#1542)
 SpecsEscLang.testSpecificationFile[java-lang-System] ## Times out: badKeys feasibility with the #1380 Map query specs (#1413)
 SpecsEscUtil.testSpecificationFile[java-util-Vector-escfail] ## Vector client tests ESC does not yet verify: timeouts, weak inherited specs (#1374)
 SpecsEscUtil.testSpecificationFile[java-util-StringTokenizer] ## feasibility check of emptyString times out for some solver seeds, among them the default (#1431)

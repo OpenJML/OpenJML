@@ -1,0 +1,19 @@
+Proving methods in TestClassValue
+Proving methods in TestClassValue.Name
+Starting proof of TestClassValue.Name.Name() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassValue.Name.Name() with prover !!!! - no warnings
+Starting proof of TestClassValue.Name.computeValue(Class<?>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestClassValue.Name.computeValue(Class<?>) with prover !!!! - no warnings
+Completed proving methods in TestClassValue.Name
+Starting proof of TestClassValue.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestClassValue.sample() with prover !!!! - no warnings
+Starting proof of TestClassValue.get(ClassValue<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassValue.get(ClassValue<String>) with prover !!!! - no warnings
+Starting proof of TestClassValue.nullClass(ClassValue<String>,@Nullable Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassValue.nullClass(ClassValue<String>,@Nullable Class<?>) with prover !!!! - no warnings
+Completed proving methods in TestClassValue

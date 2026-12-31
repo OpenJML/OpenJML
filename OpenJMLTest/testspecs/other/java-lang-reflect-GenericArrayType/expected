@@ -1,0 +1,10 @@
+Proving methods in TestGenericArrayType
+Proving methods in TestGenericArrayType.Lists
+Starting proof of TestGenericArrayType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGenericArrayType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestGenericArrayType.Lists
+Starting proof of TestGenericArrayType.component(reflect.GenericArrayType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGenericArrayType.component(reflect.GenericArrayType) with prover !!!! - no warnings
+Completed proving methods in TestGenericArrayType

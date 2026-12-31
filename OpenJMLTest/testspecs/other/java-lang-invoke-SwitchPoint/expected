@@ -1,0 +1,14 @@
+Proving methods in TestSwitchPoint
+Starting proof of TestSwitchPoint.invalidate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSwitchPoint.invalidate() with prover !!!! - no warnings
+Starting proof of TestSwitchPoint.guard(invoke.SwitchPoint,invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSwitchPoint.guard(invoke.SwitchPoint,invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestSwitchPoint.nullTarget(invoke.SwitchPoint,invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSwitchPoint.nullTarget(invoke.SwitchPoint,invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Starting proof of TestSwitchPoint.nullArray(invoke.SwitchPoint @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSwitchPoint.nullArray(invoke.SwitchPoint @Nullable []) with prover !!!! - no warnings
+Completed proving methods in TestSwitchPoint

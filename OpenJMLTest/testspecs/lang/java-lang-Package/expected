@@ -1,0 +1,22 @@
+Proving methods in TestPackage
+Starting proof of TestPackage.names(Package) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPackage.names(Package) with prover !!!! - no warnings
+Starting proof of TestPackage.annotations(Package) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPackage.annotations(Package) with prover !!!! - no warnings
+Starting proof of TestPackage.all() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPackage.all() with prover !!!! - no warnings
+Starting proof of TestPackage.nullUrl(Package,java.net.@Nullable URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPackage.nullUrl(Package,java.net.@Nullable URL) with prover !!!! - no warnings
+Starting proof of TestPackage.nullPackage(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPackage.nullPackage(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestPackage.compatible(Package) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPackage.compatible(Package) with prover !!!! - no warnings
+Completed proving methods in TestPackage
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Package/TestPackage.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

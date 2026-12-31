@@ -1,0 +1,30 @@
+Proving methods in TestProxy
+Proving methods in TestProxy.Zero
+Starting proof of TestProxy.Zero.Zero() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.Zero.Zero() with prover !!!! - no warnings
+Starting proof of TestProxy.Zero.invoke(Object,reflect.Method,Object @Nullable []) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestProxy.Zero.invoke(Object,reflect.Method,Object @Nullable []) with prover !!!! - no warnings
+Completed proving methods in TestProxy.Zero
+Starting proof of TestProxy.create(reflect.InvocationHandler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.create(reflect.InvocationHandler) with prover !!!! - no warnings
+Starting proof of TestProxy.proxyClass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.proxyClass() with prover !!!! - no warnings
+Starting proof of TestProxy.nullHandler(reflect.@Nullable InvocationHandler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.nullHandler(reflect.@Nullable InvocationHandler) with prover !!!! - no warnings
+Starting proof of TestProxy.nullClass(@Nullable Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.nullClass(@Nullable Class<?>) with prover !!!! - no warnings
+Starting proof of TestProxy.nullProxy(@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.nullProxy(@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestProxy.notProxy(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.notProxy(Object) with prover !!!! - no warnings
+Completed proving methods in TestProxy
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-Proxy/TestProxy.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

@@ -1,0 +1,29 @@
+Proving methods in TestClassDesc
+Starting proof of TestClassDesc.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.create() with prover !!!! - no warnings
+Starting proof of TestClassDesc.kinds(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.kinds(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestClassDesc.arrays(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.arrays(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestClassDesc.badRank(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.badRank(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestClassDesc.nested(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.nested(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestClassDesc.nestedArray(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.nestedArray(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestClassDesc.resolve(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.resolve(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestClassDesc.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.nullName(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestClassDesc.nullDescriptor(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassDesc.nullDescriptor(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestClassDesc

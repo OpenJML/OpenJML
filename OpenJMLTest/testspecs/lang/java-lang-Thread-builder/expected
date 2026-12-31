@@ -1,0 +1,32 @@
+Proving methods in TestThreadBuilder
+Starting proof of TestThreadBuilder.platform(Thread.Builder.OfPlatform,Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.platform(Thread.Builder.OfPlatform,Runnable) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.virtual(Thread.Builder.OfVirtual,Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.virtual(Thread.Builder.OfVirtual,Runnable) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.general(Thread.Builder,Thread.UncaughtExceptionHandler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.general(Thread.Builder,Thread.UncaughtExceptionHandler) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.badPriority(Thread.Builder.OfPlatform) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.badPriority(Thread.Builder.OfPlatform) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.badStack(Thread.Builder.OfPlatform) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.badStack(Thread.Builder.OfPlatform) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.badStart(Thread.Builder.OfPlatform) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.badStart(Thread.Builder.OfPlatform) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.nullTask(Thread.Builder.OfPlatform,@Nullable Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.nullTask(Thread.Builder.OfPlatform,@Nullable Runnable) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.nullGroup(Thread.Builder.OfPlatform,@Nullable ThreadGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.nullGroup(Thread.Builder.OfPlatform,@Nullable ThreadGroup) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.nullName(Thread.Builder.OfPlatform,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.nullName(Thread.Builder.OfPlatform,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestThreadBuilder.handler(Thread.UncaughtExceptionHandler,Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadBuilder.handler(Thread.UncaughtExceptionHandler,Thread) with prover !!!! - no warnings
+Completed proving methods in TestThreadBuilder

@@ -1,0 +1,28 @@
+Proving methods in TestRuntimeProcess
+Starting proof of TestRuntimeProcess.memory(Runtime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeProcess.memory(Runtime) with prover !!!! - no warnings
+Starting proof of TestRuntimeProcess.hooks(Runtime,Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeProcess.hooks(Runtime,Thread) with prover !!!! - no warnings
+Starting proof of TestRuntimeProcess.exec(Runtime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeProcess.exec(Runtime) with prover !!!! - no warnings
+Starting proof of TestRuntimeProcess.execEmpty(Runtime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeProcess.execEmpty(Runtime) with prover !!!! - no warnings
+Starting proof of TestRuntimeProcess.execNone(Runtime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeProcess.execNone(Runtime) with prover !!!! - no warnings
+Starting proof of TestRuntimeProcess.execNull(Runtime,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeProcess.execNull(Runtime,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRuntimeProcess.hookNull(Runtime,@Nullable Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeProcess.hookNull(Runtime,@Nullable Thread) with prover !!!! - no warnings
+Starting proof of TestRuntimeProcess.loadNull(Runtime,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeProcess.loadNull(Runtime,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestRuntimeProcess
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Runtime-process/TestRuntimeProcess.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

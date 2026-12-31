@@ -1,0 +1,5 @@
+Proving methods in TestConstable
+Starting proof of TestConstable.describe(constant.Constable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstable.describe(constant.Constable) with prover !!!! - no warnings
+Completed proving methods in TestConstable

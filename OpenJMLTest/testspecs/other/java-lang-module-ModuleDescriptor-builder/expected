@@ -1,0 +1,26 @@
+Proving methods in TestModuleDescriptorBuilder
+Starting proof of TestModuleDescriptorBuilder.kinds() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorBuilder.kinds() with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorBuilder.requires(module.ModuleDescriptor.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorBuilder.requires(module.ModuleDescriptor.Builder) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorBuilder.exports(module.ModuleDescriptor.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorBuilder.exports(module.ModuleDescriptor.Builder) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorBuilder.opens(module.ModuleDescriptor.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorBuilder.opens(module.ModuleDescriptor.Builder) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorBuilder.others(module.ModuleDescriptor.Builder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorBuilder.others(module.ModuleDescriptor.Builder) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorBuilder.objects(module.ModuleDescriptor.Builder,module.ModuleDescriptor.Requires,module.ModuleDescriptor.Exports,module.ModuleDescriptor.Opens,module.ModuleDescriptor.Provides) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorBuilder.objects(module.ModuleDescriptor.Builder,module.ModuleDescriptor.Requires,module.ModuleDescriptor.Exports,module.ModuleDescriptor.Opens,module.ModuleDescriptor.Provides) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorBuilder.nullUses(module.ModuleDescriptor.Builder,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorBuilder.nullUses(module.ModuleDescriptor.Builder,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorBuilder.nullPackages(module.ModuleDescriptor.Builder,java.util.@Nullable Set<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorBuilder.nullPackages(module.ModuleDescriptor.Builder,java.util.@Nullable Set<String>) with prover !!!! - no warnings
+Completed proving methods in TestModuleDescriptorBuilder
