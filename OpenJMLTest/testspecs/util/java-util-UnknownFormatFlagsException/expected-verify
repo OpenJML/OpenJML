@@ -5,5 +5,7 @@ Completed proof of java.util.UnknownFormatFlagsException.UnknownFormatFlagsExcep
 Starting proof of java.util.UnknownFormatFlagsException.getFlags() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.UnknownFormatFlagsException.getFlags() with prover !!!! - no warnings
-Skipping proof of java.util.UnknownFormatFlagsException.getMessage() (Skipping java.util.UnknownFormatFlagsException.getMessage because it matches the exclusion getMessage)
+Starting proof of java.util.UnknownFormatFlagsException.getMessage() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.UnknownFormatFlagsException.getMessage() with prover !!!! - no warnings
 Completed proving methods in java.util.UnknownFormatFlagsException

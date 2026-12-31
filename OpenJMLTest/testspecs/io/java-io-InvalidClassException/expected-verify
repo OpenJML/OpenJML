@@ -11,5 +11,8 @@ Completed proof of java.io.InvalidClassException.InvalidClassException(String,Th
 Starting proof of java.io.InvalidClassException.InvalidClassException(String,String,Throwable) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.io.InvalidClassException.InvalidClassException(String,String,Throwable) with prover !!!! - no warnings
-Skipping proof of java.io.InvalidClassException.getMessage() (Skipping java.io.InvalidClassException.getMessage because it matches the exclusion getMessage)
+Starting proof of java.io.InvalidClassException.getMessage() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.io.InvalidClassException.getMessage() with prover !!!! - no warnings
 Completed proving methods in java.io.InvalidClassException

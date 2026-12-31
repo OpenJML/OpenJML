@@ -3,29 +3,37 @@ Starting proof of TestMissingFormatArgumentException.construct_String() with pro
 Feasibility check - at implicit return : OK
 Completed proof of TestMissingFormatArgumentException.construct_String() with prover !!!! - no warnings
 Starting proof of TestMissingFormatArgumentException.wrong_construct_String_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
         //@ check e0.getFormatSpecifier() != "f";
             ^
 Completed proof of TestMissingFormatArgumentException.wrong_construct_String_1() with prover !!!! - with warnings
 Starting proof of TestMissingFormatArgumentException.wrong_construct_String_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
         //@ check msg2 == null;
             ^
 Completed proof of TestMissingFormatArgumentException.wrong_construct_String_2() with prover !!!! - with warnings
 Starting proof of TestMissingFormatArgumentException.wrong_construct_String_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
         //@ check e0.getCause() != null;
             ^
 Completed proof of TestMissingFormatArgumentException.wrong_construct_String_3() with prover !!!! - with warnings
 Starting proof of TestMissingFormatArgumentException.wrong_construct_String_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 Completed proof of TestMissingFormatArgumentException.wrong_construct_String_4() with prover !!!! - with warnings
 Starting proof of TestMissingFormatArgumentException.wrong_construct_String_5() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
         //@ check !thrown;
             ^
 Completed proof of TestMissingFormatArgumentException.wrong_construct_String_5() with prover !!!! - with warnings
+Starting proof of TestMissingFormatArgumentException.message() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMissingFormatArgumentException.message() with prover !!!! - no warnings
+Starting proof of TestMissingFormatArgumentException.wrong_message() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_message
+        //@ check !msg.equals("Format specifier 'f'");
+            ^
+Completed proof of TestMissingFormatArgumentException.wrong_message() with prover !!!! - with warnings
 Completed proving methods in TestMissingFormatArgumentException
-5 verification failures
+6 verification failures

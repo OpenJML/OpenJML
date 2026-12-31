@@ -1,0 +1,22 @@
+// As in the library specs, but without //-RAC@ on the clauses that use _bytes: this test is about the reports for them
+package java.security.spec;
+
+//@ non_null_by_default
+public abstract class EncodedKeySpec implements KeySpec {
+    //@ model public byte[] _bytes;
+    
+    //@ public normal_behavior
+    //@   recommends encodedKey != null else NullPointerException;
+    //@   ensures _bytes.length == encodedKey.length;
+    //@   ensures java.util.Arrays.equalArrays(_bytes,encodedKey);
+    //@ pure
+    public EncodedKeySpec(byte /*@ nullable */ [] encodedKey);
+
+    //@ public normal_behavior
+    //@   ensures java.util.Arrays.equalArrays(\result,_bytes);
+    //@ pure
+    public byte[] getEncoded();
+    //@ public normal_behavior
+    //@ pure
+    public abstract java.lang.String getFormat();
+}

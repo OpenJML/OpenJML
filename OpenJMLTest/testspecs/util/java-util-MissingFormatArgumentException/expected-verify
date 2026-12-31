@@ -5,5 +5,7 @@ Completed proof of java.util.MissingFormatArgumentException.MissingFormatArgumen
 Starting proof of java.util.MissingFormatArgumentException.getFormatSpecifier() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.MissingFormatArgumentException.getFormatSpecifier() with prover !!!! - no warnings
-Skipping proof of java.util.MissingFormatArgumentException.getMessage() (Skipping java.util.MissingFormatArgumentException.getMessage because it matches the exclusion getMessage)
+Starting proof of java.util.MissingFormatArgumentException.getMessage() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.MissingFormatArgumentException.getMessage() with prover !!!! - no warnings
 Completed proving methods in java.util.MissingFormatArgumentException
