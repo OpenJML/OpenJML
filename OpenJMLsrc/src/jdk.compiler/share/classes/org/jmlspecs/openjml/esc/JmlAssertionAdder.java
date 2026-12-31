@@ -1020,6 +1020,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		VarSymbol savedResultSym = this.resultSym;
 		JCExpression savedResultExpr = this.resultExpr;
 		VarSymbol savedTerminationSym = this.terminationSym;
+		// A method of a class in this body may inherit the same specification cases (#1529)
+		var savedPreconditions = this.preconditions;
+		this.preconditions = new HashMap<>();
 		int savedFreshnessReferenceCount = this.freshnessReferenceCount;
 		this.freshnessReferenceCount = 0;
 		ListBuffer<JCStatement> prevStats = initialStatements;
@@ -1629,6 +1632,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.resultExpr = savedResultExpr;
 			this.exceptionSym = savedExceptionSym;
 			this.terminationSym = savedTerminationSym;
+			this.preconditions = savedPreconditions;
 			this.oldStatements = savedOldStatements;
 			this.currentStatements = null;
 			this.paramActuals_ = savedParamActuals;

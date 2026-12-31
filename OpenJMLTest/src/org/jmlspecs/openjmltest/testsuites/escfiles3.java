@@ -1262,4 +1262,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1344_esc() {
         helpEscSimple();
     }
+
+    // A method containing a class whose method inherits the same specification cases (#1529)
+    @Test
+    public void gitbug1529_esc() {
+        helpEscSimple();
+    }
 }
