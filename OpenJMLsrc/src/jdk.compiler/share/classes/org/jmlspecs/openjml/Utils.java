@@ -1035,8 +1035,7 @@ public class Utils {
                 continue;
             }
             if (includeEnclosingClasses) {
-                Symbol sym =  cc.getEnclosingElement();
-                while (sym instanceof MethodSymbol) sym = sym.owner;
+                Symbol sym = enclosingClassOrPackage(cc);
                 if (sym instanceof ClassSymbol) todo.add((ClassSymbol)sym); // FIXME - can this be an interface?
             }
             var sc = cc.getSuperclass().tsym;
@@ -1149,6 +1148,14 @@ public class Utils {
         return ((c.flags_field & UNATTRIBUTED) == 0);
     }
 
+    /** The innermost class or package that encloses the declaration of sym. The owner of a local or anonymous class is a
+     * method, or, within the initializer of a field, that field (#1344) */
+    public Symbol enclosingClassOrPackage(Symbol sym) {
+        Symbol owner = sym.owner;
+        while (owner instanceof MethodSymbol || owner instanceof VarSymbol) owner = owner.owner;
+        return owner;
+    }
+
     public Symbol topLevelEnclosingType(Symbol item) {
         // Enclosing elements can be either methods or classes/interfaces
         // The top level type will be enclosed by a package
@@ -1205,8 +1212,7 @@ public class Utils {
         Symbol gp = parent;
         while (gp instanceof ClassSymbol) {
             if (!locallyJMLVisible(base,gp,gp.flags())) return false;
-            do { gp = gp.getEnclosingElement(); }
-            while (gp instanceof MethodSymbol);
+            gp = enclosingClassOrPackage(gp);
         }
         return locallyJMLVisible(base, parent, flags);
     }
@@ -1253,8 +1259,7 @@ public class Utils {
     public boolean jmlvisible(/*@ nullable */ Symbol s, Symbol base, Symbol parent, long flags, long methodFlags) {
         // Make sure enclosing classes are visible
         if (jmlvisible(base,parent,flags)) return true;
-        Symbol p = parent.getEnclosingElement();
-        while (p instanceof MethodSymbol) p = p.getEnclosingElement();
+        Symbol p = enclosingClassOrPackage(parent);
         
         // Recheck this FIXME
         if (!(p instanceof Symbol.PackageSymbol)) {

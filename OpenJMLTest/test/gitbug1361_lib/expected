@@ -1,0 +1,39 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Proving methods in Test.P
+Starting proof of Test.P.P() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.P.P() with prover !!!! - no warnings
+Completed proving methods in Test.P
+Starting proof of Test.none() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.none() with prover !!!! - no warnings
+Starting proof of Test.one() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.one() with prover !!!! - no warnings
+Starting proof of Test.wrong_one() with prover !!!!
+test/gitbug1361_lib/Test.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_one
+        //@ check r.size() == 2; // ERROR
+            ^
+Completed proof of Test.wrong_one() with prover !!!! - with warnings
+Starting proof of Test.queue() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.queue() with prover !!!! - no warnings
+Starting proof of Test.wrong_queue() with prover !!!!
+test/gitbug1361_lib/Test.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_queue
+        //@ check q.size() == 0; // ERROR
+            ^
+Completed proof of Test.wrong_queue() with prover !!!! - with warnings
+Starting proof of Test.list() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.list() with prover !!!! - no warnings
+Completed proving methods in Test
+2 verification failures

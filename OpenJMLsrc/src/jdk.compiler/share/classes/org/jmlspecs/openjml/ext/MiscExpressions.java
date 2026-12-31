@@ -109,7 +109,7 @@ public class MiscExpressions extends JmlExtension {
                 if (n > 1) attr.checkLabel(expr.args.get(1));
                 JCExpression arg = expr.args.get(0);
                 Type tt = attr.attribExpr(arg, localEnv);
-                if (tt.isPrimitive()) {
+                if (Utils.instance(attr.context).isJavaOrJmlPrimitiveType(tt)) {
                     Utils.instance(attr.context).error(arg,"jml.ref.arg.required", keyword());
                 }
                 if (!attr.freshClauses.contains(attr.jmlenv.currentClauseKind)) {
@@ -136,7 +136,7 @@ public class MiscExpressions extends JmlExtension {
                 if (n > 1) attr.checkLabel(expr.args.get(1));
                 JCExpression arg = expr.args.get(0);
                 Type tt = attr.attribExpr(arg, localEnv);
-                if (tt.isPrimitive()) {
+                if (Utils.instance(attr.context).isJavaOrJmlPrimitiveType(tt)) {
                     Utils.instance(attr.context).error(arg,"jml.ref.arg.required", keyword());
                 }
             }
