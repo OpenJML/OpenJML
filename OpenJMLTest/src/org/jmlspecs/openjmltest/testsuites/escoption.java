@@ -241,6 +241,104 @@ public class escoption extends EscBase {
         org.junit.Assert.assertTrue(errorOutput().isEmpty());
     }
     
+    /** Checks which methods of p.X and p.X.N the given value selects as --method, and that it skips the same ones as --exclude */
+    void checkItems(String value, String... expected) {
+        var symtab = com.sun.tools.javac.code.Symtab.instance(context);
+        var names = com.sun.tools.javac.util.Names.instance(context);
+        var maker = com.sun.tools.javac.tree.TreeMaker.instance(context);
+        var utils = org.jmlspecs.openjml.Utils.instance(context);
+        var options = JmlOptions.instance(context);
+        var selected = new java.util.TreeSet<String>();
+        var skipped = new java.util.TreeSet<String>();
+        for (String className: new String[]{"p.X", "p.X$N"}) {
+            var csym = symtab.getClass(symtab.unnamedModule, names.fromString(className));
+            for (var sym: csym.members().getSymbols()) {
+                if (!(sym instanceof com.sun.tools.javac.code.Symbol.MethodSymbol msym)) continue;
+                var decl = maker.MethodDef(msym, null);
+                String sig = org.jmlspecs.openjml.Utils.uniqueSymbolName(msym).substring("p.".length());
+                options.put(JmlOption.METHOD, value);
+                options.put(JmlOption.EXCLUDE, null);
+                if (utils.filter(decl) == null) selected.add(sig);
+                options.put(JmlOption.METHOD, null);
+                options.put(JmlOption.EXCLUDE, value);
+                if (utils.filter(decl) != null) skipped.add(sig);
+            }
+        }
+        options.put(JmlOption.EXCLUDE, null);
+        var exp = new java.util.TreeSet<String>(java.util.Arrays.asList(expected));
+        if (!selected.equals(exp)) itemErrors.append("--method=" + value + " expected " + exp + " actual " + selected + "\n");
+        if (!skipped.equals(exp)) itemErrors.append("--exclude=" + value + " expected " + exp + " actual " + skipped + "\n");
+    }
+
+    /** The differences found by checkItems, so that one run reports all of them */
+    StringBuilder itemErrors = new StringBuilder();
+
+    /** The rules by which an item of --method or --exclude matches a method (#1536) */
+    @Test
+    public void gitbug1536_items() {
+        addOptions("--exclude=.*");
+        helpEsc("p.X",
+                """
+                package p;
+                public class X {
+                  public X() {}
+                  public X(int i) {}
+                  public void m() {}
+                  public void m(int i) {}
+                  public void m(int i, String s) {}
+                  public void m(String s) {}
+                  public void xm() {}
+                  public void xm(int i) {}
+                  public <T> void g(T[] t) {}
+                  public static class N { public N() {} public void m() {} }
+                }
+                """
+        );
+        String[] allm = { "X.m()", "X.m(int)", "X.m(int,java.lang.String)", "X.m(java.lang.String)" };
+        // Names
+        checkItems("p.X.m", allm);
+        checkItems("m", "X.m()", "X.m(int)", "X.m(int,java.lang.String)", "X.m(java.lang.String)", "X.N.m()");
+        checkItems(" p.X.m , xm ", "X.m()", "X.m(int)", "X.m(int,java.lang.String)", "X.m(java.lang.String)", "X.xm()", "X.xm(int)");
+        checkItems("X.m");
+        checkItems("X", "X.X()", "X.X(int)");
+        checkItems("<init>", "X.X()", "X.X(int)", "X.N.N()");
+        // Signatures
+        checkItems("p.X.X()", "X.X()");
+        checkItems("p.X.X(int)", "X.X(int)");
+        checkItems("p.X.m()", "X.m()");
+        checkItems("p.X.m(int,java.lang.String)", "X.m(int,java.lang.String)");
+        checkItems("p.X.X();xm()", "X.X()", "X.xm()");
+        // Ends of signatures, beginning with a whole name
+        checkItems("m()", "X.m()", "X.N.m()");
+        checkItems("X.m()", "X.m()");
+        checkItems("m(int)", "X.m(int)");
+        checkItems("m(java.lang.String)", "X.m(java.lang.String)");
+        checkItems("g(T[])", "X.<T>g(T[])");
+        // Regular expressions
+        checkItems("p.X.m\\(\\)", "X.m()");
+        checkItems("p.X.X\\(\\)", "X.X()");
+        checkItems(".*String.*", "X.m(int,java.lang.String)", "X.m(java.lang.String)");
+        checkItems("p.X.x.*", "X.xm()", "X.xm(int)");
+        checkItems(".*\\.(X|xm)", "X.X()", "X.X(int)", "X.xm()", "X.xm(int)");
+        checkItems("p\\.\\w*\\.xm", "X.xm()", "X.xm(int)");
+        // Wildcards
+        checkItems("*xm*", "X.xm()", "X.xm(int)");
+        checkItems("x*", "X.xm()", "X.xm(int)");
+        checkItems("*.N.*", "X.N.N()", "X.N.m()");
+        checkItems("*X.m", allm);
+        checkItems("*String*");
+        checkItems("p.X.m(*)", allm);
+        checkItems("m(*)", "X.m()", "X.m(int)", "X.m(int,java.lang.String)", "X.m(java.lang.String)", "X.N.m()");
+        checkItems("p.X.m(int,*)", "X.m(int,java.lang.String)");
+        checkItems("*(*String)", "X.m(int,java.lang.String)", "X.m(java.lang.String)");
+        checkItems("m(*[])");
+        checkItems("g(*[])", "X.<T>g(T[])");
+        // Neither
+        checkItems("[");
+        checkItems("+m");
+        Assert.assertEquals("", itemErrors.toString());
+    }
+    
     @Test
     public void testNoSkipped() {
     	main.addOptions("-progress","--no-show-skipped","--method=bassert","--exclude=tt.TestJava.bassert(boolean,boolean)","--check-feasibility=none");
