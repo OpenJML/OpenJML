@@ -1181,4 +1181,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1494() {
         helpEscSimple();
     }
+
+    // Trace lines for clauses in a .jml file cite that file and the clause's line in it (#1503)
+    @Test
+    public void gitbug1503() {
+        helpEscSimple("--trace");
+    }
 }

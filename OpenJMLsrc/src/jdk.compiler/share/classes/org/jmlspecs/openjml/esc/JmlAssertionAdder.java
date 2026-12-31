@@ -2775,8 +2775,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// A callee's precondition is a _$CPRE temp; name the call instead (#505)
 					boolean callPre = (label == Label.PRECONDITION || label == Label.UNDEFINED_PRECONDITION)
 							&& codepos instanceof JCExpression;
-					// The trace cites the call, else the checked expression (e.g. the clause), else the check
-					DiagnosticPosition cite = callPre || translatedExpr.pos <= 0 ? codepos : translatedExpr;
+					// The trace cites the call, else the checked expression (e.g. the clause), else the check.
+					// The expression may lie in either file if the clause is in another file: then the check (#1503)
+					boolean otherFile = associatedSource != null && !associatedSource.equals(primarySource);
+					DiagnosticPosition cite = callPre || otherFile || translatedExpr.pos <= 0 ? codepos : translatedExpr;
 					JmlStatementExpr c = comment(cite, (callPre ? label + " assertion for " + codepos
 							: label + " assertion: " + translatedExpr.toString()) + (note == null ? "" : note), primarySource);
 					pathMap.put(translatedExpr, c);
@@ -4028,7 +4030,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									    var cl = (JmlTypeClauseExpr)clause;
 									    if ((cl.racmethod == null || csym != basecsym) && racSkipInvariant(pos, cl)) continue;
 										t = copy(cl); // FIXME - why copy the clause
-										addTraceableComment(t.expression, clause.toString());
+										addTraceableClause(t.expression, clause);
 										final JmlTypeClauseExpr tt = t;
 										JCExpression e = !rac || cl.racmethod == null || csym != basecsym
 										                      ? convertInvariant(clause, () -> convertJML(tt.expression, treeutils.trueLit, isPost))
@@ -4664,7 +4666,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									}
 									ListBuffer<JCStatement> ch = pushBlock();
 									try {
-										addTraceableComment(tt.expression, clause.toString());
+										addTraceableClause(tt.expression, clause);
 										JCExpression e;
 										locksetUnsupported++;
 										try {
@@ -4685,7 +4687,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									ListBuffer<JCStatement> ch = pushBlock();
 									try {
 										t = (JmlTypeClauseExpr) clause;
-										addTraceableComment(t.expression, clause.toString());
+										addTraceableClause(t.expression, clause);
                                         JCExpression e = !rac || t.racmethod == null || csym != basecsym
                                                 ? convertJML(t.expression)
                                                 : treeutils.invMethodCall(currentEnv.currentReceiver, t);
@@ -6148,7 +6150,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								if (clauseIds.containsKey(clause))
 									continue; // Don't reevaluate if we have nested specs
 								for (JCVariableDecl decl : ((JmlMethodClauseDecl) clause).decls) {
-									addTraceableComment(decl, clause.toString());
+									addTraceableClause(decl, clause);
                                     JCVariableDecl newdecl;
                                     if (rac) {
                                         // If the spec case has multiple behaviors, one can have old declarations with the
@@ -6217,10 +6219,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									// Nested specs: already evaluated; traced again only where reached in this case
 									if (traced) {
 										if (preexpr == null) {
-											addTraceableComment(ex, clause.toString());
+											addTraceableClause(ex, clause);
 										} else {
 											ListBuffer<JCStatement> chk = pushBlock();
-											addTraceableComment(ex, clause.toString());
+											addTraceableClause(ex, clause);
 											addStat(M.at(ex.pos).If(preexpr, popBlock(ex, chk), null));
 										}
 									}
@@ -6244,7 +6246,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										d.init = treeutils.makeZeroEquivalentLit(ex, ex.type);
 										addStat(d);
 										check2 = pushBlock();
-										if (traced) addTraceableComment(ex, clause.toString());
+										if (traced) addTraceableClause(ex, clause);
 										JCExpression convertedEx = convertJML(ex);
 										nextPreExpr = treeutils.makeIdent(ex.pos, d.sym);
 										addStat(treeutils.makeAssignStat(ex.pos, nextPreExpr, convertedEx));
@@ -6263,7 +6265,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									} else {
 										nextPreExpr = newTemp(ex, syms.booleanType);
 										check2 = pushBlock();
-										if (traced) addTraceableComment(ex, clause.toString()); // only where evaluated
+										if (traced) addTraceableClause(ex, clause); // only where evaluated
 										if (traced && clause != req && checksSpecReads(parentMethodSym, scase)) {
 											specAccessCase = scase;
 											specAccessNext = true;
@@ -7331,7 +7333,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										specAccessNext = false;
 									}
 									// ex = treeutils.makeImplies(clause.pos, preident, ex);
-									addTraceableComment(ex, clause.toString());
+									addTraceableClause(ex, clause);
 									// FIXME - if the clause is synthetic, the source file may be null, and for
 									// signals clause
 									addAssert(true, methodDecl, Label.POSTCONDITION, convertedex, clause,
@@ -7365,12 +7367,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								JCVariableDecl vd = vdo;
 								JCExpression prevValue = null;
 								if (vd != null) {
-									vd = treeutils.makeVarDef(vd.type, vd.name, vd.sym.owner, vd.pos);
+									vd = treeutils.makeVarDef(vd.type, vd.name, signalsVarOwner(vd), vd.pos);
 									JCIdent id = treeutils.makeIdent(vdo.pos, vd.sym);
 									prevValue = paramActuals_.put(vdo.sym, id);
 								}
 								JCExpression ex = ((JmlMethodClauseSignals) clause).expression;
-								addTraceableComment(ex, clause.toString());
+								addTraceableClause(ex, clause);
 
 								JCExpression test = vd == null
 										? treeutils.makeInstanceOf(clause.pos, exceptionId, syms.exceptionType)
@@ -10006,6 +10008,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JmlStatementExpr c = comment(t, description, source);
 		c.id = info;
 		pathMap.put(expr, c);
+		return c;
+	}
+
+	/** Adds a trace comment for a clause, citing the position of t (the clause's expression or declaration) in the
+	 *  clause's own file, which may differ from the current source (#1503) */
+	protected void addTraceableClause(JCTree t, JCTree clause) {
+		addStat(traceableClause(t, clause, null));
+	}
+
+	protected JmlStatementExpr traceableClause(JCTree t, JCTree clause, String info) {
+		JmlStatementExpr c = comment(t, clause.toString(), ((JmlSource) clause).source());
+		c.id = info;
+		pathMap.put(t, c);
 		return c;
 	}
 
@@ -13749,7 +13764,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									if (clauseIds.containsKey(clause)) continue; // Don't repeat
 									clauseIds.put(clause, null);
 									for (JCVariableDecl decl : ((JmlMethodClauseDecl) clause).decls) {
-										addTraceableComment(decl, clause.toString());
+										addTraceableClause(decl, clause);
 										// Name name = names.fromString(decl.name.toString() + "__OLD_" + decl.pos);
 										// JCVariableDecl newdecl = convertCopy(decl);
 										// FIXME - does the declzaration really need to be duplicated -- it is only used
@@ -13852,7 +13867,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									try {
 										JCExpression ex = requiresClause.expression;
 										if (!treeutils.isTrueLit(ex)) { // #505
-											JmlStatementExpr c = (JmlStatementExpr) traceableComment(ex, ex, clause.toString(), calleeRequiresTraceId);
+											JmlStatementExpr c = traceableClause(ex, clause, calleeRequiresTraceId);
 											c.associatedSource = callSource;
 											addStat(c);
 										}
@@ -14027,7 +14042,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 				if (print) Utils.debugOut().println("APPLYHELPER-P " + calleeMethodSym.owner + " " + calleeMethodSym);
 
-				if (!anyVisibleSpecCases && anyThrowingSpecCases) {
+				boolean undefinedByThrow = !anyVisibleSpecCases && anyThrowingSpecCases;
+				if (undefinedByThrow) {
 					// Every visible spec case may throw: a call in a specification is undefined (#1380)
 					combinedPrecondition = treeutils.makeBooleanLiteral(that.pos, false);
 					anyVisibleSpecCases = true;
@@ -14096,6 +14112,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							((JmlStatementExpr) stat).description = combinedPrecondition.toString();
 						else if (stat instanceof JCTree.JCIf && ((JCIf) stat).thenpart instanceof JmlStatementExpr)
 							((JmlStatementExpr) ((JCIf) stat).thenpart).description = combinedPrecondition.toString();
+						if (undefinedByThrow && stat instanceof JmlStatementExpr st) {
+							// The false precondition is not one the user wrote, so say what it stands for (#1510)
+							st.optionalExpression = treeutils.makeStringLiteral(that.pos, JCDiagnostic.Factory.instance(context)
+									.fragment("esc.undefined.call.throws", calleeMethodSym).toString());
+						}
 						if (racPreconditionFailed != null) {
 							addStat(treeutils.makeAssignStat(that.pos, copy(racPreconditionFailed), treeutils.makeNot(that.pos, copy(combinedPrecondition))));
 						}
@@ -15063,7 +15084,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											JCIdent exceptionId = treeutils.makeIdent(clause.pos,
 													exceptionDeclCall.sym);
 											JCExpression tc = M.at(vdo).TypeCast(vdo.type, exceptionId);
-											JCVariableDecl vd = treeutils.makeVarDef(vdo.type, vdo.name, vdo.sym.owner,
+											JCVariableDecl vd = treeutils.makeVarDef(vdo.type, vdo.name, signalsVarOwner(vdo),
 													esc ? exceptionId : tc);
 											vdtype = vd.type;
 											addStat(vd);
@@ -27799,6 +27820,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             handler = popBlock(that, check);
         }
         return M.at(that).Catch(ex, handler);
+    }
+
+    /** The owner of the copy of a signals clause's variable that is declared in the code being translated. In RAC it must be
+     * the current method: Lower takes a variable of a method of another class as a captured variable (#1464) */
+    protected Symbol signalsVarOwner(JCVariableDecl vd) {
+        return !rac ? vd.sym.owner : methodDecl != null ? methodDecl.sym : classDecl.sym;
     }
 
     /** Runs 'body' (which adds statements) with the variable of 'cl' (if any) bound to 'exception', guarded by
