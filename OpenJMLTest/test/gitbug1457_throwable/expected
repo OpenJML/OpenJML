@@ -9,10 +9,10 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.Throws.Throws() with prover !!!! - no warnings
 Starting proof of TestJava.Throws.toString() with prover !!!!
-test/gitbug1457_throwable/TestJava.java:8: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/lang/Throwable.jml:220:) in method toString
+test/gitbug1457_throwable/TestJava.java:8: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/lang/Throwable.jml:*:) in method toString
         public String toString() { throw new IllegalStateException(); } // ERROR
                                    ^
-$SPECS/java/lang/Throwable.jml:220: verify: Associated declaration: test/gitbug1457_throwable/TestJava.java:8:
+$SPECS/java/lang/Throwable.jml:*: verify: Associated declaration: test/gitbug1457_throwable/TestJava.java:8:
     //@ also public normal_behavior
                     ^
 Completed proof of TestJava.Throws.toString() with prover !!!! - with warnings

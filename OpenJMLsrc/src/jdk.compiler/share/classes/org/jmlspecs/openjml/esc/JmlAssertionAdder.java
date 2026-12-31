@@ -6625,11 +6625,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return true;
 	}
 
+	/** True if callee is the constructor of an anonymous class and m is the superclass constructor that it calls */
+	protected boolean isAnonymousSuperConstructor(MethodSymbol callee, MethodSymbol m) {
+		return callee != m && callee.isConstructor() && callee.owner.isAnonymous() && m.isConstructor();
+	}
+
 	/** Whether the specification case applies at all, before considering whether it may throw */
 	public boolean isVisibleSpecificationCase(JCMethodDecl methodDecl, MethodSymbol baseMethodSym, MethodSymbol parentMethodSym, JmlSpecificationCase scase, boolean forCaller) {
 		if (forCaller && scase.callee_only) return false;
-	    if (!utils.jmlvisible(parentMethodSym, methodDecl.sym.owner, parentMethodSym.owner, scase.modifiers.flags, methodDecl.mods.flags)) return false;
-		if (parentMethodSym != baseMethodSym && scase.code)  return false;
+	    // The superclass constructor is called from within the anonymous class, which may see more than the caller does (#1239)
+	    boolean anonymousSuper = isAnonymousSuperConstructor(baseMethodSym, parentMethodSym);
+	    Symbol user = anonymousSuper ? baseMethodSym.owner : methodDecl.sym.owner;
+	    if (!utils.jmlvisible(parentMethodSym, user, parentMethodSym.owner, scase.modifiers.flags, methodDecl.mods.flags)) return false;
+		if (parentMethodSym != baseMethodSym && scase.code && !anonymousSuper) return false;
 		return true;
 	}
 
@@ -11710,22 +11718,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		    Type varargType = that.varargsElement; // methtype.getParameterTypes().last();
 		    if (varargType != null) {
 		        if (print) Utils.debugOut().println("VARARGS " + varargType + " " + methtype.getParameterTypes().last());
-		        int p = that.meth.pos;
-		        Type compType = varargType; // ((Type.ArrayType) varargType).getComponentType();
-		        JCExpression ty = treeutils.makeType(p, compType);
-		        ListBuffer<JCExpression> newargs = new ListBuffer<JCExpression>();
-		        ListBuffer<JCExpression> varargs = new ListBuffer<JCExpression>();
-		        Iterator<JCExpression> iter = that.args.iterator();
-		        int i = formalLength - 1;
-		        while ((i--) > 0)
-		            newargs.add(iter.next());
-		        while (iter.hasNext())
-		            varargs.add(iter.next());
-		        JCNewArray array = M.at(p).NewArray(ty, List.<JCExpression>nil(), varargs.toList());
-		        array.elemtype = treeutils.makeType(that.pos,compType);
-		        array.type = types.makeArrayType(compType);
-		        newargs.add(array);
-		        that.args = newargs.toList();
+		        that.args = collectVarargs(that.meth.pos, that.args, formalLength - 1, varargType);
 		        that.varargsElement = null;
 		    }
 		}
@@ -11954,7 +11947,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (s == null) continue;
 			for (JmlSpecificationCase cs : s.cases) {
 				if (cs.callee_only) continue;
-				if (cs.code && pair.first != callee) {
+				if (cs.code && pair.first != callee && !isAnonymousSuperConstructor(callee, pair.first)) {
 					if (dropped == null) dropped = cs;
 				} else if (doSpecificationCase(methodDecl, callee, pair.first, cs, true)) {
 					if (!cs.code) onlyCode = false;
@@ -12148,6 +12141,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				return true; // FIXME - need a better way to do this
 		}
 		return false;
+	}
+
+	/** The given actual arguments, with those after the first 'fixed' ones collected into an array of the given element type */
+	protected List<JCExpression> collectVarargs(int pos, List<JCExpression> args, int fixed, Type elemType) {
+		ListBuffer<JCExpression> newargs = new ListBuffer<>();
+		ListBuffer<JCExpression> varargs = new ListBuffer<>();
+		for (JCExpression arg : args) (fixed-- > 0 ? newargs : varargs).add(arg);
+		JCNewArray array = M.at(pos).NewArray(treeutils.makeType(pos, elemType), List.<JCExpression>nil(), varargs.toList());
+		array.type = types.makeArrayType(elemType);
+		return newargs.append(array).toList();
 	}
 
 	protected List<JCExpression> convertArgs(DiagnosticPosition pos, List<JCExpression> args, List<Type> argtypes) {
@@ -13005,6 +13008,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// as a fallback FIXME
 			if (rt instanceof Type.TypeVar) rt = calleeMethodSym.owner.type;
 			java.util.List<Pair<MethodSymbol, Type>> overridden = parents(calleeMethodSym, rt);
+			// The constructor of an anonymous class just calls the superclass constructor, so the specification used is
+			// the latter's (#1239)
+			MethodSymbol specifiedSym = calleeMethodSym;
+			if (that instanceof JmlNewClass jnc && jnc.def != null) {
+				MethodSymbol m = findParentConstructor(jnc);
+				if (m != null) {
+					specifiedSym = m;
+					overridden = java.util.List.of(pair(m, instantiatedParent(calleeMethodSym.owner.type, m.owner.type)));
+				}
+			}
 			
             boolean calleeIsPure = specs.isAnyPurityMethod(calleeMethodSym);
             boolean calleeIsEffectivelySpecPure = specs.isEffectivelySpecPureMethod(calleeMethodSym) && !isVoid; // FIXME - why is !isVOid needed
@@ -13034,6 +13047,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (print) Utils.debugOut().println("INHERTIED PA " + paramActuals_);
 			if (codeDefault != null && !calleeIsPure) effectivelyPure = false;
 			var specsIter = new SpecCaseIterator(calleeMethodSym, false, true);
+			if (specifiedSym != calleeMethodSym) specsIter.methodIterator = java.util.List.of(specifiedSym).iterator();
 			//if (print) System.out.println("ITERATOR HAS NEXT " + specsIter.hasNext() + " " + calleeIsPure + " " + effectivelyPure);
 			while (specsIter.hasNext()) {
 			    var info = specsIter.next();
@@ -13106,14 +13120,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			// The spec cases used below come from 'overridden', which includes overrides in the receiver's
 			// dynamic type that SpecCaseIterator does not visit; map their formals too (#1245)
-			// For an anonymous class they are those of the superclass constructor that it calls (#1455)
-			var specified = new ArrayList<MethodSymbol>();
-			for (var pair: overridden) specified.add(pair.first);
-			if (that instanceof JmlNewClass jnc && jnc.def != null) {
-				MethodSymbol m = findParentConstructor(jnc);
-				if (m != null) specified.add(m);
-			}
-			for (var msym: specified) {
+			for (var pair: overridden) {
+			    var msym = pair.first;
 			    var ds = specs.getDenestedSpecs(msym);
 			    java.util.List<VarSymbol> formals = ds != null && ds.decl != null
 			            ? ds.decl.params.stream().map(d -> d.sym).toList() : msym.params;
@@ -13529,19 +13537,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (!anyFound && !inliningCall) {
 				// No specs - set default
 
-				JmlSpecs.MethodSpecs s = specs.getAttrSpecs(calleeMethodSym);
+				JmlSpecs.MethodSpecs s = specs.getAttrSpecs(specifiedSym);
 				// System.out.println("GETTING SPECS FOR CALLEE " + calleeMethodSym + " " +
 				// calleeMethodSym.hashCode() + " " + s);
 				if (s == null) {
 					// The callee's defaults (not the caller's): they depend on its thrown types and purity (#1380)
-					s = JmlSpecs.instance(context).defaultSpecs(null, calleeMethodSym, that.pos);
-					specs.putAttrSpecs(calleeMethodSym, s); // FIXME - are these specs all attributed? Should we mark
+					s = JmlSpecs.instance(context).defaultSpecs(null, specifiedSym, that.pos);
+					specs.putAttrSpecs(specifiedSym, s); // FIXME - are these specs all attributed? Should we mark
 																// the specs status? will we actually need the specsEnv?
 					s.cases.deSugared = null;
 				} else {
 					JmlMethodDecl decl = s.cases.decl;
 					JmlMethodSpecs defaults = JmlSpecs.instance(context).defaultSpecs(decl,
-							decl == null ? calleeMethodSym : decl.sym, // FIXME - why is decl ever null?
+							decl == null ? specifiedSym : decl.sym, // FIXME - why is decl ever null?
 							decl == null ? that.pos : decl.pos).cases;
 					s.cases = defaults;
 					s.cases.deSugared = null;
@@ -13582,15 +13590,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				for (Pair<MethodSymbol, Type> pair : overridden) try (var text = inTextOf(pair.first.owner)) {
 					MethodSymbol mpsym = pair.first;
 					Type classType = pair.second;
-					if (mpsym.isConstructor() && mpsym.owner.isAnonymous() && mpsym == calleeMethodSym
-							&& that instanceof JmlNewClass) {
-						MethodSymbol m = findParentConstructor((JmlNewClass) that);
-						if (m != null) {
-							mpsym = m;
-							textClass = (ClassSymbol) m.owner;
-							classType = m.owner.type;
-						}
-					}
 					addStat(comment("... Preconditions of callee (" + calleeMethodSym.owner + ") " + mpsym.owner + "." + mpsym
 							+ " in " + classType.toString()));
 					
@@ -14202,15 +14201,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                  MethodSymbol parentSym = info.parentMethodSymbol();
 //                  Type classType = mpsym.owner.type;
                     
-                    if (parentSym.isConstructor() && parentSym.owner.isAnonymous() && parentSym == calleeMethodSym
-                            && that instanceof JmlNewClass) {
-                        MethodSymbol m = findParentConstructor((JmlNewClass) that);
-                        if (m != null) {
-                            parentSym = m;
-                            textClass = (ClassSymbol) m.owner;
-                            classType = m.owner.type;
-                        }
-                    }
                     //System.out.println("PARENT " + calleeMethodSym + " " + parentSym);
                     addStat(comment(that,"... Processing frame conditions of callee " + calleeMethodSym + " in " + classType.toString(),null));
                     
@@ -14326,15 +14316,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						
 						pushArithMode(mpsym, true);
 						try {
-						if (mpsym.isConstructor() && mpsym.owner.isAnonymous() && mpsym == calleeMethodSym
-								&& that instanceof JmlNewClass) {
-							MethodSymbol m = findParentConstructor((JmlNewClass) that);
-							if (m != null) {
-								mpsym = m;
-								textClass = (ClassSymbol) m.owner;
-								classType = m.owner.type;
-							}
-						}
 						if (calleeIsPure) {
 		                    addStat(comment(that, "... Not checking assignables of pure callee " + calleeMethodSym, null));
 		                } else {
@@ -15020,6 +15001,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										// false
 						if (cs.block != null) modelProgramPre = modelProgramPre == null ? copy(pre) : treeutils.makeOrSimp(that.pos, modelProgramPre, copy(pre));
 						if (racCaseUncheckable(cs)) continue;
+						// Under RAC an anonymous class's own initializers have also run by now; they may have thrown an exception or
+						// changed what the superclass constructor established (#1239). For ESC they come later (initializesHere).
+						if (rac && that instanceof JmlNewClass nc && nc.def instanceof JmlClassDecl cd && needsInitialization(cd)) continue;
 						condition = pre; // FIXME - is this right? what about the havoc statement?
 						ListBuffer<JCStatement> ensuresStats = new ListBuffer<JCStatement>();
 						ListBuffer<JCStatement> exsuresStats = new ListBuffer<JCStatement>();
@@ -16287,6 +16271,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// An anonymous class's constructor cannot be named: check the superclass constructor it calls (#1277)
 			Symbol ctor = that.def != null && that instanceof JmlNewClass jnc ? findParentConstructor(jnc) : that.constructor;
 			if (ctor != null) checkThatMethodIsCallable(that, ctor);
+		}
+		if (that.varargsElement != null) {
+			// As in visitApply. The constructor of an anonymous class has the qualifier of the 'new' as an additional formal.
+			int fixed = that.constructor.type.asMethodType().argtypes.length() - 1;
+			if (that.def != null && that.encl != null) fixed--;
+			that.args = collectVarargs(that.pos, that.args, fixed, that.varargsElement);
+			that.varargsElement = null;
 		}
 		Map<Symbol, Symbol> saved = pushMapSymbols();
 		try {
