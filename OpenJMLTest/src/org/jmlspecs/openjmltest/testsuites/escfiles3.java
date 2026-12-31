@@ -1269,6 +1269,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // As gitbug1239, but the anonymous class has initializers of its own
+    @Test
+    public void gitbug1239_init() {
+        helpEscSimple();
+    }
+
     // Varargs constructors (#1546)
     @Test
     public void gitbug1546() {

@@ -15001,6 +15001,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										// false
 						if (cs.block != null) modelProgramPre = modelProgramPre == null ? copy(pre) : treeutils.makeOrSimp(that.pos, modelProgramPre, copy(pre));
 						if (racCaseUncheckable(cs)) continue;
+						// Under RAC an anonymous class's own initializers have also run by now; they may have thrown an exception or
+						// changed what the superclass constructor established (#1239). For ESC they come later (initializesHere).
+						if (rac && that instanceof JmlNewClass nc && nc.def instanceof JmlClassDecl cd && needsInitialization(cd)) continue;
 						condition = pre; // FIXME - is this right? what about the havoc statement?
 						ListBuffer<JCStatement> ensuresStats = new ListBuffer<JCStatement>();
 						ListBuffer<JCStatement> exsuresStats = new ListBuffer<JCStatement>();

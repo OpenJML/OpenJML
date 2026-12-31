@@ -1326,6 +1326,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1344/TestJava.java", "test/gitbug1344", "TestJava");
     }
 
+    // The superclass constructor's specification at the creation of an anonymous object (#1239)
+    @Test
+    public void gitbug1239_rac() {
+        helpRac("test/gitbug1239_rac/TestJava.java", "test/gitbug1239_rac", "TestJava");
+    }
+
     // Varargs constructors (#1546)
     @Test
     public void gitbug1546_rac() {
