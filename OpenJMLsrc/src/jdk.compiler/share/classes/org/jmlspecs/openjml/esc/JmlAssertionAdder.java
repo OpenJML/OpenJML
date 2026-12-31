@@ -14042,7 +14042,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 				if (print) Utils.debugOut().println("APPLYHELPER-P " + calleeMethodSym.owner + " " + calleeMethodSym);
 
-				if (!anyVisibleSpecCases && anyThrowingSpecCases) {
+				boolean undefinedByThrow = !anyVisibleSpecCases && anyThrowingSpecCases;
+				if (undefinedByThrow) {
 					// Every visible spec case may throw: a call in a specification is undefined (#1380)
 					combinedPrecondition = treeutils.makeBooleanLiteral(that.pos, false);
 					anyVisibleSpecCases = true;
@@ -14111,6 +14112,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							((JmlStatementExpr) stat).description = combinedPrecondition.toString();
 						else if (stat instanceof JCTree.JCIf && ((JCIf) stat).thenpart instanceof JmlStatementExpr)
 							((JmlStatementExpr) ((JCIf) stat).thenpart).description = combinedPrecondition.toString();
+						if (undefinedByThrow && stat instanceof JmlStatementExpr st) {
+							// The false precondition is not one the user wrote, so say what it stands for (#1510)
+							st.optionalExpression = treeutils.makeStringLiteral(that.pos, JCDiagnostic.Factory.instance(context)
+									.fragment("esc.undefined.call.throws", calleeMethodSym).toString());
+						}
 						if (racPreconditionFailed != null) {
 							addStat(treeutils.makeAssignStat(that.pos, copy(racPreconditionFailed), treeutils.makeNot(that.pos, copy(combinedPrecondition))));
 						}

@@ -1,0 +1,50 @@
+test/gitbug1510/U.java:23: warning: A non-spec_pure method is being called where it is not permitted: U.notPure()
+        //@ assert notPure() == n;   // ERROR: may throw
+                          ^
+Proving methods in U
+Starting proof of U.U() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.U() with prover !!!! - no warnings
+Starting proof of U.notPure() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.notPure() with prover !!!! - no warnings
+Starting proof of U.thrower() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.thrower() with prover !!!! - no warnings
+Starting proof of U.split() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.split() with prover !!!! - no warnings
+Starting proof of U.m1() with prover !!!!
+test/gitbug1510/U.java:23: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1510/U.java:6:) in method m1: the specification of notPure() permits an exception, so this call is undefined
+        //@ assert notPure() == n;   // ERROR: may throw
+                          ^
+test/gitbug1510/U.java:6: verify: Associated declaration: test/gitbug1510/U.java:23:
+    public int notPure() { return n; }    // default: may throw a RuntimeException
+               ^
+Completed proof of U.m1() with prover !!!! - with warnings
+Starting proof of U.m2() with prover !!!!
+test/gitbug1510/U.java:27: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1510/U.java:11:) in method m2: the specification of thrower() permits an exception, so this call is undefined
+        //@ assert thrower() == n;   // ERROR: may throw
+                          ^
+test/gitbug1510/U.java:11: verify: Associated declaration: test/gitbug1510/U.java:27:
+    public int thrower() { if (n < 0) throw new IllegalStateException(); return n; }
+               ^
+Completed proof of U.m2() with prover !!!! - with warnings
+Starting proof of U.m3() with prover !!!!
+test/gitbug1510/U.java:31: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1510/U.java:20:) in method m3
+        //@ assert split() == n;     // ERROR: an ordinary false precondition
+                        ^
+test/gitbug1510/U.java:20: verify: Associated declaration: test/gitbug1510/U.java:31:
+    public int split() { if (n < 0) throw new IllegalStateException(); return n; }
+               ^
+test/gitbug1510/U.java:14: verify: Precondition conjunct is false: n >= 0
+    //@   requires n >= 0;
+                     ^
+Completed proof of U.m3() with prover !!!! - with warnings
+Completed proving methods in U
+1 warning
+7 verification failures
