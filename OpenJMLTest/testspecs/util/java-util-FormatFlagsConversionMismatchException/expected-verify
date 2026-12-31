@@ -8,5 +8,7 @@ Completed proof of java.util.FormatFlagsConversionMismatchException.getFlags() w
 Starting proof of java.util.FormatFlagsConversionMismatchException.getConversion() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.FormatFlagsConversionMismatchException.getConversion() with prover !!!! - no warnings
-Skipping proof of java.util.FormatFlagsConversionMismatchException.getMessage() (Skipping java.util.FormatFlagsConversionMismatchException.getMessage because it matches the exclusion getMessage)
+Starting proof of java.util.FormatFlagsConversionMismatchException.getMessage() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.FormatFlagsConversionMismatchException.getMessage() with prover !!!! - no warnings
 Completed proving methods in java.util.FormatFlagsConversionMismatchException

@@ -1,0 +1,90 @@
+Proving methods in TestRemoteException
+Starting proof of TestRemoteException.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRemoteException.construct() with prover !!!! - no warnings
+Starting proof of TestRemoteException.construct_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRemoteException.construct_String() with prover !!!! - no warnings
+Starting proof of TestRemoteException.construct_String_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRemoteException.construct_String_Throwable() with prover !!!! - no warnings
+Starting proof of TestRemoteException.assignDetail() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRemoteException.assignDetail() with prover !!!! - no warnings
+Starting proof of TestRemoteException.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check e0.detail != null;
+            ^
+Completed proof of TestRemoteException.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check msg != null;
+            ^
+Completed proof of TestRemoteException.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestRemoteException.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+Completed proof of TestRemoteException.wrong_construct_4() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check e0.detail != null;
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
+        //@ check !(msg != null && msg.equals("m"));
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
+        //@ check msg1 != null;
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_5() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_Throwable_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_1
+        //@ check e0.detail != c;
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_Throwable_1() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_Throwable_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_2
+        //@ check e0.getCause() != c;
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_Throwable_2() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_Throwable_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_3
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_Throwable_3() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_Throwable_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_4
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_Throwable_4() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_construct_String_Throwable_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_5
+        //@ check !(msg1 != null && msg1.equals("m"));
+            ^
+Completed proof of TestRemoteException.wrong_construct_String_Throwable_5() with prover !!!! - with warnings
+Starting proof of TestRemoteException.wrong_assignDetail() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-rmi-RemoteException/TestRemoteException.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_assignDetail
+        //@ check e0.getCause() != c;
+            ^
+Completed proof of TestRemoteException.wrong_assignDetail() with prover !!!! - with warnings
+Completed proving methods in TestRemoteException
+15 verification failures
