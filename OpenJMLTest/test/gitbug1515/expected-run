@@ -1,0 +1,40 @@
+OUT:
+Blocks
+  static x
+  instance x
+Bodies
+  body
+  after block
+  body
+  after if
+  body
+  body
+  after loop
+Violated
+test/gitbug1515/TestJava.java:89: verify: JML signals condition is false
+            //@ refining
+                ^
+test/gitbug1515/TestJava.java:91: verify: Associated declaration: test/gitbug1515/TestJava.java:89:
+            //@   signals (RuntimeException e) e == null;
+                  ^
+  static x
+test/gitbug1515/TestJava.java:99: verify: JML signals condition is false
+            //@ refining
+                ^
+test/gitbug1515/TestJava.java:101: verify: Associated declaration: test/gitbug1515/TestJava.java:99:
+            //@   signals (RuntimeException e) e == null;
+                  ^
+  instance x
+Leaves
+  caught x
+Lambda
+test/gitbug1515/TestJava.java:127: verify: JML signals condition is false
+        //@ refining
+            ^
+test/gitbug1515/TestJava.java:129: verify: Associated declaration: test/gitbug1515/TestJava.java:127:
+        //@   signals (RuntimeException e) false;
+              ^
+  caught x
+END
+
+ERR:
