@@ -853,7 +853,7 @@ public class JmlOption {
     static public JmlOption find(/*@ non_null */ String s) {
         var o = map.get(s);
         if (o == null) {
-            if (s.length() >= 2 && s.charAt(1) != '-') o = map.get("-"+s);
+            if (s.length() >= 2 && s.charAt(0) == '-' && s.charAt(1) != '-') o = map.get("-"+s);
         }
         return o;
     }
