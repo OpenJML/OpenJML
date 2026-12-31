@@ -1,0 +1,44 @@
+OUT:
+noArgs 0 1
+args 5 1
+sameType 2 1
+make 3
+arg 6
+order 6 3
+instance 7 1002
+named 8 1
+test/gitbug1500/TestJava.java:53: verify: JML precondition is false
+        print("wrong_pre", p.new A(-5) { }); // ERROR
+                             ^
+test/gitbug1500/TestJava.java:53: verify: Associated declaration: test/gitbug1500/TestJava.java:53:
+        print("wrong_pre", p.new A(-5) { }); // ERROR
+                                       ^
+test/gitbug1500/TestJava.java:9: verify: JML precondition is false
+        //@ requires i > 0;
+            ^
+wrong_pre -5 1
+test/gitbug1500/TestJava.java:56: verify: JML precondition is false
+        print("wrong_nullArg", p.new A(9, null) { }); // ERROR
+                                 ^
+test/gitbug1500/TestJava.java:56: verify: JML actual argument may not be null: o in TestJava.7.(TestJava,int,Object)
+        print("wrong_nullArg", p.new A(9, null) { }); // ERROR
+                                          ^
+test/gitbug1500/TestJava.java:56: verify: Associated declaration: test/gitbug1500/TestJava.java:56:
+        print("wrong_nullArg", p.new A(9, null) { }); // ERROR
+                                                ^
+test/gitbug1500/TestJava.java:13: verify: JML precondition is false
+        public A(int i, Object o) { k = i; }
+               ^
+test/gitbug1500/TestJava.java:13: verify: JML actual argument may not be null: o in TestJava.A.A(int,Object)
+        public A(int i, Object o) { k = i; }
+                               ^
+test/gitbug1500/TestJava.java:56: verify: JML precondition is false
+        print("wrong_nullArg", p.new A(9, null) { }); // ERROR
+                                                ^
+test/gitbug1500/TestJava.java:56: verify: JML actual argument may not be null: o in TestJava.7.(TestJava,int,Object)
+        print("wrong_nullArg", p.new A(9, null) { }); // ERROR
+                                                ^
+wrong_nullArg 9 1
+nullQualifier
+
+ERR:
