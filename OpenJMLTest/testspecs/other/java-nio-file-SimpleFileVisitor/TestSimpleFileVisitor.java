@@ -11,6 +11,7 @@ public class TestSimpleFileVisitor {
         wrong_overrides_2(new Sub(), Path.of("."), Files.readAttributes(Path.of("."), BasicFileAttributes.class));
         wrong_overrides_3(new Sub(), Path.of("."), Files.readAttributes(Path.of("."), BasicFileAttributes.class));
         wrong_overrides_4(new Sub(), Path.of("."), Files.readAttributes(Path.of("."), BasicFileAttributes.class));
+        new Rethrow().failures(Path.of("."), new IOException());
         System.out.println("DONE");
     }
 
@@ -80,5 +81,21 @@ public class TestSimpleFileVisitor {
         r = v.visitFileFailed(p, new IOException());
         r = v.postVisitDirectory(p, null);
         //@ check r == null;
+    }
+
+    // The inherited methods throw the exception that they are given
+    static class Rethrow extends SimpleFileVisitor<Path> {
+        //@ public normal_behavior ensures true;
+        //@ pure
+        public Rethrow() { super(); }
+
+        public void failures(Path p, IOException exc) {
+            /*@ nullable */ IOException thrown = null;
+            try { super.visitFileFailed(p, exc); } catch (IOException e) { thrown = e; }
+            //@ check thrown == exc;
+            thrown = null;
+            try { super.postVisitDirectory(p, exc); } catch (IOException e) { thrown = e; }
+            //@ check thrown == exc;
+        }
     }
 }
