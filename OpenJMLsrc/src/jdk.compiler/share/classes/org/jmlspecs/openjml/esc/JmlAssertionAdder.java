@@ -22033,6 +22033,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// Initializers of this class set these; an enclosing method still needs its own (#1459)
 		VarSymbol savedExceptionSym = this.exceptionSym;
 		VarSymbol savedTerminationSym = this.terminationSym;
+		// Initializers are translated outside any method, but may bind variables, e.g. of a signals clause (#1515)
+		var savedParamActuals = this.paramActuals_;
+		if (savedParamActuals == null) this.paramActuals_ = new HashMap<>();
 		this.currentEnv = this.currentEnv.pushEnvCopy();
 //		JCExpression savedThisExpr = this.currentEnv.currentReceiver;
 //		IArithmeticMode savedMode = this.currentEnv.arithmeticMode;
@@ -22200,6 +22203,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.isAllocSym = savedIsAllocSym;
 			this.exceptionSym = savedExceptionSym;
 			this.terminationSym = savedTerminationSym;
+			this.paramActuals_ = savedParamActuals;
 			this.currentEnv = this.currentEnv.popEnv();
 			this.enclosingExpr = null;
 			JmlOptions.instance(context).popOptions();
@@ -28001,7 +28005,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         JCExpression prev = paramActuals_.put(vdo.sym, treeutils.makeIdent(vdo.pos, vd.sym));
         ListBuffer<JCStatement> check = pushBlock();
         try {
-            vd.init = exception;
+            vd.init = rac ? M.at(vdo).TypeCast(vdo.type, exception) : exception; // 'exception' may be a Throwable (#1516)
             addStat(vd);
             body.run();
         } finally {

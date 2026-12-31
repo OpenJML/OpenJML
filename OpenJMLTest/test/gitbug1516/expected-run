@@ -1,0 +1,14 @@
+OUT:
+anonymous x
+local x
+member x
+test/gitbug1516/TestJava.java:45: verify: JML signals condition is false
+                    //@ refining
+                        ^
+test/gitbug1516/TestJava.java:47: verify: Associated declaration: test/gitbug1516/TestJava.java:45:
+                    //@   signals (RuntimeException e) q == 2;
+                          ^
+block x
+END
+
+ERR:

@@ -1319,4 +1319,16 @@ public class racfiles extends RacBase {
     public void gitbug1344() {
         helpRac("test/gitbug1344/TestJava.java", "test/gitbug1344", "TestJava");
     }
+
+    // Refining statements with a signals clause in initializer blocks and field initializers (#1515)
+    @Test
+    public void gitbug1515() {
+        helpRac("test/gitbug1515/TestJava.java", "test/gitbug1515", "TestJava");
+    }
+
+    // Refining statements with a signals clause in anonymous, local and member classes (#1516)
+    @Test
+    public void gitbug1516() {
+        helpRac("test/gitbug1516/TestJava.java", "test/gitbug1516", "TestJava");
+    }
 }
