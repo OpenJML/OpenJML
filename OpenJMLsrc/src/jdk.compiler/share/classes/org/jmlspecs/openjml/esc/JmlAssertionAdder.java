@@ -12172,7 +12172,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (a instanceof JCMemberReference) {
 					a = convertExpr(a);
 				}
-				out.add(a);
+				out.add(saveFunctionalArg(a));
 				continue;
 			}
 			a = convertExpr(a);
@@ -12205,7 +12205,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (useMethodAxioms && translatingJML) {
 			} else if ((a instanceof JCIdent) && ((JCIdent) a).name.toString().startsWith(Strings.tmpVarString)) {
 			} else if ((a instanceof JCIdent) && localVariables.containsKey(((JCIdent) a).sym)) {
-			} else if (!localVariables.isEmpty() || a instanceof JCLambda || a instanceof JCMemberReference) {
+			} else if (!localVariables.isEmpty()) {
+			} else if (a instanceof JCLambda || a instanceof JCMemberReference) {
+				a = saveFunctionalArg(a);
 			} else if (splitExpressions) { // FIXME - at least we need to prevent temporaries when formulating Method
 											// axioms
 				// This check is a hack and a bit expensive. It makes sure that
@@ -12238,6 +12240,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			out = newout;
 //		}
 		return out.toList();
+	}
+
+	/** For RAC, saves an argument that is a lambda or method reference in a temporary, so that the callee's specifications are
+	 * checked for the argument itself and not a copy of it (#1517). ESC needs to see the lambda. */
+	private JCExpression saveFunctionalArg(JCExpression a) {
+		return rac && splitExpressions && !translatingJML && localVariables.isEmpty()
+				&& (a instanceof JCLambda || a instanceof JCMemberReference) ? newTemp(a) : a;
 	}
 
 	public boolean useMethodAxioms;

@@ -1,0 +1,21 @@
+OUT:
+lambda method
+lambda method
+1
+b
+derived
+test/gitbug1517/Args.java:24: verify: JML postcondition is false
+    public static Supplier<Object> other(Supplier<Object> s) {
+                                   ^
+test/gitbug1517/Args.java:22: verify: Associated declaration: test/gitbug1517/Args.java:24:
+    //@   ensures \result == s;
+          ^
+test/gitbug1517/Args.java:65: verify: JML postcondition is false
+        s = other(() -> "other");
+                 ^
+test/gitbug1517/Args.java:22: verify: Associated declaration: test/gitbug1517/Args.java:65:
+    //@   ensures \result == s;
+          ^
+DONE
+
+ERR:

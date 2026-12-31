@@ -566,6 +566,12 @@ public class racfiles extends RacBase {
         helpCompileRun("L");
     }
 
+    @Test
+    public void gitbug1517() {
+        // Postconditions about an argument that is a lambda or method reference (#1517)
+        helpCompileRun("Args");
+    }
+
     // The program of gitbug1207, at runtime
     @Test
     public void gitbug1207_rac() {
