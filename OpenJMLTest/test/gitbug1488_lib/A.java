@@ -22,19 +22,19 @@ public class A {
         new A();
         //@ loop_invariant k._bytes.length == 8;
         for (int i = 0; i < 1; i++) {}
-        Integer five = 5;
-        //@ check five.theInteger == 9;
+        Thread t = new Thread();
+        //@ check t.dead;
         //@ check java.security.MessageDigest.SHA256_SIZE == 10; // false: the value of a constant is known
         try {
-            ghost(five);
+            ghost(t);
         } catch (Error e) {
             System.out.println("Caught " + e.getClass());
         }
     }
 
     // Not skipped, since a later use of z would be wrong
-    static void ghost(Integer five) {
-        //@ ghost int z = five.theInteger;
+    static void ghost(Thread t) {
+        //@ ghost boolean z = t.dead;
         System.out.println("NOT REACHED");
     }
 }
