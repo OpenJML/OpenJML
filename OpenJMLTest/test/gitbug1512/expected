@@ -1,0 +1,29 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.get() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Test.get() with prover !!!! - no warnings
+Starting proof of Test.get(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Test.get(int) with prover !!!! - no warnings
+Starting proof of Test.inc() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.inc() with prover !!!! - no warnings
+Starting proof of Test.swap(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Test.swap(int,int) with prover !!!! - no warnings
+Starting proof of Test.client(Test) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.client(Test) with prover !!!! - no warnings
+Starting proof of Test.feasible(Test) with prover !!!!
+test/gitbug1512/Test.java:53: verify: The prover cannot establish an assertion (Assert) in method feasible
+        //@ assert false; // ERROR
+            ^
+Completed proof of Test.feasible(Test) with prover !!!! - with warnings
+Starting proof of Test.labels(Test) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.labels(Test) with prover !!!! - no warnings
+Completed proving methods in Test
+1 verification failure

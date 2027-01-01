@@ -1,0 +1,80 @@
+Proving methods in TestWeakHashMap
+Starting proof of TestWeakHashMap.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.empty() with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.getOrDefault(String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.getOrDefault(String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.putIfAbsent(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.putIfAbsent(String,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.putIfAbsentPresent(java.util.WeakHashMap<String,Integer>,String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.putIfAbsentPresent(java.util.WeakHashMap<String,Integer>,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.removeKeyValue(java.util.WeakHashMap<String,Integer>,String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.removeKeyValue(java.util.WeakHashMap<String,Integer>,String,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.removeOther(java.util.WeakHashMap<String,Integer>,String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.removeOther(java.util.WeakHashMap<String,Integer>,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.replacePresent(java.util.WeakHashMap<String,Integer>,String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.replacePresent(java.util.WeakHashMap<String,Integer>,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.replaceValue(java.util.WeakHashMap<String,Integer>,String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.replaceValue(java.util.WeakHashMap<String,Integer>,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.mergeRemove(java.util.WeakHashMap<String,Integer>,String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.mergeRemove(java.util.WeakHashMap<String,Integer>,String,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.removeFromEmpty(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.removeFromEmpty(String,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.replaceAbsent(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.replaceAbsent(String,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.computeIfAbsent(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.computeIfAbsent(String,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.computeIfAbsentNew(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.computeIfAbsentNew(String) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.computeIfPresent(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.computeIfPresent(String) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.compute(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.compute(String) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.merge(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.merge(String,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.clear(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.clear(String,Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.forEachNull(java.util.function.@Nullable BiConsumer<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.forEachNull(java.util.function.@Nullable BiConsumer<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.replaceAllNull(java.util.function.@Nullable BiFunction<String,Integer,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.replaceAllNull(java.util.function.@Nullable BiFunction<String,Integer,Integer>) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.computeNull(java.util.function.@Nullable BiFunction<String,Integer,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.computeNull(java.util.function.@Nullable BiFunction<String,Integer,Integer>) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.mergeNull(@Nullable Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.mergeNull(@Nullable Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.nulls(@Nullable String,@Nullable Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.nulls(@Nullable String,@Nullable Integer) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.capacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.capacity(int) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.badCapacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.badCapacity(int) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.badLoad(float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.badLoad(float) with prover !!!! - no warnings
+Starting proof of TestWeakHashMap.copy(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakHashMap.copy(String,Integer) with prover !!!! - no warnings
+Completed proving methods in TestWeakHashMap

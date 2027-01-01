@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-LongFunction/TestLongFunction.java:39: verify: JML assertion is false
+        //@ check r != Boolean.TRUE;
+            ^
+testspecs/other/java-util-function-LongFunction/TestLongFunction.java:45: verify: JML assertion is false
+        //@ check r != Boolean.TRUE;
+            ^
+DONE
+
+ERR:

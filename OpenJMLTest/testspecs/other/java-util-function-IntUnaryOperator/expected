@@ -1,0 +1,42 @@
+Proving methods in TestIntUnaryOperator
+Proving methods in TestIntUnaryOperator.Impl
+Starting proof of TestIntUnaryOperator.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntUnaryOperator.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestIntUnaryOperator.Impl.applyAsInt(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestIntUnaryOperator.Impl.applyAsInt(int) with prover !!!! - no warnings
+Completed proving methods in TestIntUnaryOperator.Impl
+Starting proof of TestIntUnaryOperator.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntUnaryOperator.implementation() with prover !!!! - no warnings
+Starting proof of TestIntUnaryOperator.arbitrary(java.util.function.IntUnaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntUnaryOperator.arbitrary(java.util.function.IntUnaryOperator) with prover !!!! - no warnings
+Starting proof of TestIntUnaryOperator.wrong_arbitrary(java.util.function.IntUnaryOperator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-IntUnaryOperator/TestIntUnaryOperator.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 3;
+            ^
+Completed proof of TestIntUnaryOperator.wrong_arbitrary(java.util.function.IntUnaryOperator) with prover !!!! - with warnings
+Starting proof of TestIntUnaryOperator.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-IntUnaryOperator/TestIntUnaryOperator.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 3;
+            ^
+Completed proof of TestIntUnaryOperator.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestIntUnaryOperator.compose() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntUnaryOperator.compose() with prover !!!! - no warnings
+Starting proof of TestIntUnaryOperator.compose_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntUnaryOperator.compose_null() with prover !!!! - no warnings
+Starting proof of TestIntUnaryOperator.andThen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntUnaryOperator.andThen() with prover !!!! - no warnings
+Starting proof of TestIntUnaryOperator.andThen_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntUnaryOperator.andThen_null() with prover !!!! - no warnings
+Starting proof of TestIntUnaryOperator.identity() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntUnaryOperator.identity() with prover !!!! - no warnings
+Completed proving methods in TestIntUnaryOperator
+2 verification failures

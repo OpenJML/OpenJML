@@ -1,0 +1,22 @@
+Proving methods in TestCalendarDataProvider
+Proving methods in TestCalendarDataProvider.Sample
+Starting proof of TestCalendarDataProvider.Sample.Sample() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarDataProvider.Sample.Sample() with prover !!!! - no warnings
+Starting proof of TestCalendarDataProvider.Sample.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCalendarDataProvider.Sample.getAvailableLocales() with prover !!!! - no warnings
+Starting proof of TestCalendarDataProvider.Sample.getFirstDayOfWeek(java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCalendarDataProvider.Sample.getFirstDayOfWeek(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestCalendarDataProvider.Sample.getMinimalDaysInFirstWeek(java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCalendarDataProvider.Sample.getMinimalDaysInFirstWeek(java.util.Locale) with prover !!!! - no warnings
+Completed proving methods in TestCalendarDataProvider.Sample
+Starting proof of TestCalendarDataProvider.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCalendarDataProvider.sample() with prover !!!! - no warnings
+Starting proof of TestCalendarDataProvider.use(java.util.spi.CalendarDataProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarDataProvider.use(java.util.spi.CalendarDataProvider) with prover !!!! - no warnings
+Completed proving methods in TestCalendarDataProvider

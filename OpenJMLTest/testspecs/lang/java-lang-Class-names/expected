@@ -1,0 +1,31 @@
+Proving methods in TestClassNames
+Starting proof of TestClassNames.names(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.names(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassNames.byName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.byName() with prover !!!! - no warnings
+Starting proof of TestClassNames.inModule(Module) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.inModule(Module) with prover !!!! - no warnings
+Starting proof of TestClassNames.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.nullName(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestClassNames.nullModule(@Nullable Module) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.nullModule(@Nullable Module) with prover !!!! - no warnings
+Starting proof of TestClassNames.create(Class<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.create(Class<Object>) with prover !!!! - no warnings
+Starting proof of TestClassNames.resources(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.resources(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassNames.nullResource(Class<?>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.nullResource(Class<?>,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestClassNames.nullStream(Class<?>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassNames.nullStream(Class<?>,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestClassNames
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Class-names/TestClassNames.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

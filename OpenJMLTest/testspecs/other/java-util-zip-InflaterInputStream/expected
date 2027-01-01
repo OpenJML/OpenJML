@@ -1,0 +1,26 @@
+Proving methods in TestInflaterInputStream
+Starting proof of TestInflaterInputStream.read(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterInputStream.read(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterInputStream.available(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterInputStream.available(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterInputStream.closed(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterInputStream.closed(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterInputStream.reset(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterInputStream.reset(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterInputStream.badSize(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterInputStream.badSize(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterInputStream.badSkip(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterInputStream.badSkip(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterInputStream.nullInflater(java.util.zip.@Nullable Inflater,java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterInputStream.nullInflater(java.util.zip.@Nullable Inflater,java.io.InputStream) with prover !!!! - no warnings
+Completed proving methods in TestInflaterInputStream

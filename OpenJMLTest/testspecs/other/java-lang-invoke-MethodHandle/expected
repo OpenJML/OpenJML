@@ -1,0 +1,44 @@
+Proving methods in TestMethodHandle
+Starting proof of TestMethodHandle.other() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.other() with prover !!!! - no warnings
+Starting proof of TestMethodHandle.invoke(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.invoke(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.invokeExact(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.invokeExact(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.invokePlain(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.invokePlain(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.fixed(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.fixed(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.query(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.query(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.asType(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.asType(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.bindTo(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.bindTo(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.spread(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.spread(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.collect(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.collect(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.varargs(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.varargs(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.nullType(invoke.MethodHandle,invoke.@Nullable MethodType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.nullType(invoke.MethodHandle,invoke.@Nullable MethodType) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.nullArray(invoke.MethodHandle,@Nullable Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.nullArray(invoke.MethodHandle,@Nullable Class<?>) with prover !!!! - no warnings
+Starting proof of TestMethodHandle.nullArguments(invoke.MethodHandle,java.util.@Nullable List<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandle.nullArguments(invoke.MethodHandle,java.util.@Nullable List<?>) with prover !!!! - no warnings
+Completed proving methods in TestMethodHandle

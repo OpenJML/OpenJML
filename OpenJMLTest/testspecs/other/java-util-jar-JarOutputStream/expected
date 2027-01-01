@@ -1,0 +1,11 @@
+Proving methods in TestJarOutputStream
+Starting proof of TestJarOutputStream.entries(java.io.OutputStream,java.util.jar.Manifest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarOutputStream.entries(java.io.OutputStream,java.util.jar.Manifest) with prover !!!! - no warnings
+Starting proof of TestJarOutputStream.plain(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarOutputStream.plain(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestJarOutputStream.nullManifest(java.io.OutputStream,java.util.jar.@Nullable Manifest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarOutputStream.nullManifest(java.io.OutputStream,java.util.jar.@Nullable Manifest) with prover !!!! - no warnings
+Completed proving methods in TestJarOutputStream

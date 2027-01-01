@@ -1,0 +1,22 @@
+Proving methods in TestObjIntConsumer
+Proving methods in TestObjIntConsumer.Impl
+Starting proof of TestObjIntConsumer.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjIntConsumer.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestObjIntConsumer.Impl.accept(Object,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjIntConsumer.Impl.accept(Object,int) with prover !!!! - no warnings
+Completed proving methods in TestObjIntConsumer.Impl
+Starting proof of TestObjIntConsumer.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjIntConsumer.implementation() with prover !!!! - no warnings
+Starting proof of TestObjIntConsumer.arbitrary(java.util.function.ObjIntConsumer<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjIntConsumer.arbitrary(java.util.function.ObjIntConsumer<Object>) with prover !!!! - no warnings
+Starting proof of TestObjIntConsumer.wrong_arbitrary(java.util.function.ObjIntConsumer<Object>,TestObjIntConsumer.Impl) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ObjIntConsumer/TestObjIntConsumer.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check g.last != 0;
+            ^
+Completed proof of TestObjIntConsumer.wrong_arbitrary(java.util.function.ObjIntConsumer<Object>,TestObjIntConsumer.Impl) with prover !!!! - with warnings
+Completed proving methods in TestObjIntConsumer
+1 verification failure

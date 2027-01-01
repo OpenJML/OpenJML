@@ -306,11 +306,11 @@ test/gitbug1253/TestJava.java:213: verify: The prover cannot establish an assert
             ^
 Completed proof of TestJava.undefinedSame(TestJava.Undef) with prover !!!! - with warnings
 Starting proof of TestJava.<T>generic(T,T) with prover !!!!
-test/gitbug1253/TestJava.java:222: verify: The prover cannot establish an assertion (Assert) in method <T>generic
-        //@ check b; // ERROR
-            ^
 test/gitbug1253/TestJava.java:223: verify: The prover cannot establish an assertion (Assert) in method <T>generic
         //@ check !b; // ERROR
+            ^
+test/gitbug1253/TestJava.java:222: verify: The prover cannot establish an assertion (Assert) in method <T>generic
+        //@ check b; // ERROR
             ^
 Completed proof of TestJava.<T>generic(T,T) with prover !!!! - with warnings
 Starting proof of TestJava.noEquals() with prover !!!!

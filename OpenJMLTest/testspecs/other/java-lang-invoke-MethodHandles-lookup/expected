@@ -1,0 +1,75 @@
+Proving methods in TestMethodHandlesLookup
+Proving methods in TestMethodHandlesLookup.Box
+Starting proof of TestMethodHandlesLookup.Box.Box() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.Box.Box() with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.Box.half(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestMethodHandlesLookup.Box.half(int) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.Box.one(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestMethodHandlesLookup.Box.one(int) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.Box.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.Box.<clinit>() with prover !!!! - no warnings
+Completed proving methods in TestMethodHandlesLookup.Box
+Starting proof of TestMethodHandlesLookup.modes(invoke.MethodHandles.Lookup,Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.modes(invoke.MethodHandles.Lookup,Class<?>) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.drop(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.drop(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.badDrop(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.badDrop(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.inPrimitive(invoke.MethodHandles.Lookup,Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.inPrimitive(invoke.MethodHandles.Lookup,Class<?>) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.inNull(invoke.MethodHandles.Lookup,@Nullable Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.inNull(invoke.MethodHandles.Lookup,@Nullable Class<?>) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.methods(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.methods(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.special(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.special(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.fields(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.fields(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.variables(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.variables(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.classes(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.classes(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.unreflect(invoke.MethodHandles.Lookup,reflect.Method,reflect.Constructor<TestMethodHandlesLookup.Box>,reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.unreflect(invoke.MethodHandles.Lookup,reflect.Method,reflect.Constructor<TestMethodHandlesLookup.Box>,reflect.Field) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.unreflectSpecial(invoke.MethodHandles.Lookup,reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.unreflectSpecial(invoke.MethodHandles.Lookup,reflect.Method) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.reveal(invoke.MethodHandles.Lookup,reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.reveal(invoke.MethodHandles.Lookup,reflect.Method) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.define(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.define(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.defineHidden(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.defineHidden(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.privateLookup(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.privateLookup(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.data(invoke.MethodHandles.Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.data(invoke.MethodHandles.Lookup) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.nullMethod(invoke.MethodHandles.Lookup,reflect.@Nullable Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.nullMethod(invoke.MethodHandles.Lookup,reflect.@Nullable Method) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesLookup.nullName(invoke.MethodHandles.Lookup,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesLookup.nullName(invoke.MethodHandles.Lookup,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestMethodHandlesLookup
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-invoke-MethodHandles-lookup/TestMethodHandlesLookup.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

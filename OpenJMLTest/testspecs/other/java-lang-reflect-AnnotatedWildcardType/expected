@@ -1,0 +1,13 @@
+Proving methods in TestAnnotatedWildcardType
+Proving methods in TestAnnotatedWildcardType.Lists
+Starting proof of TestAnnotatedWildcardType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedWildcardType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedWildcardType.Lists
+Starting proof of TestAnnotatedWildcardType.parts(reflect.AnnotatedWildcardType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedWildcardType.parts(reflect.AnnotatedWildcardType) with prover !!!! - no warnings
+Starting proof of TestAnnotatedWildcardType.owner(reflect.AnnotatedWildcardType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedWildcardType.owner(reflect.AnnotatedWildcardType) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedWildcardType

@@ -1,0 +1,23 @@
+Proving methods in TestIntegerUnsigned
+Starting proof of TestIntegerUnsigned.text(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntegerUnsigned.text(int) with prover !!!! - no warnings
+Starting proof of TestIntegerUnsigned.parse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntegerUnsigned.parse() with prover !!!! - no warnings
+Starting proof of TestIntegerUnsigned.badRange(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntegerUnsigned.badRange(String) with prover !!!! - no warnings
+Starting proof of TestIntegerUnsigned.badUnsignedRange(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntegerUnsigned.badUnsignedRange(String) with prover !!!! - no warnings
+Starting proof of TestIntegerUnsigned.nullUnsigned(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntegerUnsigned.nullUnsigned(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestIntegerUnsigned.bits(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntegerUnsigned.bits(int) with prover !!!! - no warnings
+Starting proof of TestIntegerUnsigned.constants(Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntegerUnsigned.constants(Integer) with prover !!!! - no warnings
+Completed proving methods in TestIntegerUnsigned

@@ -11,7 +11,7 @@ public class binaries extends TCBase {
     @Test
     public void testBinary() {
         addMockFile("$A/java/io/File.jml",
-                "package java.io; //@ model class VVV{}\n public class File implements Serializable, Comparable<File> { \n//@model static public class TTT {} \n }");
+                "package java.io; //@ model class VVV{}\n public class File implements Serializable, Comparable<File> { \n//@model static public class TTT {} \n /*@ spec_pure */ public boolean isAbsolute(); }");
         helpTCText("A.java",
                 """
                  class A {
@@ -29,7 +29,7 @@ public class binaries extends TCBase {
                 "public class File  implements Serializable, Comparable<File> { \n" +
                 " public void m() {  }\n" +
                 "//@ model static class TTT { static int j; } " +
-                "\n }");
+                "\n /*@ spec_pure */ public boolean isAbsolute(); }");
         helpTCText("A.java",
                 """
                  class A {
@@ -48,7 +48,7 @@ public class binaries extends TCBase {
                 "public class File implements Serializable, Comparable<File> { \n" +
                 " public void exists() { /*@ assert true; assume true; */ }\n" +
                 "//@ model static class TTT { static int j; } " +
-                "\n }");
+                "\n /*@ spec_pure */ public boolean isAbsolute(); }");
         helpTCText("A.java",
                 """
                  class A {
@@ -68,7 +68,7 @@ public class binaries extends TCBase {
                 "package java.io; \n" +
                 "public class File implements Serializable, Comparable<File> { \n" +
                 " public boolean renameTo(String dest);\n" +
-                "}\n");
+                "/*@ spec_pure */ public boolean isAbsolute(); }\n");
         helpTCText("A.java",
                 """
                  class A {
@@ -87,7 +87,7 @@ public class binaries extends TCBase {
                 "public class File implements Serializable, Comparable<File> { \n" +
                 "/*@ public invariant VVV.i; public invariant TTT.j; */ \n" +
                 "//@ model public static class TTT { public static int j; } \n" +
-                "}\n ");
+                "/*@ spec_pure */ public boolean isAbsolute(); }\n ");
         helpTCText("A.java",
                 """
                 class A {
@@ -112,7 +112,7 @@ public class binaries extends TCBase {
                 "public class File implements Serializable, Comparable<File> { \n" +
                 "  static public int j;\n" +
                 "  //@ ghost static public int k; \n" +
-                "}\n ");
+                "/*@ spec_pure */ public boolean isAbsolute(); }\n ");
         helpTCText("A.java",
                 """
                 import java.io.File; class A {
@@ -137,7 +137,7 @@ public class binaries extends TCBase {
         addMockFile("$A/java/io/File.jml",
                 "package java.io; \n" +
                 "public class File implements Serializable, Comparable<File> { \n" +
-                "}\n" +
+                "/*@ spec_pure */ public boolean isAbsolute(); }\n" +
                 "class Extra {}\n");
         helpTCText("/A.java",
                 """
@@ -159,7 +159,7 @@ public class binaries extends TCBase {
                 "public class File implements Serializable, Comparable<File> { \n" +
                 "  @Deprecated public java.net.URL toURL() throws java.net.MalformedURLException;\n" +
                 "  @Deprecated public boolean exists();\n" +
-                "}\n");
+                "/*@ spec_pure */ public boolean isAbsolute(); }\n");
         helpTCText("/A.java",
                 """
                 class A {
@@ -177,7 +177,7 @@ public class binaries extends TCBase {
                 "package java.io; \n" +
                 "public class File implements Serializable, Comparable<File> { \n" +
                 "  //@ model public boolean exists();\n" +
-                "}\n");
+                "/*@ spec_pure */ public boolean isAbsolute(); }\n");
         helpTCText("/A.java",
                 """
                 class A {
@@ -195,7 +195,7 @@ public class binaries extends TCBase {
                 "package java.io; \n" +
                 "public class File implements Serializable, Comparable<File> { \n" +
                 "  //@ model public int exists();\n" +
-                "}\n");
+                "/*@ spec_pure */ public boolean isAbsolute(); }\n");
         helpTCText("/A.java",
                 """
                 class A {

@@ -1,14 +1,14 @@
 OUT:
-testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:99: verify: JML assertion is false
+testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:104: verify: JML assertion is false
         //@ check r != -48;
             ^
-testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:104: verify: JML assertion is false
+testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:109: verify: JML assertion is false
         //@ check r != 1;
             ^
-testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:109: verify: JML assertion is false
+testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:114: verify: JML assertion is false
         //@ check r != 7200;
             ^
-testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:114: verify: JML assertion is false
+testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:119: verify: JML assertion is false
         //@ check r != Long.MIN_VALUE;
             ^
 DONE

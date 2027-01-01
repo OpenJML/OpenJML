@@ -1,0 +1,31 @@
+Proving methods in TestEnum
+Proving methods in TestEnum.Color
+Starting proof of TestEnum.Color.Color() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.Color.Color() with prover !!!! - no warnings
+Completed proving methods in TestEnum.Color
+Starting proof of TestEnum.ordinals() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.ordinals() with prover !!!! - no warnings
+Starting proof of TestEnum.equality(TestEnum.Color,TestEnum.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.equality(TestEnum.Color,TestEnum.Color) with prover !!!! - no warnings
+Starting proof of TestEnum.equalsNull(TestEnum.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.equalsNull(TestEnum.Color) with prover !!!! - no warnings
+Starting proof of TestEnum.compare() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.compare() with prover !!!! - no warnings
+Starting proof of TestEnum.names(TestEnum.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.names(TestEnum.Color) with prover !!!! - no warnings
+Starting proof of TestEnum.declaringClass(TestEnum.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.declaringClass(TestEnum.Color) with prover !!!! - no warnings
+Starting proof of TestEnum.describe(TestEnum.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.describe(TestEnum.Color) with prover !!!! - no warnings
+Starting proof of TestEnum.hashes(TestEnum.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnum.hashes(TestEnum.Color) with prover !!!! - no warnings
+Completed proving methods in TestEnum

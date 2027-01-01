@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-function-LongConsumer/TestLongConsumer.java:43: verify: JML assertion is false
+        //@ check g.last != 0L;
+            ^
+DONE
+
+ERR:

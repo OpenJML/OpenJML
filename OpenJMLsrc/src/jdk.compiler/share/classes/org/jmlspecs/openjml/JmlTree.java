@@ -3932,18 +3932,19 @@ public class JmlTree {
 		    public String toString() { return "ARS[" + recv.toString() + "]"; }
 		}
 
-        /** The receiver of an element-set store-ref: the elements of an array (a[*].g) or of a \seq (s.g),
-         * as receivers of a field (#1254). Visitors see the collection expression. */
+        /** The receiver of an element-set store-ref: the elements of an array (a[*].g), perhaps only those in a
+         * range (a[i..j].g), or of a \seq (s.g), as receivers of a field (#1254, #1569). Visitors see the collection expression. */
         static public class ElementSet extends JmlTree.JmlExpression {
             public JCExpression coll;
-            public ElementSet(JCExpression coll) { this.coll = coll; this.pos = coll.pos; this.type = coll.type; }
+            public /*@ nullable */ JmlRange range; // null for all the elements
+            public ElementSet(JCExpression coll, /*@ nullable */ JmlRange range) { this.coll = coll; this.range = range; this.pos = coll.pos; this.type = coll.type; }
 
             @Override
             public void accept(Visitor v) { coll.accept(v); }
             @Override
             public <R, D> R accept(TreeVisitor<R, D> v, D d) { return coll.accept(v, d); }
             @Override
-            public String toString() { return "ELEMS[" + coll + "]"; }
+            public String toString() { return "ELEMS[" + coll + (range == null ? "" : "[" + range + "]") + "]"; }
         }
     }
 

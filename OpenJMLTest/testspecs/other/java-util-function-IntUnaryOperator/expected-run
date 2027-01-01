@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-IntUnaryOperator/TestIntUnaryOperator.java:44: verify: JML assertion is false
+        //@ check r != 3;
+            ^
+testspecs/other/java-util-function-IntUnaryOperator/TestIntUnaryOperator.java:50: verify: JML assertion is false
+        //@ check r != 3;
+            ^
+DONE
+
+ERR:

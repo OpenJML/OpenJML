@@ -1,0 +1,61 @@
+Proving methods in TestEnumMap
+Proving methods in TestEnumMap.Color
+Starting proof of TestEnumMap.Color.Color() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.Color.Color() with prover !!!! - no warnings
+Completed proving methods in TestEnumMap.Color
+Starting proof of TestEnumMap.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestEnumMap.sample() with prover !!!! - no warnings
+Starting proof of TestEnumMap.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.empty() with prover !!!! - no warnings
+Starting proof of TestEnumMap.put(TestEnumMap.Color,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.put(TestEnumMap.Color,String) with prover !!!! - no warnings
+Starting proof of TestEnumMap.putOther(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.putOther(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.putNullValue(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.putNullValue(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.putNullKey(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.putNullKey(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.getNull(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.getNull(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.remove(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.remove(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.clear(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.clear(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.containsValue(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.containsValue(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.copy(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.copy(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.ofEnumMap(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.ofEnumMap(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.ofMap(java.util.Map<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.ofMap(java.util.Map<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.ofEmptyMap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.ofEmptyMap() with prover !!!! - no warnings
+Starting proof of TestEnumMap.nullClass(@Nullable Class<TestEnumMap.Color>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.nullClass(@Nullable Class<TestEnumMap.Color>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.nullMap(java.util.@Nullable Map<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.nullMap(java.util.@Nullable Map<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.views(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.views(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Starting proof of TestEnumMap.putAll(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumMap.putAll(java.util.EnumMap<TestEnumMap.Color,String>) with prover !!!! - no warnings
+Completed proving methods in TestEnumMap

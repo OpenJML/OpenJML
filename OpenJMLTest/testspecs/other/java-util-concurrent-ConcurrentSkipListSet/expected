@@ -1,0 +1,80 @@
+Proving methods in TestConcurrentSkipListSet
+Starting proof of TestConcurrentSkipListSet.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.empty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.comparator(java.util.@Nullable Comparator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.comparator(java.util.@Nullable Comparator<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.ofCollection(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.ofCollection(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.ofSorted(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.ofSorted(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.add(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.add(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.ends(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.ends(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.pollFirst(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.pollFirst(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.pollLast(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.pollLast(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.pollEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.pollEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.removeEnds(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.removeEnds(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.nearEmpty(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.nearEmpty(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.near(java.util.concurrent.ConcurrentSkipListSet<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.near(java.util.concurrent.ConcurrentSkipListSet<String>,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.views(java.util.concurrent.ConcurrentSkipListSet<String>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.views(java.util.concurrent.ConcurrentSkipListSet<String>,String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.viewChange(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.viewChange(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.descendingFirst(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.descendingFirst(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.iterators(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.iterators(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.clear(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.clear(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.firstOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.firstOfEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.lastOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.lastOfEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.removeFirstOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.removeFirstOfEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.addFirst(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.addFirst(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.addLast(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.addLast(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.nullCollection(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.nullCollection(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.lowerNullOfEmpty(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.lowerNullOfEmpty(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.lowerNull(java.util.concurrent.ConcurrentSkipListSet<String>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.lowerNull(java.util.concurrent.ConcurrentSkipListSet<String>,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListSet.copy(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListSet.copy(java.util.concurrent.ConcurrentSkipListSet<String>) with prover !!!! - no warnings
+Completed proving methods in TestConcurrentSkipListSet

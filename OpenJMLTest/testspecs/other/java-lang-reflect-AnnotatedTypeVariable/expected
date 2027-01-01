@@ -1,0 +1,13 @@
+Proving methods in TestAnnotatedTypeVariable
+Proving methods in TestAnnotatedTypeVariable.Lists
+Starting proof of TestAnnotatedTypeVariable.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedTypeVariable.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedTypeVariable.Lists
+Starting proof of TestAnnotatedTypeVariable.parts(reflect.AnnotatedTypeVariable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedTypeVariable.parts(reflect.AnnotatedTypeVariable) with prover !!!! - no warnings
+Starting proof of TestAnnotatedTypeVariable.owner(reflect.AnnotatedTypeVariable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedTypeVariable.owner(reflect.AnnotatedTypeVariable) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedTypeVariable

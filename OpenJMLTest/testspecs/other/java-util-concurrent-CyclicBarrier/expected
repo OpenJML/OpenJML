@@ -1,0 +1,11 @@
+Proving methods in TestCyclicBarrier
+Starting proof of TestCyclicBarrier.construct(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCyclicBarrier.construct(int) with prover !!!! - no warnings
+Starting proof of TestCyclicBarrier.construct_bad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCyclicBarrier.construct_bad() with prover !!!! - no warnings
+Starting proof of TestCyclicBarrier.await() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCyclicBarrier.await() with prover !!!! - no warnings
+Completed proving methods in TestCyclicBarrier

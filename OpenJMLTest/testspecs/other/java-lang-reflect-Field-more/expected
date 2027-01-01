@@ -1,0 +1,72 @@
+Proving methods in TestFieldMore
+Proving methods in TestFieldMore.Box
+Starting proof of TestFieldMore.Box.Box() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.Box.Box() with prover !!!! - no warnings
+Starting proof of TestFieldMore.Box.twice(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFieldMore.Box.twice(int) with prover !!!! - no warnings
+Starting proof of TestFieldMore.Box.none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.Box.none() with prover !!!! - no warnings
+Starting proof of TestFieldMore.Box.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.Box.<clinit>() with prover !!!! - no warnings
+Completed proving methods in TestFieldMore.Box
+Starting proof of TestFieldMore.query(reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.query(reflect.Field) with prover !!!! - no warnings
+Starting proof of TestFieldMore.annotations(reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.annotations(reflect.Field) with prover !!!! - no warnings
+Starting proof of TestFieldMore.type(reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.type(reflect.Field) with prover !!!! - no warnings
+Starting proof of TestFieldMore.get(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.get(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.getStatic(reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.getStatic(reflect.Field) with prover !!!! - no warnings
+Starting proof of TestFieldMore.getBoolean(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.getBoolean(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.getByte(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.getByte(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.getChar(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.getChar(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.getShort(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.getShort(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.getNull(reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.getNull(reflect.Field) with prover !!!! - no warnings
+Starting proof of TestFieldMore.getIntNull(reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.getIntNull(reflect.Field) with prover !!!! - no warnings
+Starting proof of TestFieldMore.setNull(reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.setNull(reflect.Field) with prover !!!! - no warnings
+Starting proof of TestFieldMore.set(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.set(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.setBoolean(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.setBoolean(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.setLong(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.setLong(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.setFloat(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.setFloat(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.setDouble(reflect.Field,TestFieldMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.setDouble(reflect.Field,TestFieldMore.Box) with prover !!!! - no warnings
+Starting proof of TestFieldMore.access(reflect.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldMore.access(reflect.Field) with prover !!!! - no warnings
+Completed proving methods in TestFieldMore
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-Field-more/TestFieldMore.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

@@ -1,0 +1,23 @@
+Proving methods in TestLongAccumulator
+Starting proof of TestLongAccumulator.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAccumulator.construct() with prover !!!! - no warnings
+Starting proof of TestLongAccumulator.wrong_accumulate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-LongAccumulator/TestLongAccumulator.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate
+        //@ check a.get() != 9L;
+            ^
+Completed proof of TestLongAccumulator.wrong_accumulate() with prover !!!! - with warnings
+Starting proof of TestLongAccumulator.accumulate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAccumulator.accumulate() with prover !!!! - no warnings
+Starting proof of TestLongAccumulator.reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAccumulator.reset() with prover !!!! - no warnings
+Starting proof of TestLongAccumulator.getThenReset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAccumulator.getThenReset() with prover !!!! - no warnings
+Starting proof of TestLongAccumulator.conversions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongAccumulator.conversions() with prover !!!! - no warnings
+Completed proving methods in TestLongAccumulator
+1 verification failure

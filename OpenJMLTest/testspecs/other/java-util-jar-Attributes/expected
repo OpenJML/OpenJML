@@ -1,0 +1,38 @@
+Proving methods in TestAttributes
+Starting proof of TestAttributes.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAttributes.sample() with prover !!!! - no warnings
+Starting proof of TestAttributes.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.create() with prover !!!! - no warnings
+Starting proof of TestAttributes.copy(java.util.jar.Attributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.copy(java.util.jar.Attributes) with prover !!!! - no warnings
+Starting proof of TestAttributes.put(java.util.jar.Attributes,java.util.jar.Attributes.Name,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.put(java.util.jar.Attributes,java.util.jar.Attributes.Name,String) with prover !!!! - no warnings
+Starting proof of TestAttributes.remove(java.util.jar.Attributes,java.util.jar.Attributes.Name) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.remove(java.util.jar.Attributes,java.util.jar.Attributes.Name) with prover !!!! - no warnings
+Starting proof of TestAttributes.clear(java.util.jar.Attributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.clear(java.util.jar.Attributes) with prover !!!! - no warnings
+Starting proof of TestAttributes.views(java.util.jar.Attributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.views(java.util.jar.Attributes) with prover !!!! - no warnings
+Starting proof of TestAttributes.byName(java.util.jar.Attributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.byName(java.util.jar.Attributes) with prover !!!! - no warnings
+Starting proof of TestAttributes.names() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.names() with prover !!!! - no warnings
+Starting proof of TestAttributes.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.badSize() with prover !!!! - no warnings
+Starting proof of TestAttributes.nullCopy(java.util.jar.@Nullable Attributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.nullCopy(java.util.jar.@Nullable Attributes) with prover !!!! - no warnings
+Starting proof of TestAttributes.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributes.nullName(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestAttributes

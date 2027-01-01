@@ -1,0 +1,23 @@
+Proving methods in TestStackWalker
+Starting proof of TestStackWalker.walk(StackWalker) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackWalker.walk(StackWalker) with prover !!!! - no warnings
+Starting proof of TestStackWalker.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackWalker.create() with prover !!!! - no warnings
+Starting proof of TestStackWalker.frame(StackWalker.StackFrame) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackWalker.frame(StackWalker.StackFrame) with prover !!!! - no warnings
+Starting proof of TestStackWalker.frameClass(StackWalker.StackFrame,StackWalker) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackWalker.frameClass(StackWalker.StackFrame,StackWalker) with prover !!!! - no warnings
+Starting proof of TestStackWalker.nullOption(StackWalker.@Nullable Option) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackWalker.nullOption(StackWalker.@Nullable Option) with prover !!!! - no warnings
+Starting proof of TestStackWalker.badDepth() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackWalker.badDepth() with prover !!!! - no warnings
+Starting proof of TestStackWalker.nullAction(StackWalker,java.util.function.@Nullable Consumer<StackWalker.StackFrame>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackWalker.nullAction(StackWalker,java.util.function.@Nullable Consumer<StackWalker.StackFrame>) with prover !!!! - no warnings
+Completed proving methods in TestStackWalker

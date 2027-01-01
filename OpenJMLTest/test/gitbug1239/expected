@@ -33,12 +33,12 @@ Completed proof of TestJava.protectedPost() with prover !!!! - with warnings
 Proving methods in TestJava.4
 Completed proving methods in TestJava.4
 Starting proof of TestJava.protectedPre() with prover !!!!
-test/gitbug1239/TestJava.java:28: verify: The prover cannot establish an assertion (Precondition: test/gitbug1239/q/B.java:6:) in method protectedPre
+test/gitbug1239/TestJava.java:28: verify: The prover cannot establish an assertion (Precondition: test/gitbug1239/q/B.java:9:) in method protectedPre
         q.B b = new q.B(-5) { }; // ERROR
                 ^
-test/gitbug1239/q/B.java:6: verify: Associated declaration: test/gitbug1239/TestJava.java:28:
-    //@   requires x > 0;
-          ^
+test/gitbug1239/q/B.java:9: verify: Associated declaration: test/gitbug1239/TestJava.java:28:
+    protected B(int x) { f = x; }
+              ^
 test/gitbug1239/q/B.java:6: verify: Precondition conjunct is false: x > 0
     //@   requires x > 0;
                      ^
@@ -59,12 +59,12 @@ Completed proof of TestJava.codePost() with prover !!!! - with warnings
 Proving methods in TestJava.6
 Completed proving methods in TestJava.6
 Starting proof of TestJava.codePre() with prover !!!!
-test/gitbug1239/TestJava.java:46: verify: The prover cannot establish an assertion (Precondition: test/gitbug1239/TestJava.java:35:) in method codePre
+test/gitbug1239/TestJava.java:46: verify: The prover cannot establish an assertion (Precondition: test/gitbug1239/TestJava.java:38:) in method codePre
         C c = new C(-5) { }; // ERROR
               ^
-test/gitbug1239/TestJava.java:35: verify: Associated declaration: test/gitbug1239/TestJava.java:46:
-        //@   requires x > 0;
-              ^
+test/gitbug1239/TestJava.java:38: verify: Associated declaration: test/gitbug1239/TestJava.java:46:
+        public C(int x) { f = x; }
+               ^
 test/gitbug1239/TestJava.java:35: verify: Precondition conjunct is false: x > 0
         //@   requires x > 0;
                          ^

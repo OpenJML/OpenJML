@@ -1,0 +1,29 @@
+Proving methods in TestForkJoinTask
+Starting proof of TestForkJoinTask.adapt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.adapt() with prover !!!! - no warnings
+Starting proof of TestForkJoinTask.join(java.util.concurrent.ForkJoinTask<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.join(java.util.concurrent.ForkJoinTask<Object>) with prover !!!! - no warnings
+Starting proof of TestForkJoinTask.quietly(java.util.concurrent.ForkJoinTask<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.quietly(java.util.concurrent.ForkJoinTask<Object>) with prover !!!! - no warnings
+Starting proof of TestForkJoinTask.cancel(java.util.concurrent.ForkJoinTask<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.cancel(java.util.concurrent.ForkJoinTask<Object>) with prover !!!! - no warnings
+Starting proof of TestForkJoinTask.completeExceptionally(java.util.concurrent.ForkJoinTask<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.completeExceptionally(java.util.concurrent.ForkJoinTask<Object>) with prover !!!! - no warnings
+Starting proof of TestForkJoinTask.invokeAll(java.util.concurrent.ForkJoinTask<Object>,java.util.concurrent.ForkJoinTask<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.invokeAll(java.util.concurrent.ForkJoinTask<Object>,java.util.concurrent.ForkJoinTask<Object>) with prover !!!! - no warnings
+Starting proof of TestForkJoinTask.invokeAll_null(java.util.concurrent.ForkJoinTask<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.invokeAll_null(java.util.concurrent.ForkJoinTask<Object>) with prover !!!! - no warnings
+Starting proof of TestForkJoinTask.tags() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.tags() with prover !!!! - no warnings
+Starting proof of TestForkJoinTask.queues() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinTask.queues() with prover !!!! - no warnings
+Completed proving methods in TestForkJoinTask

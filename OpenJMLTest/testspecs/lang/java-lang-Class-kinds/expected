@@ -1,0 +1,38 @@
+Proving methods in TestClassKinds
+Starting proof of TestClassKinds.kinds(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.kinds(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.superclass(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.superclass(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.arrays(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.arrays(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.arrayType(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.arrayType(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.voidArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.voidArray() with prover !!!! - no warnings
+Starting proof of TestClassKinds.primitive() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.primitive() with prover !!!! - no warnings
+Starting proof of TestClassKinds.constants(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.constants(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.nest(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.nest(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.nullNestmate(Class<?>,@Nullable Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.nullNestmate(Class<?>,@Nullable Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.subclass(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.subclass(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.notSubclass(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.notSubclass(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassKinds.nullSubclass(Class<?>,@Nullable Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassKinds.nullSubclass(Class<?>,@Nullable Class<?>) with prover !!!! - no warnings
+Completed proving methods in TestClassKinds

@@ -1,0 +1,23 @@
+Proving methods in TestDoubleAdder
+Starting proof of TestDoubleAdder.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleAdder.construct() with prover !!!! - no warnings
+Starting proof of TestDoubleAdder.add() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleAdder.add() with prover !!!! - no warnings
+Starting proof of TestDoubleAdder.wrong_add() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-DoubleAdder/TestDoubleAdder.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_add
+        //@ check a.sum() != 2.0;
+            ^
+Completed proof of TestDoubleAdder.wrong_add() with prover !!!! - with warnings
+Starting proof of TestDoubleAdder.reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleAdder.reset() with prover !!!! - no warnings
+Starting proof of TestDoubleAdder.sumThenReset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleAdder.sumThenReset() with prover !!!! - no warnings
+Starting proof of TestDoubleAdder.conversions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleAdder.conversions() with prover !!!! - no warnings
+Completed proving methods in TestDoubleAdder
+1 verification failure

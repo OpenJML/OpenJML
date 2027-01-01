@@ -1,0 +1,29 @@
+Proving methods in TestMapOf
+Starting proof of TestMapOf.of0() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.of0() with prover !!!! - no warnings
+Starting proof of TestMapOf.of1(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.of1(String,Integer) with prover !!!! - no warnings
+Starting proof of TestMapOf.of2(String,Integer,String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.of2(String,Integer,String,Integer) with prover !!!! - no warnings
+Starting proof of TestMapOf.ofNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.ofNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestMapOf.ofDuplicate(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.ofDuplicate(String) with prover !!!! - no warnings
+Starting proof of TestMapOf.of10(Integer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.of10(Integer[]) with prover !!!! - no warnings
+Starting proof of TestMapOf.entry(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.entry(String,Integer) with prover !!!! - no warnings
+Starting proof of TestMapOf.ofEntries(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.ofEntries(String,Integer) with prover !!!! - no warnings
+Starting proof of TestMapOf.copyOf(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMapOf.copyOf(String,Integer) with prover !!!! - no warnings
+Completed proving methods in TestMapOf

@@ -1,0 +1,62 @@
+Proving methods in TestPropertiesIo
+Starting proof of TestPropertiesIo.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestPropertiesIo.sample() with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.make() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.make() with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.badCapacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.badCapacity(int) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.set(java.util.Properties,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.set(java.util.Properties,String) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.setNew() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.setNew() with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.setNullKey(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.setNullKey(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.setNullValue(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.setNullValue(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.load(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.load(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.store(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.store(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.loadReaderNull(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.loadReaderNull(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.loadStreamNull(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.loadStreamNull(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.loadXMLNull(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.loadXMLNull(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.storeStreamNull(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.storeStreamNull(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.storeWriterNull(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.storeWriterNull(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.storeXMLNull(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.storeXMLNull(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.storeEncodingNull(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.storeEncodingNull(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.listNull(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.listNull(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.names(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.names(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.mapOperations(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.mapOperations(java.util.Properties) with prover !!!! - no warnings
+Starting proof of TestPropertiesIo.copy(java.util.Properties) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertiesIo.copy(java.util.Properties) with prover !!!! - no warnings
+Completed proving methods in TestPropertiesIo

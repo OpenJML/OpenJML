@@ -1,0 +1,42 @@
+Proving methods in TestLongPredicate
+Proving methods in TestLongPredicate.Impl
+Starting proof of TestLongPredicate.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongPredicate.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestLongPredicate.Impl.test(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLongPredicate.Impl.test(long) with prover !!!! - no warnings
+Completed proving methods in TestLongPredicate.Impl
+Starting proof of TestLongPredicate.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongPredicate.implementation() with prover !!!! - no warnings
+Starting proof of TestLongPredicate.arbitrary(java.util.function.LongPredicate) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongPredicate.arbitrary(java.util.function.LongPredicate) with prover !!!! - no warnings
+Starting proof of TestLongPredicate.wrong_arbitrary(java.util.function.LongPredicate) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongPredicate/TestLongPredicate.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check !r;
+            ^
+Completed proof of TestLongPredicate.wrong_arbitrary(java.util.function.LongPredicate) with prover !!!! - with warnings
+Starting proof of TestLongPredicate.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongPredicate/TestLongPredicate.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check !r;
+            ^
+Completed proof of TestLongPredicate.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestLongPredicate.and() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongPredicate.and() with prover !!!! - no warnings
+Starting proof of TestLongPredicate.and_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongPredicate.and_null() with prover !!!! - no warnings
+Starting proof of TestLongPredicate.or() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongPredicate.or() with prover !!!! - no warnings
+Starting proof of TestLongPredicate.or_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongPredicate.or_null() with prover !!!! - no warnings
+Starting proof of TestLongPredicate.negate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongPredicate.negate() with prover !!!! - no warnings
+Completed proving methods in TestLongPredicate
+2 verification failures

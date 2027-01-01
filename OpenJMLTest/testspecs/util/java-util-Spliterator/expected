@@ -1,0 +1,20 @@
+Proving methods in TestSpliterator
+Starting proof of TestSpliterator.characteristics(java.util.Spliterator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterator.characteristics(java.util.Spliterator<String>) with prover !!!! - no warnings
+Starting proof of TestSpliterator.sizes(java.util.Spliterator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterator.sizes(java.util.Spliterator<String>) with prover !!!! - no warnings
+Starting proof of TestSpliterator.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterator.constants() with prover !!!! - no warnings
+Starting proof of TestSpliterator.advanceNull(java.util.Spliterator<String>,java.util.function.@Nullable Consumer<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterator.advanceNull(java.util.Spliterator<String>,java.util.function.@Nullable Consumer<String>) with prover !!!! - no warnings
+Starting proof of TestSpliterator.forEachNull(java.util.Spliterator<String>,java.util.function.@Nullable Consumer<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterator.forEachNull(java.util.Spliterator<String>,java.util.function.@Nullable Consumer<String>) with prover !!!! - no warnings
+Starting proof of TestSpliterator.noComparator(java.util.Spliterator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterator.noComparator(java.util.Spliterator<String>) with prover !!!! - no warnings
+Completed proving methods in TestSpliterator

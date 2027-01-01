@@ -1,0 +1,2 @@
+# identity: the .jml says that the result is a (model) Identity, so that its apply method is known; the JDK's class is not one
+--exclude=identity

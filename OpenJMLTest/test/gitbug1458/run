@@ -1,0 +1,14 @@
+#! /usr/bin/env bash
+
+## The associated declaration of a precondition failure when the called method has no JML declaration of its own (#1458)
+## Lib is used from its class file, so the methods missing from Lib.jml have no declaration
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+rm -rf out actual; mkdir -p out
+(
+expect_exit 0 openjml -java -d out lib/Lib.java
+expect_exit 6 openjml --esc -cp out --specs-path specs use/Use.java
+) >& actual
+diff expected actual && rm -rf actual out

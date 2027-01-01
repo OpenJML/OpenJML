@@ -1,0 +1,8 @@
+Proving methods in TestAnnotatedElement
+Starting proof of TestAnnotatedElement.annotations(reflect.AnnotatedElement) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedElement.annotations(reflect.AnnotatedElement) with prover !!!! - no warnings
+Starting proof of TestAnnotatedElement.nullClass(reflect.AnnotatedElement,@Nullable Class<Deprecated>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedElement.nullClass(reflect.AnnotatedElement,@Nullable Class<Deprecated>) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedElement

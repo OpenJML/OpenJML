@@ -1,0 +1,38 @@
+Proving methods in TestInflater
+Starting proof of TestInflater.expand(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.expand(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestInflater.expandRange(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.expandRange(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestInflater.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.create() with prover !!!! - no warnings
+Starting proof of TestInflater.reset(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.reset(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestInflater.buffers(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.buffers(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestInflater.dictionary(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.dictionary(byte[]) with prover !!!! - no warnings
+Starting proof of TestInflater.ended(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.ended(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestInflater.badInput(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.badInput(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestInflater.badOutput(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.badOutput(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestInflater.nullInput(byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.nullInput(byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestInflater.nullOutput(byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.nullOutput(byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestInflater.readOnly(java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflater.readOnly(java.nio.ByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestInflater

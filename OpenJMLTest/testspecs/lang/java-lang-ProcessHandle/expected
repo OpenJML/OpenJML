@@ -1,0 +1,14 @@
+Proving methods in TestProcessHandle
+Starting proof of TestProcessHandle.query(ProcessHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessHandle.query(ProcessHandle) with prover !!!! - no warnings
+Starting proof of TestProcessHandle.info(ProcessHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessHandle.info(ProcessHandle) with prover !!!! - no warnings
+Starting proof of TestProcessHandle.end(ProcessHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessHandle.end(ProcessHandle) with prover !!!! - no warnings
+Starting proof of TestProcessHandle.nullCompare(ProcessHandle,@Nullable ProcessHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessHandle.nullCompare(ProcessHandle,@Nullable ProcessHandle) with prover !!!! - no warnings
+Completed proving methods in TestProcessHandle

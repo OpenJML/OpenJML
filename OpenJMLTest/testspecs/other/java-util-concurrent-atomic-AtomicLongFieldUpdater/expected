@@ -1,0 +1,73 @@
+Proving methods in TestAtomicLongFieldUpdater
+Proving methods in TestAtomicLongFieldUpdater.Cell
+Starting proof of TestAtomicLongFieldUpdater.Cell.Cell() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.Cell.Cell() with prover !!!! - no warnings
+Completed proving methods in TestAtomicLongFieldUpdater.Cell
+Starting proof of TestAtomicLongFieldUpdater.newUpdater() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.newUpdater() with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.newUpdater_none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.newUpdater_none() with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.set(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.set(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.lazySet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.lazySet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.get(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.get(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.getAndSet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.getAndSet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.compareAndSet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.compareAndSet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.weakCompareAndSet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.weakCompareAndSet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.getAndUpdate(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.getAndUpdate(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.getAndUpdate_null(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.getAndUpdate_null(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.updateAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.updateAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.updateAndGet_null(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.updateAndGet_null(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.getAndAccumulate(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.getAndAccumulate(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.getAndAccumulate_null(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.getAndAccumulate_null(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.accumulateAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.accumulateAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.accumulateAndGet_null(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.accumulateAndGet_null(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.getAndIncrement(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.getAndIncrement(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.getAndDecrement(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.getAndDecrement(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.incrementAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.incrementAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.decrementAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.decrementAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.getAndAdd(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.getAndAdd(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicLongFieldUpdater.addAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongFieldUpdater.addAndGet(java.util.concurrent.atomic.AtomicLongFieldUpdater<TestAtomicLongFieldUpdater.Cell>,TestAtomicLongFieldUpdater.Cell) with prover !!!! - no warnings
+Completed proving methods in TestAtomicLongFieldUpdater

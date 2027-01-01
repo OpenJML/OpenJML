@@ -1,0 +1,14 @@
+Proving methods in TestPropertyResourceBundle
+Starting proof of TestPropertyResourceBundle.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestPropertyResourceBundle.sample() with prover !!!! - no warnings
+Starting proof of TestPropertyResourceBundle.make() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyResourceBundle.make() with prover !!!! - no warnings
+Starting proof of TestPropertyResourceBundle.ofNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyResourceBundle.ofNull() with prover !!!! - no warnings
+Starting proof of TestPropertyResourceBundle.getNull(java.util.PropertyResourceBundle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyResourceBundle.getNull(java.util.PropertyResourceBundle) with prover !!!! - no warnings
+Completed proving methods in TestPropertyResourceBundle

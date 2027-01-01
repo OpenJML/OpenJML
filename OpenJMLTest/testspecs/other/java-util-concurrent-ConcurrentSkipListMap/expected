@@ -1,0 +1,59 @@
+Proving methods in TestConcurrentSkipListMap
+Starting proof of TestConcurrentSkipListMap.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.empty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.comparator(java.util.@Nullable Comparator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.comparator(java.util.@Nullable Comparator<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.put(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.put(String,Integer) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.ofMap(java.util.Map<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.ofMap(java.util.Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.ofSorted(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.ofSorted(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.firstKey(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.firstKey(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.entriesOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.entriesOfEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.pollFirstEntry(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.pollFirstEntry(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.nearEmpty(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.nearEmpty(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.near(java.util.concurrent.ConcurrentSkipListMap<String,Integer>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.near(java.util.concurrent.ConcurrentSkipListMap<String,Integer>,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.views(java.util.concurrent.ConcurrentSkipListMap<String,Integer>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.views(java.util.concurrent.ConcurrentSkipListMap<String,Integer>,String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.keySets(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.keySets(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.firstKeyOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.firstKeyOfEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.lastKeyOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.lastKeyOfEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.putFirst(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.putFirst(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.putLast(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.putLast(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.nullMap(java.util.@Nullable Map<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.nullMap(java.util.@Nullable Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.lowerKeyNull(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.lowerKeyNull(String,Integer) with prover !!!! - no warnings
+Starting proof of TestConcurrentSkipListMap.copy(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentSkipListMap.copy(java.util.concurrent.ConcurrentSkipListMap<String,Integer>) with prover !!!! - no warnings
+Completed proving methods in TestConcurrentSkipListMap

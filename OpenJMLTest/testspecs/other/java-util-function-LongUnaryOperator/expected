@@ -1,0 +1,42 @@
+Proving methods in TestLongUnaryOperator
+Proving methods in TestLongUnaryOperator.Impl
+Starting proof of TestLongUnaryOperator.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnaryOperator.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestLongUnaryOperator.Impl.applyAsLong(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLongUnaryOperator.Impl.applyAsLong(long) with prover !!!! - no warnings
+Completed proving methods in TestLongUnaryOperator.Impl
+Starting proof of TestLongUnaryOperator.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnaryOperator.implementation() with prover !!!! - no warnings
+Starting proof of TestLongUnaryOperator.arbitrary(java.util.function.LongUnaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnaryOperator.arbitrary(java.util.function.LongUnaryOperator) with prover !!!! - no warnings
+Starting proof of TestLongUnaryOperator.wrong_arbitrary(java.util.function.LongUnaryOperator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongUnaryOperator/TestLongUnaryOperator.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 3L;
+            ^
+Completed proof of TestLongUnaryOperator.wrong_arbitrary(java.util.function.LongUnaryOperator) with prover !!!! - with warnings
+Starting proof of TestLongUnaryOperator.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongUnaryOperator/TestLongUnaryOperator.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 3L;
+            ^
+Completed proof of TestLongUnaryOperator.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestLongUnaryOperator.compose() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnaryOperator.compose() with prover !!!! - no warnings
+Starting proof of TestLongUnaryOperator.compose_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnaryOperator.compose_null() with prover !!!! - no warnings
+Starting proof of TestLongUnaryOperator.andThen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnaryOperator.andThen() with prover !!!! - no warnings
+Starting proof of TestLongUnaryOperator.andThen_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnaryOperator.andThen_null() with prover !!!! - no warnings
+Starting proof of TestLongUnaryOperator.identity() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnaryOperator.identity() with prover !!!! - no warnings
+Completed proving methods in TestLongUnaryOperator
+2 verification failures

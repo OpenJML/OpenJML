@@ -3270,6 +3270,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 diffs &= ~Flags.PUBLIC; // FIXME - this one needs fixing I think -- should instance fields in interfaces be default public? 
                 if ((specf & Flags.FINAL) == 0) diffs &= ~Flags.FINAL;
             }
+            // RAC compiles a spec_public field as public and a spec_protected one as protected (#1496)
+            if (symForFlags.owner instanceof ClassSymbol && specs.racCompiled.contains(symForFlags.outermostClass())
+                    && (specs.fieldSpecHasModifier((VarSymbol)symForFlags, SPEC_PUBLIC)
+                        || specs.fieldSpecHasModifier((VarSymbol)symForFlags, SPEC_PROTECTED))) diffs &= ~Flags.AccessFlags;
             key = "jml.mismatched.field.modifiers";
             if ((javaFlags & Flags.PARAMETER) != 0) key = "jml.mismatched.parameter.modifiers";
         }

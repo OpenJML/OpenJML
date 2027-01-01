@@ -1,0 +1,22 @@
+Proving methods in TestLocaleConstructors
+Starting proof of TestLocaleConstructors.language() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocaleConstructors.language() with prover !!!! - no warnings
+Starting proof of TestLocaleConstructors.country() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocaleConstructors.country() with prover !!!! - no warnings
+Starting proof of TestLocaleConstructors.variant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocaleConstructors.variant() with prover !!!! - no warnings
+Starting proof of TestLocaleConstructors.nullLanguage(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocaleConstructors.nullLanguage(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLocaleConstructors.nullCountry(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocaleConstructors.nullCountry(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLocaleConstructors.nullVariant(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocaleConstructors.nullVariant(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestLocaleConstructors
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Locale-constructors/TestLocaleConstructors.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

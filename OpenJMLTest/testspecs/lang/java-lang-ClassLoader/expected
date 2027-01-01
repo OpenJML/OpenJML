@@ -1,0 +1,34 @@
+Proving methods in TestClassLoader
+Proving methods in TestClassLoader.Loader
+Starting proof of TestClassLoader.Loader.Loader(@Nullable ClassLoader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.Loader.Loader(@Nullable ClassLoader) with prover !!!! - no warnings
+Completed proving methods in TestClassLoader.Loader
+Starting proof of TestClassLoader.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestClassLoader.sample() with prover !!!! - no warnings
+Starting proof of TestClassLoader.create(ClassLoader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.create(ClassLoader) with prover !!!! - no warnings
+Starting proof of TestClassLoader.query(ClassLoader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.query(ClassLoader) with prover !!!! - no warnings
+Starting proof of TestClassLoader.load(ClassLoader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.load(ClassLoader) with prover !!!! - no warnings
+Starting proof of TestClassLoader.resources(ClassLoader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.resources(ClassLoader) with prover !!!! - no warnings
+Starting proof of TestClassLoader.system() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.system() with prover !!!! - no warnings
+Starting proof of TestClassLoader.assertions(ClassLoader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.assertions(ClassLoader) with prover !!!! - no warnings
+Starting proof of TestClassLoader.nullResource(ClassLoader,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.nullResource(ClassLoader,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestClassLoader.nullPackage(ClassLoader,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassLoader.nullPackage(ClassLoader,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestClassLoader

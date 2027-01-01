@@ -2,12 +2,5 @@ Proving methods in AZC
 Starting proof of AZC.AZC() with prover !!!!
 Completed proof of AZC.AZC() with prover !!!! - no warnings
 Starting proof of AZC.mm() with prover !!!!
-test/specspath/AZC.java:6: verify: The prover cannot establish an assertion (Assignable: test/specspath/AZC.java:3:) in method mm: \everything
-    m();
-     ^
-test/specspath/AZC.java:3: verify: Associated declaration: test/specspath/AZC.java:6:
-  //@ assignable \nothing; signals_only RuntimeException; // m() may throw (#1380)
-      ^
-Completed proof of AZC.mm() with prover !!!! - with warnings
+Completed proof of AZC.mm() with prover !!!! - no warnings
 Completed proving methods in AZC
-2 verification failures
