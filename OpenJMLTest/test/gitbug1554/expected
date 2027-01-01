@@ -1,0 +1,54 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.constant() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constant() with prover !!!! - no warnings
+Starting proof of TestJava.variable(boolean,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.variable(boolean,boolean) with prover !!!! - no warnings
+Starting proof of TestJava.toObject(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.toObject(boolean) with prover !!!! - no warnings
+Starting proof of TestJava.assigned(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.assigned(boolean) with prover !!!! - no warnings
+Starting proof of TestJava.returned(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.returned(int) with prover !!!! - no warnings
+Starting proof of TestJava.id(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.id(Object) with prover !!!! - no warnings
+Starting proof of TestJava.inSpec() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.inSpec() with prover !!!! - no warnings
+Starting proof of TestJava.constructed() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constructed() with prover !!!! - no warnings
+Starting proof of TestJava.wrong1() with prover !!!!
+test/gitbug1554/TestJava.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong1
+        //@ check t != Boolean.TRUE; // ERROR
+            ^
+Completed proof of TestJava.wrong1() with prover !!!! - with warnings
+Starting proof of TestJava.wrong2(boolean) with prover !!!!
+test/gitbug1554/TestJava.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong2
+        //@ check t == Boolean.TRUE; // ERROR
+            ^
+Completed proof of TestJava.wrong2(boolean) with prover !!!! - with warnings
+Starting proof of TestJava.wrong3(Boolean) with prover !!!!
+test/gitbug1554/TestJava.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong3
+        //@ check t == p; // ERROR: p may be another object
+            ^
+Completed proof of TestJava.wrong3(Boolean) with prover !!!! - with warnings
+Completed proving methods in TestJava
+3 verification failures

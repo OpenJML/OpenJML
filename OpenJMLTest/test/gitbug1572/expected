@@ -1,0 +1,35 @@
+Proving methods in MethodSignatures
+Skipping proof of MethodSignatures.MethodSignatures() (Skipping MethodSignatures.MethodSignatures because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Proving methods in MethodSignatures.I
+Skipping proof of MethodSignatures.I.a() (Skipping MethodSignatures.I.a because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Skipping proof of MethodSignatures.I.a(int) (Skipping MethodSignatures.I.a because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Skipping proof of MethodSignatures.I.b() (Skipping MethodSignatures.I.b because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Completed proving methods in MethodSignatures.I
+Proving methods in MethodSignatures.1
+Starting proof of MethodSignatures.1.a() with prover !!!!
+Completed proof of MethodSignatures.1.a() with prover !!!! - no warnings
+Skipping proof of MethodSignatures.1.a(int) (Skipping MethodSignatures.1.a because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Skipping proof of MethodSignatures.1.b() (Skipping MethodSignatures.1.b because it matches the exclusion MethodSignatures.1.b())
+Completed proving methods in MethodSignatures.1
+Proving methods in MethodSignatures.2
+Skipping proof of MethodSignatures.2.a() (Skipping MethodSignatures.2.a because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Starting proof of MethodSignatures.2.a(int) with prover !!!!
+Completed proof of MethodSignatures.2.a(int) with prover !!!! - no warnings
+Starting proof of MethodSignatures.2.b() with prover !!!!
+Completed proof of MethodSignatures.2.b() with prover !!!! - no warnings
+Completed proving methods in MethodSignatures.2
+Proving methods in Local
+Skipping proof of Local.Local() (Skipping Local.Local because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Starting proof of Local.a() with prover !!!!
+Completed proof of Local.a() with prover !!!! - no warnings
+Skipping proof of Local.b() (Skipping Local.b because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Completed proving methods in Local
+Starting proof of MethodSignatures.m() with prover !!!!
+Completed proof of MethodSignatures.m() with prover !!!! - no warnings
+Starting proof of MethodSignatures.p(@NonNull Object) with prover !!!!
+Completed proof of MethodSignatures.p(@NonNull Object) with prover !!!! - no warnings
+Skipping proof of MethodSignatures.p(@NonNull String) (Skipping MethodSignatures.p because it does not match MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[]))
+Starting proof of MethodSignatures.q(java.util.@Nullable List<String>,int...) with prover !!!!
+Completed proof of MethodSignatures.q(java.util.@Nullable List<String>,int...) with prover !!!! - no warnings
+Skipping proof of MethodSignatures.r(@NonNull Object @Nullable []) (Skipping MethodSignatures.r because it matches the exclusion r(java.lang.Object[]))
+Completed proving methods in MethodSignatures

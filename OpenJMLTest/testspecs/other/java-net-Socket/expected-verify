@@ -43,17 +43,17 @@ Completed proof of java.net.Socket.getChannel() with prover !!!! - no warnings
 Skipping proof of java.net.Socket.getInputStream() (Skipping java.net.Socket.getInputStream because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Proving methods in java.net.Socket.SocketInputStream
 Skipping proof of java.net.Socket.SocketInputStream.SocketInputStream(java.net.Socket,java.io.InputStream) (Skipping java.net.Socket.SocketInputStream.SocketInputStream because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
-Skipping proof of java.net.Socket.SocketInputStream.read() (Skipping java.net.Socket.SocketInputStream.read because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
-Skipping proof of java.net.Socket.SocketInputStream.read(byte[],int,int) (Skipping java.net.Socket.SocketInputStream.read because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
-Skipping proof of java.net.Socket.SocketInputStream.available() (Skipping java.net.Socket.SocketInputStream.available because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
-Skipping proof of java.net.Socket.SocketInputStream.close() (Skipping java.net.Socket.SocketInputStream.close because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketInputStream.read() (Skipping java.net.Socket.SocketInputStream.read because it matches the exclusion pattern java\.net\.Socket\.SocketInputStream\.read\(.*)
+Skipping proof of java.net.Socket.SocketInputStream.read(byte[],int,int) (Skipping java.net.Socket.SocketInputStream.read because it matches the exclusion pattern java\.net\.Socket\.SocketInputStream\.read\(.*)
+Skipping proof of java.net.Socket.SocketInputStream.available() (Skipping java.net.Socket.SocketInputStream.available because it matches the exclusion pattern java\.net\.Socket\.SocketInputStream\.available\(.*)
+Skipping proof of java.net.Socket.SocketInputStream.close() (Skipping java.net.Socket.SocketInputStream.close because it matches the exclusion pattern java\.net\.Socket\.SocketInputStream\.close\(.*)
 Completed proving methods in java.net.Socket.SocketInputStream
 Skipping proof of java.net.Socket.getOutputStream() (Skipping java.net.Socket.getOutputStream because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Proving methods in java.net.Socket.SocketOutputStream
 Skipping proof of java.net.Socket.SocketOutputStream.SocketOutputStream(java.net.Socket,java.io.OutputStream) (Skipping java.net.Socket.SocketOutputStream.SocketOutputStream because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
-Skipping proof of java.net.Socket.SocketOutputStream.write(int) (Skipping java.net.Socket.SocketOutputStream.write because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
-Skipping proof of java.net.Socket.SocketOutputStream.write(byte[],int,int) (Skipping java.net.Socket.SocketOutputStream.write because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
-Skipping proof of java.net.Socket.SocketOutputStream.close() (Skipping java.net.Socket.SocketOutputStream.close because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketOutputStream.write(int) (Skipping java.net.Socket.SocketOutputStream.write because it matches the exclusion pattern java\.net\.Socket\.SocketOutputStream\.write\(.*)
+Skipping proof of java.net.Socket.SocketOutputStream.write(byte[],int,int) (Skipping java.net.Socket.SocketOutputStream.write because it matches the exclusion pattern java\.net\.Socket\.SocketOutputStream\.write\(.*)
+Skipping proof of java.net.Socket.SocketOutputStream.close() (Skipping java.net.Socket.SocketOutputStream.close because it matches the exclusion pattern java\.net\.Socket\.SocketOutputStream\.close\(.*)
 Completed proving methods in java.net.Socket.SocketOutputStream
 Skipping proof of java.net.Socket.setTcpNoDelay(boolean) (Skipping java.net.Socket.setTcpNoDelay because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Skipping proof of java.net.Socket.getTcpNoDelay() (Skipping java.net.Socket.getTcpNoDelay because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
