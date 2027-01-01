@@ -1,0 +1,23 @@
+OUT:
+1 -1
+4
+1
+6
+5
+no violation so far
+test/gitbug1529/TestJava.java:22: verify: JML postcondition is false
+        public int f(int i) {
+                   ^
+test/gitbug1529/TestJava.java:9: verify: Associated declaration: test/gitbug1529/TestJava.java:22:
+        //@ requires i < 0; ensures \result < 0;
+                            ^
+test/gitbug1529/TestJava.java:65: verify: JML postcondition is false
+        System.out.println(new Wrong().f(-3));
+                                        ^
+test/gitbug1529/TestJava.java:9: verify: Associated declaration: test/gitbug1529/TestJava.java:65:
+        //@ requires i < 0; ensures \result < 0;
+                            ^
+5
+END
+
+ERR:

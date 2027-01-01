@@ -1182,6 +1182,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1488_represents", "test/gitbug1488_represents", "A");
     }
 
+    // Boolean's model field theBoolean, and the library clauses that use it
+    @Test
+    public void gitbug1548() {
+        helpRac("test/gitbug1548", "test/gitbug1548", "A");
+    }
+
     @Test
     public void gitbug1488_libSkip() {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip",
@@ -1336,6 +1342,12 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1344() {
         helpRac("test/gitbug1344/TestJava.java", "test/gitbug1344", "TestJava");
+    }
+
+    // A method containing a class whose method inherits the same specification cases (#1529)
+    @Test
+    public void gitbug1529() {
+        helpRac("test/gitbug1529/TestJava.java", "test/gitbug1529", "TestJava");
     }
 
     // Refining statements with a signals clause in initializer blocks and field initializers (#1515)

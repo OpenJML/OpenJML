@@ -6,8 +6,7 @@
  * Future: swap EXTENSION_DIR and SERVER_PATH for a pristine release installation.
  *
  * Version requirements:
- *   - Node.js >= 20  (@vscode/vsce and vscode-extension-tester both require Node 16+;
- *                     Node 20 LTS is the minimum recommended version)
+ *   - Node.js >= 22  (required by @vscode/vsce 4 and vscode-extension-tester 8.33)
  *   - vscode-extension-tester >= 8.23  (earlier versions target VS Code <= 1.110 and use
  *     @redhat-developer/locators, which does not support the xterm.js output panel
  *     introduced in VS Code 1.117; getText() on the output channel returns empty in 1.117+)
@@ -21,6 +20,7 @@
 const { ExTester, ReleaseQuality } = require('vscode-extension-tester');
 const path = require('path');
 const fs   = require('fs');
+const os   = require('os');
 
 const SCRIPT_DIR    = path.resolve(__dirname);
 
@@ -30,7 +30,13 @@ const SERVER_PATH   = path.resolve(SCRIPT_DIR, '../../OpenJMLlsp/openjml-lsp');
 const RESOURCES_DIR = path.resolve(SCRIPT_DIR, 'resources');
 const EXTRA_DIR     = path.resolve(SCRIPT_DIR, 'resources/extra');
 const STORAGE_DIR   = path.resolve(SCRIPT_DIR, '.test-resources');
+// A short symlink to STORAGE_DIR for ExTester, which rejects a storage path that is too long for
+// VS Code's socket (about 100 characters on macOS), as in a checkout in a deep folder.
+const STORAGE_LINK  = path.join(os.tmpdir(), `ojmlui-${process.pid}`);
 const SETTINGS_OUT  = path.resolve(STORAGE_DIR, 'test-settings.json');
+// The workspace the tests run in. It lists both resource folders, since vscode-extension-tester
+// passes each resource as its own launch argument and VS Code then opens only the last folder.
+const WORKSPACE_OUT = path.resolve(STORAGE_DIR, 'tests.code-workspace');
 // The test instance's own extensions folder. Without it VS Code uses ~/.vscode/extensions:
 // the tests then install the dev extension over the user's and run with the user's extensions.
 const EXTENSIONS_DIR = path.resolve(STORAGE_DIR, 'extensions');
@@ -71,8 +77,14 @@ function writeSettings() {
     fs.writeFileSync(SETTINGS_OUT, JSON.stringify(settings, null, 2));
 }
 
+function writeWorkspace() {
+    const folders = [RESOURCES_DIR, EXTRA_DIR].map(dir => ({ path: dir }));
+    fs.writeFileSync(WORKSPACE_OUT, JSON.stringify({ folders }, null, 2));
+}
+
 async function main() {
     writeSettings();
+    writeWorkspace();
 
     // ExTester's VSBrowser.start() calls fs-extra.removeSync() on settings/User,
     // which uses Node.js rmdirSync and fails with ENOTEMPTY when the Red Hat Java
@@ -113,7 +125,9 @@ async function main() {
         process.on('exit', restoreJdt);
     }
 
-    const tester = new ExTester(STORAGE_DIR, ReleaseQuality.Stable, EXTENSIONS_DIR);
+    fs.symlinkSync(STORAGE_DIR, STORAGE_LINK, 'junction');
+    process.on('exit', () => { try { fs.unlinkSync(STORAGE_LINK); } catch (_) {} });
+    const tester = new ExTester(STORAGE_LINK, ReleaseQuality.Stable, EXTENSIONS_DIR);
 
     // Download VS Code and ChromeDriver (both are cached after the first run).
     // Version is pinned: 'latest' chases regressions with each VS Code release.
@@ -132,7 +146,7 @@ async function main() {
     // by installVsix above, so VS Code finds it without EXTENSION_DEV_PATH.
     // Disable third-party extensions that crash the test VS Code instance.
     const result = await tester.runTests(TEST_GLOB, {
-        resources:  [RESOURCES_DIR, EXTRA_DIR],
+        resources:  [WORKSPACE_OUT],
         settings:   SETTINGS_OUT,
         config:     path.join(SCRIPT_DIR, '.mocharc.yml'),
         vscodeLaunchArgs: [

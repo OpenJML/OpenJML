@@ -1336,6 +1336,33 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // The values of Boolean.TRUE and Boolean.FALSE, by booleanValue() and theBoolean (#1548)
+    @Test
+    public void gitbug1548_esc() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    // A boxed boolean is Boolean.TRUE or Boolean.FALSE (#1554)
+    @Test
+    public void gitbug1554() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    // Boxing and valueOf give the cached object for small integral values and characters (#1554)
+    @Test
+    public void gitbug1554_cache() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    // A method containing a class whose method inherits the same specification cases (#1529)
+    @Test
+    public void gitbug1529_esc() {
+        helpEscSimple();
+    }
+
     // Nullness of the arguments of an anonymous class created with a qualifier: p.new A(...) {...} (#1500)
     @Test
     public void gitbug1500_esc() {
