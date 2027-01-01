@@ -1,0 +1,17 @@
+Proving methods in TestMethodHandleInfo
+Starting proof of TestMethodHandleInfo.query(invoke.MethodHandleInfo) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleInfo.query(invoke.MethodHandleInfo) with prover !!!! - no warnings
+Starting proof of TestMethodHandleInfo.reflect(invoke.MethodHandleInfo) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleInfo.reflect(invoke.MethodHandleInfo) with prover !!!! - no warnings
+Starting proof of TestMethodHandleInfo.badKind() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleInfo.badKind() with prover !!!! - no warnings
+Starting proof of TestMethodHandleInfo.badKindToString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleInfo.badKindToString() with prover !!!! - no warnings
+Starting proof of TestMethodHandleInfo.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleInfo.nullName(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestMethodHandleInfo

@@ -1,0 +1,8 @@
+Proving methods in TestExecutorCompletionService
+Starting proof of TestExecutorCompletionService.submit_take(java.util.concurrent.ExecutorCompletionService<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorCompletionService.submit_take(java.util.concurrent.ExecutorCompletionService<Object>) with prover !!!! - no warnings
+Starting proof of TestExecutorCompletionService.nulls(java.util.concurrent.ExecutorCompletionService<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorCompletionService.nulls(java.util.concurrent.ExecutorCompletionService<Object>) with prover !!!! - no warnings
+Completed proving methods in TestExecutorCompletionService

@@ -1,0 +1,11 @@
+Proving methods in java.util.function.DoubleConsumer
+Starting proof of java.util.function.DoubleConsumer.accept(double) with prover !!!!
+Completed proof of java.util.function.DoubleConsumer.accept(double) with prover !!!! - no warnings
+Starting proof of java.util.function.DoubleConsumer.andThen(java.util.function.@Nullable DoubleConsumer) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.DoubleConsumer.andThen(java.util.function.@Nullable DoubleConsumer) with prover !!!! - no warnings
+Proving methods in java.util.function.DoubleConsumer.Pure
+Starting proof of java.util.function.DoubleConsumer.Pure.accept(double) with prover !!!!
+Completed proof of java.util.function.DoubleConsumer.Pure.accept(double) with prover !!!! - no warnings
+Completed proving methods in java.util.function.DoubleConsumer.Pure
+Completed proving methods in java.util.function.DoubleConsumer

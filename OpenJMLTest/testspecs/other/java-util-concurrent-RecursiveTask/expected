@@ -1,0 +1,13 @@
+Proving methods in TestRecursiveTask
+Proving methods in TestRecursiveTask.Task
+Starting proof of TestRecursiveTask.Task.Task() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecursiveTask.Task.Task() with prover !!!! - no warnings
+Starting proof of TestRecursiveTask.Task.compute() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestRecursiveTask.Task.compute() with prover !!!! - no warnings
+Completed proving methods in TestRecursiveTask.Task
+Starting proof of TestRecursiveTask.invoke() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecursiveTask.invoke() with prover !!!! - no warnings
+Completed proving methods in TestRecursiveTask

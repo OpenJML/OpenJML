@@ -1,0 +1,32 @@
+Proving methods in TestGZIPOutputStream
+Starting proof of TestGZIPOutputStream.write0(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.write0(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.write1(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.write1(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.write2(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.write2(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.write3(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.write3(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.flush(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.flush(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.finish(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.finish(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.byByte(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.byByte(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.badRange(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.badRange(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.badSize(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.badSize(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestGZIPOutputStream.nullStream(java.io.@Nullable OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPOutputStream.nullStream(java.io.@Nullable OutputStream) with prover !!!! - no warnings
+Completed proving methods in TestGZIPOutputStream

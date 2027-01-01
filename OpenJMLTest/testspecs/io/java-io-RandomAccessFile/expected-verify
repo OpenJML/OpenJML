@@ -42,7 +42,7 @@ Skipping proof of java.io.RandomAccessFile.setLength(long) (Skipping java.io.Ran
 Starting proof of java.io.RandomAccessFile.setLength0(long) with prover !!!!
 Completed proof of java.io.RandomAccessFile.setLength0(long) with prover !!!! - no warnings
 Proving methods in java.io.RandomAccessFile.1
-Skipping proof of java.io.RandomAccessFile.1.close() (Skipping java.io.RandomAccessFile.1.close because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.1.close() (Skipping java.io.RandomAccessFile.1.close because it matches the exclusion pattern java\.io\.RandomAccessFile\.1\.close\(.*)
 Completed proving methods in java.io.RandomAccessFile.1
 Skipping proof of java.io.RandomAccessFile.close() (Skipping java.io.RandomAccessFile.close because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
 Starting proof of java.io.RandomAccessFile.readBoolean() with prover !!!!

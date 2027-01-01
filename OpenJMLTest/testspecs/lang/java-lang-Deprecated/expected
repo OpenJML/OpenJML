@@ -1,0 +1,10 @@
+Proving methods in TestDeprecated
+Proving methods in TestDeprecated.Old
+Starting proof of TestDeprecated.Old.Old() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeprecated.Old.Old() with prover !!!! - no warnings
+Completed proving methods in TestDeprecated.Old
+Starting proof of TestDeprecated.elements(Deprecated) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeprecated.elements(Deprecated) with prover !!!! - no warnings
+Completed proving methods in TestDeprecated

@@ -8,7 +8,7 @@ Starting proof of java.net.IDN.toUnicode(String) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.net.IDN.toUnicode(String) with prover !!!! - no warnings
 Proving methods in java.net.IDN.1
-Skipping proof of java.net.IDN.1.run() (Skipping java.net.IDN.1.run because it does not match .*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\))
+Skipping proof of java.net.IDN.1.run() (Skipping java.net.IDN.1.run because it matches the exclusion pattern java\.net\.IDN\.1\.run\(.*)
 Completed proving methods in java.net.IDN.1
 Starting proof of java.net.IDN.IDN() with prover !!!!
 Feasibility check - at implicit return : OK

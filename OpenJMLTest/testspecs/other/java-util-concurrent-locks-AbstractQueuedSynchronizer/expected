@@ -13,15 +13,65 @@ Starting proof of TestAbstractQueuedSynchronizer.Sync.compareAndSet() with prove
 Feasibility check - at implicit return : OK
 Completed proof of TestAbstractQueuedSynchronizer.Sync.compareAndSet() with prover !!!! - no warnings
 Starting proof of TestAbstractQueuedSynchronizer.Sync.wrong_set() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-locks-AbstractQueuedSynchronizer/TestAbstractQueuedSynchronizer.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_set
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-locks-AbstractQueuedSynchronizer/TestAbstractQueuedSynchronizer.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_set
             //@ check i == 6;
                 ^
 Completed proof of TestAbstractQueuedSynchronizer.Sync.wrong_set() with prover !!!! - with warnings
 Starting proof of TestAbstractQueuedSynchronizer.Sync.wrong_compareAndSet() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-locks-AbstractQueuedSynchronizer/TestAbstractQueuedSynchronizer.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-locks-AbstractQueuedSynchronizer/TestAbstractQueuedSynchronizer.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
             //@ check i == 5;
                 ^
 Completed proof of TestAbstractQueuedSynchronizer.Sync.wrong_compareAndSet() with prover !!!! - with warnings
 Completed proving methods in TestAbstractQueuedSynchronizer.Sync
+Proving methods in TestAbstractQueuedSynchronizer.Simple
+Starting proof of TestAbstractQueuedSynchronizer.Simple.Simple() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.Simple() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.Simple.get() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.get() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.Simple.set(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.set(int) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.Simple.cas(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.cas(int,int) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.Simple.tryAcquire(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.tryAcquire(int) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.Simple.tryRelease(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.tryRelease(int) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.Simple.tryAcquireShared(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.tryAcquireShared(int) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.Simple.tryReleaseShared(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.tryReleaseShared(int) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.Simple.isHeldExclusively() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedSynchronizer.Simple.isHeldExclusively() with prover !!!! - no warnings
+Completed proving methods in TestAbstractQueuedSynchronizer.Simple
+Starting proof of TestAbstractQueuedSynchronizer.state(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.state(int) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.cas() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.cas() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.acquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.acquire() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.interruptibly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.interruptibly() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.queries(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.queries(Thread) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.nulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.nulls() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedSynchronizer.condition() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedSynchronizer.condition() with prover !!!! - no warnings
 Completed proving methods in TestAbstractQueuedSynchronizer
 2 verification failures

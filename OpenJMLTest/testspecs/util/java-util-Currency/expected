@@ -1,0 +1,32 @@
+Proving methods in TestCurrency
+Starting proof of TestCurrency.ofCode(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.ofCode(String) with prover !!!! - no warnings
+Starting proof of TestCurrency.badCode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.badCode() with prover !!!! - no warnings
+Starting proof of TestCurrency.nullCode(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.nullCode(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestCurrency.nullLocale(java.util.@Nullable Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.nullLocale(java.util.@Nullable Locale) with prover !!!! - no warnings
+Starting proof of TestCurrency.ofLocale(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.ofLocale(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestCurrency.queries(java.util.Currency) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.queries(java.util.Currency) with prover !!!! - no warnings
+Starting proof of TestCurrency.names(java.util.Currency,java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.names(java.util.Currency,java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestCurrency.symbolNull(java.util.Currency,java.util.@Nullable Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.symbolNull(java.util.Currency,java.util.@Nullable Locale) with prover !!!! - no warnings
+Starting proof of TestCurrency.nameNull(java.util.Currency,java.util.@Nullable Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.nameNull(java.util.Currency,java.util.@Nullable Locale) with prover !!!! - no warnings
+Starting proof of TestCurrency.available() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrency.available() with prover !!!! - no warnings
+Completed proving methods in TestCurrency

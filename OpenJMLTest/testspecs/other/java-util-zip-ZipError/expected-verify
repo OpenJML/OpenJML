@@ -1,0 +1,5 @@
+Proving methods in java.util.zip.ZipError
+Starting proof of java.util.zip.ZipError.ZipError(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.zip.ZipError.ZipError(String) with prover !!!! - no warnings
+Completed proving methods in java.util.zip.ZipError

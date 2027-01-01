@@ -97,7 +97,8 @@ public class SpecsRacCompile extends TCBase {
         mockFiles.addMockByUri(f.toUri().normalize(), f);
         File outdir = Files.createTempDirectory("specsraccompile").toFile();
         try {
-            main.compile(new String[]{ "--rac", "-d", outdir.getPath(), f.getName() }, mockFiles);
+            // Some specified classes are preview APIs
+            main.compile(new String[]{ "--rac", "--enable-preview", "--source=21", "-d", outdir.getPath(), f.getName() }, mockFiles);
         } finally {
             for (File ff: outdir.listFiles()) ff.delete();
             outdir.delete();

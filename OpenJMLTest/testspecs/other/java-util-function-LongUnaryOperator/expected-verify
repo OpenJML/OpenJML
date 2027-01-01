@@ -1,0 +1,17 @@
+Proving methods in java.util.function.LongUnaryOperator
+Starting proof of java.util.function.LongUnaryOperator.applyAsLong(long) with prover !!!!
+Completed proof of java.util.function.LongUnaryOperator.applyAsLong(long) with prover !!!! - no warnings
+Starting proof of java.util.function.LongUnaryOperator.compose(java.util.function.@Nullable LongUnaryOperator) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.LongUnaryOperator.compose(java.util.function.@Nullable LongUnaryOperator) with prover !!!! - no warnings
+Starting proof of java.util.function.LongUnaryOperator.andThen(java.util.function.@Nullable LongUnaryOperator) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.LongUnaryOperator.andThen(java.util.function.@Nullable LongUnaryOperator) with prover !!!! - no warnings
+Starting proof of java.util.function.LongUnaryOperator.identity() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.LongUnaryOperator.identity() with prover !!!! - no warnings
+Proving methods in java.util.function.LongUnaryOperator.Pure
+Starting proof of java.util.function.LongUnaryOperator.Pure.applyAsLong(long) with prover !!!!
+Completed proof of java.util.function.LongUnaryOperator.Pure.applyAsLong(long) with prover !!!! - no warnings
+Completed proving methods in java.util.function.LongUnaryOperator.Pure
+Completed proving methods in java.util.function.LongUnaryOperator

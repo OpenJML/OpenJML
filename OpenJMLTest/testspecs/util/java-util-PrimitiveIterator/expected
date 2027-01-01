@@ -1,0 +1,14 @@
+Proving methods in TestPrimitiveIterator
+Starting proof of TestPrimitiveIterator.ints(java.util.PrimitiveIterator.OfInt) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrimitiveIterator.ints(java.util.PrimitiveIterator.OfInt) with prover !!!! - no warnings
+Starting proof of TestPrimitiveIterator.longs(java.util.PrimitiveIterator.OfLong) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrimitiveIterator.longs(java.util.PrimitiveIterator.OfLong) with prover !!!! - no warnings
+Starting proof of TestPrimitiveIterator.doubles(java.util.PrimitiveIterator.OfDouble) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrimitiveIterator.doubles(java.util.PrimitiveIterator.OfDouble) with prover !!!! - no warnings
+Starting proof of TestPrimitiveIterator.forEachNull(java.util.PrimitiveIterator.OfInt,java.util.function.@Nullable IntConsumer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrimitiveIterator.forEachNull(java.util.PrimitiveIterator.OfInt,java.util.function.@Nullable IntConsumer) with prover !!!! - no warnings
+Completed proving methods in TestPrimitiveIterator

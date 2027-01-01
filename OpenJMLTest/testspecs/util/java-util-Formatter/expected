@@ -1,0 +1,35 @@
+Proving methods in TestFormatter
+Starting proof of TestFormatter.make(StringBuilder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.make(StringBuilder) with prover !!!! - no warnings
+Starting proof of TestFormatter.format(java.util.Formatter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.format(java.util.Formatter) with prover !!!! - no warnings
+Starting proof of TestFormatter.formatNull(java.util.Formatter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.formatNull(java.util.Formatter) with prover !!!! - no warnings
+Starting proof of TestFormatter.outClosed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.outClosed() with prover !!!! - no warnings
+Starting proof of TestFormatter.localeClosed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.localeClosed() with prover !!!! - no warnings
+Starting proof of TestFormatter.toStringClosed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.toStringClosed() with prover !!!! - no warnings
+Starting proof of TestFormatter.flushClosed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.flushClosed() with prover !!!! - no warnings
+Starting proof of TestFormatter.formatClosed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.formatClosed() with prover !!!! - no warnings
+Starting proof of TestFormatter.closeTwice() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.closeTwice() with prover !!!! - no warnings
+Starting proof of TestFormatter.streamNull(java.io.@Nullable OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.streamNull(java.io.@Nullable OutputStream) with prover !!!! - no warnings
+Starting proof of TestFormatter.printNull(java.io.@Nullable PrintStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatter.printNull(java.io.@Nullable PrintStream) with prover !!!! - no warnings
+Completed proving methods in TestFormatter

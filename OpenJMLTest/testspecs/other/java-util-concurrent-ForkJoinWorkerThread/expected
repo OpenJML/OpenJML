@@ -1,0 +1,10 @@
+Proving methods in TestForkJoinWorkerThread
+Proving methods in TestForkJoinWorkerThread.Worker
+Starting proof of TestForkJoinWorkerThread.Worker.Worker(java.util.concurrent.@Nullable ForkJoinPool) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinWorkerThread.Worker.Worker(java.util.concurrent.@Nullable ForkJoinPool) with prover !!!! - no warnings
+Completed proving methods in TestForkJoinWorkerThread.Worker
+Starting proof of TestForkJoinWorkerThread.worker() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestForkJoinWorkerThread.worker() with prover !!!! - no warnings
+Completed proving methods in TestForkJoinWorkerThread

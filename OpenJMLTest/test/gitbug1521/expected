@@ -1,0 +1,59 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.priorityQueueOffer(java.util.PriorityQueue<String>,String,String) with prover !!!!
+test/gitbug1521/Test.java:10: verify: The prover cannot establish an assertion (Assert) in method priorityQueueOffer
+            //@ check q.peek() == b; // ERROR
+                ^
+Completed proof of Test.priorityQueueOffer(java.util.PriorityQueue<String>,String,String) with prover !!!! - with warnings
+Starting proof of Test.priorityQueueAdd(java.util.PriorityQueue<String>,String,String) with prover !!!!
+test/gitbug1521/Test.java:18: verify: The prover cannot establish an assertion (Assert) in method priorityQueueAdd
+            //@ check q.peek() == b; // ERROR
+                ^
+Completed proof of Test.priorityQueueAdd(java.util.PriorityQueue<String>,String,String) with prover !!!! - with warnings
+Starting proof of Test.priorityQueueEmpty(java.util.PriorityQueue<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.priorityQueueEmpty(java.util.PriorityQueue<String>,String) with prover !!!! - no warnings
+Starting proof of Test.queueOffer(java.util.Queue<String>,String,String) with prover !!!!
+test/gitbug1521/Test.java:33: verify: The prover cannot establish an assertion (Assert) in method queueOffer
+            //@ check q.peek() == b; // ERROR
+                ^
+Completed proof of Test.queueOffer(java.util.Queue<String>,String,String) with prover !!!! - with warnings
+Starting proof of Test.queueAdd(java.util.Queue<String>,String,String) with prover !!!!
+test/gitbug1521/Test.java:41: verify: The prover cannot establish an assertion (Assert) in method queueAdd
+            //@ check q.peek() == b; // ERROR
+                ^
+Completed proof of Test.queueAdd(java.util.Queue<String>,String,String) with prover !!!! - with warnings
+Starting proof of Test.queueEmpty(java.util.Queue<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.queueEmpty(java.util.Queue<String>,String) with prover !!!! - no warnings
+Starting proof of Test.dequeOffer(java.util.Deque<String>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.dequeOffer(java.util.Deque<String>,String,String) with prover !!!! - no warnings
+Starting proof of Test.dequeAdd(java.util.Deque<String>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.dequeAdd(java.util.Deque<String>,String,String) with prover !!!! - no warnings
+Starting proof of Test.dequeEmpty(java.util.Deque<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.dequeEmpty(java.util.Deque<String>,String) with prover !!!! - no warnings
+Starting proof of Test.arrayDequeOffer(java.util.ArrayDeque<String>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.arrayDequeOffer(java.util.ArrayDeque<String>,String,String) with prover !!!! - no warnings
+Starting proof of Test.arrayDequeAdd(java.util.ArrayDeque<String>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.arrayDequeAdd(java.util.ArrayDeque<String>,String,String) with prover !!!! - no warnings
+Starting proof of Test.arrayDequeEmpty(java.util.ArrayDeque<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.arrayDequeEmpty(java.util.ArrayDeque<String>,String) with prover !!!! - no warnings
+Starting proof of Test.linkedListOffer(java.util.LinkedList<String>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.linkedListOffer(java.util.LinkedList<String>,String,String) with prover !!!! - no warnings
+Starting proof of Test.linkedListAdd(java.util.LinkedList<String>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.linkedListAdd(java.util.LinkedList<String>,String,String) with prover !!!! - no warnings
+Starting proof of Test.linkedListEmpty(java.util.LinkedList<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.linkedListEmpty(java.util.LinkedList<String>,String) with prover !!!! - no warnings
+Completed proving methods in Test
+4 verification failures

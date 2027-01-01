@@ -1,0 +1,16 @@
+Proving methods in TestAnnotatedType
+Proving methods in TestAnnotatedType.Lists
+Starting proof of TestAnnotatedType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedType.Lists
+Starting proof of TestAnnotatedType.type(reflect.AnnotatedType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedType.type(reflect.AnnotatedType) with prover !!!! - no warnings
+Starting proof of TestAnnotatedType.annotations(reflect.AnnotatedType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedType.annotations(reflect.AnnotatedType) with prover !!!! - no warnings
+Starting proof of TestAnnotatedType.owner(reflect.AnnotatedType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedType.owner(reflect.AnnotatedType) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedType

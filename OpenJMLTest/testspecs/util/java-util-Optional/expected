@@ -1,0 +1,31 @@
+Proving methods in TestOptional
+Starting proof of TestOptional.present(String) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.present(String) with prover !!!! - no warnings
+Starting proof of TestOptional.absent() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.absent() with prover !!!! - no warnings
+Starting proof of TestOptional.ofNullable(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.ofNullable(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestOptional.ofNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.ofNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestOptional.getAbsent() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.getAbsent() with prover !!!! - no warnings
+Starting proof of TestOptional.orElseThrowAbsent() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.orElseThrowAbsent() with prover !!!! - no warnings
+Starting proof of TestOptional.orPresent(String,java.util.function.Supplier<java.util.Optional<String>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.orPresent(String,java.util.function.Supplier<java.util.Optional<String>>) with prover !!!! - no warnings
+Starting proof of TestOptional.orNull(java.util.Optional<String>,java.util.function.@Nullable Supplier<java.util.Optional<String>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.orNull(java.util.Optional<String>,java.util.function.@Nullable Supplier<java.util.Optional<String>>) with prover !!!! - no warnings
+Starting proof of TestOptional.streams() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptional.streams() with prover !!!! - no warnings
+Completed proving methods in TestOptional

@@ -1,0 +1,32 @@
+Proving methods in TestDeflaterOutputStream
+Starting proof of TestDeflaterOutputStream.write0(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.write0(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.write1(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.write1(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.write2(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.write2(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.flush(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.flush(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.finish(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.finish(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.byByte(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.byByte(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.badRange(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.badRange(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.badSize(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.badSize(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.nullStream(java.io.@Nullable OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.nullStream(java.io.@Nullable OutputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterOutputStream.nullDeflater(java.util.zip.@Nullable Deflater,java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterOutputStream.nullDeflater(java.util.zip.@Nullable Deflater,java.io.OutputStream) with prover !!!! - no warnings
+Completed proving methods in TestDeflaterOutputStream

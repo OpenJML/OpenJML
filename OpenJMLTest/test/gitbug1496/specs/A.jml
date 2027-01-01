@@ -1,0 +1,12 @@
+public class A {
+    //@ public normal_behavior ensures \result == 5;
+    //@ model public pure int mm();
+
+    //@ public ghost int g;
+    /*@ spec_public */ private int f;
+    /*@ spec_protected */ private int h;
+
+    //@ public normal_behavior ensures \result == f;
+    //@ pure
+    public int f();
+}

@@ -1,0 +1,26 @@
+Proving methods in TestDeflaterInputStream
+Starting proof of TestDeflaterInputStream.read(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterInputStream.read(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterInputStream.available(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterInputStream.available(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterInputStream.closed(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterInputStream.closed(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterInputStream.reset(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterInputStream.reset(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterInputStream.badSize(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterInputStream.badSize(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterInputStream.badSkip(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterInputStream.badSkip(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!! - no warnings
+Starting proof of TestDeflaterInputStream.nullDeflater(java.util.zip.@Nullable Deflater,java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflaterInputStream.nullDeflater(java.util.zip.@Nullable Deflater,java.io.InputStream) with prover !!!! - no warnings
+Completed proving methods in TestDeflaterInputStream

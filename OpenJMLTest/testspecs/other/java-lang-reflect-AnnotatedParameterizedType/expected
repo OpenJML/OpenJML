@@ -1,0 +1,13 @@
+Proving methods in TestAnnotatedParameterizedType
+Proving methods in TestAnnotatedParameterizedType.Lists
+Starting proof of TestAnnotatedParameterizedType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedParameterizedType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedParameterizedType.Lists
+Starting proof of TestAnnotatedParameterizedType.parts(reflect.AnnotatedParameterizedType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedParameterizedType.parts(reflect.AnnotatedParameterizedType) with prover !!!! - no warnings
+Starting proof of TestAnnotatedParameterizedType.owner(reflect.AnnotatedParameterizedType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedParameterizedType.owner(reflect.AnnotatedParameterizedType) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedParameterizedType

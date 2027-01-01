@@ -1,0 +1,50 @@
+Proving methods in TestStringUnicode
+Starting proof of TestStringUnicode.ofCodePoints(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.ofCodePoints(int[]) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.ofBadRange(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.ofBadRange(int[]) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.ofNull(int @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.ofNull(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.ofBytes(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.ofBytes(byte[]) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.ofBytesBadRange(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.ofBytesBadRange(byte[]) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.ofBuilder(StringBuilder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.ofBuilder(StringBuilder) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.codePoint(String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.codePoint(String,int) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.codePointBefore(String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.codePointBefore(String,int) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.codePointOut(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.codePointOut(String) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.codePointBeforeOut(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.codePointBeforeOut(String) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.count(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.count(String) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.countOut(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.countOut(String) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.offset(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.offset(String) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.contents(String,StringBuilder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.contents(String,StringBuilder) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.streams(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.streams(String) with prover !!!! - no warnings
+Starting proof of TestStringUnicode.constants(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringUnicode.constants(String) with prover !!!! - no warnings
+Completed proving methods in TestStringUnicode

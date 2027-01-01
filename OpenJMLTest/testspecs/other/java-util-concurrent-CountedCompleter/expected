@@ -1,0 +1,25 @@
+Proving methods in TestCountedCompleter
+Proving methods in TestCountedCompleter.Task
+Starting proof of TestCountedCompleter.Task.Task(java.util.concurrent.@Nullable CountedCompleter<?>,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountedCompleter.Task.Task(java.util.concurrent.@Nullable CountedCompleter<?>,int) with prover !!!! - no warnings
+Starting proof of TestCountedCompleter.Task.Task(java.util.concurrent.@Nullable CountedCompleter<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountedCompleter.Task.Task(java.util.concurrent.@Nullable CountedCompleter<?>) with prover !!!! - no warnings
+Starting proof of TestCountedCompleter.Task.Task() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountedCompleter.Task.Task() with prover !!!! - no warnings
+Starting proof of TestCountedCompleter.Task.compute() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountedCompleter.Task.compute() with prover !!!! - no warnings
+Completed proving methods in TestCountedCompleter.Task
+Starting proof of TestCountedCompleter.construct(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountedCompleter.construct(int) with prover !!!! - no warnings
+Starting proof of TestCountedCompleter.pending() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountedCompleter.pending() with prover !!!! - no warnings
+Starting proof of TestCountedCompleter.complete() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountedCompleter.complete() with prover !!!! - no warnings
+Completed proving methods in TestCountedCompleter

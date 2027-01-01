@@ -34,12 +34,12 @@ Completed proof of TestJava.args(TestJava) with prover !!!! - with warnings
 Proving methods in TestJava.3
 Completed proving methods in TestJava.3
 Starting proof of TestJava.pre(TestJava) with prover !!!!
-test/gitbug1455/TestJava.java:34: verify: The prover cannot establish an assertion (Precondition: test/gitbug1455/TestJava.java:34:) in method pre
+test/gitbug1455/TestJava.java:34: verify: The prover cannot establish an assertion (Precondition: test/gitbug1455/TestJava.java:16:) in method pre
         A a = p.new A(0) { }; // ERROR
                 ^
-test/gitbug1455/TestJava.java:34: verify: Associated declaration: test/gitbug1455/TestJava.java:34:
-        A a = p.new A(0) { }; // ERROR
-                         ^
+test/gitbug1455/TestJava.java:16: verify: Associated declaration: test/gitbug1455/TestJava.java:34:
+        public A(int i) { k = i; }
+               ^
 test/gitbug1455/TestJava.java:13: verify: Precondition conjunct is false: i > 0
         //@ requires i > 0;
                        ^
@@ -82,12 +82,12 @@ Completed proof of TestJava.unqualified() with prover !!!! - with warnings
 Proving methods in TestJava.7
 Completed proving methods in TestJava.7
 Starting proof of TestJava.unqualifiedPre() with prover !!!!
-test/gitbug1455/TestJava.java:58: verify: The prover cannot establish an assertion (Precondition: test/gitbug1455/TestJava.java:13:) in method unqualifiedPre
+test/gitbug1455/TestJava.java:58: verify: The prover cannot establish an assertion (Precondition: test/gitbug1455/TestJava.java:16:) in method unqualifiedPre
         A a = new A(0) { }; // ERROR
               ^
-test/gitbug1455/TestJava.java:13: verify: Associated declaration: test/gitbug1455/TestJava.java:58:
-        //@ requires i > 0;
-            ^
+test/gitbug1455/TestJava.java:16: verify: Associated declaration: test/gitbug1455/TestJava.java:58:
+        public A(int i) { k = i; }
+               ^
 test/gitbug1455/TestJava.java:13: verify: Precondition conjunct is false: i > 0
         //@ requires i > 0;
                        ^

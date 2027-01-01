@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-function-IntConsumer/TestIntConsumer.java:43: verify: JML assertion is false
+        //@ check g.last != 0;
+            ^
+DONE
+
+ERR:

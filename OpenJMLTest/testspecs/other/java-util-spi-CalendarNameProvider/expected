@@ -1,0 +1,22 @@
+Proving methods in TestCalendarNameProvider
+Proving methods in TestCalendarNameProvider.Sample
+Starting proof of TestCalendarNameProvider.Sample.Sample() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarNameProvider.Sample.Sample() with prover !!!! - no warnings
+Starting proof of TestCalendarNameProvider.Sample.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCalendarNameProvider.Sample.getAvailableLocales() with prover !!!! - no warnings
+Starting proof of TestCalendarNameProvider.Sample.getDisplayName(String,int,int,int,java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCalendarNameProvider.Sample.getDisplayName(String,int,int,int,java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestCalendarNameProvider.Sample.getDisplayNames(String,int,int,java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCalendarNameProvider.Sample.getDisplayNames(String,int,int,java.util.Locale) with prover !!!! - no warnings
+Completed proving methods in TestCalendarNameProvider.Sample
+Starting proof of TestCalendarNameProvider.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCalendarNameProvider.sample() with prover !!!! - no warnings
+Starting proof of TestCalendarNameProvider.use(java.util.spi.CalendarNameProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCalendarNameProvider.use(java.util.spi.CalendarNameProvider) with prover !!!! - no warnings
+Completed proving methods in TestCalendarNameProvider

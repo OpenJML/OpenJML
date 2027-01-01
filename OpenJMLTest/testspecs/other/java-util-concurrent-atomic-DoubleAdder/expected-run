@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-concurrent-atomic-DoubleAdder/TestDoubleAdder.java:32: verify: JML assertion is false
+        //@ check a.sum() != 2.0;
+            ^
+DONE
+
+ERR:

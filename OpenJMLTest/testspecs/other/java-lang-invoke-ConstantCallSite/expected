@@ -1,0 +1,11 @@
+Proving methods in TestConstantCallSite
+Starting proof of TestConstantCallSite.create(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantCallSite.create(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestConstantCallSite.set(invoke.ConstantCallSite,invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantCallSite.set(invoke.ConstantCallSite,invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestConstantCallSite.nullTarget(invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantCallSite.nullTarget(invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Completed proving methods in TestConstantCallSite

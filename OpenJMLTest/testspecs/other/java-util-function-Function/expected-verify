@@ -1,0 +1,23 @@
+Proving methods in java.util.function.Function
+Starting proof of java.util.function.Function.apply(T) with prover !!!!
+Completed proof of java.util.function.Function.apply(T) with prover !!!! - no warnings
+Starting proof of java.util.function.Function.<V>compose(java.util.function.@Nullable Function<? super V,? extends T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.Function.<V>compose(java.util.function.@Nullable Function<? super V,? extends T>) with prover !!!! - no warnings
+Starting proof of java.util.function.Function.<V>andThen(java.util.function.@Nullable Function<? super R,? extends V>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.Function.<V>andThen(java.util.function.@Nullable Function<? super R,? extends V>) with prover !!!! - no warnings
+Skipping proof of java.util.function.Function.<T>identity() (Skipping java.util.function.Function.identity because it matches the exclusion identity)
+Proving methods in java.util.function.Function.Pure
+Starting proof of java.util.function.Function.Pure.apply(T) with prover !!!!
+Completed proof of java.util.function.Function.Pure.apply(T) with prover !!!! - no warnings
+Completed proving methods in java.util.function.Function.Pure
+Proving methods in java.util.function.Function.Identity
+Starting proof of java.util.function.Function.Identity.apply(XXX) with prover !!!!
+Completed proof of java.util.function.Function.Identity.apply(XXX) with prover !!!! - no warnings
+Completed proving methods in java.util.function.Function.Identity
+Proving methods in java.util.function.Function.NoNulls
+Starting proof of java.util.function.Function.NoNulls.apply(T) with prover !!!!
+Completed proof of java.util.function.Function.NoNulls.apply(T) with prover !!!! - no warnings
+Completed proving methods in java.util.function.Function.NoNulls
+Completed proving methods in java.util.function.Function

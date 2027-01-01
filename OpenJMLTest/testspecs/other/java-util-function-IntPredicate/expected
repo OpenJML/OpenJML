@@ -1,0 +1,42 @@
+Proving methods in TestIntPredicate
+Proving methods in TestIntPredicate.Impl
+Starting proof of TestIntPredicate.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntPredicate.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestIntPredicate.Impl.test(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestIntPredicate.Impl.test(int) with prover !!!! - no warnings
+Completed proving methods in TestIntPredicate.Impl
+Starting proof of TestIntPredicate.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntPredicate.implementation() with prover !!!! - no warnings
+Starting proof of TestIntPredicate.arbitrary(java.util.function.IntPredicate) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntPredicate.arbitrary(java.util.function.IntPredicate) with prover !!!! - no warnings
+Starting proof of TestIntPredicate.wrong_arbitrary(java.util.function.IntPredicate) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-IntPredicate/TestIntPredicate.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check !r;
+            ^
+Completed proof of TestIntPredicate.wrong_arbitrary(java.util.function.IntPredicate) with prover !!!! - with warnings
+Starting proof of TestIntPredicate.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-IntPredicate/TestIntPredicate.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check !r;
+            ^
+Completed proof of TestIntPredicate.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestIntPredicate.and() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntPredicate.and() with prover !!!! - no warnings
+Starting proof of TestIntPredicate.and_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntPredicate.and_null() with prover !!!! - no warnings
+Starting proof of TestIntPredicate.or() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntPredicate.or() with prover !!!! - no warnings
+Starting proof of TestIntPredicate.or_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntPredicate.or_null() with prover !!!! - no warnings
+Starting proof of TestIntPredicate.negate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntPredicate.negate() with prover !!!! - no warnings
+Completed proving methods in TestIntPredicate
+2 verification failures

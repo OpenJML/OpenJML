@@ -1,0 +1,23 @@
+Proving methods in TestSystemLogger
+Starting proof of TestSystemLogger.log(System.Logger) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSystemLogger.log(System.Logger) with prover !!!! - no warnings
+Starting proof of TestSystemLogger.level(System.Logger.Level) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSystemLogger.level(System.Logger.Level) with prover !!!! - no warnings
+Starting proof of TestSystemLogger.finder() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSystemLogger.finder() with prover !!!! - no warnings
+Starting proof of TestSystemLogger.nullLevel(System.Logger,System.Logger.@Nullable Level) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSystemLogger.nullLevel(System.Logger,System.Logger.@Nullable Level) with prover !!!! - no warnings
+Starting proof of TestSystemLogger.nullSupplier(System.Logger,java.util.function.@Nullable Supplier<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSystemLogger.nullSupplier(System.Logger,java.util.function.@Nullable Supplier<String>) with prover !!!! - no warnings
+Starting proof of TestSystemLogger.nullObject(System.Logger,@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSystemLogger.nullObject(System.Logger,@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestSystemLogger.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSystemLogger.nullName(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestSystemLogger

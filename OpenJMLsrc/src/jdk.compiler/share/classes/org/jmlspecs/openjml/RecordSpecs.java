@@ -61,6 +61,38 @@ public class RecordSpecs {
         enterIsEqualTo(decl.sym);
     }
 
+    /** For a record read from its class file, along with the .java file as its specifications: gives the members that the .java
+     *  file does not declare the specifications of implicit members. The class file does not say which members are implicit,
+     *  except that there is a declaration for any other member (#1528). */
+    public void implicitBinaryMembers(ClassSymbol record) {
+        if (!Utils.instance(context).esc) return;
+        for (RecordComponent rc: record.getRecordComponents()) { // ClassReader does not mark the fields
+            if (record.members().findFirst(rc.name, s -> s instanceof VarSymbol) instanceof VarSymbol f) f.flags_field |= Flags.RECORD;
+        }
+        List<VarSymbol> fields = componentFields(record);
+        List<Type> componentTypes = types.erasure(fields.map(f -> f.type));
+        ListBuffer<MethodSymbol> implicit = new ListBuffer<>();
+        for (Symbol s: record.members().getSymbols(s -> s instanceof MethodSymbol && !Utils.isJML(s.flags()))) {
+            MethodSymbol m = (MethodSymbol)s;
+            MethodSpecs mspecs = specs.get(m);
+            if (mspecs != null && mspecs.specDecl != null) continue;
+            if (!m.isConstructor()) {
+                m.flags_field |= Flags.GENERATED_MEMBER;
+            } else if (types.isSameTypes(types.erasure(m.type.getParameterTypes()), componentTypes)) {
+                m.flags_field |= Flags.GENERATEDCONSTR;
+                List<VarSymbol> params = m.params();
+                for (VarSymbol field: fields) { // The class file might not have the names
+                    params.head.name = field.name;
+                    params = params.tail;
+                }
+            }
+            implicit.add(m);
+        }
+        enterIsEqualTo(record);
+        JmlTree.Maker M = JmlTree.Maker.fixedPosInstance(context).at(Position.NOPOS);
+        for (MethodSymbol m: implicit) specs.putAttrSpecs(m, specs.defaultSpecs((JmlMethodDecl)M.MethodDef(m, null)));
+    }
+
     /** For ESC, adds the implicit accessors to the record, with the bodies that Lower gives them later, so that they are
      *  checked against their specifications, including those inherited from an interface */
     protected void addAccessorBodies(JmlClassDecl decl) {

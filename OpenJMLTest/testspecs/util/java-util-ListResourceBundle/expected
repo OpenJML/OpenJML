@@ -1,0 +1,19 @@
+Proving methods in TestListResourceBundle
+Proving methods in TestListResourceBundle.Bundle
+Starting proof of TestListResourceBundle.Bundle.Bundle() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListResourceBundle.Bundle.Bundle() with prover !!!! - no warnings
+Starting proof of TestListResourceBundle.Bundle.getContents() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestListResourceBundle.Bundle.getContents() with prover !!!! - no warnings
+Completed proving methods in TestListResourceBundle.Bundle
+Starting proof of TestListResourceBundle.get(java.util.ListResourceBundle,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListResourceBundle.get(java.util.ListResourceBundle,String) with prover !!!! - no warnings
+Starting proof of TestListResourceBundle.getNull(java.util.ListResourceBundle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListResourceBundle.getNull(java.util.ListResourceBundle) with prover !!!! - no warnings
+Starting proof of TestListResourceBundle.missing(java.util.ListResourceBundle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListResourceBundle.missing(java.util.ListResourceBundle) with prover !!!! - no warnings
+Completed proving methods in TestListResourceBundle

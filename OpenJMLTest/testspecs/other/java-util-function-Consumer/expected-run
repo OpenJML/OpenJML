@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-function-Consumer/TestConsumer.java:43: verify: JML assertion is false
+        //@ check g.last != null;
+            ^
+DONE
+
+ERR:

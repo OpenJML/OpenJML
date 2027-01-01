@@ -1,0 +1,13 @@
+Proving methods in TestAnnotatedArrayType
+Proving methods in TestAnnotatedArrayType.Lists
+Starting proof of TestAnnotatedArrayType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedArrayType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedArrayType.Lists
+Starting proof of TestAnnotatedArrayType.parts(reflect.AnnotatedArrayType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedArrayType.parts(reflect.AnnotatedArrayType) with prover !!!! - no warnings
+Starting proof of TestAnnotatedArrayType.owner(reflect.AnnotatedArrayType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotatedArrayType.owner(reflect.AnnotatedArrayType) with prover !!!! - no warnings
+Completed proving methods in TestAnnotatedArrayType

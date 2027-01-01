@@ -1,0 +1,26 @@
+Proving methods in TestCopyOnWriteArraySet
+Starting proof of TestCopyOnWriteArraySet.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArraySet.empty() with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArraySet.add(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArraySet.add(String) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArraySet.remove(java.util.concurrent.CopyOnWriteArraySet<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArraySet.remove(java.util.concurrent.CopyOnWriteArraySet<String>,String) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArraySet.ofList(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArraySet.ofList(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArraySet.clear(java.util.concurrent.CopyOnWriteArraySet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArraySet.clear(java.util.concurrent.CopyOnWriteArraySet<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArraySet.toArray(java.util.concurrent.CopyOnWriteArraySet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArraySet.toArray(java.util.concurrent.CopyOnWriteArraySet<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArraySet.removeIf(java.util.concurrent.CopyOnWriteArraySet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArraySet.removeIf(java.util.concurrent.CopyOnWriteArraySet<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArraySet.nullCollection(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArraySet.nullCollection(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Completed proving methods in TestCopyOnWriteArraySet

@@ -1,11 +1,11 @@
 OUT:
-testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:65: verify: JML assertion is false
+testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:68: verify: JML assertion is false
         //@ check a.size() == 2;
             ^
-testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:75: verify: JML assertion is false
+testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:78: verify: JML assertion is false
         //@ check a.getFirst() == 3;
             ^
-testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:83: verify: JML assertion is false
+testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:86: verify: JML assertion is false
         //@ check a.size() == 2;
             ^
 DONE

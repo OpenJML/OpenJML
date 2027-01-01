@@ -3,7 +3,7 @@ Starting proof of TestRandomGenerator.esc() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestRandomGenerator.esc() with prover !!!! - no warnings
 Starting proof of TestRandomGenerator.wrong_esc() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check a == null;
             ^
 Completed proof of TestRandomGenerator.wrong_esc() with prover !!!! - with warnings
@@ -32,39 +32,93 @@ Starting proof of TestRandomGenerator.negativeDeviation() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestRandomGenerator.negativeDeviation() with prover !!!! - no warnings
 Starting proof of TestRandomGenerator.wrong_emptyDoubleRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyDoubleRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyDoubleRange
         //@ check !threw;
             ^
 Completed proof of TestRandomGenerator.wrong_emptyDoubleRange() with prover !!!! - with warnings
 Starting proof of TestRandomGenerator.wrong_infiniteDouble() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteDouble
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteDouble
         //@ check !threw;
             ^
 Completed proof of TestRandomGenerator.wrong_infiniteDouble() with prover !!!! - with warnings
 Starting proof of TestRandomGenerator.wrong_infiniteDoubleRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteDoubleRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteDoubleRange
         //@ check !threw;
             ^
 Completed proof of TestRandomGenerator.wrong_infiniteDoubleRange() with prover !!!! - with warnings
 Starting proof of TestRandomGenerator.wrong_infiniteFloat() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteFloat
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteFloat
         //@ check !threw;
             ^
 Completed proof of TestRandomGenerator.wrong_infiniteFloat() with prover !!!! - with warnings
 Starting proof of TestRandomGenerator.wrong_infiniteFloatRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteFloatRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteFloatRange
         //@ check !threw;
             ^
 Completed proof of TestRandomGenerator.wrong_infiniteFloatRange() with prover !!!! - with warnings
 Starting proof of TestRandomGenerator.wrong_negativeDeviation() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeDeviation
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeDeviation
         //@ check !threw;
             ^
 Completed proof of TestRandomGenerator.wrong_negativeDeviation() with prover !!!! - with warnings
 Starting proof of TestRandomGenerator.wrong_negativeRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeRange
         //@ check d >= 0;
             ^
 Completed proof of TestRandomGenerator.wrong_negativeRange() with prover !!!! - with warnings
+Starting proof of TestRandomGenerator.nextBytes(java.util.random.@NonNull RandomGenerator,byte @NonNull []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.nextBytes(java.util.random.@NonNull RandomGenerator,byte @NonNull []) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.nextBytesNull(java.util.random.@NonNull RandomGenerator,byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.nextBytesNull(java.util.random.@NonNull RandomGenerator,byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.streams(java.util.random.@NonNull RandomGenerator,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.streams(java.util.random.@NonNull RandomGenerator,long) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.badStream(java.util.random.@NonNull RandomGenerator,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.badStream(java.util.random.@NonNull RandomGenerator,long) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.badInts(java.util.random.@NonNull RandomGenerator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.badInts(java.util.random.@NonNull RandomGenerator) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.badLongs(java.util.random.@NonNull RandomGenerator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.badLongs(java.util.random.@NonNull RandomGenerator) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.badDoubles(java.util.random.@NonNull RandomGenerator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.badDoubles(java.util.random.@NonNull RandomGenerator) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.split(java.util.random.RandomGenerator.@NonNull SplittableGenerator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.split(java.util.random.RandomGenerator.@NonNull SplittableGenerator) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.splitNull(java.util.random.RandomGenerator.@NonNull SplittableGenerator,java.util.random.RandomGenerator.@Nullable SplittableGenerator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.splitNull(java.util.random.RandomGenerator.@NonNull SplittableGenerator,java.util.random.RandomGenerator.@Nullable SplittableGenerator) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.jump(java.util.random.RandomGenerator.@NonNull LeapableGenerator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.jump(java.util.random.RandomGenerator.@NonNull LeapableGenerator) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.copyAndJump(java.util.random.RandomGenerator.@NonNull LeapableGenerator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.copyAndJump(java.util.random.RandomGenerator.@NonNull LeapableGenerator) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.ofStreamableNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.ofStreamableNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.ofSplittableNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.ofSplittableNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.ofJumpableNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.ofJumpableNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.ofLeapableNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.ofLeapableNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.ofArbitrarilyJumpableNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.ofArbitrarilyJumpableNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.badJumps(java.util.random.RandomGenerator.@NonNull LeapableGenerator,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.badJumps(java.util.random.RandomGenerator.@NonNull LeapableGenerator,long) with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.badLeaps(java.util.random.RandomGenerator.@NonNull LeapableGenerator,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.badLeaps(java.util.random.RandomGenerator.@NonNull LeapableGenerator,long) with prover !!!! - no warnings
 Completed proving methods in TestRandomGenerator
 8 verification failures

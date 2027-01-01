@@ -1,5 +1,6 @@
 import org.jmlspecs.annotation.Nullable;
 import java.util.HashSet;
+import java.util.*;
 
 public class TestHashSet {
 	
@@ -19,6 +20,8 @@ public class TestHashSet {
 		wrong_nulls_4();
 		wrong_nulls_5();
 		copies();
+        newHashSet(3);
+        badNewHashSet(-1);
 	}
 	
 	public static void esc(int i) {
@@ -193,5 +196,21 @@ public class TestHashSet {
     public static void wrong_copy_3(java.util.Collection<String> c) {
         HashSet<String> a = new HashSet<String>(c);
         //@ check a.isEmpty();
+    }
+
+    public static void newHashSet(int n) {
+        //@ assume 0 <= n < 1000;
+        HashSet<String> s = HashSet.newHashSet(n);
+        boolean b = s.isEmpty();
+        //@ check b;
+    }
+
+    public static void badNewHashSet(int n) {
+        //@ assume n < 0;
+        try {
+            HashSet.newHashSet(n);
+            //@ unreachable;
+        } catch (IllegalArgumentException e) {
+        }
     }
 }

@@ -1,0 +1,42 @@
+Proving methods in TestDoubleUnaryOperator
+Proving methods in TestDoubleUnaryOperator.Impl
+Starting proof of TestDoubleUnaryOperator.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleUnaryOperator.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestDoubleUnaryOperator.Impl.applyAsDouble(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDoubleUnaryOperator.Impl.applyAsDouble(double) with prover !!!! - no warnings
+Completed proving methods in TestDoubleUnaryOperator.Impl
+Starting proof of TestDoubleUnaryOperator.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleUnaryOperator.implementation() with prover !!!! - no warnings
+Starting proof of TestDoubleUnaryOperator.arbitrary(java.util.function.DoubleUnaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleUnaryOperator.arbitrary(java.util.function.DoubleUnaryOperator) with prover !!!! - no warnings
+Starting proof of TestDoubleUnaryOperator.wrong_arbitrary(java.util.function.DoubleUnaryOperator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoubleUnaryOperator/TestDoubleUnaryOperator.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 3.0;
+            ^
+Completed proof of TestDoubleUnaryOperator.wrong_arbitrary(java.util.function.DoubleUnaryOperator) with prover !!!! - with warnings
+Starting proof of TestDoubleUnaryOperator.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoubleUnaryOperator/TestDoubleUnaryOperator.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 3.0;
+            ^
+Completed proof of TestDoubleUnaryOperator.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestDoubleUnaryOperator.compose() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleUnaryOperator.compose() with prover !!!! - no warnings
+Starting proof of TestDoubleUnaryOperator.compose_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleUnaryOperator.compose_null() with prover !!!! - no warnings
+Starting proof of TestDoubleUnaryOperator.andThen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleUnaryOperator.andThen() with prover !!!! - no warnings
+Starting proof of TestDoubleUnaryOperator.andThen_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleUnaryOperator.andThen_null() with prover !!!! - no warnings
+Starting proof of TestDoubleUnaryOperator.identity() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleUnaryOperator.identity() with prover !!!! - no warnings
+Completed proving methods in TestDoubleUnaryOperator
+2 verification failures

@@ -1,0 +1,20 @@
+Proving methods in TestZipFile
+Starting proof of TestZipFile.entries(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipFile.entries(java.io.File) with prover !!!! - no warnings
+Starting proof of TestZipFile.closed(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipFile.closed(java.io.File) with prover !!!! - no warnings
+Starting proof of TestZipFile.badMode(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipFile.badMode(java.io.File) with prover !!!! - no warnings
+Starting proof of TestZipFile.nullFile(java.io.@Nullable File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipFile.nullFile(java.io.@Nullable File) with prover !!!! - no warnings
+Starting proof of TestZipFile.nullName(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipFile.nullName(java.io.File) with prover !!!! - no warnings
+Starting proof of TestZipFile.open(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipFile.open(java.io.File) with prover !!!! - no warnings
+Completed proving methods in TestZipFile

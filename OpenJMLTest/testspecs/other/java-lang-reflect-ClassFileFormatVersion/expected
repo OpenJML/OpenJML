@@ -1,0 +1,20 @@
+Proving methods in TestClassFileFormatVersion
+Starting proof of TestClassFileFormatVersion.query(reflect.ClassFileFormatVersion) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassFileFormatVersion.query(reflect.ClassFileFormatVersion) with prover !!!! - no warnings
+Starting proof of TestClassFileFormatVersion.fromMajor(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassFileFormatVersion.fromMajor(int) with prover !!!! - no warnings
+Starting proof of TestClassFileFormatVersion.fromSmallMajor() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassFileFormatVersion.fromSmallMajor() with prover !!!! - no warnings
+Starting proof of TestClassFileFormatVersion.fromLargeMajor() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassFileFormatVersion.fromLargeMajor() with prover !!!! - no warnings
+Starting proof of TestClassFileFormatVersion.ofVersion(Runtime.Version) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassFileFormatVersion.ofVersion(Runtime.Version) with prover !!!! - no warnings
+Starting proof of TestClassFileFormatVersion.nullVersion(Runtime.@Nullable Version) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassFileFormatVersion.nullVersion(Runtime.@Nullable Version) with prover !!!! - no warnings
+Completed proving methods in TestClassFileFormatVersion

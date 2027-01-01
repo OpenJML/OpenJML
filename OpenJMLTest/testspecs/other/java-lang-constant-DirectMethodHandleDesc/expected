@@ -1,0 +1,8 @@
+Proving methods in TestDirectMethodHandleDesc
+Starting proof of TestDirectMethodHandleDesc.parts(constant.DirectMethodHandleDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDirectMethodHandleDesc.parts(constant.DirectMethodHandleDesc) with prover !!!! - no warnings
+Starting proof of TestDirectMethodHandleDesc.kinds() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDirectMethodHandleDesc.kinds() with prover !!!! - no warnings
+Completed proving methods in TestDirectMethodHandleDesc

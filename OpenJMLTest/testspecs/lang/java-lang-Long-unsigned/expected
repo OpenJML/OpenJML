@@ -1,0 +1,35 @@
+Proving methods in TestLongUnsigned
+Starting proof of TestLongUnsigned.text(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.text(long) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.parse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.parse() with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.badRange(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.badRange(String) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.badUnsignedRange(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.badUnsignedRange(String) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.nullUnsigned(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.nullUnsigned(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.bits(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.bits(long) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.constants(Long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.constants(Long) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.divide(long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.divide(long,long) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.divideLarge(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.divideLarge(long) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.divideZero(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.divideZero(long) with prover !!!! - no warnings
+Starting proof of TestLongUnsigned.remainderZero(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongUnsigned.remainderZero(long) with prover !!!! - no warnings
+Completed proving methods in TestLongUnsigned

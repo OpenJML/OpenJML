@@ -1,0 +1,98 @@
+Proving methods in TestCollectionsViews
+Starting proof of TestCollectionsViews.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCollectionsViews.sample() with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.unmodifiableList(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.unmodifiableList(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.unmodifiableSet(java.util.Set<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.unmodifiableSet(java.util.Set<String>,String) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.unmodifiableMap(java.util.Map<String,String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.unmodifiableMap(java.util.Map<String,String>,String) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.unmodifiableSortedSet(java.util.SortedSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.unmodifiableSortedSet(java.util.SortedSet<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.unmodifiableCollectionNull(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.unmodifiableCollectionNull(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.unmodifiableSortedMapNull(java.util.@Nullable SortedMap<String,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.unmodifiableSortedMapNull(java.util.@Nullable SortedMap<String,String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.unmodifiableNavigableSetNull(java.util.@Nullable NavigableSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.unmodifiableNavigableSetNull(java.util.@Nullable NavigableSet<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.synchronizedList(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.synchronizedList(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.synchronizedSet(java.util.Set<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.synchronizedSet(java.util.Set<String>,String) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.synchronizedMap(java.util.Map<String,String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.synchronizedMap(java.util.Map<String,String>,String) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.synchronizedSortedSet(java.util.SortedSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.synchronizedSortedSet(java.util.SortedSet<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.synchronizedCollectionNull(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.synchronizedCollectionNull(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.synchronizedSortedMapNull(java.util.@Nullable SortedMap<String,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.synchronizedSortedMapNull(java.util.@Nullable SortedMap<String,String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.synchronizedNavigableSetNull(java.util.@Nullable NavigableSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.synchronizedNavigableSetNull(java.util.@Nullable NavigableSet<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.viewChanges() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.viewChanges() with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.checkedList(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.checkedList(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.checkedNull(java.util.List<String>,@Nullable Class<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.checkedNull(java.util.List<String>,@Nullable Class<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.empties() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.empties() with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.emptySorted() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.emptySorted() with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.singletons(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.singletons(String) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.nCopies(int,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.nCopies(int,String) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.nCopiesNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.nCopiesNegative() with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.enumerations(java.util.Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.enumerations(java.util.Collection<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.listOfNone() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.listOfNone() with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.disjoint(java.util.Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.disjoint(java.util.Collection<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.addNone(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.addNone(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.setOfMap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.setOfMap() with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.setOfFullMap(java.util.Map<String,Boolean>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.setOfFullMap(java.util.Map<String,Boolean>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.lifo(java.util.Deque<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.lifo(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.orders() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.orders() with prover !!!! - no warnings
+Starting proof of TestCollectionsViews.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsViews.constants() with prover !!!! - no warnings
+Completed proving methods in TestCollectionsViews

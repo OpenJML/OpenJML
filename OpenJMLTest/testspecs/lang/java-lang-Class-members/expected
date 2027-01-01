@@ -1,0 +1,38 @@
+Proving methods in TestClassMembers
+Starting proof of TestClassMembers.members(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.members(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassMembers.declared(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.declared(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassMembers.field(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.field(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassMembers.method(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.method(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassMembers.nullField(Class<?>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.nullField(Class<?>,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestClassMembers.nullDeclaredField(Class<?>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.nullDeclaredField(Class<?>,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestClassMembers.nullMethod(Class<?>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.nullMethod(Class<?>,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestClassMembers.nullDeclaredMethod(Class<?>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.nullDeclaredMethod(Class<?>,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestClassMembers.enclosing(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.enclosing(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassMembers.types(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.types(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassMembers.generic(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.generic(Class<?>) with prover !!!! - no warnings
+Starting proof of TestClassMembers.annotations(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClassMembers.annotations(Class<?>) with prover !!!! - no warnings
+Completed proving methods in TestClassMembers

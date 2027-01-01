@@ -1,0 +1,8 @@
+Proving methods in TestPackageDesc
+Starting proof of TestPackageDesc.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPackageDesc.create() with prover !!!! - no warnings
+Starting proof of TestPackageDesc.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPackageDesc.nullName(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestPackageDesc

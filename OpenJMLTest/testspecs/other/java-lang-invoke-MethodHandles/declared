@@ -1,0 +1,7 @@
+collectCoordinates(java.lang.invoke.VarHandle,int,java.lang.invoke.MethodHandle)
+dropCoordinates(java.lang.invoke.VarHandle,int,java.lang.Class<?>...)
+filterCoordinates(java.lang.invoke.VarHandle,int,java.lang.invoke.MethodHandle...)
+filterValue(java.lang.invoke.VarHandle,java.lang.invoke.MethodHandle,java.lang.invoke.MethodHandle)
+insertCoordinates(java.lang.invoke.VarHandle,int,java.lang.Object...)
+memorySegmentViewVarHandle(java.lang.foreign.ValueLayout)
+permuteCoordinates(java.lang.invoke.VarHandle,java.util.List<java.lang.Class<?>>,int...)

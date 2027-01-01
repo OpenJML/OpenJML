@@ -1,0 +1,11 @@
+Proving methods in TestCallSite
+Starting proof of TestCallSite.query(invoke.CallSite) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCallSite.query(invoke.CallSite) with prover !!!! - no warnings
+Starting proof of TestCallSite.set(invoke.CallSite,invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCallSite.set(invoke.CallSite,invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestCallSite.nullTarget(invoke.CallSite,invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCallSite.nullTarget(invoke.CallSite,invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Completed proving methods in TestCallSite

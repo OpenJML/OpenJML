@@ -1,0 +1,11 @@
+Proving methods in TestChecksum
+Starting proof of TestChecksum.update(java.util.zip.Checksum,byte[],java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChecksum.update(java.util.zip.Checksum,byte[],java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestChecksum.nullArray(java.util.zip.Checksum,byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChecksum.nullArray(java.util.zip.Checksum,byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestChecksum.nullBuffer(java.util.zip.Checksum,java.nio.@Nullable ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChecksum.nullBuffer(java.util.zip.Checksum,java.nio.@Nullable ByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestChecksum

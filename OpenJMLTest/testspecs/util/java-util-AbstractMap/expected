@@ -1,0 +1,32 @@
+Proving methods in TestAbstractMap
+Starting proof of TestAbstractMap.entry(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.entry(String,String) with prover !!!! - no warnings
+Starting proof of TestAbstractMap.entryCopy(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.entryCopy(String,String) with prover !!!! - no warnings
+Starting proof of TestAbstractMap.entryNulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.entryNulls() with prover !!!! - no warnings
+Starting proof of TestAbstractMap.entryOfNull(java.util.Map.@Nullable Entry<String,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.entryOfNull(java.util.Map.@Nullable Entry<String,String>) with prover !!!! - no warnings
+Starting proof of TestAbstractMap.fixed(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.fixed(String,String) with prover !!!! - no warnings
+Starting proof of TestAbstractMap.fixedCopy(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.fixedCopy(String,String) with prover !!!! - no warnings
+Starting proof of TestAbstractMap.fixedNulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.fixedNulls() with prover !!!! - no warnings
+Starting proof of TestAbstractMap.fixedOfNull(java.util.Map.@Nullable Entry<String,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.fixedOfNull(java.util.Map.@Nullable Entry<String,String>) with prover !!!! - no warnings
+Starting proof of TestAbstractMap.setValue(String,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.setValue(String,String,String) with prover !!!! - no warnings
+Starting proof of TestAbstractMap.setFixed(java.util.AbstractMap.SimpleImmutableEntry<String,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractMap.setFixed(java.util.AbstractMap.SimpleImmutableEntry<String,String>) with prover !!!! - no warnings
+Completed proving methods in TestAbstractMap
