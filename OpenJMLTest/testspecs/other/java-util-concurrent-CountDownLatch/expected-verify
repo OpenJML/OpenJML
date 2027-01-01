@@ -16,6 +16,9 @@ Completed proof of java.util.concurrent.CountDownLatch.CountDownLatch(int) with 
 Starting proof of java.util.concurrent.CountDownLatch.await() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.util.concurrent.CountDownLatch.await() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.CountDownLatch.await(long,java.util.concurrent.TimeUnit) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.concurrent.CountDownLatch.await(long,java.util.concurrent.TimeUnit) with prover !!!! - no warnings
 Starting proof of java.util.concurrent.CountDownLatch.countDown() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.util.concurrent.CountDownLatch.countDown() with prover !!!! - no warnings
