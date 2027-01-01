@@ -386,7 +386,8 @@ async function suiteTeardown(reindex = false) {
         Promise.race([p, new Promise(r => setTimeout(r, ms))]).catch(() => {});
 
     // 1. Close all editor tabs.
-    await withTimeout(new EditorView().closeAllEditors(), 5_000);
+    // (EditorView.closeAllEditors() of vscode-extension-tester 8.33 leaves them open.)
+    await withTimeout(runCommand('workbench.action.closeAllEditors'), 5_000);
     await driver.sleep(300);
 
     // 2. Clear the OpenJML output channel.
