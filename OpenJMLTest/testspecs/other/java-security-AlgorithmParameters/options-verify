@@ -1,3 +1,3 @@
---method=.*AlgorithmParameters\.(AlgorithmParameters|getAlgorithm|getProvider|getEncoded)\(.*
+--method=.*AlgorithmParameters\.(AlgorithmParameters|getInstance|getAlgorithm|getProvider|getEncoded)\(.*
 --no-show-skipped
 --timeout=120

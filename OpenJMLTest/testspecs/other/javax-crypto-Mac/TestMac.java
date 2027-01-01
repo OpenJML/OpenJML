@@ -19,6 +19,7 @@ public class TestMac {
         wrong_getInstanceProvider();
         wrong_init();
         wrong_initParameters();
+        providerNotNull();
         System.out.println("DONE");
     }
 
@@ -49,7 +50,7 @@ public class TestMac {
     }
 
     public static void wrong_getInstanceProvider() throws GeneralSecurityException {
-        java.security.Provider p = java.security.Security.getProvider("SUN");
+        java.security./*@ nullable */ Provider p = java.security.Security.getProvider("SUN");
         //@ assume p != null;
         boolean threw = false;
         try {
@@ -86,5 +87,11 @@ public class TestMac {
             threw = true;
         }
         //@ check !threw;
+    }
+
+    public static void providerNotNull() throws Exception {
+        Mac m = Mac.getInstance("HmacSHA256");
+        java.security.Provider p = m.getProvider();
+        //@ check p != null;
     }
 }

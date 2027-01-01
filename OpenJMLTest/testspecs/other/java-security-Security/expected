@@ -1,0 +1,41 @@
+Proving methods in TestSecurity
+Starting proof of TestSecurity.providers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecurity.providers() with prover !!!! - no warnings
+Starting proof of TestSecurity.nullName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecurity.nullName() with prover !!!! - no warnings
+Starting proof of TestSecurity.filter() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecurity.filter() with prover !!!! - no warnings
+Starting proof of TestSecurity.install() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecurity.install() with prover !!!! - no warnings
+Starting proof of TestSecurity.properties() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecurity.properties() with prover !!!! - no warnings
+Starting proof of TestSecurity.algorithms() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecurity.algorithms() with prover !!!! - no warnings
+Starting proof of TestSecurity.wrong_provider() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-Security/TestSecurity.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_provider
+        //@ check p != null;
+            ^
+Completed proof of TestSecurity.wrong_provider() with prover !!!! - with warnings
+Starting proof of TestSecurity.wrong_filter() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-Security/TestSecurity.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_filter
+        //@ check a != null;
+            ^
+Completed proof of TestSecurity.wrong_filter() with prover !!!! - with warnings
+Starting proof of TestSecurity.wrong_badFilter() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-Security/TestSecurity.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_badFilter
+        //@ check !threw;
+            ^
+Completed proof of TestSecurity.wrong_badFilter() with prover !!!! - with warnings
+Starting proof of TestSecurity.wrong_property() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-Security/TestSecurity.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_property
+        //@ check s != null;
+            ^
+Completed proof of TestSecurity.wrong_property() with prover !!!! - with warnings
+Completed proving methods in TestSecurity
+4 verification failures

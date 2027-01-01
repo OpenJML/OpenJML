@@ -3610,20 +3610,15 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
      * marked URIs.  Then schedules a fresh workspace index pass from disk via
      * {@link #scheduleWorkspaceReindex()}.
      *
-     * <p><b>Open-file content</b>: the server does <em>not</em> re-check files
-     * from its cached {@code lastContent} map.  That content may be stale or
-     * out-of-sync with the editor (which is often the reason the reset was
-     * requested in the first place).  Clients must follow the reset with fresh
-     * content using one of these protocols:
+     * <p><b>Open-file content</b>: the server keeps the text of open files, so requests and
+     * incremental edits still work after the reset, but the re-index reads all files from disk.
+     * For unsaved changes to count before the next edit, a client either
      * <ol>
-     *   <li><b>Save-then-clear</b>: save all open editors before issuing
-     *       {@code clearAndReindex}; the workspace index picks up the saved
-     *       content from disk.</li>
-     *   <li><b>Clear-then-resend</b>: issue {@code clearAndReindex} then send a
+     *   <li><b>Save-then-clear</b>: saves all open editors before issuing
+     *       {@code clearAndReindex}, or</li>
+     *   <li><b>Clear-then-resend</b>: issues {@code clearAndReindex} and then sends a
      *       full-text {@code textDocument/didChange} for every dirty open editor
-     *       in JML-natured projects (both {@code .java} and {@code .jml} files).
-     *       The {@code didChange} must carry the complete current buffer text, not
-     *       an incremental delta.</li>
+     *       in JML-natured projects (both {@code .java} and {@code .jml} files).</li>
      * </ol>
      * In both cases the client may optionally send
      * {@code workspace/didChangeConfiguration} with updated project configuration
@@ -3657,11 +3652,8 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         // The client is responsible for re-sending didChange for dirty editors
         // after the reset; that will repopulate dirtyUris with fresh content.
         dirtyUris.clear();
-        // Clear the editor content cache.  Stale/orphan entries (files closed or
-        // renamed without the server being notified) would otherwise accumulate.
-        // didSave and didClose use remove(), which is a no-op on a missing key,
-        // so they are unaffected.  The client repopulates via fresh didOpen/didChange.
-        lastContent.clear();
+        // Keep lastContent: it is the text of the open files, not a cache. Clients do not resend
+        // unmodified files, and the next incremental didChange applies to it (#1581).
         // Clear and immediately repopulate the per-project settings registry from
         // the current globalSettings.projects.  This ensures settingsForUri() continues
         // to work during the subsequent disk scan and after any client-sent

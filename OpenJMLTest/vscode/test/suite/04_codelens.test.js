@@ -11,7 +11,7 @@
 const assert = require('assert');
 const path   = require('path');
 const { VSBrowser, EditorView } = require('vscode-extension-tester');
-const { suiteTeardown, runCommand, readOpenJMLOutput, noteSkip, waitForServer } = require('./helpers');
+const { suiteTeardown, runCommand, readOpenJMLOutput, noteSkip, waitForServer, waitForServerLog } = require('./helpers');
 
 const SAMPLE_JAVA = path.resolve(__dirname, '../../resources/Sample.java');
 const POLL_MS     = 2_000;
@@ -114,7 +114,7 @@ describe('Code Lenses', function () {
             `No ESC status marker found in lenses: ${texts.join(' | ')}`);
     });
 
-    it('clicking a Run ESC lens starts a proof', async function () {
+    it('clicking a Run ESC or Re-run lens starts a proof', async function () {
         const lenses = await pollUntilNonEmpty(async () => {
             try { editor = await new EditorView().openEditor('Sample.java'); } catch (_) {}
             return editor.getCodeLenses();
@@ -131,7 +131,8 @@ describe('Code Lenses', function () {
                 const fresh = await pollUntilNonEmpty(() => editor.getCodeLenses(), 3_000);
                 for (const lens of fresh) {
                     const text = await lens.getText();
-                    if (text.includes('Run ESC')) { await lens.click(); clicked = true; break; }
+                    // 'Re-run' if an earlier suite already ran ESC on Sample.java
+                    if (text.includes('Run ESC') || text.includes('Re-run')) { await lens.click(); clicked = true; break; }
                 }
             } catch (e) {
                 if (!e.toString().includes('stale')) throw e;
@@ -139,7 +140,11 @@ describe('Code Lenses', function () {
             }
         }
         if (!clicked)
-            noteSkip(this, 'no "Run ESC" lens found or click failed after 5 attempts');
+            noteSkip(this, 'no "Run ESC" or "Re-run" lens found or click failed after 5 attempts');
+
+        const started = 'command=openjml.runEscForMethod';
+        const log = await waitForServerLog([started], Date.now() + 10_000);
+        assert.ok(log.includes(started), 'The server did not receive runEscForMethod after the click');
 
         // Poll until the lens count stabilises at or above the pre-click count.
         // The server briefly removes and re-adds lenses when ESC starts, so a

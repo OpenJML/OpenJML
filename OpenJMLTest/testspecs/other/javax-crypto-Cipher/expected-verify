@@ -1,0 +1,7 @@
+Proving methods in javax.crypto.Cipher
+Proving methods in javax.crypto.Cipher.Transform
+Completed proving methods in javax.crypto.Cipher.Transform
+Starting proof of javax.crypto.Cipher.getAlgorithm() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.crypto.Cipher.getAlgorithm() with prover !!!! - no warnings
+Completed proving methods in javax.crypto.Cipher

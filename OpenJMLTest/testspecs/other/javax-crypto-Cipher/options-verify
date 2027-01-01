@@ -1,0 +1,5 @@
+# Not proved: the constructors, which set private fields that Cipher.jml does not declare, and getInstance(String,String), whose
+# local variable p can be null, but is non_null by default
+--method=.*Cipher\.getAlgorithm\(.*
+--no-show-skipped
+--timeout=60

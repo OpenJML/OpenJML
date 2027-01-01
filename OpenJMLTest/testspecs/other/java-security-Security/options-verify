@@ -1,0 +1,3 @@
+--method=.*Security\.getImpl\(java\.lang\.String,java\.lang\.String,[^,]*\)
+--no-show-skipped
+--timeout=60

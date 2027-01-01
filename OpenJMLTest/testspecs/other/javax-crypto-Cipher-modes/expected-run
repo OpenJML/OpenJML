@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/javax-crypto-Cipher-modes/TestCipherModes.java:178: verify: JML assertion is false
+        //@ check threw;
+            ^
+testspecs/other/javax-crypto-Cipher-modes/TestCipherModes.java:192: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

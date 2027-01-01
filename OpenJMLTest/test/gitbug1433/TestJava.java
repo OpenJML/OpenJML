@@ -63,7 +63,7 @@ public class TestJava {
     assert !threw;
   }
   // The specs of the next four calls were contradictory
-  //@ requires c.isInitialized;
+  //@ requires c.isInitialized && c.mode == Cipher.ENCRYPT_MODE;
   static void updateEmpty(Cipher c) {
     c.update(new byte[0]);
     assert false;
@@ -83,7 +83,7 @@ public class TestJava {
     try { c.update(b, -1, 5, out, 0); } catch (IllegalStateException e) { }
     assert false;
   }
-  //@ requires c.isInitialized;
+  //@ requires c.isInitialized && c.mode == Cipher.ENCRYPT_MODE;
   static void updateRangeInitialized(Cipher c, byte[] b) {
     boolean threw = false;
     try { c.update(b, -1, 5); } catch (IllegalArgumentException e) { threw = true; }

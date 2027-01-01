@@ -1,0 +1,5 @@
+Proving methods in javax.crypto.NullCipher
+Starting proof of javax.crypto.NullCipher.NullCipher() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.crypto.NullCipher.NullCipher() with prover !!!! - no warnings
+Completed proving methods in javax.crypto.NullCipher

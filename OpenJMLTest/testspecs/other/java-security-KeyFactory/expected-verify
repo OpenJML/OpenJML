@@ -2,6 +2,15 @@ Proving methods in java.security.KeyFactory
 Starting proof of java.security.KeyFactory.KeyFactory(java.security.KeyFactorySpi,java.security.Provider,String) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.security.KeyFactory.KeyFactory(java.security.KeyFactorySpi,java.security.Provider,String) with prover !!!! - no warnings
+Starting proof of java.security.KeyFactory.getInstance(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.KeyFactory.getInstance(String) with prover !!!! - no warnings
+Starting proof of java.security.KeyFactory.getInstance(String,String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.KeyFactory.getInstance(String,String) with prover !!!! - no warnings
+Starting proof of java.security.KeyFactory.getInstance(String,java.security.Provider) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.KeyFactory.getInstance(String,java.security.Provider) with prover !!!! - no warnings
 Starting proof of java.security.KeyFactory.getProvider() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.security.KeyFactory.getProvider() with prover !!!! - no warnings

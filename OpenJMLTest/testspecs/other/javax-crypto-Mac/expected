@@ -3,29 +3,32 @@ Starting proof of TestMac.instance() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestMac.instance() with prover !!!! - no warnings
 Starting proof of TestMac.wrong_getInstance() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
         //@ check !threw;
             ^
 Completed proof of TestMac.wrong_getInstance() with prover !!!! - with warnings
 Starting proof of TestMac.wrong_getInstanceProviderName() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
         //@ check !threw;
             ^
 Completed proof of TestMac.wrong_getInstanceProviderName() with prover !!!! - with warnings
 Starting proof of TestMac.wrong_getInstanceProvider() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProvider
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProvider
         //@ check !threw;
             ^
 Completed proof of TestMac.wrong_getInstanceProvider() with prover !!!! - with warnings
 Starting proof of TestMac.wrong_init() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_init
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_init
         //@ check !threw;
             ^
 Completed proof of TestMac.wrong_init() with prover !!!! - with warnings
 Starting proof of TestMac.wrong_initParameters() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_initParameters
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Mac/TestMac.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_initParameters
         //@ check !threw;
             ^
 Completed proof of TestMac.wrong_initParameters() with prover !!!! - with warnings
+Starting proof of TestMac.providerNotNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMac.providerNotNull() with prover !!!! - no warnings
 Completed proving methods in TestMac
 5 verification failures

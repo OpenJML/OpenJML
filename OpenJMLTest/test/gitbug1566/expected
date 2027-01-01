@@ -1,0 +1,72 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.validEncrypt(javax.crypto.Cipher,java.security.Key,byte[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.validEncrypt(javax.crypto.Cipher,java.security.Key,byte[]) with prover !!!! - no warnings
+Starting proof of TestJava.validWrap(javax.crypto.Cipher,java.security.Key) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.validWrap(javax.crypto.Cipher,java.security.Key) with prover !!!! - no warnings
+Starting proof of TestJava.validGiven(javax.crypto.Cipher,byte[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.validGiven(javax.crypto.Cipher,byte[]) with prover !!!! - no warnings
+Starting proof of TestJava.updateWrapMode(javax.crypto.Cipher,java.security.Key,byte[]) with prover !!!!
+test/gitbug1566/TestJava.java:26: verify: The prover cannot establish an assertion (Precondition: $SPECS/javax/crypto/Cipher.jml:*:) in method updateWrapMode
+        c.update(b);
+                ^
+$SPECS/javax/crypto/Cipher.jml:*: verify: Associated declaration: test/gitbug1566/TestJava.java:26:
+    public final byte /*@ nullable */ [] update(byte[] input);
+                                         ^
+$SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: forData
+    //-RAC@   recommends forData else IllegalStateException;
+                         ^
+Completed proof of TestJava.updateWrapMode(javax.crypto.Cipher,java.security.Key,byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.unwrapWrapMode(javax.crypto.Cipher,java.security.Key,byte[]) with prover !!!!
+test/gitbug1566/TestJava.java:31: verify: The prover cannot establish an assertion (Precondition: $SPECS/javax/crypto/Cipher.jml:*:) in method unwrapWrapMode
+        c.unwrap(b, "AES", Cipher.SECRET_KEY);
+                ^
+$SPECS/javax/crypto/Cipher.jml:*: verify: Associated declaration: test/gitbug1566/TestJava.java:31:
+    public final java.security.Key unwrap(byte[] wrappedKey, String wrappedKeyAlgorithm, int wrappedKeyType) throws java.security.InvalidKeyException, java.security.NoSuchAlgorithmException;
+                                   ^
+$SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: forUnwrap
+    //-RAC@   recommends forUnwrap else IllegalStateException;
+                         ^
+Completed proof of TestJava.unwrapWrapMode(javax.crypto.Cipher,java.security.Key,byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.updateUnknownMode(javax.crypto.Cipher,byte[]) with prover !!!!
+test/gitbug1566/TestJava.java:36: verify: The prover cannot establish an assertion (Precondition: $SPECS/javax/crypto/Cipher.jml:*:) in method updateUnknownMode
+        c.update(b);
+                ^
+$SPECS/javax/crypto/Cipher.jml:*: verify: Associated declaration: test/gitbug1566/TestJava.java:36:
+    public final byte /*@ nullable */ [] update(byte[] input);
+                                         ^
+$SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: forData
+    //-RAC@   recommends forData else IllegalStateException;
+                         ^
+Completed proof of TestJava.updateUnknownMode(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.wrapUnknownMode(javax.crypto.Cipher,java.security.Key) with prover !!!!
+test/gitbug1566/TestJava.java:40: verify: The prover cannot establish an assertion (Precondition: $SPECS/javax/crypto/Cipher.jml:*:) in method wrapUnknownMode
+        c.wrap(k);
+              ^
+$SPECS/javax/crypto/Cipher.jml:*: verify: Associated declaration: test/gitbug1566/TestJava.java:40:
+    public final byte[] wrap(java.security.Key key) throws IllegalBlockSizeException, java.security.InvalidKeyException;
+                        ^
+$SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: forWrap
+    //-RAC@   recommends forWrap else IllegalStateException;
+                         ^
+Completed proof of TestJava.wrapUnknownMode(javax.crypto.Cipher,java.security.Key) with prover !!!! - with warnings
+Starting proof of TestJava.validLatch(java.util.concurrent.CountDownLatch) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.validLatch(java.util.concurrent.CountDownLatch) with prover !!!! - no warnings
+Starting proof of TestJava.provider() with prover !!!!
+test/gitbug1566/TestJava.java:54: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method provider: p
+        Provider p = Security.getProvider("NOPE"); // null if there is no such provider
+                 ^
+Completed proof of TestJava.provider() with prover !!!! - with warnings
+Completed proving methods in TestJava
+13 verification failures
