@@ -1320,4 +1320,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1546() {
         helpEscSimple();
     }
+
+    // A String literal in an invariant used through invariant_for (#1570)
+    @Test
+    public void gitbug1570() {
+        helpEscSimple();
+    }
 }

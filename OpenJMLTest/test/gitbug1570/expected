@@ -1,0 +1,45 @@
+Proving methods in Lit
+Starting proof of Lit.Lit() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Lit.Lit() with prover !!!! - no warnings
+Proving methods in Lit.Nm
+Starting proof of Lit.Nm.Nm() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Lit.Nm.Nm() with prover !!!! - no warnings
+Starting proof of Lit.Nm.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Lit.Nm.set(int) with prover !!!! - no warnings
+Completed proving methods in Lit.Nm
+Proving methods in Lit.Abc
+Starting proof of Lit.Abc.Abc() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Lit.Abc.Abc() with prover !!!! - no warnings
+Completed proving methods in Lit.Abc
+Starting proof of Lit.onlyInvariant(Lit.@Nullable Abc[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Lit.onlyInvariant(Lit.@Nullable Abc[]) with prover !!!! - no warnings
+Starting proof of Lit.alsoInMethod(Lit.@Nullable Abc[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Lit.alsoInMethod(Lit.@Nullable Abc[]) with prover !!!! - no warnings
+Starting proof of Lit.twoHeaps(Lit.Nm) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Lit.twoHeaps(Lit.Nm) with prover !!!! - no warnings
+Starting proof of Lit.wrong(Lit.Abc) with prover !!!!
+test/gitbug1570/Lit.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong
+        //@ check a.name == "abd"; // ERROR
+            ^
+Completed proof of Lit.wrong(Lit.Abc) with prover !!!! - with warnings
+Starting proof of Lit.wrongFalse(Lit.Nm) with prover !!!!
+test/gitbug1570/Lit.java:52: verify: The prover cannot establish an assertion (Assert) in method wrongFalse
+        //@ check false; // ERROR: the definitions are consistent
+            ^
+Completed proof of Lit.wrongFalse(Lit.Nm) with prover !!!! - with warnings
+Completed proving methods in Lit
+2 verification failures
