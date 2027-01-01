@@ -274,4 +274,80 @@ public class IncrementalSyncProtocolTest {
         JsonArray fixedDiags = fixed.getAsJsonObject("params").getAsJsonArray("diagnostics");
         assertTrue("After fixing both methods diagnostics must be empty", fixedDiags.isEmpty());
     }
+
+    // -----------------------------------------------------------------------
+    // Open files after openjml.clearAndReindex (#1581)
+    // -----------------------------------------------------------------------
+
+    /** Runs {@code openjml.clearAndReindex} and waits for its response. */
+    private static void clearAndReindex() throws Exception {
+        request("workspace/executeCommand",
+                "{\"command\":\"openjml.clearAndReindex\",\"arguments\":[]}");
+    }
+
+    /** Sends a request and returns its response, skipping the responses of earlier requests. */
+    private static JsonObject request(String method, String params) throws Exception {
+        int id = client.sendRequest(method, params);
+        JsonObject r;
+        do {
+            r = client.nextResponse(TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            assertNotNull("No response to " + method, r);
+        } while (r.get("id").getAsInt() != id);
+        assertFalse(method + " failed: " + r, r.has("error"));
+        return r;
+    }
+
+    /** An incremental edit after the reset applies to the open text, not to an empty document. */
+    @Test
+    public void testIncrementalEditAfterClearAndReindex() throws Exception {
+        String uri = "file:///IncrSync4.java";
+        didOpen(uri, "public class IncrSync4 {\n"
+                + "    public int m() { return \"oops\"; }\n"
+                + "}\n");
+        JsonObject init = nextDiagsFor("IncrSync4", TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        assertNotNull("Expected publishDiagnostics after didOpen", init);
+        assertFalse("Type-error source must produce diagnostics on open",
+                init.getAsJsonObject("params").getAsJsonArray("diagnostics").isEmpty());
+
+        clearAndReindex();
+        JsonObject cleared = nextDiagsFor("IncrSync4", TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        assertNotNull("Expected publishDiagnostics from the reset", cleared);
+        assertTrue("The reset clears the markers",
+                cleared.getAsJsonObject("params").getAsJsonArray("diagnostics").isEmpty());
+
+        didChangeIncremental(uri, 2, 1, 28, 1, 34, "42");
+        JsonObject fixed = nextDiagsFor("IncrSync4", TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        assertNotNull("Expected publishDiagnostics after the edit", fixed);
+        assertEquals("The edited file is valid", "[]",
+                fixed.getAsJsonObject("params").getAsJsonArray("diagnostics").toString());
+    }
+
+    /** Semantic tokens and completion still have the text of an open, unmodified file after the reset. */
+    @Test
+    public void testRequestsAfterClearAndReindex() throws Exception {
+        String uri = "file:///IncrSync5.java";
+        didOpen(uri, "public class IncrSync5 {\n"
+                + "    //@ requires x >= 0;\n"
+                + "    public int m(int x) { return x; }\n"
+                + "}\n");
+        assertNotNull("Expected publishDiagnostics after didOpen",
+                nextDiagsFor("IncrSync5", TIMEOUT_SECONDS, TimeUnit.SECONDS));
+        String before = tokensAndCompletions(uri);
+        assertEquals("Expected tokens and completions before the reset", "tokens: true, completions: true", before);
+        clearAndReindex();
+        assertEquals("Same after the reset", before, tokensAndCompletions(uri));
+    }
+
+    /** Reports whether the semantic tokens, and the completions after {@code //@ req} in line 1, are non-empty. */
+    private static String tokensAndCompletions(String uri) throws Exception {
+        String doc = "\"textDocument\":{\"uri\":\"" + uri + "\"}";
+        var tokens = request("textDocument/semanticTokens/full", "{" + doc + "}").get("result");
+        boolean hasTokens = tokens != null && tokens.isJsonObject()
+                && !tokens.getAsJsonObject().getAsJsonArray("data").isEmpty();
+        var items = request("textDocument/completion",
+                "{" + doc + ",\"position\":{\"line\":1,\"character\":11}}").get("result");
+        if (items != null && items.isJsonObject()) items = items.getAsJsonObject().get("items");
+        boolean hasItems = items != null && items.isJsonArray() && !items.getAsJsonArray().isEmpty();
+        return "tokens: " + hasTokens + ", completions: " + hasItems;
+    }
 }

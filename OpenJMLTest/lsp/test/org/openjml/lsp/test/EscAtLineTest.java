@@ -224,11 +224,8 @@ public class EscAtLineTest extends ProtocolTestBase {
 
         int assertLine = lineOf("assert 5==0");
         int errorLine  = escAtLineAndGetErrorLine(uri, assertLine);
-        // OpenJML limitation: same as localMethod — OpenJML emits a WARNING at the
-        // anonymous-class method declaration line when it cannot check embedded methods
-        // in isolation via --method.  That warning is the first diagnostic returned.
-        assertEquals("@line in anonymous run() body must ESC run() (not enclosing context)",
-                assertLine - 1, errorLine);
+        assertEquals("@line in anonymous run() body must ESC run() (error at assert line)",
+                assertLine, errorLine);
     }
 
     @Test
