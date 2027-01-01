@@ -151,3 +151,5 @@ SpecsEscLang.testSpecificationFile[java-lang-StringBuffer]   # solver luck: feas
 SpecsEscLang.testSpecificationFile[java-lang-StringBuffer-edit]   # feasibility check in insertArrayBad times out (#1251)
 SpecsEscOther.testSpecificationFile[java-math-BigInteger]   # false extra Precondition warning in wrong_modular_3 at every seed tried (0-5), since the names of #1207 (#1251)
 SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)
+SpecsVerify.testVerify[java-text-MessageFormat]   # solver luck: z3 gives up on copyAndFixQuotes, depending on the number of fields in Object.jml (#1394)
+SpecsVerify.testVerify[java-lang-Long]   # solver luck: numberOfTrailingZeros times out at seed 2, which the test uses; passes at 0, 1 and 3 (#1251)

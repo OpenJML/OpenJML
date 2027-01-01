@@ -30468,8 +30468,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     }
 
     /** The groups with, for each instance data group item, the locations that maps clauses put into it, also by way of other
-     *  groups (#1254, #1441). A mapped location that is not a field or array range becomes \everything. */
+     *  groups (#1254, #1441). A mapped location that is not a field or array range becomes \everything. No checks are made
+     *  of the mapped locations: they may be those of a call that is not on the current path. */
     protected java.util.List<StoreRefGroup> withMappedLocations(DiagnosticPosition pos, java.util.List<StoreRefGroup> groups) {
+        boolean savedChecks = methodEnv.javaChecks;
+        methodEnv.javaChecks = false;
+        try {
+            return addMappedLocations(pos, groups);
+        } finally {
+            methodEnv.javaChecks = savedChecks;
+        }
+    }
+
+    private java.util.List<StoreRefGroup> addMappedLocations(DiagnosticPosition pos, java.util.List<StoreRefGroup> groups) {
         var result = new java.util.ArrayList<StoreRefGroup>();
         for (var g: groups) {
             var items = new ListBuffer<StoreRefGroup.Item>();

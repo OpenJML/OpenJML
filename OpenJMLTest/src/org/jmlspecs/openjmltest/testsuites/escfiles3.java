@@ -699,6 +699,11 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    @Test
+    public void gitbug1254_paths() {
+        helpEscSimple();
+    }
+
     // A call havocs p.f for a formal p whose type is unrelated to the callee's class (#1373)
     @Test
     public void gitbug1373() {
