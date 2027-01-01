@@ -20,6 +20,15 @@ public class TestKeyAgreement {
         wrong_generateSecret();
         algorithm();
         wrong_algorithm();
+        givenProvider();
+        wrong_getInstanceProviderName();
+        wrong_generateSecretOutput();
+        wrong_generateSecretKey();
+        java.security.KeyPair k = java.security.KeyPairGenerator.getInstance("EC").generateKeyPair();
+        KeyAgreement a = KeyAgreement.getInstance("ECDH");
+        a.init(k.getPrivate());
+        a.doPhase(k.getPublic(), true);
+        secretOutput(a);
         System.out.println("DONE");
     }
 
@@ -105,5 +114,54 @@ public class TestKeyAgreement {
         KeyAgreement a = KeyAgreement.getInstance("ECDH");
         String s = a.getAlgorithm();
         //@ check s.equals("NOPE");
+    }
+
+    public static void givenProvider() throws Exception {
+        KeyAgreement a = KeyAgreement.getInstance("ECDH");
+        java.security.Provider p = a.getProvider();
+        KeyAgreement b = KeyAgreement.getInstance("ECDH", p);
+        //@ check a != b;
+        String s = b.getAlgorithm();
+        //@ check s.equals("ECDH");
+    }
+
+    public static void wrong_getInstanceProviderName() throws Exception {
+        boolean threw = false;
+        try {
+            KeyAgreement.getInstance("ECDH", "NOPE");
+        } catch (java.security.NoSuchProviderException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void wrong_generateSecretOutput() throws Exception {
+        KeyAgreement a = KeyAgreement.getInstance("ECDH");
+        byte[] b = new byte[64];
+        boolean threw = false;
+        try {
+            a.generateSecret(b, 0);
+        } catch (IllegalStateException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void wrong_generateSecretKey() throws Exception {
+        KeyAgreement a = KeyAgreement.getInstance("ECDH");
+        boolean threw = false;
+        try {
+            a.generateSecret("TlsPremasterSecret");
+        } catch (IllegalStateException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void secretOutput(KeyAgreement a) throws Exception {
+        byte[] b = new byte[100];
+        int n = a.generateSecret(b, 10);
+        //@ check 0 <= n && n <= 90;
+        //@ check b[0] == 0;
     }
 }

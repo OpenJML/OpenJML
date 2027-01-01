@@ -1,15 +1,24 @@
 OUT:
-testspecs/other/java-security-KeyFactory/TestKeyFactory.java:29: verify: JML assertion is false
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:34: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-security-KeyFactory/TestKeyFactory.java:35: verify: JML assertion is false
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:40: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/other/java-security-KeyFactory/TestKeyFactory.java:48: verify: JML assertion is false
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:53: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-security-KeyFactory/TestKeyFactory.java:67: verify: JML assertion is false
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:72: verify: JML assertion is false
         //@ check s.equals("NOPE");
+            ^
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:91: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:115: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:128: verify: JML assertion is false
+        //@ check !threw;
             ^
 DONE
 

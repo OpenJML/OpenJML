@@ -1,3 +1,3 @@
---method=.*KeyAgreement\.getAlgorithm\(.*
+--method=.*KeyAgreement\.(getAlgorithm|getInstance\(java\.lang\.String,).*
 --no-show-skipped
 --timeout=120

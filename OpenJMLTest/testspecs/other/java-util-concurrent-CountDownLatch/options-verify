@@ -1,3 +1,4 @@
---method=.*CountDownLatch.*(CountDownLatch|Sync|getCount|toString|tryAcquireShared)\(.*
+# Not proved: Sync.tryReleaseShared, which has a loop
+--method=.*CountDownLatch.*(CountDownLatch\(|Sync\(|getCount\(|toString\(|tryAcquireShared\(|await\(|countDown\().*
 --no-show-skipped
---timeout=120
+--timeout=60

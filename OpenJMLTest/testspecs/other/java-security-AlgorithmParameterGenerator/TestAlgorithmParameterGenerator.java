@@ -53,7 +53,7 @@ public class TestAlgorithmParameterGenerator {
     }
 
     public static void wrong_getInstanceProvider() throws GeneralSecurityException {
-        java.security.Provider p = java.security.Security.getProvider("SUN");
+        java.security./*@ nullable */ Provider p = java.security.Security.getProvider("SUN");
         //@ assume p != null;
         boolean threw = false;
         try {

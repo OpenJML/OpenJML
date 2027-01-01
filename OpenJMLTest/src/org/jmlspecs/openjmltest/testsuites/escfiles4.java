@@ -196,4 +196,10 @@ public class escfiles4 extends EscBaseFiles {
     public void gitbug879() {
         helpEscSimple();
     }
+
+    // The mode of a Cipher, and specs of the provider lookup (#1566)
+    @Test
+    public void gitbug1566() {
+        helpEscSimple();
+    }
 }
