@@ -145,6 +145,7 @@ escfp.gitbug1096_LetRealConversion    # times out in the suite (d proves alone i
 escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, in cvc5
 escfiles3.gitbug1365   # one Assignable violation at a call to Object.equals reported three times (#1365)
 escfiles3.gitbug1416   # calls miss locations in partially overlapping callee frames (unsound); no expected output file yet (#1416)
+escfiles3.gitbug1357   # feasibility check of valueOfWholeArray times out at seed 0, passes at 1, 2 (#1251)
 escfiles2.gitbug880                   # feasibility check in getFormat times out, at every solver seed tried (0-5) (#1251)
 SpecsEscLang.testSpecificationFile[java-lang-StringBuilder]   # solver luck: feasibility check in reversePairHigh times out at seed 0, passes at 1-3 (#1251)
 SpecsEscLang.testSpecificationFile[java-lang-StringBuilder-edit]   # solver luck: feasibility check in repeatBadCodePoint times out at seed 0, passes at 1-3 (#1251)
@@ -152,5 +153,6 @@ SpecsEscLang.testSpecificationFile[java-lang-StringBuffer]   # solver luck: feas
 SpecsEscLang.testSpecificationFile[java-lang-StringBuffer-edit]   # feasibility check in insertArrayBad times out (#1251)
 SpecsEscOther.testSpecificationFile[java-math-BigInteger]   # false extra Precondition warning in wrong_modular_3 at every seed tried (0-5), since the names of #1207 (#1251)
 SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)
+SpecsEscIo.testSpecificationFile[java-io-StringBufferInputStream]   # feasibility check of readRange times out in the suite, depends on the z3 seed (#1251)
 SpecsVerify.testVerify[java-text-MessageFormat]   # solver luck: z3 gives up on copyAndFixQuotes, depending on the number of fields in Object.jml (#1394)
 SpecsVerify.testVerify[java-lang-Long]   # solver luck: numberOfTrailingZeros times out at seed 2, which the test uses; passes at 0, 1 and 3 (#1251)

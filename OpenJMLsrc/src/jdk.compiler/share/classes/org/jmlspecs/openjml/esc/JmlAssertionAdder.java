@@ -11565,7 +11565,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                item = null;
 	            } else if (id.sym.owner instanceof MethodSymbol) {
 	                item = new StoreRefGroup.Item((VarSymbol)id.sym); // local
-	            } else if (id.sym.isStatic()) {
+	            } else if (utils.isJMLStatic(id.sym)) { // (not an instance model field of an interface, #1254)
                     item = new StoreRefGroup.Item((VarSymbol)id.sym); // static field
 	            } else {
                     item = new StoreRefGroup.Item(memberReceiver(id.pos, id.sym), (VarSymbol)id.sym); // instance field, perhaps of an enclosing class (#1376)
@@ -11575,7 +11575,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                // FIXME - instance or static?
                     var r = treeutils.isATypeTree(fa.selected) ? convertJML(fa.selected) : convertPath(fa.selected);
                     item = new StoreRefGroup.Item(r,(VarSymbol)fa.sym); // instance field
-	            } else if (fa.sym.isStatic()) {
+	            } else if (utils.isJMLStatic(fa.sym)) {
 	                item = new StoreRefGroup.Item((VarSymbol)fa.sym); // static field
 	            } else if (elementSetCollection(fa) != null) {
 	                // the field of every element of an array, or a range of it, or of a \seq (#1254, #1569)
@@ -30703,6 +30703,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return guard == null ? same : treeutils.makeAnd(p, guard, same);
     }
 
+    /** Whether item, an ARRAY_ELEMENTS item, may denote any location: a null array has no elements (#1254) */
+    private JCExpression namesElements(DiagnosticPosition pos, StoreRefGroup.Item item) {
+        // A null receiver is an array not identified (#1320)
+        JCExpression guard = item.receiver == null ? null : nullArrayGuard(pos.getPreferredPosition(), item.receiver);
+        return guard == null ? treeutils.makeBooleanLiteral(pos, true) : guard;
+    }
+
     /** Whether the receiver r of a store-ref is an element of the collection of elems, an ELEMENT_FIELDS item, and not null (#1569) */
     private JCExpression isNonNullElement(DiagnosticPosition pos, StoreRefGroup.Item elems, JCExpression r) {
         int p = pos.getPreferredPosition();
@@ -30743,7 +30750,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                         fLit : sameReceiver(pos, ritem.receiver, witem.receiver);
                                 case STATIC_FIELD -> // a static datagroup may hold instance fields
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? fLit : tLit;
-                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? tLit : fLit;
+                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? namesElements(pos, witem) : fLit;
                                 case ELEMENT_FIELDS -> !fieldsOverlap(ritem.field, witem.field) ? fLit
                                         : isNonNullElement(pos, witem, ritem.receiver);
                                 case EXPRESSION -> tLit; // FIXME - depends what expression evaluates to
@@ -30755,7 +30762,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 case INSTANCE_FIELD -> !fieldsOverlap(ritem.field, witem.field) ? fLit
                                         : isNonNullElement(pos, ritem, witem.receiver);
                                 case STATIC_FIELD, ELEMENT_FIELDS -> !fieldsOverlap(ritem.field, witem.field) ? fLit : tLit;
-                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? tLit : fLit;
+                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? namesElements(pos, witem) : fLit;
                                 default -> tLit;
                             };
                           case STATIC_FIELD -> 
@@ -30763,7 +30770,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 case NOTHING -> fLit;
                                 case STATIC_FIELD, INSTANCE_FIELD ->  // FIXME - what if datagroups overlap but one is not in the other
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? fLit : tLit;
-                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? tLit : fLit;
+                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? namesElements(pos, witem) : fLit;
                                 case EXPRESSION -> tLit; // FIXME - depends what expression evaluates to
                                 default -> tLit;
                             };
@@ -30787,7 +30794,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                                JCExpression overlap = treeutils.makeAnd(pos,e1,e2);
 	                                yield treeutils.makeAnd(pos, sameArray, overlap);
 	                            }
-	                            case STATIC_FIELD, INSTANCE_FIELD, ELEMENT_FIELDS -> mayHoldArrayElements(witem) ? tLit : fLit;
+	                            case STATIC_FIELD, INSTANCE_FIELD, ELEMENT_FIELDS -> mayHoldArrayElements(witem) ? namesElements(pos, ritem) : fLit;
 	                            default -> tLit;
 	                        };
 	                      case EXPRESSION -> 

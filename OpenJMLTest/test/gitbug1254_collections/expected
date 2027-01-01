@@ -1,0 +1,39 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.frame(java.util.ArrayList<Integer>,Integer,Object) with prover !!!!
+test/gitbug1254_collections/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method frame
+        //@ check g == q.uniqueHash(); // ERROR
+            ^
+Completed proof of TestJava.frame(java.util.ArrayList<Integer>,Integer,Object) with prover !!!! - with warnings
+Starting proof of TestJava.unrelated(java.util.ArrayList<Integer>,Integer,Object) with prover !!!!
+test/gitbug1254_collections/TestJava.java:22: verify: The prover cannot establish an assertion (Assert) in method unrelated
+        //@ check h == o.uniqueHash(); // ERROR: o may be q
+            ^
+Completed proof of TestJava.unrelated(java.util.ArrayList<Integer>,Integer,Object) with prover !!!! - with warnings
+Starting proof of TestJava.equality(java.util.ArrayList<Integer>,Integer,Integer) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.equality(java.util.ArrayList<Integer>,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestJava.containsInteger(Integer,Integer) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.containsInteger(Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestJava.containsString(String,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.containsString(String,String) with prover !!!! - no warnings
+Starting proof of TestJava.view(Integer[]) with prover !!!!
+test/gitbug1254_collections/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method view
+        //@ check h == v.uniqueHash(); // ERROR
+            ^
+Completed proof of TestJava.view(Integer[]) with prover !!!! - with warnings
+Starting proof of TestJava.viewThroughArray(Integer[]) with prover !!!!
+test/gitbug1254_collections/TestJava.java:65: verify: The prover cannot establish an assertion (Assert) in method viewThroughArray
+        //@ check h == v.uniqueHash(); // ERROR
+            ^
+Completed proof of TestJava.viewThroughArray(Integer[]) with prover !!!! - with warnings
+Completed proving methods in TestJava
+4 verification failures

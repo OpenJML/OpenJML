@@ -710,6 +710,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A change to a collection leaves the equality of unrelated objects unchanged (#1254)
+    @Test
+    public void gitbug1254_collections() {
+        helpEscSimple();
+    }
+
     // A call havocs p.f for a formal p whose type is unrelated to the callee's class (#1373)
     @Test
     public void gitbug1373() {
