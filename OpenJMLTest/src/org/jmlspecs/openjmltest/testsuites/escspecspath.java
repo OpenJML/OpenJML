@@ -118,11 +118,11 @@ public class escspecspath extends EscBaseFiles {
     // Referenced binary class with .class, .java and .jml: uses ccspecs/C.jml
     @Test public void C1() { check("AC.java", "-cp", SRC, "-cp", SRC + "srct", "--specs-path=" + SRC + "ccspecs"); }
 
-    // Referenced binary class with .class and .java: uses no specs for C (empty specs path) and fails
+    // Referenced binary class with .class and .java: uses the JML in srct/C.java, though the specs path is empty (#1528)
     @Test public void C2() { check("AC.java", "-cp", SRC, "-cp", SRC + "srct", "--specs-path=" + SRC + "specsempty"); }
 
-    // Referenced binary class with .class and .java: uses no specs for C (the specs path defaults to srct,
-    // which has no C.jml) and fails
+    // Referenced binary class with .class and .java: uses the JML in srct/C.java (the specs path defaults to srct,
+    // which has no C.jml)
     @Test public void C3() { check("AC.java", "-cp", SRC, "-cp", SRC + "srct"); }
 
     // Referenced binary class with .class, .java and .jml: uses srcta/C.jml (the specs path defaults to srcta)
@@ -150,11 +150,11 @@ public class escspecspath extends EscBaseFiles {
     // Referenced binary class (in package z) with .class, .java and .jml: uses ccspecs/z/C.jml
     @Test public void Z1() { check("AZC.java", "-cp", SRC, "-cp", SRC + "srcz", "--specs-path=" + SRC + "ccspecs"); }
 
-    // Referenced binary class with .class and .java: uses no specs for C (empty specs path) and fails
+    // Referenced binary class with .class and .java: uses the JML in srcz/z/C.java, though the specs path is empty (#1528)
     @Test public void Z2() { check("AZC.java", "-cp", SRC, "-cp", SRC + "srcz", "--specs-path=" + SRC + "specsempty"); }
 
-    // Referenced binary class with .class and .java: uses no specs for C (the specs path defaults to srcz,
-    // which has no z/C.jml) and fails
+    // Referenced binary class with .class and .java: uses the JML in srcz/z/C.java (the specs path defaults to srcz,
+    // which has no z/C.jml)
     @Test public void Z3() { check("AZC.java", "-cp", SRC, "-cp", SRC + "srcz"); }
 
     // Referenced binary class with .class, .java and .jml: uses srcza/z/C.jml (the specs path defaults to

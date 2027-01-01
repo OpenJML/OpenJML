@@ -820,7 +820,7 @@ public class JmlEnter extends Enter {
 			JmlSpecs.instance(context).putSpecs(csym, tspecs);
 			// Do all nested classes, recursively
 			specDecl.defs = specsListEnter(csym, specDecl.defs, localEnv);
-			if (csym.isRecord()) {
+			if (debugEnter && csym.isRecord()) {
 			    Utils.debugOut().println("ENTERING RECORD-A " + csym);
 			}
 		} catch (Exception e) {
@@ -852,7 +852,7 @@ public class JmlEnter extends Enter {
 			    	//TypeEnter.instance(context).new MembersPhase().enterThisAndSuper(cs, JmlSpecs.instance(context).getLoadedSpecs(cs).specsEnv);
                     //specsMemberEnter(specDecl); // Enter class specDecl non-recursively
                     //specsMembersEnter(cs, specDecl.defs); // Enter any classes in specDecl
-			          if (cs.isRecord()) {
+			          if (debugEnter && cs.isRecord()) {
 			                Utils.debugOut().println("ENTERING RECORD-A " + cs);
 			            }
 			    } else {
@@ -940,6 +940,10 @@ public class JmlEnter extends Enter {
 
 		// Add specifications for Java declarations that do not have specification
 		// declarations
+		if (csym.isRecord() && specDecl.sourcefile.getName().endsWith(".java")) {
+			org.jmlspecs.openjml.RecordSpecs.instance(context).implicitBinaryMembers(csym);
+		}
+
 		for (Symbol m : specDecl.sym.members().getSymbols(s -> s instanceof MethodSymbol)) {
 			MethodSymbol ms = (MethodSymbol) m;
 			if (print) Utils.debugOut().println("SME METH " + ms + " " + specs.get(ms));
@@ -1174,6 +1178,10 @@ public class JmlEnter extends Enter {
 				mdecl.params.get(i).type = mdecl.sym.params.get(i).type;
 			}
 			msym = findMethod(csym, mdecl, specsEnv);
+			if (isJML && isCompiledJML(csym, msym)) {
+				csym.members_field.remove(msym);
+				msym = null;
+			}
             if (print && msym != null) Utils.debugOut().println("FOUND " + msym.owner + " " + msym + " " + csym);
             if (print && msym == null) Utils.debugOut().println("NOT FOUND " + csym + " " + mdecl);
 		}
@@ -1233,7 +1241,8 @@ public class JmlEnter extends Enter {
 						utils.locationString(mdecl, mdecl.source()));
 				return false;
 			}
-			if (!isJML && !matchIsJML && mspecs != null) {
+			// mspecs may be default specs, recorded when the class was used before the file that declares it was read (#1528)
+			if (!isJML && !matchIsJML && mspecs != null && mspecs.specDecl != null) {
 				utils.error(mdecl.source(), mdecl, 
 						"jml.message", "This Java method declaration conflicts with an existing binary method with the same signature: "
 						+ csym + "." + msym);
@@ -1337,6 +1346,13 @@ public class JmlEnter extends Enter {
 		return true;
 	}
 
+	/** Whether 'member', which matches a JML declaration in the specifications of csym, is taken to be the compiled form of that
+	 * declaration: RAC compiles model methods and ghost fields as ordinary Java members (#1496) */
+	private boolean isCompiledJML(ClassSymbol csym, /*@ nullable */ Symbol member) {
+		return member != null && !Utils.isJML(member.flags())
+				&& JmlSpecs.instance(context).racCompiled.contains(csym.outermostClass());
+	}
+
 	public boolean specsFieldEnter(ClassSymbol csym, JmlVariableDecl vdecl, Env<AttrContext> specsEnv) {
 	    // FIXME - error messages need a sourcefile
 		boolean isJML = utils.isJML(vdecl);
@@ -1346,6 +1362,10 @@ public class JmlEnter extends Enter {
 		boolean ok = false;
 
 		Symbol.VarSymbol vsym = findVarInBinary(csym, vdecl);
+		if (isJML && isCompiledJML(csym, vsym)) {
+			csym.members_field.remove(vsym);
+			vsym = null;
+		}
 		try {
 			// FIXME - move to JmlAttr
 			if (isOwnerJML && isGhostOrModel) {
@@ -1428,7 +1448,7 @@ public class JmlEnter extends Enter {
 							utils.locationString(vdecl.pos, vdecl.source()));
 					return false;
 				}
-				if (fspecs != null) {
+				if (prevDecl != null) {
 					utils.errorAndAssociatedDeclaration(vdecl.source(), vdecl, fspecs.decl.source(), fspecs.decl,
 							"jml.message",
 							"This JML field declaration conflicts with an existing field with the same name: "
@@ -1648,7 +1668,7 @@ public class JmlEnter extends Enter {
 		// System.out.println("CHECKING " + e + " " + e.type + " " + t);
 		if (e == null) {
 			if (t == Type.noType || t == syms.objectType || t == syms.annotationType
-					|| t.toString().startsWith("java.lang.Enum"))
+					|| t.toString().startsWith("java.lang.Enum") || t.tsym == syms.recordType.tsym)
 				return true;
 			utils.error(specTypeDeclaration.pos, "jml.message", "Missing super type or interface: " + t);
 			return false;

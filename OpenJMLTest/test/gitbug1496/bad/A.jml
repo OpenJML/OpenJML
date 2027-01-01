@@ -1,0 +1,3 @@
+public class A {
+    //@ model public pure int f(); // Conflicts with the Java method, if A is not compiled with RAC
+}
