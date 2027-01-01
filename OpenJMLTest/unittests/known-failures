@@ -84,7 +84,7 @@ escsf1.gitbug481c                    # #1120
 escfiles.customPrimitiveTypes	# <<<<< test of user-defined custom JML primitive type
 escfiles.datatype		#       test of not yet implemented recursive data types (cf. Java records also)
 escfiles5.sfbug420X
-escfiles5.sfbug420e                   # overflow warning in push reported instead of PossiblyTooLargeIndex
+escfiles5.sfbug420e                   # Expected Assignable warning at StackImpl.java:34 is not reported, rightly (maps internalStack[*] \into count): expected output to be reviewed
 escfiles5.sfbug420eOK
 escfiles.valuestrings           # string specs; golden deleted 2026-10-21 (stale format, see git history for intended outcomes): needs a new one
 escfiles.bag                     # warning order nondeterministic under --esc-max-warnings=1; test source is the original submission
@@ -128,7 +128,7 @@ escsf3.gitbug718x4                    # flaky: proving countDown(50) == 0 unroll
 escfiles.enums                        # Controdictory preconditions ? <<<<<<<<<<<<<<<<<<<<<<
 escfiles4.gitbug726                   # OLList problem
 escfiles2.gitbug903                   # proof problem <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-escfiles5.gitbug814                   # proof problem <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+escfiles5.gitbug814                   # type error at BinaryTree.java:134: fields with package visibility in a public ensures clause
 escfileslist3.test[gitbug944]         # bad translation for \seq<\bigint>
 
 escfiles2.gitbug890                   # z3-5.1.0 lost proof in model_test; MBQI does not recover it
