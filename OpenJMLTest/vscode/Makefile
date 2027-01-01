@@ -1,14 +1,14 @@
 mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
 mkfile_dir  := $(dir $(mkfile_path))
 
-# vscode-extension-tester v8 requires Node >= 18.
-# If the current `node` is too old, fall back to any Node 20 found under ~/.nvm.
-NODE_VER := $(shell node -e "process.exit(parseInt(process.versions.node) >= 18 ? 0 : 1)" 2>/dev/null && echo ok)
+# vscode-extension-tester 8.33 and @vscode/vsce 4 require Node >= 22.
+# If the current `node` is too old, fall back to any Node 22 or 24 found under ~/.nvm.
+NODE_VER := $(shell node -e "process.exit(parseInt(process.versions.node) >= 22 ? 0 : 1)" 2>/dev/null && echo ok)
 ifeq ($(NODE_VER),ok)
 NODE := node
 NPM  := npm
 else
-NODE := $(firstword $(wildcard $(HOME)/.nvm/versions/node/v20*/bin/node $(HOME)/.nvm/versions/node/v22*/bin/node))
+NODE := $(firstword $(wildcard $(HOME)/.nvm/versions/node/v22*/bin/node $(HOME)/.nvm/versions/node/v24*/bin/node))
 NPM  := $(dir $(NODE))npm
 endif
 
