@@ -1078,7 +1078,7 @@ public class Attr extends JCTree.Visitor {
                     }
                 }
 
-                if (tree.name == names.init) {
+                if (tree.name == names.init && tree.body != null) { // OPENJML -- cf Issue 1528 -- no body in a specification file
                     // if this a constructor other than the canonical one
                     if ((tree.sym.flags_field & RECORD) == 0) {
                         JCMethodInvocation app = TreeInfo.firstConstructorCall(tree);

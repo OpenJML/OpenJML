@@ -1,0 +1,27 @@
+Test.java:6: error: cannot find symbol
+    a.h = 0;
+     ^
+  symbol:   variable h
+  location: variable a of type A
+1 error
+Test.java:5: error: cannot find symbol
+    a.g = 0;
+     ^
+  symbol:   variable g
+  location: variable a of type A
+1 error
+./A.java:4: error: There is no binary field to match this declaration in the specification file: A.h
+  public int h;
+             ^
+Test.java:6: error: cannot find symbol
+    a.h = 0;
+     ^
+  symbol:   variable h
+  location: variable a of type A
+2 errors
+Test.java:5: error: cannot find symbol
+    a.g = 0;
+     ^
+  symbol:   variable g
+  location: variable a of type A
+1 error
