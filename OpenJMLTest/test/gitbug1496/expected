@@ -1,0 +1,8 @@
+## --check, A compiled in out/rac
+## --esc, A compiled in out/rac
+## --check, A compiled in out/plain
+## --esc, A compiled in out/plain
+## --rac
+END
+## A model method in the .jml file with the signature of a Java method
+bad/A.jml:2: error: This JML method declaration conflicts with an existing binary method with the same signature: A.f()

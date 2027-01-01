@@ -1,0 +1,11 @@
+Proving methods in TestReflectPermission
+Starting proof of TestReflectPermission.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReflectPermission.create() with prover !!!! - no warnings
+Starting proof of TestReflectPermission.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReflectPermission.nullName(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestReflectPermission.emptyName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReflectPermission.emptyName() with prover !!!! - no warnings
+Completed proving methods in TestReflectPermission

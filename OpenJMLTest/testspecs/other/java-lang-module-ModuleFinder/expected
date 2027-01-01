@@ -1,0 +1,11 @@
+Proving methods in TestModuleFinder
+Starting proof of TestModuleFinder.find(module.ModuleFinder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleFinder.find(module.ModuleFinder) with prover !!!! - no warnings
+Starting proof of TestModuleFinder.nullName(module.ModuleFinder,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleFinder.nullName(module.ModuleFinder,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestModuleFinder.nullFinder(module.@Nullable ModuleFinder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleFinder.nullFinder(module.@Nullable ModuleFinder) with prover !!!! - no warnings
+Completed proving methods in TestModuleFinder

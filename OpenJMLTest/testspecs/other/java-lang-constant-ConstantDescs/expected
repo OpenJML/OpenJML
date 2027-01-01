@@ -1,0 +1,11 @@
+Proving methods in TestConstantDescs
+Starting proof of TestConstantDescs.bootstraps(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantDescs.bootstraps(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestConstantDescs.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantDescs.constants() with prover !!!! - no warnings
+Starting proof of TestConstantDescs.nullName(constant.ClassDesc,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantDescs.nullName(constant.ClassDesc,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestConstantDescs

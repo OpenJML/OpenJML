@@ -746,6 +746,9 @@ public class JmlSpecs {
     }
     
     
+    /** Binary classes that were compiled with RAC (#1496); filled in by ClassReader */
+    public final java.util.Set<Symbol> racCompiled = new java.util.HashSet<>();
+
     /** Adds the specs for a given type to the database, overwriting anything
      * already there
      * @param type the ClassSymbol of the type whose specs are provided

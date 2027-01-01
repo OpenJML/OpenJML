@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-function-Supplier/TestSupplier.java:39: verify: JML assertion is false
+        //@ check r != Boolean.TRUE;
+            ^
+DONE
+
+ERR:

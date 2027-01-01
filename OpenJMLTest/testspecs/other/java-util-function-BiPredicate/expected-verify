@@ -1,0 +1,17 @@
+Proving methods in java.util.function.BiPredicate
+Starting proof of java.util.function.BiPredicate.test(T,U) with prover !!!!
+Completed proof of java.util.function.BiPredicate.test(T,U) with prover !!!! - no warnings
+Starting proof of java.util.function.BiPredicate.and(java.util.function.@Nullable BiPredicate<? super T,? super U>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.BiPredicate.and(java.util.function.@Nullable BiPredicate<? super T,? super U>) with prover !!!! - no warnings
+Starting proof of java.util.function.BiPredicate.negate() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.BiPredicate.negate() with prover !!!! - no warnings
+Starting proof of java.util.function.BiPredicate.or(java.util.function.@Nullable BiPredicate<? super T,? super U>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.BiPredicate.or(java.util.function.@Nullable BiPredicate<? super T,? super U>) with prover !!!! - no warnings
+Proving methods in java.util.function.BiPredicate.Pure
+Starting proof of java.util.function.BiPredicate.Pure.test(T,U) with prover !!!!
+Completed proof of java.util.function.BiPredicate.Pure.test(T,U) with prover !!!! - no warnings
+Completed proving methods in java.util.function.BiPredicate.Pure
+Completed proving methods in java.util.function.BiPredicate

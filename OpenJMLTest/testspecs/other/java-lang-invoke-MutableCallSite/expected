@@ -1,0 +1,20 @@
+Proving methods in TestMutableCallSite
+Starting proof of TestMutableCallSite.create(invoke.MethodHandle,invoke.MethodType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMutableCallSite.create(invoke.MethodHandle,invoke.MethodType) with prover !!!! - no warnings
+Starting proof of TestMutableCallSite.set(invoke.MutableCallSite,invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMutableCallSite.set(invoke.MutableCallSite,invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMutableCallSite.badType(invoke.MutableCallSite,invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMutableCallSite.badType(invoke.MutableCallSite,invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMutableCallSite.nullTarget(invoke.MutableCallSite,invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMutableCallSite.nullTarget(invoke.MutableCallSite,invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMutableCallSite.sync(invoke.MutableCallSite) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMutableCallSite.sync(invoke.MutableCallSite) with prover !!!! - no warnings
+Starting proof of TestMutableCallSite.syncNull(invoke.MutableCallSite @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMutableCallSite.syncNull(invoke.MutableCallSite @Nullable []) with prover !!!! - no warnings
+Completed proving methods in TestMutableCallSite

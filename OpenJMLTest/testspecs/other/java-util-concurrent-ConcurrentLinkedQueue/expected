@@ -1,0 +1,47 @@
+Proving methods in TestConcurrentLinkedQueue
+Starting proof of TestConcurrentLinkedQueue.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.empty() with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.offer(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.offer(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.order(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.order(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.elementEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.elementEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.removeEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.removeEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.offerNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.offerNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.contains(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.contains(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.removeAbsent(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.removeAbsent(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.removePresent(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.removePresent(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.clear(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.clear(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.fromCollection(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.fromCollection(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.fromNull(java.util.@Nullable ArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.fromNull(java.util.@Nullable ArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.removeIfNull(java.util.function.@Nullable Predicate<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.removeIfNull(java.util.function.@Nullable Predicate<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.removeIf(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.removeIf(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedQueue.toArray(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedQueue.toArray(String) with prover !!!! - no warnings
+Completed proving methods in TestConcurrentLinkedQueue

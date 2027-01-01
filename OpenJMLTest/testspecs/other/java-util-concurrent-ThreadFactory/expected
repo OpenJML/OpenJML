@@ -1,0 +1,5 @@
+Proving methods in TestThreadFactory
+Starting proof of TestThreadFactory.newThread(java.util.concurrent.ThreadFactory,Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadFactory.newThread(java.util.concurrent.ThreadFactory,Runnable) with prover !!!! - no warnings
+Completed proving methods in TestThreadFactory

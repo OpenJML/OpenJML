@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-concurrent-atomic-AtomicMarkableReference/TestAtomicMarkableReference.java:100: verify: JML assertion is false
+        //@ check !r;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,37 @@
+Proving methods in TestThreadSettings
+Starting proof of TestThreadSettings.settings(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.settings(Thread) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.badPriority(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.badPriority(Thread) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.nullName(Thread,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.nullName(Thread,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.handlers(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.handlers(Thread) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.statics(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.statics(Object) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.nullLock(@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.nullLock(@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.enumerateNull(Thread @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.enumerateNull(Thread @Nullable []) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.join(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.join(Thread) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.badJoin(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.badJoin(Thread) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.badNanos(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.badNanos(Thread) with prover !!!! - no warnings
+Starting proof of TestThreadSettings.create(ThreadGroup,Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadSettings.create(ThreadGroup,Runnable) with prover !!!! - no warnings
+Completed proving methods in TestThreadSettings
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Thread-settings/TestThreadSettings.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.

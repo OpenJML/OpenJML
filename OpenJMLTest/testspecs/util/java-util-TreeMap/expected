@@ -3,7 +3,7 @@ Starting proof of TestTreeMap.noArgs() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestTreeMap.noArgs() with prover !!!! - no warnings
 Starting proof of TestTreeMap.wrong_noArgs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeMap/TestTreeMap.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_noArgs
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeMap/TestTreeMap.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_noArgs
         //@ check t.size() != 0;
             ^
 Completed proof of TestTreeMap.wrong_noArgs() with prover !!!! - with warnings
@@ -11,7 +11,7 @@ Starting proof of TestTreeMap.nullComparator() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestTreeMap.nullComparator() with prover !!!! - no warnings
 Starting proof of TestTreeMap.wrong_nullComparator() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeMap/TestTreeMap.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_nullComparator
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeMap/TestTreeMap.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_nullComparator
         //@ check t.size() != 0;
             ^
 Completed proof of TestTreeMap.wrong_nullComparator() with prover !!!! - with warnings
@@ -19,7 +19,7 @@ Starting proof of TestTreeMap.fromMap(java.util.Map<String,String>) with prover 
 Feasibility check - at implicit return : OK
 Completed proof of TestTreeMap.fromMap(java.util.Map<String,String>) with prover !!!! - no warnings
 Starting proof of TestTreeMap.wrong_fromMap(java.util.Map<String,String>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeMap/TestTreeMap.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_fromMap
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeMap/TestTreeMap.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_fromMap
         //@ check t.size() < m.size();
             ^
 Completed proof of TestTreeMap.wrong_fromMap(java.util.Map<String,String>) with prover !!!! - with warnings
@@ -27,9 +27,66 @@ Starting proof of TestTreeMap.fromSortedMap(java.util.SortedMap<String,String>) 
 Feasibility check - at implicit return : OK
 Completed proof of TestTreeMap.fromSortedMap(java.util.SortedMap<String,String>) with prover !!!! - no warnings
 Starting proof of TestTreeMap.wrong_fromSortedMap(java.util.SortedMap<String,String>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeMap/TestTreeMap.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_fromSortedMap
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeMap/TestTreeMap.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_fromSortedMap
         //@ check t.size() != m.size();
             ^
 Completed proof of TestTreeMap.wrong_fromSortedMap(java.util.SortedMap<String,String>) with prover !!!! - with warnings
+Starting proof of TestTreeMap.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.empty() with prover !!!! - no warnings
+Starting proof of TestTreeMap.comparator(java.util.@Nullable Comparator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.comparator(java.util.@Nullable Comparator<String>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.put(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.put(String,Integer) with prover !!!! - no warnings
+Starting proof of TestTreeMap.ofMap(java.util.Map<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.ofMap(java.util.Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.ofSorted(java.util.TreeMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.ofSorted(java.util.TreeMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.firstKey(java.util.TreeMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.firstKey(java.util.TreeMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.entriesOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.entriesOfEmpty() with prover !!!! - no warnings
+Starting proof of TestTreeMap.pollFirstEntry(java.util.TreeMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.pollFirstEntry(java.util.TreeMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.nearEmpty(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.nearEmpty(String) with prover !!!! - no warnings
+Starting proof of TestTreeMap.near(java.util.TreeMap<String,Integer>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.near(java.util.TreeMap<String,Integer>,String) with prover !!!! - no warnings
+Starting proof of TestTreeMap.views(java.util.TreeMap<String,Integer>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.views(java.util.TreeMap<String,Integer>,String,String) with prover !!!! - no warnings
+Starting proof of TestTreeMap.keySets(java.util.TreeMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.keySets(java.util.TreeMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.firstKeyOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.firstKeyOfEmpty() with prover !!!! - no warnings
+Starting proof of TestTreeMap.lastKeyOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.lastKeyOfEmpty() with prover !!!! - no warnings
+Starting proof of TestTreeMap.putFirst(java.util.TreeMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.putFirst(java.util.TreeMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.putLast(java.util.TreeMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.putLast(java.util.TreeMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.nullMap(java.util.@Nullable Map<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.nullMap(java.util.@Nullable Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestTreeMap.lowerKeyNull(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.lowerKeyNull(String,Integer) with prover !!!! - no warnings
+Starting proof of TestTreeMap.copy(java.util.TreeMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeMap.copy(java.util.TreeMap<String,Integer>) with prover !!!! - no warnings
 Completed proving methods in TestTreeMap
 4 verification failures

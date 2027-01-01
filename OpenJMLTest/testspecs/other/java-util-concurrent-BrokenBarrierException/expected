@@ -1,0 +1,49 @@
+Proving methods in TestBrokenBarrierException
+Starting proof of TestBrokenBarrierException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBrokenBarrierException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestBrokenBarrierException.construct_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBrokenBarrierException.construct_String() with prover !!!! - no warnings
+Starting proof of TestBrokenBarrierException.wrong_construct_noargs_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-BrokenBarrierException/TestBrokenBarrierException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_1
+        //@ check msg0 != null;
+            ^
+Completed proof of TestBrokenBarrierException.wrong_construct_noargs_1() with prover !!!! - with warnings
+Starting proof of TestBrokenBarrierException.wrong_construct_noargs_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-BrokenBarrierException/TestBrokenBarrierException.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_2
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestBrokenBarrierException.wrong_construct_noargs_2() with prover !!!! - with warnings
+Starting proof of TestBrokenBarrierException.wrong_construct_noargs_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-BrokenBarrierException/TestBrokenBarrierException.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_3
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestBrokenBarrierException.wrong_construct_noargs_3() with prover !!!! - with warnings
+Starting proof of TestBrokenBarrierException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-BrokenBarrierException/TestBrokenBarrierException.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check !(msg0.equals("m"));
+            ^
+Completed proof of TestBrokenBarrierException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestBrokenBarrierException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-BrokenBarrierException/TestBrokenBarrierException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestBrokenBarrierException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestBrokenBarrierException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-BrokenBarrierException/TestBrokenBarrierException.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestBrokenBarrierException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestBrokenBarrierException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-BrokenBarrierException/TestBrokenBarrierException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check msg1 != null;
+            ^
+Completed proof of TestBrokenBarrierException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestBrokenBarrierException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-BrokenBarrierException/TestBrokenBarrierException.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestBrokenBarrierException.wrong_construct_String_5() with prover !!!! - with warnings
+Completed proving methods in TestBrokenBarrierException
+8 verification failures

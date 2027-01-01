@@ -1,0 +1,5 @@
+Proving methods in java.util.function.UnaryOperator
+Starting proof of java.util.function.UnaryOperator.<T>identity() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.UnaryOperator.<T>identity() with prover !!!! - no warnings
+Completed proving methods in java.util.function.UnaryOperator

@@ -1,0 +1,5 @@
+Proving methods in TestCallable
+Starting proof of TestCallable.call(java.util.concurrent.Callable<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCallable.call(java.util.concurrent.Callable<Object>) with prover !!!! - no warnings
+Completed proving methods in TestCallable

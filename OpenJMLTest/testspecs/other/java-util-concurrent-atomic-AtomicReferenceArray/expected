@@ -1,0 +1,118 @@
+Proving methods in TestAtomicReferenceArray
+Starting proof of TestAtomicReferenceArray.construct_length(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.construct_length(int) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.construct_array(Object[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.construct_array(Object[]) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.construct_copy() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.construct_copy() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.construct_negative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.construct_negative() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.construct_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.construct_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.get_high() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.get_high() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.set_low() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.set_low() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.compareAndSet_high() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.compareAndSet_high() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.others(java.util.concurrent.atomic.AtomicReferenceArray<Object>,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.others(java.util.concurrent.atomic.AtomicReferenceArray<Object>,int,int) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.set() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.lazySet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.lazySet() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.setPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.setPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.setOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.setOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.setRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.setRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.getPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.getPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.getOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.getOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.getAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.getAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.getAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.getAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.compareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.compareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.compareAndExchange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.compareAndExchange() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.compareAndExchangeAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.compareAndExchangeAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.compareAndExchangeRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.compareAndExchangeRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.weakCompareAndSetPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.weakCompareAndSetPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.weakCompareAndSetVolatile() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.weakCompareAndSetVolatile() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.weakCompareAndSetAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.weakCompareAndSetAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.weakCompareAndSetRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.weakCompareAndSetRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.weakCompareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.weakCompareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.getAndUpdate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.getAndUpdate() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.getAndUpdate_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.getAndUpdate_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.updateAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.updateAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.updateAndGet_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.updateAndGet_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.getAndAccumulate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.getAndAccumulate() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.getAndAccumulate_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.getAndAccumulate_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.accumulateAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.accumulateAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.accumulateAndGet_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.accumulateAndGet_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceArray.wrong_getAndUpdate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicReferenceArray/TestAtomicReferenceArray.java:329: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndUpdate
+        //@ check a.get(1) != Boolean.TRUE;
+            ^
+Completed proof of TestAtomicReferenceArray.wrong_getAndUpdate() with prover !!!! - with warnings
+Starting proof of TestAtomicReferenceArray.text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceArray.text() with prover !!!! - no warnings
+Completed proving methods in TestAtomicReferenceArray
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicReferenceArray/TestAtomicReferenceArray.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 verification failure

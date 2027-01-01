@@ -1,0 +1,97 @@
+Proving methods in TestAtomicReference
+Starting proof of TestAtomicReference.construct(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.construct(Object) with prover !!!! - no warnings
+Starting proof of TestAtomicReference.separate(java.util.concurrent.atomic.AtomicReference<Object>,java.util.concurrent.atomic.AtomicReference<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.separate(java.util.concurrent.atomic.AtomicReference<Object>,java.util.concurrent.atomic.AtomicReference<Object>) with prover !!!! - no warnings
+Starting proof of TestAtomicReference.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.set() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.lazySet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.lazySet() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.setPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.setPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.setOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.setOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.setRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.setRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.getPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.getPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.getOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.getOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.getAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.getAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.getAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.getAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.compareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.compareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.compareAndExchange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.compareAndExchange() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.compareAndExchangeAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.compareAndExchangeAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.compareAndExchangeRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.compareAndExchangeRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.weakCompareAndSetPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.weakCompareAndSetPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.weakCompareAndSetVolatile() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.weakCompareAndSetVolatile() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.weakCompareAndSetAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.weakCompareAndSetAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.weakCompareAndSetRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.weakCompareAndSetRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.weakCompareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.weakCompareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.getAndUpdate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.getAndUpdate() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.getAndUpdate_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.getAndUpdate_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.updateAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.updateAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.updateAndGet_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.updateAndGet_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.getAndAccumulate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.getAndAccumulate() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.getAndAccumulate_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.getAndAccumulate_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.accumulateAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.accumulateAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.accumulateAndGet_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.accumulateAndGet_null() with prover !!!! - no warnings
+Starting proof of TestAtomicReference.wrong_getAndUpdate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicReference/TestAtomicReference.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndUpdate
+        //@ check a.get() != Boolean.TRUE;
+            ^
+Completed proof of TestAtomicReference.wrong_getAndUpdate() with prover !!!! - with warnings
+Starting proof of TestAtomicReference.text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReference.text() with prover !!!! - no warnings
+Completed proving methods in TestAtomicReference
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicReference/TestAtomicReference.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 verification failure

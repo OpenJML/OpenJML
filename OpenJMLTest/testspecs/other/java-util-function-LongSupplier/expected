@@ -1,0 +1,27 @@
+Proving methods in TestLongSupplier
+Proving methods in TestLongSupplier.Impl
+Starting proof of TestLongSupplier.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongSupplier.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestLongSupplier.Impl.getAsLong() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLongSupplier.Impl.getAsLong() with prover !!!! - no warnings
+Completed proving methods in TestLongSupplier.Impl
+Starting proof of TestLongSupplier.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongSupplier.implementation() with prover !!!! - no warnings
+Starting proof of TestLongSupplier.arbitrary(java.util.function.LongSupplier) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongSupplier.arbitrary(java.util.function.LongSupplier) with prover !!!! - no warnings
+Starting proof of TestLongSupplier.wrong_arbitrary(java.util.function.LongSupplier) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongSupplier/TestLongSupplier.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 4L;
+            ^
+Completed proof of TestLongSupplier.wrong_arbitrary(java.util.function.LongSupplier) with prover !!!! - with warnings
+Starting proof of TestLongSupplier.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongSupplier/TestLongSupplier.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 4L;
+            ^
+Completed proof of TestLongSupplier.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestLongSupplier
+2 verification failures

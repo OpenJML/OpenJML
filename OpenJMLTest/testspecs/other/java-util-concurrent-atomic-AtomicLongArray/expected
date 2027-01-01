@@ -1,0 +1,139 @@
+Proving methods in TestAtomicLongArray
+Starting proof of TestAtomicLongArray.construct_length(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.construct_length(int) with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.construct_array(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.construct_array(long[]) with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.construct_copy() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.construct_copy() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.construct_negative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.construct_negative() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.construct_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.construct_null() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.get_high() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.get_high() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.set_low() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.set_low() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.compareAndSet_high() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.compareAndSet_high() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.others(java.util.concurrent.atomic.AtomicLongArray,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.others(java.util.concurrent.atomic.AtomicLongArray,int,int) with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.set() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.lazySet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.lazySet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.setPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.setPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.setOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.setOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.setRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.setRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.compareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.compareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.compareAndExchange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.compareAndExchange() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.compareAndExchangeAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.compareAndExchangeAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.compareAndExchangeRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.compareAndExchangeRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.weakCompareAndSetPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.weakCompareAndSetPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.weakCompareAndSetVolatile() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.weakCompareAndSetVolatile() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.weakCompareAndSetAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.weakCompareAndSetAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.weakCompareAndSetRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.weakCompareAndSetRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.weakCompareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.weakCompareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getAndUpdate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAndUpdate() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getAndUpdate_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAndUpdate_null() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.updateAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.updateAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.updateAndGet_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.updateAndGet_null() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getAndAccumulate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAndAccumulate() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getAndAccumulate_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAndAccumulate_null() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.accumulateAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.accumulateAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.accumulateAndGet_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.accumulateAndGet_null() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.wrong_getAndUpdate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLongArray/TestAtomicLongArray.java:336: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndUpdate
+        //@ check a.get(1) != 2L;
+            ^
+Completed proof of TestAtomicLongArray.wrong_getAndUpdate() with prover !!!! - with warnings
+Starting proof of TestAtomicLongArray.getAndIncrement() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAndIncrement() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getAndDecrement() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAndDecrement() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.incrementAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.incrementAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.decrementAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.decrementAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.getAndAdd() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.getAndAdd() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.addAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.addAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.arithmetic(java.util.concurrent.atomic.AtomicLongArray,int,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.arithmetic(java.util.concurrent.atomic.AtomicLongArray,int,long) with prover !!!! - no warnings
+Starting proof of TestAtomicLongArray.text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongArray.text() with prover !!!! - no warnings
+Completed proving methods in TestAtomicLongArray
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLongArray/TestAtomicLongArray.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 verification failure

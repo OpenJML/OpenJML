@@ -1,167 +1,167 @@
 OUT:
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:105: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:111: verify: JML assertion is false
             //@ check !(e instanceof IllegalArgumentException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:123: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:129: verify: JML assertion is false
             //@ check !(e instanceof IllegalArgumentException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:137: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:143: verify: JML assertion is false
         //@ check !(a.capacity() == 2);
             ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:143: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:149: verify: JML assertion is false
         //@ check !(a.capacity() == 4);
             ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:149: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:155: verify: JML assertion is false
         //@ check !(a.isEmpty());
             ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:168: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:174: verify: JML assertion is false
             //@ check !(e instanceof NullPointerException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:193: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:199: verify: JML assertion is false
             //@ check !(e instanceof NullPointerException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:205: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:211: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:232: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:238: verify: JML assertion is false
             //@ check !(e instanceof IndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:245: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:251: verify: JML assertion is false
             //@ check !(t[0] == null);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:270: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:276: verify: JML assertion is false
             //@ check !(e instanceof ArrayStoreException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:282: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:288: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:306: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:312: verify: JML assertion is false
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:317: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:323: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:328: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:334: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:352: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:358: verify: JML assertion is false
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:363: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:369: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:374: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:380: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:398: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:404: verify: JML assertion is false
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:409: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:415: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:420: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:426: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:444: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:450: verify: JML assertion is false
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:455: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:461: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:466: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:472: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:490: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:496: verify: JML assertion is false
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:501: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:507: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:512: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:518: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:536: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:542: verify: JML assertion is false
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:547: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:553: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:558: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:564: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:582: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:588: verify: JML assertion is false
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:593: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:599: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:604: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:610: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:628: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:634: verify: JML assertion is false
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:639: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:645: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:650: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:656: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:674: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:680: verify: JML assertion is false
             //@ check !(e instanceof IndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:685: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:691: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:696: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:702: verify: JML assertion is false
             //@ check !(a.get(0) == 1);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:717: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:723: verify: JML assertion is false
             //@ check !(e instanceof java.util.NoSuchElementException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:727: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:733: verify: JML assertion is false
             //@ check !(a.isEmpty());
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:748: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:754: verify: JML assertion is false
             //@ check !(e instanceof java.util.NoSuchElementException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:758: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:764: verify: JML assertion is false
             //@ check !(a.isEmpty());
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:781: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:787: verify: JML assertion is false
             //@ check !(e instanceof NullPointerException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:792: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:798: verify: JML assertion is false
             //@ check !(a.isEmpty());
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:815: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:821: verify: JML assertion is false
             //@ check !(e instanceof NullPointerException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:826: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:832: verify: JML assertion is false
             //@ check !(a.isEmpty());
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:849: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:855: verify: JML assertion is false
             //@ check !(e instanceof NullPointerException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:860: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:866: verify: JML assertion is false
             //@ check !(a.isEmpty());
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:883: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:889: verify: JML assertion is false
             //@ check !(e instanceof NullPointerException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:894: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:900: verify: JML assertion is false
             //@ check !(a.isEmpty());
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:917: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:923: verify: JML assertion is false
             //@ check !(e instanceof NullPointerException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:928: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:934: verify: JML assertion is false
             //@ check !(a.isEmpty());
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:951: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:957: verify: JML assertion is false
             //@ check !(e instanceof IndexOutOfBoundsException);
                 ^
-testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:962: verify: JML assertion is false
+testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:968: verify: JML assertion is false
             //@ check !(a.size() == 1);
                 ^
 

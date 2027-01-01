@@ -1,0 +1,20 @@
+Proving methods in TestTypeDescriptor
+Starting proof of TestTypeDescriptor.descriptor(invoke.TypeDescriptor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTypeDescriptor.descriptor(invoke.TypeDescriptor) with prover !!!! - no warnings
+Starting proof of TestTypeDescriptor.field(invoke.TypeDescriptor.OfField<Class<?>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTypeDescriptor.field(invoke.TypeDescriptor.OfField<Class<?>>) with prover !!!! - no warnings
+Starting proof of TestTypeDescriptor.array(invoke.TypeDescriptor.OfField<Class<?>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTypeDescriptor.array(invoke.TypeDescriptor.OfField<Class<?>>) with prover !!!! - no warnings
+Starting proof of TestTypeDescriptor.method(invoke.TypeDescriptor.OfMethod<Class<?>,invoke.MethodType>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTypeDescriptor.method(invoke.TypeDescriptor.OfMethod<Class<?>,invoke.MethodType>) with prover !!!! - no warnings
+Starting proof of TestTypeDescriptor.methodChange(invoke.TypeDescriptor.OfMethod<Class<?>,invoke.MethodType>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTypeDescriptor.methodChange(invoke.TypeDescriptor.OfMethod<Class<?>,invoke.MethodType>) with prover !!!! - no warnings
+Starting proof of TestTypeDescriptor.parameterOut(invoke.TypeDescriptor.OfMethod<Class<?>,invoke.MethodType>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTypeDescriptor.parameterOut(invoke.TypeDescriptor.OfMethod<Class<?>,invoke.MethodType>) with prover !!!! - no warnings
+Completed proving methods in TestTypeDescriptor

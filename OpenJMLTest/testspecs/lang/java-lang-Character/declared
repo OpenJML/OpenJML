@@ -1,5 +1,1 @@
-class UnicodeBlock
-class UnicodeScript
-describeConstable()
-toChars(int,char[],int)
 unspecified Subset.Subset(java.lang.String)

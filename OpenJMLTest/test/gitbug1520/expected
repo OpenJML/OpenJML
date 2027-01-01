@@ -1,0 +1,66 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.collection(java.util.Collection<String>,String) with prover !!!!
+test/gitbug1520/Test.java:12: verify: The prover cannot establish an assertion (Assert) in method collection
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.collection(java.util.Collection<String>,String) with prover !!!! - with warnings
+Starting proof of Test.collectionAbsent(java.util.Collection<String>,String) with prover !!!!
+test/gitbug1520/Test.java:21: verify: The prover cannot establish an assertion (Assert) in method collectionAbsent
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.collectionAbsent(java.util.Collection<String>,String) with prover !!!! - with warnings
+Starting proof of Test.list(java.util.List<String>,String) with prover !!!!
+test/gitbug1520/Test.java:30: verify: The prover cannot establish an assertion (Assert) in method list
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.list(java.util.List<String>,String) with prover !!!! - with warnings
+Starting proof of Test.listAbsent(java.util.List<String>,String) with prover !!!!
+test/gitbug1520/Test.java:39: verify: The prover cannot establish an assertion (Assert) in method listAbsent
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.listAbsent(java.util.List<String>,String) with prover !!!! - with warnings
+Starting proof of Test.arrayList(java.util.ArrayList<String>,String) with prover !!!!
+test/gitbug1520/Test.java:48: verify: The prover cannot establish an assertion (Assert) in method arrayList
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.arrayList(java.util.ArrayList<String>,String) with prover !!!! - with warnings
+Starting proof of Test.arrayListAbsent(java.util.ArrayList<String>,String) with prover !!!!
+test/gitbug1520/Test.java:57: verify: The prover cannot establish an assertion (Assert) in method arrayListAbsent
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.arrayListAbsent(java.util.ArrayList<String>,String) with prover !!!! - with warnings
+Starting proof of Test.linkedList(java.util.LinkedList<String>,String) with prover !!!!
+test/gitbug1520/Test.java:66: verify: The prover cannot establish an assertion (Assert) in method linkedList
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.linkedList(java.util.LinkedList<String>,String) with prover !!!! - with warnings
+Starting proof of Test.linkedListAbsent(java.util.LinkedList<String>,String) with prover !!!!
+test/gitbug1520/Test.java:75: verify: The prover cannot establish an assertion (Assert) in method linkedListAbsent
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.linkedListAbsent(java.util.LinkedList<String>,String) with prover !!!! - with warnings
+Starting proof of Test.deque(java.util.ArrayDeque<String>,String) with prover !!!!
+test/gitbug1520/Test.java:84: verify: The prover cannot establish an assertion (Assert) in method deque
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.deque(java.util.ArrayDeque<String>,String) with prover !!!! - with warnings
+Starting proof of Test.dequeAbsent(java.util.ArrayDeque<String>,String) with prover !!!!
+test/gitbug1520/Test.java:93: verify: The prover cannot establish an assertion (Assert) in method dequeAbsent
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.dequeAbsent(java.util.ArrayDeque<String>,String) with prover !!!! - with warnings
+Starting proof of Test.set(java.util.HashSet<String>,String) with prover !!!!
+test/gitbug1520/Test.java:102: verify: The prover cannot establish an assertion (Assert) in method set
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.set(java.util.HashSet<String>,String) with prover !!!! - with warnings
+Starting proof of Test.setAbsent(java.util.HashSet<String>,String) with prover !!!!
+test/gitbug1520/Test.java:111: verify: The prover cannot establish an assertion (Assert) in method setAbsent
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.setAbsent(java.util.HashSet<String>,String) with prover !!!! - with warnings
+Completed proving methods in Test
+12 verification failures

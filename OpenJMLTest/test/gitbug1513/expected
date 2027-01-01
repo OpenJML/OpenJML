@@ -1,0 +1,25 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Proving methods in Test.Cell
+Starting proof of Test.Cell.Cell() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Cell.Cell() with prover !!!! - no warnings
+Completed proving methods in Test.Cell
+Starting proof of Test.set(T) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.set(T) with prover !!!! - no warnings
+Starting proof of Test.setBound(U) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.setBound(U) with prover !!!! - no warnings
+Starting proof of Test.client(Test<Test.Cell,Test.Cell>,Test.Cell,Test.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.client(Test<Test.Cell,Test.Cell>,Test.Cell,Test.Cell) with prover !!!! - no warnings
+Starting proof of Test.feasible(Test<Test.Cell,Test.Cell>,Test.Cell) with prover !!!!
+test/gitbug1513/Test.java:33: verify: The prover cannot establish an assertion (Assert) in method feasible
+        //@ assert false; // ERROR
+            ^
+Completed proof of Test.feasible(Test<Test.Cell,Test.Cell>,Test.Cell) with prover !!!! - with warnings
+Completed proving methods in Test
+1 verification failure

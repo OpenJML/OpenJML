@@ -1,0 +1,20 @@
+Proving methods in TestConfiguration
+Starting proof of TestConfiguration.query(module.Configuration) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfiguration.query(module.Configuration) with prover !!!! - no warnings
+Starting proof of TestConfiguration.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfiguration.empty() with prover !!!! - no warnings
+Starting proof of TestConfiguration.resolve(module.Configuration) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfiguration.resolve(module.Configuration) with prover !!!! - no warnings
+Starting proof of TestConfiguration.resolveParents(module.Configuration) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfiguration.resolveParents(module.Configuration) with prover !!!! - no warnings
+Starting proof of TestConfiguration.nullName(module.Configuration,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfiguration.nullName(module.Configuration,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestConfiguration.nullFinder(module.Configuration,module.@Nullable ModuleFinder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfiguration.nullFinder(module.Configuration,module.@Nullable ModuleFinder) with prover !!!! - no warnings
+Completed proving methods in TestConfiguration

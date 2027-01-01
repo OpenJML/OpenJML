@@ -1,0 +1,35 @@
+Proving methods in TestInflaterOutputStream
+Starting proof of TestInflaterOutputStream.write0(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.write0(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.write1(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.write1(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.write2(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.write2(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.flush(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.flush(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.finish(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.finish(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.byByte(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.byByte(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.badRange(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.badRange(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.closed(java.io.OutputStream,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.closed(java.io.OutputStream,byte[]) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.badSize(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.badSize(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.nullStream(java.io.@Nullable OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.nullStream(java.io.@Nullable OutputStream) with prover !!!! - no warnings
+Starting proof of TestInflaterOutputStream.nullInflater(java.util.zip.@Nullable Inflater,java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInflaterOutputStream.nullInflater(java.util.zip.@Nullable Inflater,java.io.OutputStream) with prover !!!! - no warnings
+Completed proving methods in TestInflaterOutputStream

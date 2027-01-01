@@ -1,0 +1,22 @@
+Proving methods in TestCurrencyNameProvider
+Proving methods in TestCurrencyNameProvider.Sample
+Starting proof of TestCurrencyNameProvider.Sample.Sample() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrencyNameProvider.Sample.Sample() with prover !!!! - no warnings
+Starting proof of TestCurrencyNameProvider.Sample.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCurrencyNameProvider.Sample.getAvailableLocales() with prover !!!! - no warnings
+Starting proof of TestCurrencyNameProvider.Sample.getSymbol(String,java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCurrencyNameProvider.Sample.getSymbol(String,java.util.Locale) with prover !!!! - no warnings
+Completed proving methods in TestCurrencyNameProvider.Sample
+Starting proof of TestCurrencyNameProvider.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCurrencyNameProvider.sample() with prover !!!! - no warnings
+Starting proof of TestCurrencyNameProvider.use(java.util.spi.CurrencyNameProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrencyNameProvider.use(java.util.spi.CurrencyNameProvider) with prover !!!! - no warnings
+Starting proof of TestCurrencyNameProvider.nullCode(java.util.spi.CurrencyNameProvider,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCurrencyNameProvider.nullCode(java.util.spi.CurrencyNameProvider,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestCurrencyNameProvider

@@ -1,0 +1,8 @@
+Proving methods in TestModuleReference
+Starting proof of TestModuleReference.query(module.ModuleReference) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleReference.query(module.ModuleReference) with prover !!!! - no warnings
+Starting proof of TestModuleReference.open(module.ModuleReference) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleReference.open(module.ModuleReference) with prover !!!! - no warnings
+Completed proving methods in TestModuleReference

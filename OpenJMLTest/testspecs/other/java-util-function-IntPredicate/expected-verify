@@ -1,0 +1,17 @@
+Proving methods in java.util.function.IntPredicate
+Starting proof of java.util.function.IntPredicate.test(int) with prover !!!!
+Completed proof of java.util.function.IntPredicate.test(int) with prover !!!! - no warnings
+Starting proof of java.util.function.IntPredicate.and(java.util.function.@Nullable IntPredicate) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.IntPredicate.and(java.util.function.@Nullable IntPredicate) with prover !!!! - no warnings
+Starting proof of java.util.function.IntPredicate.negate() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.IntPredicate.negate() with prover !!!! - no warnings
+Starting proof of java.util.function.IntPredicate.or(java.util.function.@Nullable IntPredicate) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.IntPredicate.or(java.util.function.@Nullable IntPredicate) with prover !!!! - no warnings
+Proving methods in java.util.function.IntPredicate.Pure
+Starting proof of java.util.function.IntPredicate.Pure.test(int) with prover !!!!
+Completed proof of java.util.function.IntPredicate.Pure.test(int) with prover !!!! - no warnings
+Completed proving methods in java.util.function.IntPredicate.Pure
+Completed proving methods in java.util.function.IntPredicate

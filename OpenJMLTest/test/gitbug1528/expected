@@ -1,0 +1,65 @@
+Note: lib/p/Generic.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+## UseBasic --esc -cp out/plain --source-path lib
+## UseBasic --esc -cp out/plain:lib
+## UseBasic --esc -cp out/plain:lib --specs-path empty
+## UseBasic --esc -cp out/plain --specs-path lib
+use/UseBasic.java:6: verify: The prover cannot establish an assertion (Assert) in method t
+        //@ assert w == 9;
+            ^
+use/UseBasic.java:4: verify: The prover cannot establish an assertion (Assert) in method t
+        //@ assert k > 0;
+            ^
+2 verification failures
+## UseBasic --esc -cp out/plain --source-path lib -Xprefer:source
+## UseBasic --esc -cp out/plain --source-path sibling
+## UseBasic --check -cp out/plain --source-path lib
+## UseMembers --esc -cp out/plain --source-path lib
+## UseMembers --check -cp out/plain --source-path lib
+## UseMembers --esc -cp out/rac --source-path lib
+## UseMembers --check -cp out/rac --source-path lib
+## UseKinds --esc -cp out/plain --source-path lib
+Note: lib/p/Generic.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+## UseRecords --esc -cp out/plain --source-path lib
+## UseSecond --esc -cp out/plain --source-path lib
+## UseWrong --esc -cp out/plain --source-path lib
+use/UseWrong.java:11: verify: The prover cannot establish an assertion (Assert) in method compact
+        //@ assert n == 5;
+            ^
+use/UseWrong.java:6: verify: The prover cannot establish an assertion (Assert) in method implicit
+        //@ assert b;
+            ^
+use/UseWrong.java:22: verify: The prover cannot establish an assertion (Assert) in method members
+        //@ assert j == Members.same(2);
+            ^
+use/UseWrong.java:17: verify: The prover cannot establish an assertion (Assert) in method second
+        //@ assert j == k;
+            ^
+4 verification failures
+## UseRecords --esc -cp out/plain --source-path lib -Xprefer:source
+## UseSecondOnly --esc -cp out/plain --source-path lib
+use/UseSecondOnly.java:5: verify: The prover cannot establish an assertion (Assert) in method t
+        //@ assert j == 2;
+            ^
+1 verification failure
+## UseChanged --esc -cp out/old --source-path lib
+lib/Changed.java:6: error: There is no binary method to match this Java declaration in the specification file: Changed.added
+    public int added(int k) { return k; }
+               ^
+lib/Changed.java:8: error: There is no binary field to match this declaration in the specification file: Changed.newField
+    int newField;
+        ^
+2 errors
+## UseUnavailable --esc -cp out/plain --source-path missing
+missing/HasUnavailable.java:2: error: cannot find symbol
+    public Unavailable u;
+           ^
+  symbol:   class Unavailable
+  location: class HasUnavailable
+missing/HasUnavailable.java:2: error: Exception while entering field from jml for binary: HasUnavailable.u
+    public Unavailable u;
+                       ^
+2 errors
+## --rac of a caller does not use the .java file
+UseBasic.class

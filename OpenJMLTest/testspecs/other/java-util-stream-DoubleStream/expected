@@ -1,0 +1,98 @@
+Proving methods in TestDoubleStream
+Starting proof of TestDoubleStream.make(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.make(double[]) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.ofNull(double @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.ofNull(double @Nullable []) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.limits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.limits() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.badLimit(java.util.stream.DoubleStream,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.badLimit(java.util.stream.DoubleStream,long) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.badSkip(java.util.stream.DoubleStream,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.badSkip(java.util.stream.DoubleStream,long) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.map(java.util.function.DoubleUnaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.map(java.util.function.DoubleUnaryOperator) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.filter(java.util.function.DoublePredicate) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.filter(java.util.function.DoublePredicate) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.filterNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.filterNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.mapNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.mapNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.peekNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.peekNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.flatMapNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.flatMapNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.forEachNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.forEachNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.takeWhileNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.takeWhileNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.dropWhileNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.dropWhileNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.mapMultiNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.mapMultiNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.anyMatchNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.anyMatchNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.mapToObjNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.mapToObjNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.reduceNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.reduceNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.collectNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.collectNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.emptyResults() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.emptyResults() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.extremes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.extremes() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.match() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.match() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.reduce(java.util.function.DoubleBinaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.reduce(java.util.function.DoubleBinaryOperator) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.array() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.array() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.concat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.concat() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.concatNull(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.concatNull(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Starting proof of TestDoubleStream.build() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.build() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.addAfterBuild() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.addAfterBuild() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.infinite() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.infinite() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.generateNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.generateNull() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.iterateNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.iterateNull() with prover !!!! - no warnings
+Starting proof of TestDoubleStream.effects(java.util.stream.DoubleStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleStream.effects(java.util.stream.DoubleStream) with prover !!!! - no warnings
+Completed proving methods in TestDoubleStream

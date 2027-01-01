@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-LongPredicate/TestLongPredicate.java:44: verify: JML assertion is false
+        //@ check !r;
+            ^
+testspecs/other/java-util-function-LongPredicate/TestLongPredicate.java:50: verify: JML assertion is false
+        //@ check !r;
+            ^
+DONE
+
+ERR:

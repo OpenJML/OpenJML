@@ -1,0 +1,35 @@
+Proving methods in TestStack
+Starting proof of TestStack.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestStack.sample() with prover !!!! - no warnings
+Starting proof of TestStack.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.empty() with prover !!!! - no warnings
+Starting proof of TestStack.push(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.push(String) with prover !!!! - no warnings
+Starting proof of TestStack.pushPop(java.util.Stack<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.pushPop(java.util.Stack<String>,String) with prover !!!! - no warnings
+Starting proof of TestStack.pop(java.util.Stack<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.pop(java.util.Stack<String>) with prover !!!! - no warnings
+Starting proof of TestStack.pushNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.pushNull() with prover !!!! - no warnings
+Starting proof of TestStack.popEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.popEmpty() with prover !!!! - no warnings
+Starting proof of TestStack.peekEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.peekEmpty() with prover !!!! - no warnings
+Starting proof of TestStack.search() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.search() with prover !!!! - no warnings
+Starting proof of TestStack.searchNone(java.util.Stack<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.searchNone(java.util.Stack<String>,String) with prover !!!! - no warnings
+Starting proof of TestStack.asVector(java.util.Stack<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStack.asVector(java.util.Stack<String>) with prover !!!! - no warnings
+Completed proving methods in TestStack

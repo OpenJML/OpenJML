@@ -1,0 +1,74 @@
+Proving methods in TestArraysFunctions
+Starting proof of TestArraysFunctions.setAllNullInt(int[],java.util.function.@Nullable IntUnaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.setAllNullInt(int[],java.util.function.@Nullable IntUnaryOperator) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.prefixNullInt(int[],java.util.function.@Nullable IntBinaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.prefixNullInt(int[],java.util.function.@Nullable IntBinaryOperator) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.splitInt(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.splitInt(int[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.badSplitInt(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.badSplitInt(int[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.streamsInt(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.streamsInt(int[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.badStreamInt(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.badStreamInt(int[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.setAllNullLong(long[],java.util.function.@Nullable IntToLongFunction) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.setAllNullLong(long[],java.util.function.@Nullable IntToLongFunction) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.prefixNullLong(long[],java.util.function.@Nullable LongBinaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.prefixNullLong(long[],java.util.function.@Nullable LongBinaryOperator) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.splitLong(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.splitLong(long[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.badSplitLong(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.badSplitLong(long[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.streamsLong(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.streamsLong(long[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.badStreamLong(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.badStreamLong(long[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.setAllNullDouble(double[],java.util.function.@Nullable IntToDoubleFunction) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.setAllNullDouble(double[],java.util.function.@Nullable IntToDoubleFunction) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.prefixNullDouble(double[],java.util.function.@Nullable DoubleBinaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.prefixNullDouble(double[],java.util.function.@Nullable DoubleBinaryOperator) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.splitDouble(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.splitDouble(double[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.badSplitDouble(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.badSplitDouble(double[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.streamsDouble(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.streamsDouble(double[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.badStreamDouble(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.badStreamDouble(double[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.splitObjects(String[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.splitObjects(String[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.setAllNull(String[],java.util.function.@Nullable IntFunction<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.setAllNull(String[],java.util.function.@Nullable IntFunction<String>) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.searchObjects(String[],String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.searchObjects(String[],String) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.sortObjects(String[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.sortObjects(String[]) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.equalsNullComparator(String[],java.util.@Nullable Comparator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.equalsNullComparator(String[],java.util.@Nullable Comparator<String>) with prover !!!! - no warnings
+Starting proof of TestArraysFunctions.compareNullComparator(String[],java.util.@Nullable Comparator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArraysFunctions.compareNullComparator(String[],java.util.@Nullable Comparator<String>) with prover !!!! - no warnings
+Completed proving methods in TestArraysFunctions

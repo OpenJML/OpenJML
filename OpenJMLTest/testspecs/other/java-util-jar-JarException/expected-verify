@@ -1,0 +1,8 @@
+Proving methods in java.util.jar.JarException
+Starting proof of java.util.jar.JarException.JarException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.jar.JarException.JarException() with prover !!!! - no warnings
+Starting proof of java.util.jar.JarException.JarException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.jar.JarException.JarException(String) with prover !!!! - no warnings
+Completed proving methods in java.util.jar.JarException

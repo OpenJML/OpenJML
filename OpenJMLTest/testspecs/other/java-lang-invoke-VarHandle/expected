@@ -1,0 +1,59 @@
+Proving methods in TestVarHandle
+Starting proof of TestVarHandle.query(invoke.VarHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.query(invoke.VarHandle) with prover !!!! - no warnings
+Starting proof of TestVarHandle.behavior(invoke.VarHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.behavior(invoke.VarHandle) with prover !!!! - no warnings
+Starting proof of TestVarHandle.fences(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.fences(int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.modes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.modes() with prover !!!! - no warnings
+Starting proof of TestVarHandle.read(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.read(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.write(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.write(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.compare(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.compare(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.compareWeak(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.compareWeak(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.exchange(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.exchange(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.getSet(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.getSet(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.getAdd(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.getAdd(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.getBitwiseOr(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.getBitwiseOr(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.getBitwiseAnd(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.getBitwiseAnd(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.getBitwiseXor(invoke.VarHandle,int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.getBitwiseXor(invoke.VarHandle,int[]) with prover !!!! - no warnings
+Starting proof of TestVarHandle.descriptors(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.descriptors(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestVarHandle.arrayDescriptor(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.arrayDescriptor(constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestVarHandle.resolve(invoke.VarHandle.VarHandleDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.resolve(invoke.VarHandle.VarHandleDesc) with prover !!!! - no warnings
+Starting proof of TestVarHandle.nullMode(invoke.VarHandle,invoke.VarHandle.@Nullable AccessMode) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.nullMode(invoke.VarHandle,invoke.VarHandle.@Nullable AccessMode) with prover !!!! - no warnings
+Starting proof of TestVarHandle.notArray(constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVarHandle.notArray(constant.ClassDesc) with prover !!!! - no warnings
+Completed proving methods in TestVarHandle

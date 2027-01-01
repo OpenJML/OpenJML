@@ -1,0 +1,4 @@
+MAX_INDY_CONCAT_ARG_SLOTS
+makeConcatWithTemplate(java.util.List<java.lang.String>,java.util.List<java.lang.Class<?>>)
+makeConcatWithTemplateCluster(java.util.List<java.lang.String>,java.util.List<java.lang.Class<?>>,int)
+makeConcatWithTemplateGetters(java.util.List<java.lang.String>,java.util.List<java.lang.invoke.MethodHandle>,int)

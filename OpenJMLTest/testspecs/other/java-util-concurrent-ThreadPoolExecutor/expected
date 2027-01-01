@@ -1,0 +1,26 @@
+Proving methods in TestThreadPoolExecutor
+Starting proof of TestThreadPoolExecutor.construct(java.util.concurrent.BlockingQueue<Runnable>,int,int,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadPoolExecutor.construct(java.util.concurrent.BlockingQueue<Runnable>,int,int,long) with prover !!!! - no warnings
+Starting proof of TestThreadPoolExecutor.construct_more(java.util.concurrent.BlockingQueue<Runnable>,java.util.concurrent.ThreadFactory,java.util.concurrent.RejectedExecutionHandler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadPoolExecutor.construct_more(java.util.concurrent.BlockingQueue<Runnable>,java.util.concurrent.ThreadFactory,java.util.concurrent.RejectedExecutionHandler) with prover !!!! - no warnings
+Starting proof of TestThreadPoolExecutor.construct_bad(java.util.concurrent.BlockingQueue<Runnable>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadPoolExecutor.construct_bad(java.util.concurrent.BlockingQueue<Runnable>) with prover !!!! - no warnings
+Starting proof of TestThreadPoolExecutor.settings(java.util.concurrent.BlockingQueue<Runnable>,java.util.concurrent.ThreadFactory,java.util.concurrent.RejectedExecutionHandler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadPoolExecutor.settings(java.util.concurrent.BlockingQueue<Runnable>,java.util.concurrent.ThreadFactory,java.util.concurrent.RejectedExecutionHandler) with prover !!!! - no warnings
+Starting proof of TestThreadPoolExecutor.setCorePoolSize(java.util.concurrent.BlockingQueue<Runnable>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadPoolExecutor.setCorePoolSize(java.util.concurrent.BlockingQueue<Runnable>) with prover !!!! - no warnings
+Starting proof of TestThreadPoolExecutor.settings_bad(java.util.concurrent.BlockingQueue<Runnable>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadPoolExecutor.settings_bad(java.util.concurrent.BlockingQueue<Runnable>) with prover !!!! - no warnings
+Starting proof of TestThreadPoolExecutor.counts(java.util.concurrent.ThreadPoolExecutor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadPoolExecutor.counts(java.util.concurrent.ThreadPoolExecutor) with prover !!!! - no warnings
+Starting proof of TestThreadPoolExecutor.policies(java.util.concurrent.ThreadPoolExecutor,Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadPoolExecutor.policies(java.util.concurrent.ThreadPoolExecutor,Runnable) with prover !!!! - no warnings
+Completed proving methods in TestThreadPoolExecutor

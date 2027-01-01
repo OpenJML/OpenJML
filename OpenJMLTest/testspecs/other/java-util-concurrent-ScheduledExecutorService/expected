@@ -1,0 +1,11 @@
+Proving methods in TestScheduledExecutorService
+Starting proof of TestScheduledExecutorService.schedule(java.util.concurrent.ScheduledExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScheduledExecutorService.schedule(java.util.concurrent.ScheduledExecutorService) with prover !!!! - no warnings
+Starting proof of TestScheduledExecutorService.nulls(java.util.concurrent.ScheduledExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScheduledExecutorService.nulls(java.util.concurrent.ScheduledExecutorService) with prover !!!! - no warnings
+Starting proof of TestScheduledExecutorService.periods(java.util.concurrent.ScheduledExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScheduledExecutorService.periods(java.util.concurrent.ScheduledExecutorService) with prover !!!! - no warnings
+Completed proving methods in TestScheduledExecutorService

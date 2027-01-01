@@ -1,0 +1,8 @@
+Proving methods in java.util.concurrent.BrokenBarrierException
+Starting proof of java.util.concurrent.BrokenBarrierException.BrokenBarrierException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.BrokenBarrierException.BrokenBarrierException() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.BrokenBarrierException.BrokenBarrierException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.BrokenBarrierException.BrokenBarrierException(String) with prover !!!! - no warnings
+Completed proving methods in java.util.concurrent.BrokenBarrierException

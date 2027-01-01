@@ -1,0 +1,104 @@
+Proving methods in TestLongStream
+Starting proof of TestLongStream.make(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.make(long[]) with prover !!!! - no warnings
+Starting proof of TestLongStream.ofNull(long @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.ofNull(long @Nullable []) with prover !!!! - no warnings
+Starting proof of TestLongStream.limits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.limits() with prover !!!! - no warnings
+Starting proof of TestLongStream.badLimit(java.util.stream.LongStream,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.badLimit(java.util.stream.LongStream,long) with prover !!!! - no warnings
+Starting proof of TestLongStream.badSkip(java.util.stream.LongStream,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.badSkip(java.util.stream.LongStream,long) with prover !!!! - no warnings
+Starting proof of TestLongStream.map(java.util.function.LongUnaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.map(java.util.function.LongUnaryOperator) with prover !!!! - no warnings
+Starting proof of TestLongStream.filter(java.util.function.LongPredicate) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.filter(java.util.function.LongPredicate) with prover !!!! - no warnings
+Starting proof of TestLongStream.filterNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.filterNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.mapNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.mapNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.peekNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.peekNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.flatMapNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.flatMapNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.forEachNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.forEachNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.takeWhileNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.takeWhileNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.dropWhileNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.dropWhileNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.mapMultiNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.mapMultiNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.anyMatchNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.anyMatchNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.mapToObjNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.mapToObjNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.reduceNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.reduceNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.collectNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.collectNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.emptyResults() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.emptyResults() with prover !!!! - no warnings
+Starting proof of TestLongStream.extremes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.extremes() with prover !!!! - no warnings
+Starting proof of TestLongStream.match() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.match() with prover !!!! - no warnings
+Starting proof of TestLongStream.reduce(java.util.function.LongBinaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.reduce(java.util.function.LongBinaryOperator) with prover !!!! - no warnings
+Starting proof of TestLongStream.array() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.array() with prover !!!! - no warnings
+Starting proof of TestLongStream.concat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.concat() with prover !!!! - no warnings
+Starting proof of TestLongStream.concatNull(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.concatNull(java.util.stream.LongStream) with prover !!!! - no warnings
+Starting proof of TestLongStream.build() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.build() with prover !!!! - no warnings
+Starting proof of TestLongStream.addAfterBuild() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.addAfterBuild() with prover !!!! - no warnings
+Starting proof of TestLongStream.infinite() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.infinite() with prover !!!! - no warnings
+Starting proof of TestLongStream.generateNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.generateNull() with prover !!!! - no warnings
+Starting proof of TestLongStream.iterateNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.iterateNull() with prover !!!! - no warnings
+Starting proof of TestLongStream.range(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.range(int,int) with prover !!!! - no warnings
+Starting proof of TestLongStream.minimum() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.minimum() with prover !!!! - no warnings
+Starting proof of TestLongStream.effects(java.util.stream.LongStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongStream.effects(java.util.stream.LongStream) with prover !!!! - no warnings
+Completed proving methods in TestLongStream

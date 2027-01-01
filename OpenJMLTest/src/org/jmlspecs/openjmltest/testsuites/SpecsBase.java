@@ -163,7 +163,9 @@ public class SpecsBase extends TCBase {
             mockFiles.addMockByUri(f.toUri().normalize(), f);
             // We turn off purity checking because there are too many purity errors in the specs to handle right now. (TODO)
             int ex = main.compile(new String[]{
-                    "-Xlint:removal","-Xlint:deprecation", f.getName()},
+                    "-Xlint:removal","-Xlint:deprecation",
+                    "--enable-preview", "--source=21", // some specified classes are preview APIs
+                    f.getName()},
                     mockFiles).exitCode;
             int expected = expectedExit;
             boolean allNotes = collector.getDiagnostics().stream().allMatch(d->d.toString().contains("Note:"));

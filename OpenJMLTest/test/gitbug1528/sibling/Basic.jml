@@ -1,0 +1,8 @@
+public class Basic {
+    //@ ensures \result > 0;
+    //@ pure
+    public static int m();
+    //@ ensures \result == 9;
+    //@ pure
+    public static int wrong();
+}

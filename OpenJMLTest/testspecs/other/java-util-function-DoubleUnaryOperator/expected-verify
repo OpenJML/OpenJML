@@ -1,0 +1,17 @@
+Proving methods in java.util.function.DoubleUnaryOperator
+Starting proof of java.util.function.DoubleUnaryOperator.applyAsDouble(double) with prover !!!!
+Completed proof of java.util.function.DoubleUnaryOperator.applyAsDouble(double) with prover !!!! - no warnings
+Starting proof of java.util.function.DoubleUnaryOperator.compose(java.util.function.@Nullable DoubleUnaryOperator) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.DoubleUnaryOperator.compose(java.util.function.@Nullable DoubleUnaryOperator) with prover !!!! - no warnings
+Starting proof of java.util.function.DoubleUnaryOperator.andThen(java.util.function.@Nullable DoubleUnaryOperator) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.DoubleUnaryOperator.andThen(java.util.function.@Nullable DoubleUnaryOperator) with prover !!!! - no warnings
+Starting proof of java.util.function.DoubleUnaryOperator.identity() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.DoubleUnaryOperator.identity() with prover !!!! - no warnings
+Proving methods in java.util.function.DoubleUnaryOperator.Pure
+Starting proof of java.util.function.DoubleUnaryOperator.Pure.applyAsDouble(double) with prover !!!!
+Completed proof of java.util.function.DoubleUnaryOperator.Pure.applyAsDouble(double) with prover !!!! - no warnings
+Completed proving methods in java.util.function.DoubleUnaryOperator.Pure
+Completed proving methods in java.util.function.DoubleUnaryOperator

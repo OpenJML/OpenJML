@@ -1,0 +1,29 @@
+Proving methods in TestCRC32
+Starting proof of TestCRC32.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.create() with prover !!!! - no warnings
+Starting proof of TestCRC32.update(java.util.zip.CRC32,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.update(java.util.zip.CRC32,byte[]) with prover !!!! - no warnings
+Starting proof of TestCRC32.nothing(java.util.zip.CRC32,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.nothing(java.util.zip.CRC32,byte[]) with prover !!!! - no warnings
+Starting proof of TestCRC32.reset(java.util.zip.CRC32) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.reset(java.util.zip.CRC32) with prover !!!! - no warnings
+Starting proof of TestCRC32.buffer(java.util.zip.CRC32,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.buffer(java.util.zip.CRC32,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestCRC32.badRange(java.util.zip.CRC32,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.badRange(java.util.zip.CRC32,byte[]) with prover !!!! - no warnings
+Starting proof of TestCRC32.negative(java.util.zip.CRC32,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.negative(java.util.zip.CRC32,byte[]) with prover !!!! - no warnings
+Starting proof of TestCRC32.nullArray(java.util.zip.CRC32,byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.nullArray(java.util.zip.CRC32,byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestCRC32.nullBuffer(java.util.zip.CRC32,java.nio.@Nullable ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCRC32.nullBuffer(java.util.zip.CRC32,java.nio.@Nullable ByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestCRC32

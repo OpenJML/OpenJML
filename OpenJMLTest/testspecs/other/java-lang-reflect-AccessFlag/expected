@@ -1,0 +1,14 @@
+Proving methods in TestAccessFlag
+Starting proof of TestAccessFlag.query(reflect.AccessFlag) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAccessFlag.query(reflect.AccessFlag) with prover !!!! - no warnings
+Starting proof of TestAccessFlag.fromMask() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAccessFlag.fromMask() with prover !!!! - no warnings
+Starting proof of TestAccessFlag.nullVersion(reflect.AccessFlag,reflect.@Nullable ClassFileFormatVersion) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAccessFlag.nullVersion(reflect.AccessFlag,reflect.@Nullable ClassFileFormatVersion) with prover !!!! - no warnings
+Starting proof of TestAccessFlag.nullLocation(reflect.AccessFlag.@Nullable Location) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAccessFlag.nullLocation(reflect.AccessFlag.@Nullable Location) with prover !!!! - no warnings
+Completed proving methods in TestAccessFlag

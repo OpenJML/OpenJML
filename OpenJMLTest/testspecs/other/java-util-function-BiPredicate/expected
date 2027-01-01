@@ -1,0 +1,42 @@
+Proving methods in TestBiPredicate
+Proving methods in TestBiPredicate.Impl
+Starting proof of TestBiPredicate.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiPredicate.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestBiPredicate.Impl.test(Object,Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBiPredicate.Impl.test(Object,Object) with prover !!!! - no warnings
+Completed proving methods in TestBiPredicate.Impl
+Starting proof of TestBiPredicate.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiPredicate.implementation() with prover !!!! - no warnings
+Starting proof of TestBiPredicate.arbitrary(java.util.function.BiPredicate<Object,Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiPredicate.arbitrary(java.util.function.BiPredicate<Object,Object>) with prover !!!! - no warnings
+Starting proof of TestBiPredicate.wrong_arbitrary(java.util.function.BiPredicate<Object,Object>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-BiPredicate/TestBiPredicate.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check !r;
+            ^
+Completed proof of TestBiPredicate.wrong_arbitrary(java.util.function.BiPredicate<Object,Object>) with prover !!!! - with warnings
+Starting proof of TestBiPredicate.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-BiPredicate/TestBiPredicate.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check !r;
+            ^
+Completed proof of TestBiPredicate.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestBiPredicate.and() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiPredicate.and() with prover !!!! - no warnings
+Starting proof of TestBiPredicate.and_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiPredicate.and_null() with prover !!!! - no warnings
+Starting proof of TestBiPredicate.or() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiPredicate.or() with prover !!!! - no warnings
+Starting proof of TestBiPredicate.or_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiPredicate.or_null() with prover !!!! - no warnings
+Starting proof of TestBiPredicate.negate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBiPredicate.negate() with prover !!!! - no warnings
+Completed proving methods in TestBiPredicate
+2 verification failures

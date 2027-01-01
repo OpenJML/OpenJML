@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-concurrent-atomic-AtomicStampedReference/TestAtomicStampedReference.java:100: verify: JML assertion is false
+        //@ check !r;
+            ^
+DONE
+
+ERR:

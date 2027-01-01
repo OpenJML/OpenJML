@@ -1,0 +1,8 @@
+Proving methods in TestIterator
+Starting proof of TestIterator.forEachNull(java.util.Iterator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIterator.forEachNull(java.util.Iterator<String>) with prover !!!! - no warnings
+Starting proof of TestIterator.nextOfList() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIterator.nextOfList() with prover !!!! - no warnings
+Completed proving methods in TestIterator

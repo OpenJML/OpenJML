@@ -1,0 +1,20 @@
+Proving methods in TestZipInputStream
+Starting proof of TestZipInputStream.entries(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipInputStream.entries(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestZipInputStream.charset(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipInputStream.charset(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestZipInputStream.transfer(java.io.InputStream,java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipInputStream.transfer(java.io.InputStream,java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestZipInputStream.closed(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipInputStream.closed(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestZipInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!! - no warnings
+Starting proof of TestZipInputStream.nullCharset(java.nio.charset.@Nullable Charset,java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipInputStream.nullCharset(java.nio.charset.@Nullable Charset,java.io.InputStream) with prover !!!! - no warnings
+Completed proving methods in TestZipInputStream
