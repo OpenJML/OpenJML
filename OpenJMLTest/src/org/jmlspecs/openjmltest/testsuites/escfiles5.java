@@ -292,6 +292,13 @@ public class escfiles5 extends EscBaseFiles {
     }
 
     @Test
+    public void gitbug1572() {
+        // Methods of anonymous and local classes are matched by the names printed for them, and
+        // parameter types are matched without their annotations (#1572)
+        helpEscSimple("--check-feasibility=none","--method=MethodSignatures.1.a();MethodSignatures.1.b();MethodSignatures.2.a(int);MethodSignatures.2.b();Local.a();MethodSignatures.m();MethodSignatures.p(java.lang.Object);MethodSignatures.q(java.util.List<java.lang.String>,int...);r(java.lang.Object[])","--exclude=MethodSignatures.1.b();r(java.lang.Object[])");
+    }
+
+    @Test
     public void gitbug997a() {
         // User-written gcd specifications with % and / by a quantified variable: refuted promptly, not
         // a matching loop; quantified % and / are still instantiated from % and / outside the quantifier

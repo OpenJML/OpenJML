@@ -291,6 +291,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("-classpath", "test/gitbug1257b" + sep + "libs/junit-4.13.2.jar" + sep + "libs/hamcrest-core-1.3.jar");
     }
 
+    // a[i..j].f in frames, null receivers in reads and frames, and new elements in a[*].f (#1569)
+    @Test
+    public void gitbug1569() {
+        helpEscSimple();
+    }
+
     // A bad option value is warned about once per run, not once per method (#1249)
     @Test
     public void gitbug1249() {

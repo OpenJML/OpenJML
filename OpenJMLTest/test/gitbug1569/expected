@@ -1,0 +1,154 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Q
+Starting proof of TestJava.Q.Q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Q.Q() with prover !!!! - no warnings
+Completed proving methods in TestJava.Q
+Starting proof of TestJava.set(TestJava.Q[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.set(TestJava.Q[]) with prover !!!! - no warnings
+Starting proof of TestJava.setOutside(TestJava.Q[]) with prover !!!!
+test/gitbug1569/TestJava.java:20: verify: The prover cannot establish an assertion (Assignable: test/gitbug1569/TestJava.java:19:) in method setOutside: a[2].f
+    public static void setOutside(Q[] a) { a[2].f = 1; } // ERROR
+                                                  ^
+test/gitbug1569/TestJava.java:19: verify: Associated declaration: test/gitbug1569/TestJava.java:20:
+    //@   assignable a[0 .. 1].f;
+          ^
+Completed proof of TestJava.setOutside(TestJava.Q[]) with prover !!!! - with warnings
+Starting proof of TestJava.setOpen(TestJava.Q[],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setOpen(TestJava.Q[],int) with prover !!!! - no warnings
+Starting proof of TestJava.call(TestJava.Q[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.call(TestJava.Q[]) with prover !!!! - no warnings
+Starting proof of TestJava.callChanges(TestJava.Q[]) with prover !!!!
+test/gitbug1569/TestJava.java:40: verify: The prover cannot establish an assertion (Assert) in method callChanges
+        //@ check a[1].f == f1; // ERROR
+            ^
+Completed proof of TestJava.callChanges(TestJava.Q[]) with prover !!!! - with warnings
+Starting proof of TestJava.callInAll(TestJava.Q[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callInAll(TestJava.Q[]) with prover !!!! - no warnings
+Starting proof of TestJava.callInOther(TestJava.Q[]) with prover !!!!
+test/gitbug1569/TestJava.java:51: verify: The prover cannot establish an assertion (Assignable: test/gitbug1569/TestJava.java:50:) in method callInOther: a[0 .. 1].f
+    public static void callInOther(Q[] a) { set(a); } // ERROR: a[0].f
+                                               ^
+test/gitbug1569/TestJava.java:50: verify: Associated declaration: test/gitbug1569/TestJava.java:51:
+    //@   assignable a[1 .. 2].f;
+          ^
+Completed proof of TestJava.callInOther(TestJava.Q[]) with prover !!!! - with warnings
+Starting proof of TestJava.nullable(TestJava.@Nullable Q @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nullable(TestJava.@Nullable Q @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.callNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callNull() with prover !!!! - no warnings
+Starting proof of TestJava.badRange(TestJava.Q[]) with prover !!!!
+test/gitbug1569/TestJava.java:63: verify: The prover cannot establish an assertion (UndefinedTooLargeIndex) in method badRange
+    //@   assignable a[0 .. 1].f; // ERROR: index
+                            ^
+Completed proof of TestJava.badRange(TestJava.Q[]) with prover !!!! - with warnings
+Starting proof of TestJava.sum(TestJava.Q[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.sum(TestJava.Q[]) with prover !!!! - no warnings
+Starting proof of TestJava.reads(TestJava.Q[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.reads(TestJava.Q[]) with prover !!!! - no warnings
+Starting proof of TestJava.readsChanged(TestJava.Q[]) with prover !!!!
+test/gitbug1569/TestJava.java:83: verify: The prover cannot establish an assertion (Assert) in method readsChanged
+        //@ check sum(a) == s; // ERROR
+            ^
+Completed proof of TestJava.readsChanged(TestJava.Q[]) with prover !!!! - with warnings
+Starting proof of TestJava.havoc(TestJava.Q[]) with prover !!!!
+test/gitbug1569/TestJava.java:91: verify: The prover cannot establish an assertion (Assert) in method havoc
+        //@ check a[0].f == f0; // ERROR
+            ^
+Completed proof of TestJava.havoc(TestJava.Q[]) with prover !!!! - with warnings
+Starting proof of TestJava.loop(TestJava.Q[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loop(TestJava.Q[]) with prover !!!! - no warnings
+Starting proof of TestJava.loopOutside(TestJava.Q[]) with prover !!!!
+test/gitbug1569/TestJava.java:107: verify: The prover cannot establish an assertion (Assignable: test/gitbug1569/TestJava.java:106:) in method loopOutside: a[i].f
+        for (int i = 0; i < 3; i++) a[i].f = i; // ERROR
+                                           ^
+test/gitbug1569/TestJava.java:106: verify: Associated declaration: test/gitbug1569/TestJava.java:107:
+        //@ loop_writes i, a[0 .. 1].f;
+            ^
+Completed proof of TestJava.loopOutside(TestJava.Q[]) with prover !!!! - with warnings
+Skipping proof of TestJava.query(TestJava.@Nullable Q) (excluded by skipesc)
+Starting proof of TestJava.change(TestJava.@Nullable Q) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.change(TestJava.@Nullable Q) with prover !!!! - no warnings
+Starting proof of TestJava.bothNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.bothNull() with prover !!!! - no warnings
+Starting proof of TestJava.maybeSame(TestJava.Q) with prover !!!!
+test/gitbug1569/TestJava.java:131: verify: The prover cannot establish an assertion (Assert) in method maybeSame
+        //@ check query(o) == k; // ERROR
+            ^
+Completed proof of TestJava.maybeSame(TestJava.Q) with prover !!!! - with warnings
+Starting proof of TestJava.changeAll(TestJava.@Nullable Q @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.changeAll(TestJava.@Nullable Q @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.nullElement(TestJava.@Nullable Q[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nullElement(TestJava.@Nullable Q[]) with prover !!!! - no warnings
+Skipping proof of TestJava.queryArray(int @Nullable []) (excluded by skipesc)
+Starting proof of TestJava.changeArray(int @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.changeArray(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.nullArrays() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nullArrays() with prover !!!! - no warnings
+Starting proof of TestJava.newElements() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.newElements() with prover !!!! - no warnings
+Starting proof of TestJava.oneNew(TestJava.Q) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.oneNew(TestJava.Q) with prover !!!! - no warnings
+Starting proof of TestJava.oldElement(TestJava.Q) with prover !!!!
+test/gitbug1569/TestJava.java:181: verify: The prover cannot establish an assertion (Assignable: test/gitbug1569/TestJava.java:178:) in method oldElement: a[*].f
+        changeAll(a); // ERROR: q.f
+                 ^
+test/gitbug1569/TestJava.java:178: verify: Associated declaration: test/gitbug1569/TestJava.java:181:
+    //@   assignable \nothing;
+          ^
+Completed proof of TestJava.oldElement(TestJava.Q) with prover !!!! - with warnings
+Proving methods in TestJava.Holder
+Starting proof of TestJava.Holder.Holder(TestJava.Q) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Holder.Holder(TestJava.Q) with prover !!!! - no warnings
+Completed proving methods in TestJava.Holder
+Skipping proof of TestJava.changeHeld(TestJava.Holder[]) (excluded by skipesc)
+Starting proof of TestJava.newHolder(TestJava.Q) with prover !!!!
+test/gitbug1569/TestJava.java:203: verify: The prover cannot establish an assertion (Assignable: test/gitbug1569/TestJava.java:200:) in method newHolder: a[*].held
+        changeHeld(a); // ERROR: q.f
+                  ^
+test/gitbug1569/TestJava.java:200: verify: Associated declaration: test/gitbug1569/TestJava.java:203:
+    //@   assignable \nothing;
+          ^
+Completed proof of TestJava.newHolder(TestJava.Q) with prover !!!! - with warnings
+Completed proving methods in TestJava
+15 verification failures
