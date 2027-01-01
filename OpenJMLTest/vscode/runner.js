@@ -6,8 +6,7 @@
  * Future: swap EXTENSION_DIR and SERVER_PATH for a pristine release installation.
  *
  * Version requirements:
- *   - Node.js >= 20  (@vscode/vsce and vscode-extension-tester both require Node 16+;
- *                     Node 20 LTS is the minimum recommended version)
+ *   - Node.js >= 22  (required by @vscode/vsce 4 and vscode-extension-tester 8.33)
  *   - vscode-extension-tester >= 8.23  (earlier versions target VS Code <= 1.110 and use
  *     @redhat-developer/locators, which does not support the xterm.js output panel
  *     introduced in VS Code 1.117; getText() on the output channel returns empty in 1.117+)
