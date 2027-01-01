@@ -716,6 +716,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // contains(b) is false after add(a) if a and b are not equal, without a hint (#1254)
+    @Test
+    public void gitbug1254_contains() {
+        helpEscSimple();
+    }
+
     // A call havocs p.f for a formal p whose type is unrelated to the callee's class (#1373)
     @Test
     public void gitbug1373() {
