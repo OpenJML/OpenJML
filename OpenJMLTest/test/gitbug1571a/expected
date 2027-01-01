@@ -1,0 +1,117 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.In
+Starting proof of TestJava.In.In() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.In.In() with prover !!!! - no warnings
+Completed proving methods in TestJava.In
+Proving methods in TestJava.One
+Starting proof of TestJava.One.One(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.One.One(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.One
+Proving methods in TestJava.Arg
+Starting proof of TestJava.Arg.Arg() with prover !!!!
+test/gitbug1571a/TestJava.java:23: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571a/TestJava.java:5:) in method Arg: (Caller: TestJava.Arg.Arg(), Callee: TestJava.One.One(int))
+        public Arg() { super(breaksOuter()); } // ERROR - the argument breaks the invariant
+                            ^
+test/gitbug1571a/TestJava.java:5: verify: Associated declaration: test/gitbug1571a/TestJava.java:23:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.Arg.Arg() with prover !!!! - with warnings
+Starting proof of TestJava.Arg.Arg(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Arg.Arg(int) with prover !!!! - no warnings
+Starting proof of TestJava.Arg.Arg(boolean) with prover !!!!
+test/gitbug1571a/TestJava.java:25: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571a/TestJava.java:5:) in method Arg: (Caller: TestJava.Arg.Arg(boolean), Callee: TestJava.Arg.Arg(int))
+        public Arg(boolean b) { this(breaksOuter()); } // ERROR
+                                    ^
+test/gitbug1571a/TestJava.java:5: verify: Associated declaration: test/gitbug1571a/TestJava.java:25:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.Arg.Arg(boolean) with prover !!!! - with warnings
+Completed proving methods in TestJava.Arg
+Starting proof of TestJava.breaksOuter() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.breaksOuter() with prover !!!! - no warnings
+Proving methods in TestJava.1
+Completed proving methods in TestJava.1
+Starting proof of TestJava.anonymous() with prover !!!!
+test/gitbug1571a/TestJava.java:37: verify: The prover cannot establish an assertion (Assert) in method anonymous
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.anonymous() with prover !!!! - with warnings
+Proving methods in TestJava.2
+Completed proving methods in TestJava.2
+Starting proof of TestJava.anonymousFields() with prover !!!!
+test/gitbug1571a/TestJava.java:44: verify: The prover cannot establish an assertion (Assert) in method anonymousFields
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.anonymousFields() with prover !!!! - with warnings
+Proving methods in TestJava.3
+Starting proof of TestJava.3.run() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.3.run() with prover !!!! - no warnings
+Completed proving methods in TestJava.3
+Starting proof of TestJava.TestJava(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava(int) with prover !!!! - no warnings
+Proving methods in TestJava.4
+Completed proving methods in TestJava.4
+Starting proof of TestJava.anonymousIn() with prover !!!!
+test/gitbug1571a/TestJava.java:60: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571a/TestJava.java:5:) in method anonymousIn: (Caller: TestJava.anonymousIn(), Callee: TestJava.In.In())
+        In in = new In() { }; // ERROR - needed by In()
+                ^
+test/gitbug1571a/TestJava.java:5: verify: Associated declaration: test/gitbug1571a/TestJava.java:60:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.anonymousIn() with prover !!!! - with warnings
+Proving methods in TestJava.5
+Completed proving methods in TestJava.5
+Proving methods in TestJava.6
+Completed proving methods in TestJava.6
+Starting proof of TestJava.anonymousQualified(TestJava) with prover !!!!
+test/gitbug1571a/TestJava.java:69: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571a/TestJava.java:5:) in method anonymousQualified: (Caller: TestJava.anonymousQualified(TestJava), Callee: TestJava.6.(TestJava))
+        In in2 = p.new In() { }; // ERROR
+                 ^
+test/gitbug1571a/TestJava.java:5: verify: Associated declaration: test/gitbug1571a/TestJava.java:69:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.anonymousQualified(TestJava) with prover !!!! - with warnings
+Completed proving methods in TestJava
+Proving methods in Other
+Starting proof of Other.Other() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Other.Other() with prover !!!! - no warnings
+Proving methods in Other.Foreign
+Starting proof of Other.Foreign.Foreign(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Other.Foreign.Foreign(TestJava) with prover !!!! - no warnings
+Starting proof of Other.Foreign.Foreign(Other.Holder) with prover !!!!
+test/gitbug1571a/TestJava.java:80: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571a/TestJava.java:5:) in method Foreign: (Caller: Other.Foreign.Foreign(Other.Holder), Callee: TestJava.In.In())
+        public Foreign(Holder h) { h.t.super(); } // ERROR - the invariant of a parameter's field is not in the default set
+                                            ^
+test/gitbug1571a/TestJava.java:5: verify: Associated declaration: test/gitbug1571a/TestJava.java:80:
+    //@ public invariant k > 0;
+               ^
+Completed proof of Other.Foreign.Foreign(Other.Holder) with prover !!!! - with warnings
+Completed proving methods in Other.Foreign
+Proving methods in Other.Holder
+Starting proof of Other.Holder.Holder() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Other.Holder.Holder() with prover !!!! - no warnings
+Completed proving methods in Other.Holder
+Completed proving methods in Other
+12 verification failures
