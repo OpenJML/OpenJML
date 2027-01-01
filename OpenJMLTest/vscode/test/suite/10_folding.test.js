@@ -49,15 +49,17 @@ describe('Code Folding', function () {
         await driver.sleep(500);
 
         // Fold all regions — JML block comments and method bodies collapse.
-        await runCommand('editor.foldAll');
-
         // Poll until inline-folded placeholders appear (Monaco folds asynchronously).
-        const foldDeadline = Date.now() + 5_000;
+        // Repeat the command: one sent while the Java extension is still activating is lost
+        // when VS Code recomputes the fold regions.
+        const foldDeadline = Date.now() + 30_000;
         let folded = 0;
-        while (Date.now() < foldDeadline) {
-            await driver.sleep(500);
-            folded = await countFoldedRegions(driver);
-            if (folded > 0) break;
+        while (folded === 0 && Date.now() < foldDeadline) {
+            await runCommand('editor.foldAll');
+            for (let i = 0; i < 6 && folded === 0; i++) {
+                await driver.sleep(500);
+                folded = await countFoldedRegions(driver);
+            }
         }
 
         // Restore for the next test.

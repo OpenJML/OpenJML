@@ -1,0 +1,38 @@
+OUT:
+test/gitbug1548/A.java:37: verify: JML precondition is false
+        not(false); // false precondition
+           ^
+test/gitbug1548/A.java:6: verify: Associated declaration: test/gitbug1548/A.java:37:
+    static boolean not(Boolean b) { return !b; }
+                   ^
+test/gitbug1548/A.java:4: verify: JML precondition is false
+    //@ requires b.theBoolean;
+        ^
+test/gitbug1548/A.java:9: verify: JML postcondition is false
+    static boolean badNot(Boolean b) { return !b; }
+                   ^
+test/gitbug1548/A.java:8: verify: Associated declaration: test/gitbug1548/A.java:9:
+    //@ ensures \result == b.theBoolean; // false
+        ^
+test/gitbug1548/A.java:38: verify: JML postcondition is false
+        badNot(true);
+              ^
+test/gitbug1548/A.java:8: verify: Associated declaration: test/gitbug1548/A.java:38:
+    //@ ensures \result == b.theBoolean; // false
+        ^
+test/gitbug1548/A.java:14: verify: JML assertion is false
+        //@ check f.theBoolean; // false
+            ^
+test/gitbug1548/A.java:16: verify: JML assertion is false
+        //@ check v.theBoolean != p; // false
+            ^
+test/gitbug1548/A.java:18: verify: JML assertion is false
+        //@ check Boolean.FALSE.theBoolean; // false
+            ^
+test/gitbug1548/A.java:32: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check n.theBoolean; // null dereference
+            ^
+    java.lang.NullPointerException: Cannot invoke "java.lang.Boolean.booleanValue()" because "<parameter1>" is null
+END
+
+ERR:

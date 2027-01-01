@@ -66,9 +66,9 @@ Skipping proof of java.io.File.getUsableSpace() (Skipping java.io.File.getUsable
 Proving methods in java.io.File.TempDirectory
 Skipping proof of java.io.File.TempDirectory.TempDirectory() (Skipping java.io.File.TempDirectory.TempDirectory because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify)\(.*)
 Skipping proof of java.io.File.TempDirectory.location() (Skipping java.io.File.TempDirectory.location because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify)\(.*)
-Skipping proof of java.io.File.TempDirectory.shortenSubName(int,int,int) (Skipping java.io.File.TempDirectory.shortenSubName because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify)\(.*)
-Skipping proof of java.io.File.TempDirectory.generateFile(String,String,java.io.File) (Skipping java.io.File.TempDirectory.generateFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify)\(.*)
-Skipping proof of java.io.File.TempDirectory.<clinit>() (Skipping java.io.File.TempDirectory.<clinit> because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify)\(.*)
+Skipping proof of java.io.File.TempDirectory.shortenSubName(int,int,int) (Skipping java.io.File.TempDirectory.shortenSubName because it matches the exclusion pattern java\.io\.File\.TempDirectory\.shortenSubName\(.*)
+Skipping proof of java.io.File.TempDirectory.generateFile(String,String,java.io.File) (Skipping java.io.File.TempDirectory.generateFile because it matches the exclusion pattern java\.io\.File\.TempDirectory\.generateFile\(.*)
+Skipping proof of java.io.File.TempDirectory.<clinit>() (Skipping java.io.File.TempDirectory.<clinit> because it matches the exclusion pattern java\.io\.File\.TempDirectory\.<clinit>\(.*)
 Completed proving methods in java.io.File.TempDirectory
 Skipping proof of java.io.File.createTempFile(String,@Nullable String,java.io.@Nullable File) (Skipping java.io.File.createTempFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify)\(.*)
 Skipping proof of java.io.File.createTempFile(String,@Nullable String) (Skipping java.io.File.createTempFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify)\(.*)
