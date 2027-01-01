@@ -3248,11 +3248,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (utils.rac) {
 		    type = expr.type = toRacType(type);
 		}
+		// A copy of a temporary keeps the type of what it holds, when expr is typed as a callee's formal (#1254)
+		Type known = esc ? knownType(expr) : null;
 
 		// By having the owner be null, the BasicBlocker2 does not append any
 		// unique-ifying suffix - FIXME - does this affect RAC?
 		JmlVariableDecl d = (JmlVariableDecl) treeutils.makeVarDef(
-				type.getTag() == TypeTag.BOT ? syms.objectType : type, n,
+				known != null ? known : type.getTag() == TypeTag.BOT ? syms.objectType : type, n,
 				(infer || esc) ? null : methodDecl != null ? methodDecl.sym : classDecl.sym, expr);
 		d.init = expr;
 //        d.init = simplifyAndSave(d,expr);
@@ -30452,10 +30454,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             var items = new ListBuffer<StoreRefGroup.Item>();
             for (var item: g.items) {
                 items.add(item);
-                if (item.kind != StoreRefGroup.Kind.INSTANCE_FIELD || !isModel(item.field)
-                        || !(item.receiver.type.tsym instanceof ClassSymbol cs)) {
-                    continue;
-                }
+                if (item.kind != StoreRefGroup.Kind.INSTANCE_FIELD || !isModel(item.field)) continue;
+                ClassSymbol cs = knownClass(item.receiver);
+                if (cs == null) continue;
                 for (JmlStoreRef sr: collectModelFieldContents(pos, cs, item.receiver, item.field, Expand.MORE_GROUPS)) {
                     if (sr.condition == null) items.add(frameItem(sr));
                     else result.add(new StoreRefGroup(treeutils.makeAndSimp(pos, copy(g.guard), copy(sr.condition)), List.of(frameItem(sr))));
@@ -30464,6 +30465,51 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             result.add(new StoreRefGroup(g.guard, items.toList()));
         }
         return result;
+    }
+
+    /** The type of the argument that e stands for, if more specific than the type of e, or null. In a callee's clause, a
+     *  formal is replaced by the argument with the type of the formal, but its symbol has the type of the argument (#1254) */
+    protected /*@ nullable */ Type knownType(JCExpression e) {
+        Type t = e.type;
+        while (e instanceof JmlMethodInvocation mi && mi.kind == oldKind) e = mi.args.head;
+        if (!(e instanceof JCIdent id) || id.sym == null || !isObjectType(id.sym.type)) return null;
+        var c = (ClassSymbol)id.sym.type.tsym;
+        if (t instanceof Type.TypeVar) return id.sym.type;
+        return isObjectType(t) && c != t.tsym && c.isSubClass(t.tsym, types) ? id.sym.type : null;
+    }
+
+    /** Whether t is a class or interface type, other than a JML type */
+    private boolean isObjectType(Type t) {
+        return t.hasTag(TypeTag.CLASS) && t.tsym instanceof ClassSymbol && !types.isJmlType(t);
+    }
+
+    /** The most specific class known for e, or null */
+    protected /*@ nullable */ ClassSymbol knownClass(JCExpression e) {
+        Type t = knownType(e);
+        return (t != null ? t : e.type).tsym instanceof ClassSymbol c ? c : null;
+    }
+
+    /** Whether r1 and r2 are the same object; false if no object has both of their classes (#1254). (If both are null,
+     *  there is no location to share.) */
+    protected JCExpression sameReceiver(DiagnosticPosition pos, JCExpression r1, JCExpression r2) {
+        ClassSymbol c1 = knownClass(r1), c2 = knownClass(r2);
+        if (c1 != null && c2 != null && c1.type.hasTag(TypeTag.CLASS) && c2.type.hasTag(TypeTag.CLASS)
+                && c1 != syms.arrayClass && c2 != syms.arrayClass
+                && !c1.isSubClass(c2, types) && !c2.isSubClass(c1, types)
+                && (!c1.isInterface() || (c2.flags() & Flags.FINAL) != 0)
+                && (!c2.isInterface() || (c1.flags() & Flags.FINAL) != 0)) {
+            return treeutils.makeBooleanLiteral(pos, false);
+        }
+        return treeutils.makeEqObject(pos, r1, r2);
+    }
+
+    /** Whether the location of item, in groups from withMappedLocations, may include array elements. For a final class,
+     *  the mapped array elements are items themselves and no subclass can add others (#1254). */
+    protected boolean mayHoldArrayElements(StoreRefGroup.Item item) {
+        if (!mayHoldArrayElements(item.field)) return false;
+        if (item.kind != StoreRefGroup.Kind.INSTANCE_FIELD) return true;
+        ClassSymbol cs = knownClass(item.receiver);
+        return cs == null || (cs.flags() & Flags.FINAL) == 0;
     }
 
     /** Whether the locations named by fields x and y may overlap: one is in the other's data group */
@@ -30500,10 +30546,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 case NOTHING -> fLit;
                                 case INSTANCE_FIELD -> // FIXME - what if datagroups overlap but one is not in the other
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? 
-                                        fLit : treeutils.makeEqObject(pos, ritem.receiver, witem.receiver);
+                                        fLit : sameReceiver(pos, ritem.receiver, witem.receiver);
                                 case STATIC_FIELD -> // a static datagroup may hold instance fields
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? fLit : tLit;
-                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem.field) ? tLit : fLit;
+                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? tLit : fLit;
                                 case ELEMENT_FIELDS -> !fieldsOverlap(ritem.field, witem.field) ? fLit
                                         : elementMembership(pos, witem.receiver, ritem.receiver);
                                 case EXPRESSION -> tLit; // FIXME - depends what expression evaluates to
@@ -30515,7 +30561,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 case INSTANCE_FIELD -> !fieldsOverlap(ritem.field, witem.field) ? fLit
                                         : elementMembership(pos, ritem.receiver, witem.receiver);
                                 case STATIC_FIELD, ELEMENT_FIELDS -> !fieldsOverlap(ritem.field, witem.field) ? fLit : tLit;
-                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem.field) ? tLit : fLit;
+                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? tLit : fLit;
                                 default -> tLit;
                             };
                           case STATIC_FIELD -> 
@@ -30523,7 +30569,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 case NOTHING -> fLit;
                                 case STATIC_FIELD, INSTANCE_FIELD ->  // FIXME - what if datagroups overlap but one is not in the other
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? fLit : tLit;
-                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem.field) ? tLit : fLit;
+                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem) ? tLit : fLit;
                                 case EXPRESSION -> tLit; // FIXME - depends what expression evaluates to
                                 default -> tLit;
                             };
@@ -30547,7 +30593,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                                JCExpression overlap = treeutils.makeAnd(pos,e1,e2);
 	                                yield treeutils.makeAnd(pos, sameArray, overlap);
 	                            }
-	                            case STATIC_FIELD, INSTANCE_FIELD, ELEMENT_FIELDS -> mayHoldArrayElements(witem.field) ? tLit : fLit;
+	                            case STATIC_FIELD, INSTANCE_FIELD, ELEMENT_FIELDS -> mayHoldArrayElements(witem) ? tLit : fLit;
 	                            default -> tLit;
 	                        };
 	                      case EXPRESSION -> 

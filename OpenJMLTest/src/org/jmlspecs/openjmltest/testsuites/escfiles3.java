@@ -669,10 +669,21 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
-    // An inherited spec case whose reads names obj.equalityState with obj: Object does not see a subclass's maps
-    // clauses (#1254, #1302)
+    // An inherited spec case reads obj.equalityState with obj: Object; the argument's class has a maps clause (#1254)
     @Test
     public void gitbug1254_inherited() {
+        helpEscSimple();
+    }
+
+    // The data groups of an argument are those of its own type, not the formal's, in a callee's reads clause (#1254)
+    @Test
+    public void gitbug1254_args() {
+        helpEscSimple();
+    }
+
+    // isEqualTo and uniqueHash() of a container follow writes to its elements (#1254, #1386)
+    @Test
+    public void gitbug1254_containers() {
         helpEscSimple();
     }
 
