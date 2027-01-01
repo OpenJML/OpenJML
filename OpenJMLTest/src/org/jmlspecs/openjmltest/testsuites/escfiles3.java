@@ -716,7 +716,7 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
-    // contains(b) is false after add(a) if a and b are not equal, without a hint (#1254)
+    // contains(b) is false after add(a) if a and b are not equal: not proved for Integer without an annotation (#1254)
     @Test
     public void gitbug1254_contains() {
         helpEscSimple();

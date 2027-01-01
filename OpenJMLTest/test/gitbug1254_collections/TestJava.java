@@ -26,7 +26,7 @@ public class TestJava {
     public static void equality(ArrayList<Integer> q, Integer a, Integer b) {
         //@ assume !a.equals(b);
         q.add(a);
-        //@ check !b.isEqualTo(a); // workaround; without it: gitbug1254_contains
+        //@ check !b.isEqualTo(a); // needed: see gitbug1254_contains
         boolean y = q.contains(b);
     }
 
@@ -34,7 +34,7 @@ public class TestJava {
         ArrayList<Integer> q = new ArrayList<Integer>();
         //@ assume !a.equals(b);
         q.add(a);
-        //@ check !b.isEqualTo(a); // workaround; without it: gitbug1254_contains
+        //@ check !b.isEqualTo(a); // needed: see gitbug1254_contains
         boolean y = q.contains(b);
         //@ check !y;
     }

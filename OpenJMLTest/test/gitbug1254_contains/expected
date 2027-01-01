@@ -4,21 +4,31 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.TestJava() with prover !!!! - no warnings
 Starting proof of TestJava.list(Integer,Integer) with prover !!!!
+test/gitbug1254_contains/TestJava.java:13: verify: The prover cannot establish an assertion (Assert) in method list
+        //@ check !y; // not proved
+            ^
+Completed proof of TestJava.list(Integer,Integer) with prover !!!! - with warnings
+Starting proof of TestJava.listAnnotated(Integer,Integer) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
-Completed proof of TestJava.list(Integer,Integer) with prover !!!! - no warnings
+Completed proof of TestJava.listAnnotated(Integer,Integer) with prover !!!! - no warnings
 Starting proof of TestJava.queue(Integer,Integer) with prover !!!!
+test/gitbug1254_contains/TestJava.java:31: verify: The prover cannot establish an assertion (Assert) in method queue
+        //@ check !y; // not proved
+            ^
+Completed proof of TestJava.queue(Integer,Integer) with prover !!!! - with warnings
+Starting proof of TestJava.queueAnnotated(Integer,Integer) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
-Completed proof of TestJava.queue(Integer,Integer) with prover !!!! - no warnings
+Completed proof of TestJava.queueAnnotated(Integer,Integer) with prover !!!! - no warnings
 Starting proof of TestJava.listString(String,String) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.listString(String,String) with prover !!!! - no warnings
 Starting proof of TestJava.mayBeEqual(Integer,Integer) with prover !!!!
-test/gitbug1254_contains/TestJava.java:34: verify: The prover cannot establish an assertion (Assert) in method mayBeEqual
+test/gitbug1254_contains/TestJava.java:55: verify: The prover cannot establish an assertion (Assert) in method mayBeEqual
         //@ check !y; // ERROR: a and b may be equal
             ^
 Completed proof of TestJava.mayBeEqual(Integer,Integer) with prover !!!! - with warnings
 Completed proving methods in TestJava
-1 verification failure
+3 verification failures
