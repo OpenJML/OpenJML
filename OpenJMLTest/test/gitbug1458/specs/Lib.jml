@@ -1,0 +1,36 @@
+public class Lib {
+    public interface Base {
+        //@ requires x > 0;
+        void m(int x);
+    }
+    public interface I extends Base {
+        //@ also
+        //@ requires x > 1;
+        //@ requires x > -5;
+        void m(int x);
+    }
+    public interface K {
+        //@ requires x > 2;
+        //@ requires x > -5;
+        void m(int x);
+    }
+
+    // declares m without specifications
+    public static abstract class NoClauses implements I { public void m(int x); }
+    // these do not declare m or n
+    public static class One extends NoClauses { }
+    public static class Two implements I, K { }
+
+    public interface N {
+        //@ requires true;
+        void n(String s);
+    }
+    public static class Implicit implements N { }
+
+    public static class P {
+        //@ requires x > 0;
+        //@ requires x > -5;
+        public P(int x);
+    }
+    public static class Undeclared { }
+}

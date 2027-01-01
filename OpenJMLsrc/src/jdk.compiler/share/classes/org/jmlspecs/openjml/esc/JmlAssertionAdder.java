@@ -9599,6 +9599,32 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
+	/** The declaration to point to when the precondition of a call fails: that of the callee (for an anonymous class, of the
+	 *  superclass constructor) or, if it has none, of the nearest method it overrides, preferably one with specification
+	 *  cases; null if there is none (#1458) */
+	protected /*@ nullable */ JmlMethodDecl declarationForPrecondition(MethodSymbol callee, JCTree call) {
+		if (callee.isConstructor() && callee.owner.isAnonymous() && call instanceof JmlNewClass newClass && newClass.def != null) {
+			MethodSymbol m = findParentConstructor(newClass);
+			if (m != null) callee = m;
+		}
+		var calleeSpecs = specs.getAttrSpecs(callee);
+		if (calleeSpecs != null && calleeSpecs.specDecl != null) return calleeSpecs.specDecl;
+		MethodSymbol best = null;
+		boolean bestHasCases = false;
+		for (MethodSymbol m : utils.parents(callee, false)) {
+			var mspecs = specs.getAttrSpecs(m);
+			if (mspecs == null || mspecs.specDecl == null) continue;
+			boolean hasCases = !mspecs.cases.cases.isEmpty();
+			// The order of utils.parents is not by nearness
+			if (best == null || (hasCases && !bestHasCases)
+					|| (hasCases == bestHasCases && m.owner.isSubClass(best.owner, types))) {
+				best = m;
+				bestHasCases = hasCases;
+			}
+		}
+		return best == null ? null : specs.getAttrSpecs(best).specDecl;
+	}
+
 	protected MethodSymbol findCloseMethod(ClassSymbol csym) {
 		MethodSymbol msym = null;
 		for (Symbol sym : csym.members().getSymbolsByName(closeName)) {
@@ -13590,12 +13616,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// Collects the complete precondition over all specification cases
 			JCExpression combinedPrecondition = treeutils.falseLit;
 
-			// Identify the clause to point to as the associated declaration if the
-			// precondition fails.
-			// The combinedPrecondition may be an OR of many specification cases,
-			// each of which may be an AND of clauses - so if the precondition is
-			// false, every specification case must be false.
-			JmlMethodClauseExpr clauseToReference = null;
 			boolean anyFound = false;
 			for (Pair<MethodSymbol, Type> pair : overridden) {
 				MethodSymbol mpsym = pair.first;
@@ -13934,7 +13954,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                                        prex = treeutils.makeAndSimp(mce.expression.pos, prex, e);
 									if (mcc == null)
 										mcc = requiresClause;
-									clauseToReference = (JmlMethodClauseExpr) clause;
 									if (clauseIds.containsKey(clause)) {
 										prex = clauseIds.get(clause);
 										JCExpression ex = ((JmlMethodClauseExpr) clause).expression;
@@ -14148,8 +14167,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 				// Issue the overall precondition check (which is an OR of all the preconditions
 				// for each spec case, acrsoss all overriding methods).
-				// clauseToReference is null if the precondition is just a true literal // FIXME
-				// - this is confusing if there is more than one clause in one spec case
 				if (anyVisibleSpecCases) {
 					if (rac && !translatingJML && lineHandlings(that, callSource).stream().anyMatch(h -> h.handling() == ExceptionHandling.FORBID)) {
 						racPreconditionFailed = newTemp(treeutils.falseLit);
@@ -14169,15 +14186,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                        //JCExpression conj = treeutils.makeAnd(methodDecl.pos, collectedInvariants, combinedPrecondition);
 //                        addAssert(that,Label.UNDEFINED_PRECONDITION,
 //                                conditionedAssertion(methodDecl, combinedPrecondition),
-//                                clauseToReference,clauseToReference.source());
+//                                loc, loc.source());
 
 					} else {
 //						System.out.println("CALLEE " + calleeMethodSym + " " + calleeMethodSym.owner + " " + that + " " + that.getClass() );
 //						var cns = (MethodSymbol)((JCNewClass)that).constructor;
 //						System.out.println("EXPR " + cns + " " + cns.owner + " " + specs.get(cns) + " " + specs.get(cns).javaDecl);
-						JmlSource loc = mspecs == null ? null : mspecs.specDecl;
-						if (loc == null)
-							loc = clauseToReference;
+						// If the precondition is false, every specification case is, so no one clause is at fault;
+						// the associated declaration is that of a method (#1458)
+						JmlMethodDecl loc = declarationForPrecondition(calleeMethodSym, that);
 						// addStat(treeutils.makeUtilsMethodStat(that.pos, "reportBoolean",
 						// treeutils.makeStringLiteral(that.pos, "D"), combinedPrecondition));
 						var prev = log.useSource(callSource);
@@ -14197,12 +14214,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						if (alwaysTrue) traceNote = ": always true";
 						// The constructor of an anonymous class passes on the arguments of the 'new', where the precondition is checked
 						boolean anonymousSuper = !rac && isSuperCall && methodDecl.sym.isConstructor() && methodDecl.sym.owner.isAnonymous();
+						var savedCallLocation = nestedCallLocation;
+						nestedCallLocation = null; // It is this call, so not a useful associated declaration if loc is null
 						JCStatement stat = anonymousSuper ? addAssume(that, Label.PRECONDITION, combinedPrecondition)
 								: loc != null
 								? addAssert(that, translatingJML ? Label.UNDEFINED_PRECONDITION : Label.PRECONDITION,
 										combinedPrecondition, (DiagnosticPosition) loc, loc.source())
 								: addAssert(that, translatingJML ? Label.UNDEFINED_PRECONDITION : Label.PRECONDITION,
 										combinedPrecondition);
+						nestedCallLocation = savedCallLocation;
 						log.useSource(prev);
 						if (stat instanceof JmlStatementExpr)
 							((JmlStatementExpr) stat).description = combinedPrecondition.toString();

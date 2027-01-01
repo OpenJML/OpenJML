@@ -79,12 +79,12 @@ Completed proof of TestJava.anonymous() with prover !!!! - with warnings
 Proving methods in TestJava.3
 Completed proving methods in TestJava.3
 Starting proof of TestJava.anonymousPre() with prover !!!!
-test/gitbug1546/TestJava.java:61: verify: The prover cannot establish an assertion (Precondition: test/gitbug1546/TestJava.java:5:) in method anonymousPre
+test/gitbug1546/TestJava.java:61: verify: The prover cannot establish an assertion (Precondition: test/gitbug1546/TestJava.java:8:) in method anonymousPre
         B b = new B("", 7, 8, 9) { }; // ERROR
               ^
-test/gitbug1546/TestJava.java:5: verify: Associated declaration: test/gitbug1546/TestJava.java:61:
-        //@ requires a.length < 3;
-            ^
+test/gitbug1546/TestJava.java:8: verify: Associated declaration: test/gitbug1546/TestJava.java:61:
+        public B(String s, int... a) { k = a.length; }
+               ^
 test/gitbug1546/TestJava.java:5: verify: Precondition conjunct is false: a.length < 3
         //@ requires a.length < 3;
                               ^
