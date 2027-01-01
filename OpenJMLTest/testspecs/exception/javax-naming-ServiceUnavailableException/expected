@@ -1,0 +1,11 @@
+Proving methods in TestServiceUnavailableException
+Starting proof of TestServiceUnavailableException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServiceUnavailableException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestServiceUnavailableException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServiceUnavailableException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestServiceUnavailableException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServiceUnavailableException.constant() with prover !!!! - no warnings
+Completed proving methods in TestServiceUnavailableException

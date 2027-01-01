@@ -1,0 +1,23 @@
+Proving methods in TestSAXException
+Starting proof of TestSAXException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestSAXException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestSAXException.construct_Exception(@Nullable Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXException.construct_Exception(@Nullable Exception) with prover !!!! - no warnings
+Starting proof of TestSAXException.construct_String_Exception(@Nullable String,@Nullable Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXException.construct_String_Exception(@Nullable String,@Nullable Exception) with prover !!!! - no warnings
+Starting proof of TestSAXException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXException.constant() with prover !!!! - no warnings
+Starting proof of TestSAXException.exception(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXException.exception(Exception) with prover !!!! - no warnings
+Starting proof of TestSAXException.notException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXException.notException() with prover !!!! - no warnings
+Completed proving methods in TestSAXException

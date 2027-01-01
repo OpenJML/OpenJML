@@ -1290,4 +1290,28 @@ public class escfiles3 extends EscBaseFiles {
         expectedExit = 6;
         helpEscSimple();
     }
+
+    // Nullness of the arguments of an anonymous class created with a qualifier: p.new A(...) {...} (#1500)
+    @Test
+    public void gitbug1500_esc() {
+        helpEscSimple();
+    }
+
+    // The superclass constructor's specification at the creation of an anonymous object (#1239)
+    @Test
+    public void gitbug1239() {
+        helpEscSimple();
+    }
+
+    // As gitbug1239, but the anonymous class has initializers of its own
+    @Test
+    public void gitbug1239_init() {
+        helpEscSimple();
+    }
+
+    // Varargs constructors (#1546)
+    @Test
+    public void gitbug1546() {
+        helpEscSimple();
+    }
 }

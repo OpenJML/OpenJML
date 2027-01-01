@@ -1,0 +1,32 @@
+Proving methods in org.xml.sax.SAXException
+Starting proof of org.xml.sax.SAXException.SAXException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.xml.sax.SAXException.SAXException() with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXException.SAXException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.xml.sax.SAXException.SAXException(String) with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXException.SAXException(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.xml.sax.SAXException.SAXException(Exception) with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXException.SAXException(String,Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.xml.sax.SAXException.SAXException(String,Exception) with prover !!!! - no warnings
+Skipping proof of org.xml.sax.SAXException.getMessage() (Skipping org.xml.sax.SAXException.getMessage because it matches the exclusion org.xml.sax.SAXException.getMessage())
+Skipping proof of org.xml.sax.SAXException.getException() (Skipping org.xml.sax.SAXException.getException because it matches the exclusion org.xml.sax.SAXException.getException())
+Starting proof of org.xml.sax.SAXException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.xml.sax.SAXException.getCause() with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXException.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of org.xml.sax.SAXException.toString() with prover !!!! - no warnings
+Skipping proof of org.xml.sax.SAXException.writeObject(java.io.ObjectOutputStream) (Skipping org.xml.sax.SAXException.writeObject because it matches the exclusion writeObject)
+Skipping proof of org.xml.sax.SAXException.readObject(java.io.ObjectInputStream) (Skipping org.xml.sax.SAXException.readObject because it matches the exclusion readObject)
+Starting proof of org.xml.sax.SAXException.getExceptionInternal() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of org.xml.sax.SAXException.getExceptionInternal() with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.xml.sax.SAXException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in org.xml.sax.SAXException

@@ -1,0 +1,26 @@
+Proving methods in java.sql.SQLNonTransientConnectionException
+Starting proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException() with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,String,int) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,String,int,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientConnectionException.SQLNonTransientConnectionException(String,String,int,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.sql.SQLNonTransientConnectionException

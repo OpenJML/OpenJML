@@ -1,0 +1,8 @@
+Proving methods in javax.management.openmbean.InvalidOpenTypeException
+Starting proof of javax.management.openmbean.InvalidOpenTypeException.InvalidOpenTypeException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.openmbean.InvalidOpenTypeException.InvalidOpenTypeException() with prover !!!! - no warnings
+Starting proof of javax.management.openmbean.InvalidOpenTypeException.InvalidOpenTypeException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.openmbean.InvalidOpenTypeException.InvalidOpenTypeException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.openmbean.InvalidOpenTypeException

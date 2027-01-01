@@ -1,0 +1,8 @@
+Proving methods in TestIncompleteAnnotationException
+Starting proof of TestIncompleteAnnotationException.construct_Class_String(Class<? extends annotation.Annotation>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIncompleteAnnotationException.construct_Class_String(Class<? extends annotation.Annotation>,String) with prover !!!! - no warnings
+Starting proof of TestIncompleteAnnotationException.null_Class_String(Class<? extends annotation.Annotation>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIncompleteAnnotationException.null_Class_String(Class<? extends annotation.Annotation>,String) with prover !!!! - no warnings
+Completed proving methods in TestIncompleteAnnotationException

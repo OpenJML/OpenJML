@@ -1,0 +1,14 @@
+Proving methods in java.lang.invoke.WrongMethodTypeException
+Starting proof of java.lang.invoke.WrongMethodTypeException.WrongMethodTypeException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.WrongMethodTypeException.WrongMethodTypeException() with prover !!!! - no warnings
+Starting proof of java.lang.invoke.WrongMethodTypeException.WrongMethodTypeException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.WrongMethodTypeException.WrongMethodTypeException(String) with prover !!!! - no warnings
+Starting proof of java.lang.invoke.WrongMethodTypeException.WrongMethodTypeException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.WrongMethodTypeException.WrongMethodTypeException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.lang.invoke.WrongMethodTypeException.WrongMethodTypeException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.WrongMethodTypeException.WrongMethodTypeException(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.lang.invoke.WrongMethodTypeException

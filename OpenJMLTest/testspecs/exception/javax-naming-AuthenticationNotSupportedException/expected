@@ -1,0 +1,11 @@
+Proving methods in TestAuthenticationNotSupportedException
+Starting proof of TestAuthenticationNotSupportedException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticationNotSupportedException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestAuthenticationNotSupportedException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticationNotSupportedException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestAuthenticationNotSupportedException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAuthenticationNotSupportedException.constant() with prover !!!! - no warnings
+Completed proving methods in TestAuthenticationNotSupportedException

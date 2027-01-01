@@ -1,0 +1,14 @@
+Proving methods in javax.transaction.xa.XAException
+Starting proof of javax.transaction.xa.XAException.XAException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.transaction.xa.XAException.XAException() with prover !!!! - no warnings
+Starting proof of javax.transaction.xa.XAException.XAException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.transaction.xa.XAException.XAException(String) with prover !!!! - no warnings
+Starting proof of javax.transaction.xa.XAException.XAException(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.transaction.xa.XAException.XAException(int) with prover !!!! - no warnings
+Starting proof of javax.transaction.xa.XAException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.transaction.xa.XAException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in javax.transaction.xa.XAException

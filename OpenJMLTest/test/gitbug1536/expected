@@ -1,0 +1,10 @@
+Proving methods in MethodItems
+Skipping proof of MethodItems.MethodItems() (Skipping MethodItems.MethodItems because it matches the exclusion MethodItems.MethodItems())
+Starting proof of MethodItems.MethodItems(int) with prover !!!!
+Completed proof of MethodItems.MethodItems(int) with prover !!!! - no warnings
+Skipping proof of MethodItems.m() (Skipping MethodItems.m because it matches the exclusion m())
+Starting proof of MethodItems.m(int) with prover !!!!
+Completed proof of MethodItems.m(int) with prover !!!! - no warnings
+Skipping proof of MethodItems.xm() (Skipping MethodItems.xm because it matches the exclusion pattern x*)
+Skipping proof of MethodItems.other() (Skipping MethodItems.other because it does not match *m;MethodItems.m(int);<init>)
+Completed proving methods in MethodItems

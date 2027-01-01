@@ -1,0 +1,14 @@
+Proving methods in TestAnnotationFormatError
+Starting proof of TestAnnotationFormatError.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotationFormatError.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestAnnotationFormatError.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotationFormatError.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestAnnotationFormatError.construct_Throwable(@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotationFormatError.construct_Throwable(@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestAnnotationFormatError.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotationFormatError.constant() with prover !!!! - no warnings
+Completed proving methods in TestAnnotationFormatError

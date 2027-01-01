@@ -1,0 +1,8 @@
+Proving methods in javax.security.auth.login.AccountExpiredException
+Starting proof of javax.security.auth.login.AccountExpiredException.AccountExpiredException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.login.AccountExpiredException.AccountExpiredException() with prover !!!! - no warnings
+Starting proof of javax.security.auth.login.AccountExpiredException.AccountExpiredException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.login.AccountExpiredException.AccountExpiredException(String) with prover !!!! - no warnings
+Completed proving methods in javax.security.auth.login.AccountExpiredException

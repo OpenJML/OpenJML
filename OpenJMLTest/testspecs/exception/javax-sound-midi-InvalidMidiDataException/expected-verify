@@ -1,0 +1,8 @@
+Proving methods in javax.sound.midi.InvalidMidiDataException
+Starting proof of javax.sound.midi.InvalidMidiDataException.InvalidMidiDataException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sound.midi.InvalidMidiDataException.InvalidMidiDataException() with prover !!!! - no warnings
+Starting proof of javax.sound.midi.InvalidMidiDataException.InvalidMidiDataException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sound.midi.InvalidMidiDataException.InvalidMidiDataException(String) with prover !!!! - no warnings
+Completed proving methods in javax.sound.midi.InvalidMidiDataException

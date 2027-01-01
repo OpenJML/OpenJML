@@ -1,0 +1,11 @@
+Proving methods in TestCatalogException
+Starting proof of TestCatalogException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCatalogException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestCatalogException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCatalogException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestCatalogException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCatalogException.constant() with prover !!!! - no warnings
+Completed proving methods in TestCatalogException

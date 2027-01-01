@@ -1,0 +1,11 @@
+Proving methods in TestCommunicationException
+Starting proof of TestCommunicationException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCommunicationException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestCommunicationException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCommunicationException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestCommunicationException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCommunicationException.constant() with prover !!!! - no warnings
+Completed proving methods in TestCommunicationException

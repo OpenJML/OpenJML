@@ -1,0 +1,8 @@
+Proving methods in javax.naming.ServiceUnavailableException
+Starting proof of javax.naming.ServiceUnavailableException.ServiceUnavailableException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ServiceUnavailableException.ServiceUnavailableException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.ServiceUnavailableException.ServiceUnavailableException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ServiceUnavailableException.ServiceUnavailableException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.ServiceUnavailableException

@@ -1,0 +1,11 @@
+Proving methods in java.lang.invoke.StringConcatException
+Starting proof of java.lang.invoke.StringConcatException.StringConcatException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.StringConcatException.StringConcatException(String) with prover !!!! - no warnings
+Starting proof of java.lang.invoke.StringConcatException.StringConcatException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.StringConcatException.StringConcatException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.lang.invoke.StringConcatException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.invoke.StringConcatException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in java.lang.invoke.StringConcatException

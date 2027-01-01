@@ -1,0 +1,11 @@
+Proving methods in TestOperationNotSupportedException
+Starting proof of TestOperationNotSupportedException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOperationNotSupportedException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestOperationNotSupportedException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOperationNotSupportedException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestOperationNotSupportedException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOperationNotSupportedException.constant() with prover !!!! - no warnings
+Completed proving methods in TestOperationNotSupportedException

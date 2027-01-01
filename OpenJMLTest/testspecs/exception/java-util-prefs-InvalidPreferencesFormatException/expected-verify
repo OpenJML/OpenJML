@@ -1,0 +1,11 @@
+Proving methods in java.util.prefs.InvalidPreferencesFormatException
+Starting proof of java.util.prefs.InvalidPreferencesFormatException.InvalidPreferencesFormatException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.prefs.InvalidPreferencesFormatException.InvalidPreferencesFormatException(Throwable) with prover !!!! - no warnings
+Starting proof of java.util.prefs.InvalidPreferencesFormatException.InvalidPreferencesFormatException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.prefs.InvalidPreferencesFormatException.InvalidPreferencesFormatException(String) with prover !!!! - no warnings
+Starting proof of java.util.prefs.InvalidPreferencesFormatException.InvalidPreferencesFormatException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.prefs.InvalidPreferencesFormatException.InvalidPreferencesFormatException(String,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.util.prefs.InvalidPreferencesFormatException

@@ -1,0 +1,11 @@
+Proving methods in TestFailedLoginException
+Starting proof of TestFailedLoginException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFailedLoginException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestFailedLoginException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFailedLoginException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestFailedLoginException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFailedLoginException.constant() with prover !!!! - no warnings
+Completed proving methods in TestFailedLoginException

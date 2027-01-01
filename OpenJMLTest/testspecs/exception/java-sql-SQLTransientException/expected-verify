@@ -1,0 +1,26 @@
+Proving methods in java.sql.SQLTransientException
+Starting proof of java.sql.SQLTransientException.SQLTransientException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransientException.SQLTransientException() with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransientException.SQLTransientException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransientException.SQLTransientException(String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransientException.SQLTransientException(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransientException.SQLTransientException(String,String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransientException.SQLTransientException(String,String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransientException.SQLTransientException(String,String,int) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransientException.SQLTransientException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransientException.SQLTransientException(Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransientException.SQLTransientException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransientException.SQLTransientException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransientException.SQLTransientException(String,String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransientException.SQLTransientException(String,String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransientException.SQLTransientException(String,String,int,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransientException.SQLTransientException(String,String,int,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.sql.SQLTransientException

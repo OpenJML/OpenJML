@@ -1,0 +1,5 @@
+Proving methods in javax.swing.undo.CannotUndoException
+Starting proof of javax.swing.undo.CannotUndoException.CannotUndoException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.swing.undo.CannotUndoException.CannotUndoException() with prover !!!! - no warnings
+Completed proving methods in javax.swing.undo.CannotUndoException

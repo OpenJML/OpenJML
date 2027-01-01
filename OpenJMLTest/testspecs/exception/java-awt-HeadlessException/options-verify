@@ -1,0 +1,2 @@
+# See the FIXME comments in the .jml; methods without one there are not public
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java.awt.HeadlessException.getMessage()

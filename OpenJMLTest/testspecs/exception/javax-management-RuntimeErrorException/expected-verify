@@ -1,0 +1,14 @@
+Proving methods in javax.management.RuntimeErrorException
+Starting proof of javax.management.RuntimeErrorException.RuntimeErrorException(Error) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.RuntimeErrorException.RuntimeErrorException(Error) with prover !!!! - no warnings
+Starting proof of javax.management.RuntimeErrorException.RuntimeErrorException(Error,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.RuntimeErrorException.RuntimeErrorException(Error,String) with prover !!!! - no warnings
+Starting proof of javax.management.RuntimeErrorException.getTargetError() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.RuntimeErrorException.getTargetError() with prover !!!! - no warnings
+Starting proof of javax.management.RuntimeErrorException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.RuntimeErrorException.getCause() with prover !!!! - no warnings
+Completed proving methods in javax.management.RuntimeErrorException

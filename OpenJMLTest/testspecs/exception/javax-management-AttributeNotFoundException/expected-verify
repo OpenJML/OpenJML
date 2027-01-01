@@ -1,0 +1,8 @@
+Proving methods in javax.management.AttributeNotFoundException
+Starting proof of javax.management.AttributeNotFoundException.AttributeNotFoundException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.AttributeNotFoundException.AttributeNotFoundException() with prover !!!! - no warnings
+Starting proof of javax.management.AttributeNotFoundException.AttributeNotFoundException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.AttributeNotFoundException.AttributeNotFoundException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.AttributeNotFoundException

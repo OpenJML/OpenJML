@@ -1,0 +1,3 @@
+Proving methods in java.awt.datatransfer.UnsupportedFlavorException
+Skipping proof of java.awt.datatransfer.UnsupportedFlavorException.UnsupportedFlavorException(java.awt.datatransfer.DataFlavor) (Skipping java.awt.datatransfer.UnsupportedFlavorException.UnsupportedFlavorException because it matches the exclusion java.awt.datatransfer.UnsupportedFlavorException.UnsupportedFlavorException(java.awt.datatransfer.DataFlavor))
+Completed proving methods in java.awt.datatransfer.UnsupportedFlavorException

@@ -1,0 +1,5 @@
+Proving methods in java.nio.channels.NoConnectionPendingException
+Starting proof of java.nio.channels.NoConnectionPendingException.NoConnectionPendingException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.NoConnectionPendingException.NoConnectionPendingException() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.NoConnectionPendingException

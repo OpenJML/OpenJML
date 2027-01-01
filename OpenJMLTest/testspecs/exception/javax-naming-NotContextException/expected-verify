@@ -1,0 +1,8 @@
+Proving methods in javax.naming.NotContextException
+Starting proof of javax.naming.NotContextException.NotContextException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NotContextException.NotContextException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.NotContextException.NotContextException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NotContextException.NotContextException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.NotContextException

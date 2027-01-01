@@ -1,0 +1,24 @@
+Proving methods in java.sql.SQLClientInfoException
+Starting proof of java.sql.SQLClientInfoException.SQLClientInfoException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLClientInfoException.SQLClientInfoException() with prover !!!! - no warnings
+Starting proof of java.sql.SQLClientInfoException.SQLClientInfoException(java.util.Map<String,java.sql.ClientInfoStatus>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLClientInfoException.SQLClientInfoException(java.util.Map<String,java.sql.ClientInfoStatus>) with prover !!!! - no warnings
+Skipping proof of java.sql.SQLClientInfoException.SQLClientInfoException(java.util.Map<String,java.sql.ClientInfoStatus>,Throwable) (Skipping java.sql.SQLClientInfoException.SQLClientInfoException because it matches the exclusion java.sql.SQLClientInfoException.SQLClientInfoException(java.util.Map<java.lang.String,java.sql.ClientInfoStatus>,java.lang.Throwable))
+Starting proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,java.util.Map<String,java.sql.ClientInfoStatus>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,java.util.Map<String,java.sql.ClientInfoStatus>) with prover !!!! - no warnings
+Skipping proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,java.util.Map<String,java.sql.ClientInfoStatus>,Throwable) (Skipping java.sql.SQLClientInfoException.SQLClientInfoException because it matches the exclusion java.sql.SQLClientInfoException.SQLClientInfoException(java.lang.String,java.util.Map<java.lang.String,java.sql.ClientInfoStatus>,java.lang.Throwable))
+Starting proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,String,java.util.Map<String,java.sql.ClientInfoStatus>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,String,java.util.Map<String,java.sql.ClientInfoStatus>) with prover !!!! - no warnings
+Skipping proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,String,java.util.Map<String,java.sql.ClientInfoStatus>,Throwable) (Skipping java.sql.SQLClientInfoException.SQLClientInfoException because it matches the exclusion java.sql.SQLClientInfoException.SQLClientInfoException(java.lang.String,java.lang.String,java.util.Map<java.lang.String,java.sql.ClientInfoStatus>,java.lang.Throwable))
+Starting proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,String,int,java.util.Map<String,java.sql.ClientInfoStatus>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,String,int,java.util.Map<String,java.sql.ClientInfoStatus>) with prover !!!! - no warnings
+Skipping proof of java.sql.SQLClientInfoException.SQLClientInfoException(String,String,int,java.util.Map<String,java.sql.ClientInfoStatus>,Throwable) (Skipping java.sql.SQLClientInfoException.SQLClientInfoException because it matches the exclusion java.sql.SQLClientInfoException.SQLClientInfoException(java.lang.String,java.lang.String,int,java.util.Map<java.lang.String,java.sql.ClientInfoStatus>,java.lang.Throwable))
+Starting proof of java.sql.SQLClientInfoException.getFailedProperties() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.SQLClientInfoException.getFailedProperties() with prover !!!! - no warnings
+Completed proving methods in java.sql.SQLClientInfoException

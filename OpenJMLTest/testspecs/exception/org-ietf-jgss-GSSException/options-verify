@@ -1,0 +1,2 @@
+# See the FIXME comments in the .jml; methods without one there are not public
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;org.ietf.jgss.GSSException.GSSException(int);org.ietf.jgss.GSSException.GSSException(int,int,java.lang.String);org.ietf.jgss.GSSException.getMajorString();org.ietf.jgss.GSSException.getMessage();org.ietf.jgss.GSSException.validateMajor(int)

@@ -1,0 +1,5 @@
+Proving methods in java.rmi.NoSuchObjectException
+Starting proof of java.rmi.NoSuchObjectException.NoSuchObjectException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.NoSuchObjectException.NoSuchObjectException(String) with prover !!!! - no warnings
+Completed proving methods in java.rmi.NoSuchObjectException

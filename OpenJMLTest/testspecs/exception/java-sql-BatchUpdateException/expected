@@ -1,0 +1,53 @@
+Proving methods in TestBatchUpdateException
+Starting proof of TestBatchUpdateException.construct_String_String_int_intArray(@Nullable String,@Nullable String,int,int @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_String_String_int_intArray(@Nullable String,@Nullable String,int,int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_String_String_intArray(@Nullable String,@Nullable String,int @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_String_String_intArray(@Nullable String,@Nullable String,int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_String_intArray(@Nullable String,int @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_String_intArray(@Nullable String,int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_intArray(int @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_intArray(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_Throwable(@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_Throwable(@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_intArray_Throwable(int @Nullable [],@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_intArray_Throwable(int @Nullable [],@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_String_intArray_Throwable(@Nullable String,int @Nullable [],@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_String_intArray_Throwable(@Nullable String,int @Nullable [],@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_String_String_intArray_Throwable(@Nullable String,@Nullable String,int @Nullable [],@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_String_String_intArray_Throwable(@Nullable String,@Nullable String,int @Nullable [],@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_String_String_int_intArray_Throwable(@Nullable String,@Nullable String,int,int @Nullable [],@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_String_String_int_intArray_Throwable(@Nullable String,@Nullable String,int,int @Nullable [],@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.construct_String_String_int_longArray_Throwable(@Nullable String,@Nullable String,int,long @Nullable [],@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.construct_String_String_int_longArray_Throwable(@Nullable String,@Nullable String,int,long @Nullable [],@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.constant() with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.counts(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.counts(int[]) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.withCause(int[],Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.withCause(int[],Throwable) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.countsLong(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.countsLong(long[]) with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.noCounts() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.noCounts() with prover !!!! - no warnings
+Starting proof of TestBatchUpdateException.fresh(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBatchUpdateException.fresh(int[]) with prover !!!! - no warnings
+Completed proving methods in TestBatchUpdateException

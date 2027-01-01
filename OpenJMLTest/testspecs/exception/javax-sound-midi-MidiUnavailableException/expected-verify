@@ -1,0 +1,8 @@
+Proving methods in javax.sound.midi.MidiUnavailableException
+Starting proof of javax.sound.midi.MidiUnavailableException.MidiUnavailableException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sound.midi.MidiUnavailableException.MidiUnavailableException() with prover !!!! - no warnings
+Starting proof of javax.sound.midi.MidiUnavailableException.MidiUnavailableException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sound.midi.MidiUnavailableException.MidiUnavailableException(String) with prover !!!! - no warnings
+Completed proving methods in javax.sound.midi.MidiUnavailableException

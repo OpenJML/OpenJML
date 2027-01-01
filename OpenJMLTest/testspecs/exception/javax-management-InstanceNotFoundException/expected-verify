@@ -1,0 +1,8 @@
+Proving methods in javax.management.InstanceNotFoundException
+Starting proof of javax.management.InstanceNotFoundException.InstanceNotFoundException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.InstanceNotFoundException.InstanceNotFoundException() with prover !!!! - no warnings
+Starting proof of javax.management.InstanceNotFoundException.InstanceNotFoundException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.InstanceNotFoundException.InstanceNotFoundException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.InstanceNotFoundException

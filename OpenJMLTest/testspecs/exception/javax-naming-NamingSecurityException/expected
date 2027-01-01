@@ -1,0 +1,10 @@
+Proving methods in TestNamingSecurityException
+Proving methods in TestNamingSecurityException.Sub
+Starting proof of TestNamingSecurityException.Sub.Sub(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingSecurityException.Sub.Sub(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestNamingSecurityException.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingSecurityException.Sub.Sub() with prover !!!! - no warnings
+Completed proving methods in TestNamingSecurityException.Sub
+Completed proving methods in TestNamingSecurityException

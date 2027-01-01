@@ -1,0 +1,11 @@
+Proving methods in TestCredentialNotFoundException
+Starting proof of TestCredentialNotFoundException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCredentialNotFoundException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestCredentialNotFoundException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCredentialNotFoundException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestCredentialNotFoundException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCredentialNotFoundException.constant() with prover !!!! - no warnings
+Completed proving methods in TestCredentialNotFoundException
