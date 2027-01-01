@@ -777,7 +777,7 @@ public class escgeneric extends EscBase {
                   //@   assignable t.*;
                   public void set(T t) { }
 
-                  public static void client(TestJava<Object> u, Object o) {
+                  public static void client(/*@ non_null */ TestJava<Object> u, Object o) {
                     u.set(o);
                   }
                 }
@@ -795,9 +795,9 @@ public class escgeneric extends EscBase {
                 public class TestJava<T extends A> {
                   //@ public normal_behavior
                   //@   assignable t.*;
-                  public void set(T t) { t.x = 1; }
+                  public void set(/*@ non_null */ T t) { t.x = 1; }
 
-                  public static void client(TestJava<A> u, A a) {
+                  public static void client(/*@ non_null */ TestJava<A> u, /*@ non_null */ A a) {
                     u.set(a);
                   }
                 }

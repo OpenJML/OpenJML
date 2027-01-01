@@ -11256,7 +11256,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, nt, null, null, e);
                 }
                 //System.out.println("MJSRN-A " + e + " " + isStatic + " " + s + " " + sym + " : " + sr);
-                if (expand && jmltypes.skipTypeVars(isStatic ? sym.type : fa.selected.type, false).tsym instanceof ClassSymbol csym) {
+                if (expand && jmltypes.skipTypeVars(fa.selected.type, false).tsym instanceof ClassSymbol csym) { // the bound of a type variable (#1513)
                     list.addAll(collectModelFieldContents(fa, csym, sr.receiver, null, mode));
                 } else {
                     list.add(sr);
@@ -11437,7 +11437,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, fa.selected, null, null, e);
                 }
-                if (expand && jmltypes.skipTypeVars(isStatic ? sym.type : fa.selected.type, false).tsym instanceof ClassSymbol csym) {
+                if (expand && jmltypes.skipTypeVars(fa.selected.type, false).tsym instanceof ClassSymbol csym) { // the bound of a type variable (#1513)
                     list.addAll(collectModelFieldContents(fa, csym, sr.receiver, null, Expand.FEWER));
                 } else {
                     list.add(sr);

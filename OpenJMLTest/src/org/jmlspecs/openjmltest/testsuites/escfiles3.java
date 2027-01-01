@@ -1326,4 +1326,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1546() {
         helpEscSimple();
     }
+
+    // assignable t.*, where the type of t is a type variable (#1513)
+    @Test
+    public void gitbug1513() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
 }
