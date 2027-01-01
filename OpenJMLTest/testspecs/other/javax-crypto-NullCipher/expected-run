@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/javax-crypto-NullCipher/TestNullCipher.java:48: verify: JML assertion is false
+        //@ check p != null;
+            ^
+DONE
+
+ERR:

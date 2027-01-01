@@ -13,6 +13,12 @@ Completed proving methods in java.util.concurrent.CountDownLatch.Sync
 Starting proof of java.util.concurrent.CountDownLatch.CountDownLatch(int) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.util.concurrent.CountDownLatch.CountDownLatch(int) with prover !!!! - no warnings
+Starting proof of java.util.concurrent.CountDownLatch.await() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.CountDownLatch.await() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.CountDownLatch.countDown() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.CountDownLatch.countDown() with prover !!!! - no warnings
 Starting proof of java.util.concurrent.CountDownLatch.getCount() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.concurrent.CountDownLatch.getCount() with prover !!!! - no warnings

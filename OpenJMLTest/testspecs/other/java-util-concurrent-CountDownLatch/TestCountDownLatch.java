@@ -16,6 +16,8 @@ public class TestCountDownLatch {
         string();
         wrong_timedAwait();
         wrong_timedAwaitInterrupted();
+        countStaysZero();
+        wrong_awaitCount();
         System.out.println("DONE");
     }
 
@@ -104,5 +106,20 @@ public class TestCountDownLatch {
             threw = true;
         }
         //@ check !threw;
+    }
+
+    public static void countStaysZero() throws Exception {
+        CountDownLatch c = new CountDownLatch(0);
+        c.countDown();
+        long n = c.getCount();
+        //@ check n == 0;
+    }
+
+    public static void wrong_awaitCount() throws Exception {
+        CountDownLatch c = new CountDownLatch(1);
+        c.countDown();
+        c.await();
+        long n = c.getCount();
+        //@ check n == 1;
     }
 }

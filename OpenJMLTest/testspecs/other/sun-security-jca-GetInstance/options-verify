@@ -1,0 +1,4 @@
+# The other getInstance methods loop over the services, or need the provider of a service; class Service has no specifications
+--method=.*(GetInstance\.getInstance\(.*,[^,]*Nullable String\)|Instance\.(Instance|toArray)\(.*)
+--no-show-skipped
+--timeout=60

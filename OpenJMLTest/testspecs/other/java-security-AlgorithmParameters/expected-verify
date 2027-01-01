@@ -5,6 +5,15 @@ Completed proof of java.security.AlgorithmParameters.AlgorithmParameters(java.se
 Starting proof of java.security.AlgorithmParameters.getAlgorithm() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.security.AlgorithmParameters.getAlgorithm() with prover !!!! - no warnings
+Starting proof of java.security.AlgorithmParameters.getInstance(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.AlgorithmParameters.getInstance(String) with prover !!!! - no warnings
+Starting proof of java.security.AlgorithmParameters.getInstance(String,String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.AlgorithmParameters.getInstance(String,String) with prover !!!! - no warnings
+Starting proof of java.security.AlgorithmParameters.getInstance(String,java.security.Provider) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.AlgorithmParameters.getInstance(String,java.security.Provider) with prover !!!! - no warnings
 Starting proof of java.security.AlgorithmParameters.getProvider() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.security.AlgorithmParameters.getProvider() with prover !!!! - no warnings

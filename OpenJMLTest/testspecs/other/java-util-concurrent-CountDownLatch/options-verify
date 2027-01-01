@@ -1,3 +1,4 @@
---method=.*CountDownLatch.*(CountDownLatch|Sync|getCount|toString|tryAcquireShared)\(.*
+# Not proved: Sync.tryReleaseShared, which has a loop, and await(long,TimeUnit), since the specs of TimeUnit.toNanos exclude overflow
+--method=.*CountDownLatch.*(CountDownLatch\(|Sync\(|getCount\(|toString\(|tryAcquireShared\(|await\(\)|countDown\().*
 --no-show-skipped
---timeout=120
+--timeout=60

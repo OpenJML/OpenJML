@@ -1,0 +1,4 @@
+# getInstance(String,String) is not proved: its local variable p can be null, but is non_null by default
+--method=.*Cipher\.(Cipher\(javax\.crypto\.CipherSpi,[^,]*\)|getAlgorithm\(.*)
+--no-show-skipped
+--timeout=60

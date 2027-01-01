@@ -86,10 +86,10 @@ test/gitbug1431_reports/Test.java:15: verify: The prover cannot establish an ass
   static void cipher(Cipher c, byte[] b) throws GeneralSecurityException { byte[] r = c.doFinal(b); }
                                                                                                ^
 $SPECS/javax/crypto/Cipher.jml:*: verify: Associated declaration: test/gitbug1431_reports/Test.java:15:
-    public final byte[] doFinal(byte[] input) throws javax.crypto.IllegalBlockSizeException, javax.crypto.BadPaddingException;
+    public final byte[] doFinal(byte[] input) throws IllegalBlockSizeException, BadPaddingException;
                         ^
-$SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: isInitialized
-    //-RAC@   recommends isInitialized else IllegalStateException;
+$SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: forData
+    //-RAC@   recommends forData else IllegalStateException;
                          ^
 Completed proof of Test.cipher(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
 Starting proof of Test.otherCatch(javax.crypto.Cipher,byte[]) with prover !!!!
@@ -97,10 +97,10 @@ test/gitbug1431_reports/Test.java:16: verify: The prover cannot establish an ass
   static void otherCatch(Cipher c, byte[] b) { try { c.doFinal(b); } catch (GeneralSecurityException e) {} }
                                                               ^
 $SPECS/javax/crypto/Cipher.jml:*: verify: Associated declaration: test/gitbug1431_reports/Test.java:16:
-    public final byte[] doFinal(byte[] input) throws javax.crypto.IllegalBlockSizeException, javax.crypto.BadPaddingException;
+    public final byte[] doFinal(byte[] input) throws IllegalBlockSizeException, BadPaddingException;
                         ^
-$SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: isInitialized
-    //-RAC@   recommends isInitialized else IllegalStateException;
+$SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: forData
+    //-RAC@   recommends forData else IllegalStateException;
                          ^
 Completed proof of Test.otherCatch(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
 Completed proving methods in Test

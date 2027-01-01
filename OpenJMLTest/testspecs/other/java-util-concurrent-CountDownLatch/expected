@@ -6,12 +6,12 @@ Starting proof of TestCountDownLatch.awaitZero() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestCountDownLatch.awaitZero() with prover !!!! - no warnings
 Starting proof of TestCountDownLatch.wrong_count() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_count
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_count
         //@ check n == 1;
             ^
 Completed proof of TestCountDownLatch.wrong_count() with prover !!!! - with warnings
 Starting proof of TestCountDownLatch.wrong_await() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_await
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_await
         //@ check !threw;
             ^
 Completed proof of TestCountDownLatch.wrong_await() with prover !!!! - with warnings
@@ -28,14 +28,22 @@ Starting proof of TestCountDownLatch.string() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestCountDownLatch.string() with prover !!!! - no warnings
 Starting proof of TestCountDownLatch.wrong_timedAwait() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_timedAwait
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_timedAwait
         //@ check b;
             ^
 Completed proof of TestCountDownLatch.wrong_timedAwait() with prover !!!! - with warnings
 Starting proof of TestCountDownLatch.wrong_timedAwaitInterrupted() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_timedAwaitInterrupted
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_timedAwaitInterrupted
         //@ check !threw;
             ^
 Completed proof of TestCountDownLatch.wrong_timedAwaitInterrupted() with prover !!!! - with warnings
+Starting proof of TestCountDownLatch.countStaysZero() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountDownLatch.countStaysZero() with prover !!!! - no warnings
+Starting proof of TestCountDownLatch.wrong_awaitCount() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_awaitCount
+        //@ check n == 1;
+            ^
+Completed proof of TestCountDownLatch.wrong_awaitCount() with prover !!!! - with warnings
 Completed proving methods in TestCountDownLatch
-4 verification failures
+5 verification failures

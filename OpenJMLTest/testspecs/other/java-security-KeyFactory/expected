@@ -1,16 +1,16 @@
 Proving methods in TestKeyFactory
 Starting proof of TestKeyFactory.wrong_getInstance() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
         //@ check !threw;
             ^
 Completed proof of TestKeyFactory.wrong_getInstance() with prover !!!! - with warnings
 Starting proof of TestKeyFactory.wrong_getInstanceDH() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceDH
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceDH
         //@ check b;
             ^
 Completed proof of TestKeyFactory.wrong_getInstanceDH() with prover !!!! - with warnings
 Starting proof of TestKeyFactory.wrong_generatePublic() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_generatePublic
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_generatePublic
         //@ check !threw;
             ^
 Completed proof of TestKeyFactory.wrong_generatePublic() with prover !!!! - with warnings
@@ -21,9 +21,30 @@ Starting proof of TestKeyFactory.provider() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestKeyFactory.provider() with prover !!!! - no warnings
 Starting proof of TestKeyFactory.wrong_algorithm() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_algorithm
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_algorithm
         //@ check s.equals("NOPE");
             ^
 Completed proof of TestKeyFactory.wrong_algorithm() with prover !!!! - with warnings
+Starting proof of TestKeyFactory.givenProvider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestKeyFactory.givenProvider() with prover !!!! - no warnings
+Starting proof of TestKeyFactory.wrong_getInstanceProviderName() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
+        //@ check !threw;
+            ^
+Completed proof of TestKeyFactory.wrong_getInstanceProviderName() with prover !!!! - with warnings
+Starting proof of TestKeyFactory.keys() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestKeyFactory.keys() with prover !!!! - no warnings
+Starting proof of TestKeyFactory.wrong_generatePrivate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_generatePrivate
+        //@ check !threw;
+            ^
+Completed proof of TestKeyFactory.wrong_generatePrivate() with prover !!!! - with warnings
+Starting proof of TestKeyFactory.wrong_translateKey() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyFactory/TestKeyFactory.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_translateKey
+        //@ check !threw;
+            ^
+Completed proof of TestKeyFactory.wrong_translateKey() with prover !!!! - with warnings
 Completed proving methods in TestKeyFactory
-4 verification failures
+7 verification failures

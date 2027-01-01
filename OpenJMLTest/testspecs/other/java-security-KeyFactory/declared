@@ -1,5 +1,0 @@
-unspecified <T>getKeySpec(java.security.Key,java.lang.Class<T>)
-unspecified generatePrivate(java.security.spec.KeySpec)
-unspecified getInstance(java.lang.String,java.lang.String)
-unspecified getInstance(java.lang.String,java.security.Provider)
-unspecified translateKey(java.security.Key)

@@ -1,0 +1,43 @@
+Proving methods in TestCipherModes
+Starting proof of TestCipherModes.updateWrapMode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.updateWrapMode() with prover !!!! - no warnings
+Starting proof of TestCipherModes.doFinalUnwrapMode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.doFinalUnwrapMode() with prover !!!! - no warnings
+Starting proof of TestCipherModes.wrapEncryptMode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.wrapEncryptMode() with prover !!!! - no warnings
+Starting proof of TestCipherModes.unwrapWrapMode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.unwrapWrapMode() with prover !!!! - no warnings
+Starting proof of TestCipherModes.uninitializedWrap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.uninitializedWrap() with prover !!!! - no warnings
+Starting proof of TestCipherModes.uninitializedOutputSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.uninitializedOutputSize() with prover !!!! - no warnings
+Starting proof of TestCipherModes.failedInit() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.failedInit() with prover !!!! - no warnings
+Starting proof of TestCipherModes.badKeyType() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.badKeyType() with prover !!!! - no warnings
+Starting proof of TestCipherModes.modeKept() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.modeKept() with prover !!!! - no warnings
+Starting proof of TestCipherModes.wrapUnwrap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherModes.wrapUnwrap() with prover !!!! - no warnings
+Starting proof of TestCipherModes.wrong_mode() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher-modes/TestCipherModes.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_mode
+        //@ check threw;
+            ^
+Completed proof of TestCipherModes.wrong_mode() with prover !!!! - with warnings
+Starting proof of TestCipherModes.wrong_unwrapKey() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher-modes/TestCipherModes.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_unwrapKey
+        //@ check !threw;
+            ^
+Completed proof of TestCipherModes.wrong_unwrapKey() with prover !!!! - with warnings
+Completed proving methods in TestCipherModes
+2 verification failures

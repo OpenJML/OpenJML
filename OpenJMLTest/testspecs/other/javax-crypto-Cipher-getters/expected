@@ -1,0 +1,33 @@
+Proving methods in TestCipherGetters
+Starting proof of TestCipherGetters.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherGetters.constants() with prover !!!! - no warnings
+Starting proof of TestCipherGetters.getters() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherGetters.getters() with prover !!!! - no warnings
+Starting proof of TestCipherGetters.outputSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherGetters.outputSize() with prover !!!! - no warnings
+Starting proof of TestCipherGetters.ivFresh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherGetters.ivFresh() with prover !!!! - no warnings
+Starting proof of TestCipherGetters.maxAllowed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipherGetters.maxAllowed() with prover !!!! - no warnings
+Starting proof of TestCipherGetters.wrong_blockSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher-getters/TestCipherGetters.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_blockSize
+        //@ check n == 8;
+            ^
+Completed proof of TestCipherGetters.wrong_blockSize() with prover !!!! - with warnings
+Starting proof of TestCipherGetters.wrong_iv() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher-getters/TestCipherGetters.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_iv
+        //@ check iv != null;
+            ^
+Completed proof of TestCipherGetters.wrong_iv() with prover !!!! - with warnings
+Starting proof of TestCipherGetters.wrong_maxAllowedKeyLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher-getters/TestCipherGetters.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_maxAllowedKeyLength
+        //@ check !threw;
+            ^
+Completed proof of TestCipherGetters.wrong_maxAllowedKeyLength() with prover !!!! - with warnings
+Completed proving methods in TestCipherGetters
+3 verification failures
