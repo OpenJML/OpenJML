@@ -1,0 +1,77 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Elem
+Starting proof of TestJava.Elem.Elem() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.Elem() with prover !!!! - no warnings
+Starting proof of TestJava.Elem.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.Elem.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.Elem
+Proving methods in TestJava.Box
+Starting proof of TestJava.Box.Box() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Box.Box() with prover !!!! - no warnings
+Completed proving methods in TestJava.Box
+Starting proof of TestJava.touch(TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.touch(TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.listAssign(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
+test/gitbug1254_containers/TestJava.java:28: verify: The prover cannot establish an assertion (Assert) in method listAssign
+        //@ check r == a.isEqualTo(b); // ERROR
+            ^
+Completed proof of TestJava.listAssign(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.listCall(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
+test/gitbug1254_containers/TestJava.java:35: verify: The prover cannot establish an assertion (Assert) in method listCall
+        //@ check r == a.isEqualTo(b); // ERROR
+            ^
+Completed proof of TestJava.listCall(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.hashAssign(java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
+test/gitbug1254_containers/TestJava.java:42: verify: The prover cannot establish an assertion (Assert) in method hashAssign
+        //@ check u == a.uniqueHash(); // ERROR
+            ^
+Completed proof of TestJava.hashAssign(java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.hashField(TestJava.Box) with prover !!!!
+test/gitbug1254_containers/TestJava.java:48: verify: The prover cannot establish an assertion (Assert) in method hashField
+        //@ check u == a.uniqueHash(); // ERROR
+            ^
+Completed proof of TestJava.hashField(TestJava.Box) with prover !!!! - with warnings
+Starting proof of TestJava.feasible(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem,TestJava.Elem) with prover !!!!
+test/gitbug1254_containers/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method feasible
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.feasible(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.otherField(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.otherField(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.otherAssign(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.otherAssign(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.otherCall(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.otherCall(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.keyChanged(java.util.Map<TestJava.Box,String>,TestJava.Box,String) with prover !!!!
+test/gitbug1254_containers/TestJava.java:96: verify: The prover cannot establish an assertion (Assert) in method keyChanged
+        //@ check m.containsKey(a); // ERROR
+            ^
+Completed proof of TestJava.keyChanged(java.util.Map<TestJava.Box,String>,TestJava.Box,String) with prover !!!! - with warnings
+Starting proof of TestJava.keyKept(java.util.Map<TestJava.Box,String>,TestJava.Box,TestJava.Elem,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.keyKept(java.util.Map<TestJava.Box,String>,TestJava.Box,TestJava.Elem,String) with prover !!!! - no warnings
+Starting proof of TestJava.strings(TestJava.Elem,String,String) with prover !!!!
+test/gitbug1254_containers/TestJava.java:114: verify: The prover cannot establish an assertion (Assert) in method strings
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.strings(TestJava.Elem,String,String) with prover !!!! - with warnings
+Completed proving methods in TestJava
+7 verification failures

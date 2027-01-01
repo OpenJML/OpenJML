@@ -32,10 +32,10 @@ TRACE of M.callFails(int)
 test/gitbug505/M.java:4: 	Specification case: precondition holds
 test/gitbug505/M.java:4: 	requires k > -5; 
 test/gitbug505/M.java:6: 	String s = "v" + k
-test/gitbug505/M.java:6: 	UndefinedNullDeReference assertion: _JML__tmp`26 != null
+test/gitbug505/M.java:6: 	UndefinedNullDeReference assertion: _JML__tmp`23 != null
 test/gitbug505/M.java:6: 	Precondition assertion for String.valueOf(k): always true
 test/gitbug505/M.java:6: 	Precondition assertion for String.concat("v", String.valueOf(k)): always true
-test/gitbug505/M.java:6: 	PossiblyNullInitialization assertion: _JML__tmp`50 != null
+test/gitbug505/M.java:6: 	PossiblyNullInitialization assertion: _JML__tmp`47 != null
 test/gitbug505/M.java:7: 	int a = C.nospec(k)
 test/gitbug505/M.java:7: 	Precondition assertion for C.nospec(k): always true
 test/gitbug505/M.java:8: 	int b = C.pos(a)
