@@ -1,0 +1,26 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Proving methods in Test.E
+Starting proof of Test.E.E() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.E.E() with prover !!!! - no warnings
+Completed proving methods in Test.E
+Starting proof of Test.<K>variable(Test.E<K>) with prover !!!!
+test/gitbug1534/Test.java:11: verify: The prover cannot establish an assertion (Assert) in method <K>variable
+        //@ check e.key.uniqueHash == 0; // ERROR
+            ^
+Completed proof of Test.<K>variable(Test.E<K>) with prover !!!! - with warnings
+Starting proof of Test.<K>wildcard(Test.E<? extends K>) with prover !!!!
+test/gitbug1534/Test.java:17: verify: The prover cannot establish an assertion (Assert) in method <K>wildcard
+        //@ check e.key.uniqueHash == 0; // ERROR
+            ^
+Completed proof of Test.<K>wildcard(Test.E<? extends K>) with prover !!!! - with warnings
+Starting proof of Test.<K,L>bounded(Test.E<? extends L>) with prover !!!!
+test/gitbug1534/Test.java:23: verify: The prover cannot establish an assertion (Assert) in method <K,L>bounded
+        //@ check e.key.uniqueHash == 0; // ERROR
+            ^
+Completed proof of Test.<K,L>bounded(Test.E<? extends L>) with prover !!!! - with warnings
+Completed proving methods in Test
+3 verification failures

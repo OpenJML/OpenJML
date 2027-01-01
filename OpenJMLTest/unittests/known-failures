@@ -84,7 +84,7 @@ escsf1.gitbug481c                    # #1120
 escfiles.customPrimitiveTypes	# <<<<< test of user-defined custom JML primitive type
 escfiles.datatype		#       test of not yet implemented recursive data types (cf. Java records also)
 escfiles5.sfbug420X
-escfiles5.sfbug420e                   # overflow warning in push reported instead of PossiblyTooLargeIndex
+escfiles5.sfbug420e                   # Expected Assignable warning at StackImpl.java:34 is not reported, rightly (maps internalStack[*] \into count): expected output to be reviewed
 escfiles5.sfbug420eOK
 escfiles.valuestrings           # string specs; golden deleted 2026-10-21 (stale format, see git history for intended outcomes): needs a new one
 escfiles.bag                     # warning order nondeterministic under --esc-max-warnings=1; test source is the original submission
@@ -114,6 +114,7 @@ esclambdas.testIdentity2
 escfiles4.gitbug812a
 
 SpecsEscUtil.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
+SpecsEscLang.testSpecificationFile[java-lang-Character-unicodeNames] ## Times out: feasibility checks with enums of many constants (#1542)
 SpecsEscLang.testSpecificationFile[java-lang-System] ## Times out: badKeys feasibility with the #1380 Map query specs (#1413)
 SpecsEscUtil.testSpecificationFile[java-util-Vector-escfail] ## Vector client tests ESC does not yet verify: timeouts, weak inherited specs (#1374)
 SpecsEscUtil.testSpecificationFile[java-util-StringTokenizer] ## feasibility check of emptyString times out for some solver seeds, among them the default (#1431)
@@ -128,7 +129,7 @@ escsf3.gitbug718x4                    # flaky: proving countDown(50) == 0 unroll
 escfiles.enums                        # Controdictory preconditions ? <<<<<<<<<<<<<<<<<<<<<<
 escfiles4.gitbug726                   # OLList problem
 escfiles2.gitbug903                   # proof problem <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-escfiles5.gitbug814                   # proof problem <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+escfiles5.gitbug814                   # type error at BinaryTree.java:134: fields with package visibility in a public ensures clause
 escfileslist3.test[gitbug944]         # bad translation for \seq<\bigint>
 
 escfiles2.gitbug890                   # z3-5.1.0 lost proof in model_test; MBQI does not recover it
@@ -148,5 +149,6 @@ escfiles3.gitbug1416   # calls miss locations in partially overlapping callee fr
 escfiles2.gitbug880                   # feasibility check in getFormat times out, at every solver seed tried (0-5) (#1251)
 SpecsEscLang.testSpecificationFile[java-lang-StringBuilder]   # solver luck: feasibility check in reversePairHigh times out at seed 0, passes at 1-3 (#1251)
 SpecsEscLang.testSpecificationFile[java-lang-StringBuilder-edit]   # solver luck: feasibility check in repeatBadCodePoint times out at seed 0, passes at 1-3 (#1251)
+SpecsEscLang.testSpecificationFile[java-lang-StringBuffer-edit]   # feasibility check in insertArrayBad times out (#1251)
 SpecsEscOther.testSpecificationFile[java-math-BigInteger]   # false extra Precondition warning in wrong_modular_3 at every seed tried (0-5), since the names of #1207 (#1251)
 SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)

@@ -1,0 +1,98 @@
+Proving methods in TestLinkedBlockingDeque
+Starting proof of TestLinkedBlockingDeque.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.empty() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.offer(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.offer(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.order(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.order(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.elementEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.elementEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.removeEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.removeEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.offerNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.offerNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.contains(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.contains(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.removeAbsent(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.removeAbsent(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.removePresent(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.removePresent(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.clear(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.clear(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.fromCollection(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.fromCollection(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.fromNull(java.util.@Nullable ArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.fromNull(java.util.@Nullable ArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.removeIfNull(java.util.function.@Nullable Predicate<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.removeIfNull(java.util.function.@Nullable Predicate<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.removeIf(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.removeIf(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.toArray(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.toArray(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.put(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.put(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.timed(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.timed(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.pollTimeout() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.pollTimeout() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.drain(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.drain(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.drainSome(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.drainSome(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.drainSelf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.drainSelf() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.drainNull(java.util.@Nullable ArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.drainNull(java.util.@Nullable ArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.capacity(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.capacity(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.fullOffer(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.fullOffer(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.fullAdd(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.fullAdd(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.badCapacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.badCapacity(int) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.ends(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.ends(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.stack(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.stack(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.occurrences(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.occurrences(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.putEnds(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.putEnds(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.timedEnds(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.timedEnds(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingDeque.fullEnds(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingDeque.fullEnds(String) with prover !!!! - no warnings
+Completed proving methods in TestLinkedBlockingDeque

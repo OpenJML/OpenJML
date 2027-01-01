@@ -1,0 +1,53 @@
+Proving methods in TestDate
+Starting proof of TestDate.now() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.now() with prover !!!! - no warnings
+Starting proof of TestDate.ofTime(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.ofTime(long) with prover !!!! - no warnings
+Starting proof of TestDate.setTime(java.util.Date,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.setTime(java.util.Date,long) with prover !!!! - no warnings
+Starting proof of TestDate.order() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.order() with prover !!!! - no warnings
+Starting proof of TestDate.orderSymbolic(java.util.Date,java.util.Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.orderSymbolic(java.util.Date,java.util.Date) with prover !!!! - no warnings
+Starting proof of TestDate.beforeNull(java.util.Date,java.util.@Nullable Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.beforeNull(java.util.Date,java.util.@Nullable Date) with prover !!!! - no warnings
+Starting proof of TestDate.afterNull(java.util.Date,java.util.@Nullable Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.afterNull(java.util.Date,java.util.@Nullable Date) with prover !!!! - no warnings
+Starting proof of TestDate.compareToNull(java.util.Date,java.util.@Nullable Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.compareToNull(java.util.Date,java.util.@Nullable Date) with prover !!!! - no warnings
+Starting proof of TestDate.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.equality() with prover !!!! - no warnings
+Starting proof of TestDate.copy(java.util.Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.copy(java.util.Date) with prover !!!! - no warnings
+Starting proof of TestDate.instants(java.util.Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.instants(java.util.Date) with prover !!!! - no warnings
+Starting proof of TestDate.ofInstant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.ofInstant() with prover !!!! - no warnings
+Starting proof of TestDate.ofFarInstant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.ofFarInstant() with prover !!!! - no warnings
+Starting proof of TestDate.ofNullInstant(java.time.@Nullable Instant) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.ofNullInstant(java.time.@Nullable Instant) with prover !!!! - no warnings
+Starting proof of TestDate.fields(java.util.Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.fields(java.util.Date) with prover !!!! - no warnings
+Starting proof of TestDate.parseNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.parseNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestDate.parse(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDate.parse(String) with prover !!!! - no warnings
+Completed proving methods in TestDate

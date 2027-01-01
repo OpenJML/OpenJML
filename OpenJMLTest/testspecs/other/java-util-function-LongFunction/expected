@@ -1,0 +1,27 @@
+Proving methods in TestLongFunction
+Proving methods in TestLongFunction.Impl
+Starting proof of TestLongFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestLongFunction.Impl.apply(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLongFunction.Impl.apply(long) with prover !!!! - no warnings
+Completed proving methods in TestLongFunction.Impl
+Starting proof of TestLongFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestLongFunction.arbitrary(java.util.function.LongFunction<Boolean>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongFunction.arbitrary(java.util.function.LongFunction<Boolean>) with prover !!!! - no warnings
+Starting proof of TestLongFunction.wrong_arbitrary(java.util.function.LongFunction<Boolean>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongFunction/TestLongFunction.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != Boolean.TRUE;
+            ^
+Completed proof of TestLongFunction.wrong_arbitrary(java.util.function.LongFunction<Boolean>) with prover !!!! - with warnings
+Starting proof of TestLongFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongFunction/TestLongFunction.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != Boolean.TRUE;
+            ^
+Completed proof of TestLongFunction.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestLongFunction
+2 verification failures

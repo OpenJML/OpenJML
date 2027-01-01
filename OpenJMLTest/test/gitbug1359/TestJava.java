@@ -26,7 +26,7 @@ public class TestJava {
     }
 
     public static void toNanos() {
-        TimeUnit.DAYS.toNanos(Long.MIN_VALUE); // ERROR
+        //@ assert TimeUnit.DAYS.toNanos(Long.MIN_VALUE) == Long.MIN_VALUE; // saturates
     }
 
     //@ requires a.get() < Integer.MAX_VALUE;

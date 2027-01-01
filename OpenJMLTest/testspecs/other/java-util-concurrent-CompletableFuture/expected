@@ -1,0 +1,47 @@
+Proving methods in TestCompletableFuture
+Starting proof of TestCompletableFuture.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.construct() with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.completedFuture(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.completedFuture(Object) with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.completedFuture_get(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.completedFuture_get(Object) with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.failedFuture() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.failedFuture() with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.failedFuture_cancelled() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.failedFuture_cancelled() with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.complete(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.complete(Object) with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.completeExceptionally() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.completeExceptionally() with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.cancel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.cancel() with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.obtrude(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.obtrude(Object) with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.allOf_anyOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.allOf_anyOf() with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.stages(java.util.concurrent.CompletableFuture<Object>,java.util.concurrent.CompletableFuture<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.stages(java.util.concurrent.CompletableFuture<Object>,java.util.concurrent.CompletableFuture<Object>) with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.stages_null(java.util.concurrent.CompletableFuture<Object>,java.util.concurrent.CompletableFuture<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.stages_null(java.util.concurrent.CompletableFuture<Object>,java.util.concurrent.CompletableFuture<Object>) with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.async() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.async() with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.same(java.util.concurrent.CompletableFuture<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.same(java.util.concurrent.CompletableFuture<Object>) with prover !!!! - no warnings
+Starting proof of TestCompletableFuture.others(java.util.concurrent.CompletableFuture<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletableFuture.others(java.util.concurrent.CompletableFuture<Object>) with prover !!!! - no warnings
+Completed proving methods in TestCompletableFuture

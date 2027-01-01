@@ -1,0 +1,5 @@
+Proving methods in TestCompletionService
+Starting proof of TestCompletionService.submit(java.util.concurrent.CompletionService<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionService.submit(java.util.concurrent.CompletionService<Object>) with prover !!!! - no warnings
+Completed proving methods in TestCompletionService

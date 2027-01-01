@@ -1,0 +1,40 @@
+Proving methods in TestProcessBuilder
+Starting proof of TestProcessBuilder.create(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.create(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.settings(ProcessBuilder,java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.settings(ProcessBuilder,java.io.File) with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.redirect(ProcessBuilder,java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.redirect(ProcessBuilder,java.io.File) with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.redirects(ProcessBuilder,java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.redirects(ProcessBuilder,java.io.File) with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.badInput(ProcessBuilder,java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.badInput(ProcessBuilder,java.io.File) with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.badOutput(ProcessBuilder,java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.badOutput(ProcessBuilder,java.io.File) with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.nullCommand(java.util.@Nullable List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.nullCommand(java.util.@Nullable List<String>) with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.start(ProcessBuilder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.start(ProcessBuilder) with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.startNone() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcessBuilder.startNone() with prover !!!! - no warnings
+Starting proof of TestProcessBuilder.wrong_directory(ProcessBuilder,java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ProcessBuilder/TestProcessBuilder.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_directory
+        //@ check b.directory() == null;
+            ^
+Completed proof of TestProcessBuilder.wrong_directory(ProcessBuilder,java.io.File) with prover !!!! - with warnings
+Starting proof of TestProcessBuilder.wrong_redirect(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ProcessBuilder/TestProcessBuilder.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_redirect
+        //@ check r.type() == ProcessBuilder.Redirect.Type.READ;
+            ^
+Completed proof of TestProcessBuilder.wrong_redirect(java.io.File) with prover !!!! - with warnings
+Completed proving methods in TestProcessBuilder
+2 verification failures

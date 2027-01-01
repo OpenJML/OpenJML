@@ -1,0 +1,32 @@
+Proving methods in TestCharacterUnicode
+Starting proof of TestCharacterUnicode.blocks(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.blocks(int) with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.badBlock() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.badBlock() with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.badScript() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.badScript() with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.toChars(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.toChars(char[]) with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.toCharsRest(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.toCharsRest(char[]) with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.toCharsOut(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.toCharsOut(char[]) with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.toCharsShort(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.toCharsShort(char[]) with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.toCharsInvalid(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.toCharsInvalid(char[]) with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.toCharsNull(char @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.toCharsNull(char @Nullable []) with prover !!!! - no warnings
+Starting proof of TestCharacterUnicode.constant(Character) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicode.constant(Character) with prover !!!! - no warnings
+Completed proving methods in TestCharacterUnicode

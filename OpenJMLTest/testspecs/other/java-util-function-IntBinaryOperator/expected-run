@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-IntBinaryOperator/TestIntBinaryOperator.java:39: verify: JML assertion is false
+        //@ check r != 4;
+            ^
+testspecs/other/java-util-function-IntBinaryOperator/TestIntBinaryOperator.java:45: verify: JML assertion is false
+        //@ check r != 4;
+            ^
+DONE
+
+ERR:

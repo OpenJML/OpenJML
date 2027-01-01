@@ -1,0 +1,10 @@
+Proving methods in TestTypeVariable
+Proving methods in TestTypeVariable.Lists
+Starting proof of TestTypeVariable.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTypeVariable.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestTypeVariable.Lists
+Starting proof of TestTypeVariable.parts(reflect.TypeVariable<Class<TestTypeVariable.Lists>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTypeVariable.parts(reflect.TypeVariable<Class<TestTypeVariable.Lists>>) with prover !!!! - no warnings
+Completed proving methods in TestTypeVariable

@@ -1,4 +1,5 @@
 import java.util.ArrayDeque;
+import java.util.*;
 
 // Tests of addAll, removeIf and clone
 public class TestArrayDequeBulk {
@@ -12,6 +13,8 @@ public class TestArrayDequeBulk {
         wrong_addAll();
         wrong_addAllOrder();
         wrong_removeIf();
+        spliterators(new ArrayDeque<String>(List.of("a", "b")));
+        spliterators(new HashSet<String>(List.of("a", "b")));
         System.out.println("DONE");
     }
 
@@ -81,5 +84,17 @@ public class TestArrayDequeBulk {
         a.add(2);
         a.removeIf(x -> x == 1);
         //@ check a.size() == 2;
+    }
+
+    public static void spliterators(ArrayDeque<String> v) {
+        Spliterator<String> s = v.spliterator();
+        long n = s.estimateSize();
+        //@ check n >= 0;
+    }
+
+    public static void spliterators(HashSet<String> v) {
+        Spliterator<String> s = v.spliterator();
+        long n = s.estimateSize();
+        //@ check n >= 0;
     }
 }

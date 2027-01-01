@@ -1,0 +1,17 @@
+Proving methods in TestDynamicConstantDesc
+Starting proof of TestDynamicConstantDesc.create(constant.DirectMethodHandleDesc,constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicConstantDesc.create(constant.DirectMethodHandleDesc,constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestDynamicConstantDesc.defaults(constant.DirectMethodHandleDesc,constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicConstantDesc.defaults(constant.DirectMethodHandleDesc,constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestDynamicConstantDesc.canonical(constant.DirectMethodHandleDesc,constant.ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicConstantDesc.canonical(constant.DirectMethodHandleDesc,constant.ClassDesc) with prover !!!! - no warnings
+Starting proof of TestDynamicConstantDesc.resolve(constant.DynamicConstantDesc<Boolean>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicConstantDesc.resolve(constant.DynamicConstantDesc<Boolean>) with prover !!!! - no warnings
+Starting proof of TestDynamicConstantDesc.nullName(constant.DirectMethodHandleDesc,constant.ClassDesc,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicConstantDesc.nullName(constant.DirectMethodHandleDesc,constant.ClassDesc,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestDynamicConstantDesc

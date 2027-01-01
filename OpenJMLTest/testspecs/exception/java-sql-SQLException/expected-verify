@@ -3,10 +3,10 @@ Skipping proof of java.sql.SQLException.SQLException(String,String,int) (Skippin
 Skipping proof of java.sql.SQLException.SQLException(String,String) (Skipping java.sql.SQLException.SQLException because it matches the exclusion java.sql.SQLException.SQLException(java.lang.String,java.lang.String))
 Skipping proof of java.sql.SQLException.SQLException(String) (Skipping java.sql.SQLException.SQLException because it matches the exclusion java.sql.SQLException.SQLException(java.lang.String))
 Skipping proof of java.sql.SQLException.SQLException() (Skipping java.sql.SQLException.SQLException because it matches the exclusion java.sql.SQLException.SQLException())
-Skipping proof of java.sql.SQLException.SQLException(Throwable) (Skipping java.sql.SQLException.SQLException because it matches the exclusion pattern java.sql.SQLException.SQLException())
-Skipping proof of java.sql.SQLException.SQLException(String,Throwable) (Skipping java.sql.SQLException.SQLException because it matches the exclusion pattern java.sql.SQLException.SQLException())
-Skipping proof of java.sql.SQLException.SQLException(String,String,Throwable) (Skipping java.sql.SQLException.SQLException because it matches the exclusion pattern java.sql.SQLException.SQLException())
-Skipping proof of java.sql.SQLException.SQLException(String,String,int,Throwable) (Skipping java.sql.SQLException.SQLException because it matches the exclusion pattern java.sql.SQLException.SQLException())
+Skipping proof of java.sql.SQLException.SQLException(Throwable) (Skipping java.sql.SQLException.SQLException because it matches the exclusion java.sql.SQLException.SQLException(java.lang.Throwable))
+Skipping proof of java.sql.SQLException.SQLException(String,Throwable) (Skipping java.sql.SQLException.SQLException because it matches the exclusion java.sql.SQLException.SQLException(java.lang.String,java.lang.Throwable))
+Skipping proof of java.sql.SQLException.SQLException(String,String,Throwable) (Skipping java.sql.SQLException.SQLException because it matches the exclusion java.sql.SQLException.SQLException(java.lang.String,java.lang.String,java.lang.Throwable))
+Skipping proof of java.sql.SQLException.SQLException(String,String,int,Throwable) (Skipping java.sql.SQLException.SQLException because it matches the exclusion java.sql.SQLException.SQLException(java.lang.String,java.lang.String,int,java.lang.Throwable))
 Starting proof of java.sql.SQLException.getSQLState() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.sql.SQLException.getSQLState() with prover !!!! - no warnings
@@ -18,9 +18,9 @@ Feasibility check - at return statement : OK
 Completed proof of java.sql.SQLException.getNextException() with prover !!!! - no warnings
 Skipping proof of java.sql.SQLException.setNextException(java.sql.SQLException) (Skipping java.sql.SQLException.setNextException because it matches the exclusion java.sql.SQLException.setNextException(java.sql.SQLException))
 Proving methods in java.sql.SQLException.1
-Skipping proof of java.sql.SQLException.1.hasNext() (Skipping java.sql.SQLException.1.hasNext because it matches the exclusion pattern java.sql.SQLException.1.hasNext())
-Skipping proof of java.sql.SQLException.1.next() (Skipping java.sql.SQLException.1.next because it matches the exclusion pattern java.sql.SQLException.1.next())
-Skipping proof of java.sql.SQLException.1.remove() (Skipping java.sql.SQLException.1.remove because it matches the exclusion pattern java.sql.SQLException.1.remove())
+Skipping proof of java.sql.SQLException.1.hasNext() (Skipping java.sql.SQLException.1.hasNext because it matches the exclusion java.sql.SQLException.1.hasNext())
+Skipping proof of java.sql.SQLException.1.next() (Skipping java.sql.SQLException.1.next because it matches the exclusion java.sql.SQLException.1.next())
+Skipping proof of java.sql.SQLException.1.remove() (Skipping java.sql.SQLException.1.remove because it matches the exclusion java.sql.SQLException.1.remove())
 Completed proving methods in java.sql.SQLException.1
 Skipping proof of java.sql.SQLException.iterator() (Skipping java.sql.SQLException.iterator because it matches the exclusion java.sql.SQLException.iterator())
 Skipping proof of java.sql.SQLException.<clinit>() (Skipping java.sql.SQLException.<clinit> because it matches the exclusion java.sql.SQLException.<clinit>)

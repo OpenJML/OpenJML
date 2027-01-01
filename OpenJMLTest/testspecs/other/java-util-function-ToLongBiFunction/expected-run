@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-ToLongBiFunction/TestToLongBiFunction.java:39: verify: JML assertion is false
+        //@ check r != 3L;
+            ^
+testspecs/other/java-util-function-ToLongBiFunction/TestToLongBiFunction.java:45: verify: JML assertion is false
+        //@ check r != 3L;
+            ^
+DONE
+
+ERR:

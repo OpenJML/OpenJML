@@ -1,0 +1,31 @@
+Proving methods in TestThreadGroup
+Starting proof of TestThreadGroup.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.create() with prover !!!! - no warnings
+Starting proof of TestThreadGroup.query(ThreadGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.query(ThreadGroup) with prover !!!! - no warnings
+Starting proof of TestThreadGroup.lists(ThreadGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.lists(ThreadGroup) with prover !!!! - no warnings
+Starting proof of TestThreadGroup.settings(ThreadGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.settings(ThreadGroup) with prover !!!! - no warnings
+Starting proof of TestThreadGroup.stop(ThreadGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.stop(ThreadGroup) with prover !!!! - no warnings
+Starting proof of TestThreadGroup.suspend(ThreadGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.suspend(ThreadGroup) with prover !!!! - no warnings
+Starting proof of TestThreadGroup.resume(ThreadGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.resume(ThreadGroup) with prover !!!! - no warnings
+Starting proof of TestThreadGroup.nullParent(@Nullable ThreadGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.nullParent(@Nullable ThreadGroup) with prover !!!! - no warnings
+Starting proof of TestThreadGroup.nullList(ThreadGroup,Thread @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadGroup.nullList(ThreadGroup,Thread @Nullable []) with prover !!!! - no warnings
+Completed proving methods in TestThreadGroup
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ThreadGroup/TestThreadGroup.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.

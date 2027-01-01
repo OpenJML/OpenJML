@@ -1,0 +1,13 @@
+Proving methods in TestAbstractResourceBundleProvider
+Proving methods in TestAbstractResourceBundleProvider.Sample
+Starting proof of TestAbstractResourceBundleProvider.Sample.Sample() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractResourceBundleProvider.Sample.Sample() with prover !!!! - no warnings
+Completed proving methods in TestAbstractResourceBundleProvider.Sample
+Starting proof of TestAbstractResourceBundleProvider.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractResourceBundleProvider.sample() with prover !!!! - no warnings
+Starting proof of TestAbstractResourceBundleProvider.use(java.util.spi.AbstractResourceBundleProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractResourceBundleProvider.use(java.util.spi.AbstractResourceBundleProvider) with prover !!!! - no warnings
+Completed proving methods in TestAbstractResourceBundleProvider

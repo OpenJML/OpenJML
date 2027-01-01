@@ -1,0 +1,10 @@
+Proving methods in TestWildcardType
+Proving methods in TestWildcardType.Lists
+Starting proof of TestWildcardType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWildcardType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestWildcardType.Lists
+Starting proof of TestWildcardType.bounds(reflect.WildcardType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWildcardType.bounds(reflect.WildcardType) with prover !!!! - no warnings
+Completed proving methods in TestWildcardType

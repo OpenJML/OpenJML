@@ -40,24 +40,24 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Test.empty(java.util.Set<Integer>) with prover !!!! - no warnings
 Starting proof of Test.wrong_empty() with prover !!!!
-test/gitbug1431_specs/Test.java:22: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method wrong_empty
+test/gitbug1431_specs/Test.java:22: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:89:) in method wrong_empty
   static void wrong_empty() { Iterator<Integer> it = new ArrayList<Integer>().iterator(); it.next(); } // ERROR
                                                                                                  ^
-$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: test/gitbug1431_specs/Test.java:22:
+$SPECS/java/util/Iterator.jml:89: verify: Associated declaration: test/gitbug1431_specs/Test.java:22:
     E next();
       ^
-$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements
+$SPECS/java/util/Iterator.jml:84: verify: Precondition conjunct is false: moreElements
       @     recommends moreElements else NoSuchElementException;
                        ^
 Completed proof of Test.wrong_empty() with prover !!!! - with warnings
 Starting proof of Test.wrong_unknown(java.util.List<Integer>) with prover !!!!
-test/gitbug1431_specs/Test.java:23: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method wrong_unknown
+test/gitbug1431_specs/Test.java:23: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:89:) in method wrong_unknown
   static void wrong_unknown(List<Integer> l) { l.iterator().next(); } // ERROR
                                                                 ^
-$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: test/gitbug1431_specs/Test.java:23:
+$SPECS/java/util/Iterator.jml:89: verify: Associated declaration: test/gitbug1431_specs/Test.java:23:
     E next();
       ^
-$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements
+$SPECS/java/util/Iterator.jml:84: verify: Precondition conjunct is false: moreElements
       @     recommends moreElements else NoSuchElementException;
                        ^
 Completed proof of Test.wrong_unknown(java.util.List<Integer>) with prover !!!! - with warnings

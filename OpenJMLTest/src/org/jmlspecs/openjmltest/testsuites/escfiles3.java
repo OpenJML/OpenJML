@@ -291,6 +291,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("-classpath", "test/gitbug1257b" + sep + "libs/junit-4.13.2.jar" + sep + "libs/hamcrest-core-1.3.jar");
     }
 
+    // a[i..j].f in frames, null receivers in reads and frames, and new elements in a[*].f (#1569)
+    @Test
+    public void gitbug1569() {
+        helpEscSimple();
+    }
+
     // A bad option value is warned about once per run, not once per method (#1249)
     @Test
     public void gitbug1249() {
@@ -1236,6 +1242,72 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--trace");
     }
 
+    // Counterexamples with lambda expressions whose text has unbalanced parentheses or quotes (#1511)
+    @Test
+    public void gitbug1511() {
+        helpEscSimple();
+    }
+
+    // \old of a pure method that reads array elements uses the elements of the pre-state (#1512)
+    @Test
+    public void gitbug1512() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // assignable t.*, where the type of t is a type variable (#1513)
+    @Test
+    public void gitbug1513() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // remove(Object) of the collection classes compares with equals (#1520)
+    @Test
+    public void gitbug1520() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // Only some queues add an element at the end (#1521)
+    @Test
+    public void gitbug1521() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // addFirst and addLast of a set need not add an element (#1530)
+    @Test
+    public void gitbug1530() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // The postconditions of Set.removeAll are about the set (#1531)
+    @Test
+    public void gitbug1531() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // A change of one collection leaves the others unchanged (#1533)
+    @Test
+    public void gitbug1533() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // Model fields of a value whose type is a type variable bounded by another type variable (#1534)
+    @Test
+    public void gitbug1534() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // Calls of signature-polymorphic methods; also a RAC test in racfiles (#1543)
+    @Test
+    public void gitbug1543() {
+        helpEscSimple();
+    }
+
+    // JML modifiers after 'sealed' and 'non-sealed' (#1544)
+    @Test
+    public void gitbug1544() {
+        helpEscSimple();
+    }
+
     // Only the classes of listed files are verified; the specifications of other source files are used (#1518)
     @Test
     public void gitbug1518() {
@@ -1270,6 +1342,27 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // The values of Boolean.TRUE and Boolean.FALSE, by booleanValue() and theBoolean (#1548)
+    @Test
+    public void gitbug1548_esc() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    // A boxed boolean is Boolean.TRUE or Boolean.FALSE (#1554)
+    @Test
+    public void gitbug1554() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    // Boxing and valueOf give the cached object for small integral values and characters (#1554)
+    @Test
+    public void gitbug1554_cache() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
     // A method containing a class whose method inherits the same specification cases (#1529)
     @Test
     public void gitbug1529_esc() {
@@ -1297,6 +1390,13 @@ public class escfiles3 extends EscBaseFiles {
     // Varargs constructors (#1546)
     @Test
     public void gitbug1546() {
+        helpEscSimple();
+    }
+
+    // assignable t.*, where the type of t is a type variable, with nested and multiple bounds (#1513)
+    @Test
+    public void gitbug1513_bounds() {
+        expectedExit = 6;
         helpEscSimple();
     }
 }

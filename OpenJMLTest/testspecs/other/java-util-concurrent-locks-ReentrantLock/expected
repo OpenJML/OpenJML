@@ -1,0 +1,55 @@
+Proving methods in TestReentrantLock
+Proving methods in TestReentrantLock.Sub
+Starting proof of TestReentrantLock.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.Sub.owner() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReentrantLock.Sub.owner() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.Sub.queued() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReentrantLock.Sub.queued() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.Sub.waiting(java.util.concurrent.locks.Condition) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReentrantLock.Sub.waiting(java.util.concurrent.locks.Condition) with prover !!!! - no warnings
+Completed proving methods in TestReentrantLock.Sub
+Starting proof of TestReentrantLock.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.construct() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.construct_fair(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.construct_fair(boolean) with prover !!!! - no warnings
+Starting proof of TestReentrantLock.lock_unlock() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.lock_unlock() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.tryLock() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.tryLock() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.tryLock_time() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.tryLock_time() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.lockInterruptibly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.lockInterruptibly() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.newCondition() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.newCondition() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.hasWaiters() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.hasWaiters() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.queued(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.queued(Thread) with prover !!!! - no warnings
+Starting proof of TestReentrantLock.hasQueuedThread_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.hasQueuedThread_null() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.hasWaiters_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.hasWaiters_null() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.sub() with prover !!!! - no warnings
+Starting proof of TestReentrantLock.sub_waiting() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantLock.sub_waiting() with prover !!!! - no warnings
+Completed proving methods in TestReentrantLock

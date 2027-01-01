@@ -1,0 +1,8 @@
+Proving methods in TestBlockingQueue
+Starting proof of TestBlockingQueue.put(java.util.concurrent.BlockingQueue<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBlockingQueue.put(java.util.concurrent.BlockingQueue<String>,String) with prover !!!! - no warnings
+Starting proof of TestBlockingQueue.offerTake(java.util.concurrent.ArrayBlockingQueue<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBlockingQueue.offerTake(java.util.concurrent.ArrayBlockingQueue<String>,String) with prover !!!! - no warnings
+Completed proving methods in TestBlockingQueue

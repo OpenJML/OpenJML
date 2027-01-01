@@ -1,0 +1,17 @@
+Proving methods in TestMethodHandleProxies
+Starting proof of TestMethodHandleProxies.wrap(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleProxies.wrap(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandleProxies.unwrap(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleProxies.unwrap(Object) with prover !!!! - no warnings
+Starting proof of TestMethodHandleProxies.notWrapper() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleProxies.notWrapper() with prover !!!! - no warnings
+Starting proof of TestMethodHandleProxies.noType() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleProxies.noType() with prover !!!! - no warnings
+Starting proof of TestMethodHandleProxies.nullTarget(invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleProxies.nullTarget(invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Completed proving methods in TestMethodHandleProxies

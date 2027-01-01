@@ -1,0 +1,23 @@
+Proving methods in TestProcess
+Starting proof of TestProcess.waitFor(Process) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcess.waitFor(Process) with prover !!!! - no warnings
+Starting proof of TestProcess.streams(Process) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcess.streams(Process) with prover !!!! - no warnings
+Starting proof of TestProcess.readers(Process) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcess.readers(Process) with prover !!!! - no warnings
+Starting proof of TestProcess.information(Process) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcess.information(Process) with prover !!!! - no warnings
+Starting proof of TestProcess.destroy(Process) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcess.destroy(Process) with prover !!!! - no warnings
+Starting proof of TestProcess.nullUnit(Process,java.util.concurrent.@Nullable TimeUnit) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcess.nullUnit(Process,java.util.concurrent.@Nullable TimeUnit) with prover !!!! - no warnings
+Starting proof of TestProcess.nullCharset(Process,java.nio.charset.@Nullable Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProcess.nullCharset(Process,java.nio.charset.@Nullable Charset) with prover !!!! - no warnings
+Completed proving methods in TestProcess

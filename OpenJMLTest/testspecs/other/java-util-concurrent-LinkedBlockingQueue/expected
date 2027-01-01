@@ -1,0 +1,80 @@
+Proving methods in TestLinkedBlockingQueue
+Starting proof of TestLinkedBlockingQueue.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.empty() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.offer(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.offer(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.order(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.order(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.elementEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.elementEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.removeEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.removeEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.offerNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.offerNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.contains(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.contains(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.removeAbsent(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.removeAbsent(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.removePresent(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.removePresent(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.clear(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.clear(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.fromCollection(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.fromCollection(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.fromNull(java.util.@Nullable ArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.fromNull(java.util.@Nullable ArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.removeIfNull(java.util.function.@Nullable Predicate<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.removeIfNull(java.util.function.@Nullable Predicate<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.removeIf(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.removeIf(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.toArray(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.toArray(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.put(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.put(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.timed(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.timed(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.pollTimeout() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.pollTimeout() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.drain(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.drain(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.drainSome(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.drainSome(String,String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.drainSelf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.drainSelf() with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.drainNull(java.util.@Nullable ArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.drainNull(java.util.@Nullable ArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.capacity(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.capacity(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.fullOffer(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.fullOffer(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.fullAdd(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.fullAdd(String) with prover !!!! - no warnings
+Starting proof of TestLinkedBlockingQueue.badCapacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedBlockingQueue.badCapacity(int) with prover !!!! - no warnings
+Completed proving methods in TestLinkedBlockingQueue

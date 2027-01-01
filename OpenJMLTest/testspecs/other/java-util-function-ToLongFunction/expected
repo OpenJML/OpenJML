@@ -1,0 +1,27 @@
+Proving methods in TestToLongFunction
+Proving methods in TestToLongFunction.Impl
+Starting proof of TestToLongFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToLongFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestToLongFunction.Impl.applyAsLong(Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestToLongFunction.Impl.applyAsLong(Object) with prover !!!! - no warnings
+Completed proving methods in TestToLongFunction.Impl
+Starting proof of TestToLongFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToLongFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestToLongFunction.arbitrary(java.util.function.ToLongFunction<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToLongFunction.arbitrary(java.util.function.ToLongFunction<Object>) with prover !!!! - no warnings
+Starting proof of TestToLongFunction.wrong_arbitrary(java.util.function.ToLongFunction<Object>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ToLongFunction/TestToLongFunction.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 3L;
+            ^
+Completed proof of TestToLongFunction.wrong_arbitrary(java.util.function.ToLongFunction<Object>) with prover !!!! - with warnings
+Starting proof of TestToLongFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ToLongFunction/TestToLongFunction.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 3L;
+            ^
+Completed proof of TestToLongFunction.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestToLongFunction
+2 verification failures

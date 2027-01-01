@@ -48,16 +48,9 @@ $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:95: verify: Precondition co
                                                         ^
 Completed proof of TestJava.addAndGet() with prover !!!! - with warnings
 Starting proof of TestJava.toNanos() with prover !!!!
-test/gitbug1359/TestJava.java:29: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:48:) in method toNanos
-        TimeUnit.DAYS.toNanos(Long.MIN_VALUE); // ERROR
-                             ^
-$SPECS/java/util/concurrent/TimeUnit.jml:48: verify: Associated declaration: test/gitbug1359/TestJava.java:29:
-  public long toNanos(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:45: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * this._scale <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * this._scale <= Long.MAX_VALUE;
-                                                       ^
-Completed proof of TestJava.toNanos() with prover !!!! - with warnings
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.toNanos() with prover !!!! - no warnings
 Starting proof of TestJava.inRange(java.util.concurrent.atomic.AtomicInteger) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -89,4 +82,4 @@ test/gitbug1359/TestJava.java:74: verify: The prover cannot establish an asserti
             ^
 Completed proof of TestJava.consistent() with prover !!!! - with warnings
 Completed proving methods in TestJava
-17 verification failures
+14 verification failures

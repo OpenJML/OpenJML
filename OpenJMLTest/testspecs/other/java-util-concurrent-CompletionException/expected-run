@@ -1,0 +1,58 @@
+OUT:
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:48: verify: JML assertion is false
+            //@ check msg0 != null;
+                ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:61: verify: JML assertion is false
+            //@ check this.getCause() != null;
+                ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:54: verify: JML assertion is false
+            //@ check !((message == null ? msg0 == null : message.equals(msg0)));
+                ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:66: verify: JML assertion is false
+            //@ check this.getCause() != null;
+                ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:54: verify: JML assertion is false
+            //@ check !((message == null ? msg0 == null : message.equals(msg0)));
+                ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:66: verify: JML assertion is false
+            //@ check this.getCause() != null;
+                ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:132: verify: JML assertion is false
+        //@ check !(msg0.equals("m"));
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:138: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:147: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:158: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:168: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:179: verify: JML assertion is false
+        //@ check !(msg2.equals("m"));
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:189: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:196: verify: JML assertion is false
+        //@ check msg0 == null;
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:202: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:211: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:222: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-util-concurrent-CompletionException/TestCompletionException.java:232: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

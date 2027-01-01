@@ -1,0 +1,83 @@
+Proving methods in TestLocale
+Starting proof of TestLocale.make() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.make() with prover !!!! - no warnings
+Starting proof of TestLocale.ofNull1() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.ofNull1() with prover !!!! - no warnings
+Starting proof of TestLocale.ofNull2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.ofNull2() with prover !!!! - no warnings
+Starting proof of TestLocale.ofNull3() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.ofNull3() with prover !!!! - no warnings
+Starting proof of TestLocale.tagNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.tagNull() with prover !!!! - no warnings
+Starting proof of TestLocale.defaults(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.defaults(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocale.categoryNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.categoryNull() with prover !!!! - no warnings
+Starting proof of TestLocale.setNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.setNull() with prover !!!! - no warnings
+Starting proof of TestLocale.extensions(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.extensions(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocale.badKey(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.badKey(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocale.badType(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.badType(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocale.typeNull(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.typeNull(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocale.names(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.names(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocale.displayNull(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.displayNull(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocale.caseFold() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.caseFold() with prover !!!! - no warnings
+Starting proof of TestLocale.caseFoldNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.caseFoldNull() with prover !!!! - no warnings
+Starting proof of TestLocale.countries() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.countries() with prover !!!! - no warnings
+Starting proof of TestLocale.build(java.util.Locale) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.build(java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocale.builderNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.builderNull() with prover !!!! - no warnings
+Starting proof of TestLocale.keyNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.keyNull() with prover !!!! - no warnings
+Starting proof of TestLocale.attributeNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.attributeNull() with prover !!!! - no warnings
+Starting proof of TestLocale.range() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.range() with prover !!!! - no warnings
+Starting proof of TestLocale.rangeNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.rangeNull() with prover !!!! - no warnings
+Starting proof of TestLocale.badWeight() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.badWeight() with prover !!!! - no warnings
+Starting proof of TestLocale.parseNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.parseNull() with prover !!!! - no warnings
+Starting proof of TestLocale.match() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.match() with prover !!!! - no warnings
+Starting proof of TestLocale.lookupNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocale.lookupNull() with prover !!!! - no warnings
+Completed proving methods in TestLocale

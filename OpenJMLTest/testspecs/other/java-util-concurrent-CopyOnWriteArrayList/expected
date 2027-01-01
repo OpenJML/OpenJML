@@ -1,0 +1,62 @@
+Proving methods in TestCopyOnWriteArrayList
+Starting proof of TestCopyOnWriteArrayList.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.empty() with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.ofList(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.ofList(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.ofArray(String[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.ofArray(String[]) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.add(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.add(String,String) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.addAt(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.addAt(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.set(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.set(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.addIfAbsent(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.addIfAbsent(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.addIfPresent(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.addIfPresent(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.addAllAbsent(java.util.concurrent.CopyOnWriteArrayList<String>,java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.addAllAbsent(java.util.concurrent.CopyOnWriteArrayList<String>,java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.indexFrom(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.indexFrom(java.util.concurrent.CopyOnWriteArrayList<String>,String) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.ends(java.util.concurrent.CopyOnWriteArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.ends(java.util.concurrent.CopyOnWriteArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.copy(java.util.concurrent.CopyOnWriteArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.copy(java.util.concurrent.CopyOnWriteArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.clear(java.util.concurrent.CopyOnWriteArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.clear(java.util.concurrent.CopyOnWriteArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.getBad(java.util.concurrent.CopyOnWriteArrayList<String>,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.getBad(java.util.concurrent.CopyOnWriteArrayList<String>,int) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.indexBad(java.util.concurrent.CopyOnWriteArrayList<String>,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.indexBad(java.util.concurrent.CopyOnWriteArrayList<String>,int) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.lastIndexBad(java.util.concurrent.CopyOnWriteArrayList<String>,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.lastIndexBad(java.util.concurrent.CopyOnWriteArrayList<String>,int) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.getFirstOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.getFirstOfEmpty() with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.nullArray(String @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.nullArray(String @Nullable []) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.nullCollection(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.nullCollection(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Starting proof of TestCopyOnWriteArrayList.addAllAbsentNull(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCopyOnWriteArrayList.addAllAbsentNull(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Completed proving methods in TestCopyOnWriteArrayList

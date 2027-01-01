@@ -1,0 +1,17 @@
+Proving methods in java.util.function.LongPredicate
+Starting proof of java.util.function.LongPredicate.test(long) with prover !!!!
+Completed proof of java.util.function.LongPredicate.test(long) with prover !!!! - no warnings
+Starting proof of java.util.function.LongPredicate.and(java.util.function.@Nullable LongPredicate) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.LongPredicate.and(java.util.function.@Nullable LongPredicate) with prover !!!! - no warnings
+Starting proof of java.util.function.LongPredicate.negate() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.LongPredicate.negate() with prover !!!! - no warnings
+Starting proof of java.util.function.LongPredicate.or(java.util.function.@Nullable LongPredicate) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.LongPredicate.or(java.util.function.@Nullable LongPredicate) with prover !!!! - no warnings
+Proving methods in java.util.function.LongPredicate.Pure
+Starting proof of java.util.function.LongPredicate.Pure.test(long) with prover !!!!
+Completed proof of java.util.function.LongPredicate.Pure.test(long) with prover !!!! - no warnings
+Completed proving methods in java.util.function.LongPredicate.Pure
+Completed proving methods in java.util.function.LongPredicate

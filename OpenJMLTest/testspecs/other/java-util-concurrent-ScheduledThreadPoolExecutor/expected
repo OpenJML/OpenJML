@@ -1,0 +1,14 @@
+Proving methods in TestScheduledThreadPoolExecutor
+Starting proof of TestScheduledThreadPoolExecutor.construct(java.util.concurrent.ThreadFactory,java.util.concurrent.RejectedExecutionHandler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScheduledThreadPoolExecutor.construct(java.util.concurrent.ThreadFactory,java.util.concurrent.RejectedExecutionHandler) with prover !!!! - no warnings
+Starting proof of TestScheduledThreadPoolExecutor.construct_bad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScheduledThreadPoolExecutor.construct_bad() with prover !!!! - no warnings
+Starting proof of TestScheduledThreadPoolExecutor.policies() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScheduledThreadPoolExecutor.policies() with prover !!!! - no warnings
+Starting proof of TestScheduledThreadPoolExecutor.schedule_bad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScheduledThreadPoolExecutor.schedule_bad() with prover !!!! - no warnings
+Completed proving methods in TestScheduledThreadPoolExecutor

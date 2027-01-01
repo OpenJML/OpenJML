@@ -1,0 +1,8 @@
+Proving methods in TestSynchronousQueue
+Starting proof of TestSynchronousQueue.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSynchronousQueue.empty() with prover !!!! - no warnings
+Starting proof of TestSynchronousQueue.offerNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSynchronousQueue.offerNull(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestSynchronousQueue

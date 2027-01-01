@@ -1,0 +1,28 @@
+Proving methods in TestExecutors
+Starting proof of TestExecutors.pools(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutors.pools(int) with prover !!!! - no warnings
+Starting proof of TestExecutors.more_pools() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutors.more_pools() with prover !!!! - no warnings
+Starting proof of TestExecutors.scheduled() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutors.scheduled() with prover !!!! - no warnings
+Starting proof of TestExecutors.wrappers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutors.wrappers() with prover !!!! - no warnings
+Starting proof of TestExecutors.bad_sizes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutors.bad_sizes() with prover !!!! - no warnings
+Starting proof of TestExecutors.nulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutors.nulls() with prover !!!! - no warnings
+Starting proof of TestExecutors.callables() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutors.callables() with prover !!!! - no warnings
+Starting proof of TestExecutors.privileged() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutors.privileged() with prover !!!! - no warnings
+Completed proving methods in TestExecutors
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-Executors/TestExecutors.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.

@@ -1,0 +1,68 @@
+Proving methods in TestSpliterators
+Starting proof of TestSpliterators.empties() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.empties() with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofObjects(Object[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofObjects(Object[]) with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofObjectRange(Object[],int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofObjectRange(Object[],int,int) with prover !!!! - no warnings
+Starting proof of TestSpliterators.badObjectRange(Object[],int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.badObjectRange(Object[],int) with prover !!!! - no warnings
+Starting proof of TestSpliterators.nullObjects(Object @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.nullObjects(Object @Nullable []) with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofInts(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofInts(int[]) with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofIntRange(int[],int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofIntRange(int[],int,int) with prover !!!! - no warnings
+Starting proof of TestSpliterators.badIntRange(int[],int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.badIntRange(int[],int) with prover !!!! - no warnings
+Starting proof of TestSpliterators.nullInts(int @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.nullInts(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofLongs(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofLongs(long[]) with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofLongRange(long[],int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofLongRange(long[],int,int) with prover !!!! - no warnings
+Starting proof of TestSpliterators.badLongRange(long[],int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.badLongRange(long[],int) with prover !!!! - no warnings
+Starting proof of TestSpliterators.nullLongs(long @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.nullLongs(long @Nullable []) with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofDoubles(double[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofDoubles(double[]) with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofDoubleRange(double[],int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofDoubleRange(double[],int,int) with prover !!!! - no warnings
+Starting proof of TestSpliterators.badDoubleRange(double[],int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.badDoubleRange(double[],int) with prover !!!! - no warnings
+Starting proof of TestSpliterators.nullDoubles(double @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.nullDoubles(double @Nullable []) with prover !!!! - no warnings
+Starting proof of TestSpliterators.ofIterator(java.util.Iterator<String>,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.ofIterator(java.util.Iterator<String>,long) with prover !!!! - no warnings
+Starting proof of TestSpliterators.nullIterator(java.util.@Nullable Iterator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.nullIterator(java.util.@Nullable Iterator<String>) with prover !!!! - no warnings
+Starting proof of TestSpliterators.nullSpliterator(java.util.@Nullable Spliterator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.nullSpliterator(java.util.@Nullable Spliterator<String>) with prover !!!! - no warnings
+Starting proof of TestSpliterators.nullCollection(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.nullCollection(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Starting proof of TestSpliterators.toIterator(java.util.Spliterator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSpliterators.toIterator(java.util.Spliterator<String>) with prover !!!! - no warnings
+Completed proving methods in TestSpliterators

@@ -1,0 +1,53 @@
+Proving methods in TestLinkedHashSet
+Starting proof of TestLinkedHashSet.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.empty() with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.capacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.capacity(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.badCapacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.badCapacity(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.badCapacity2(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.badCapacity2(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.badNumber(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.badNumber(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.badLoad(float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.badLoad(float) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.nullCollection(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.nullCollection(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.ofSet(java.util.LinkedHashSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.ofSet(java.util.LinkedHashSet<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.ofList(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.ofList(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.addFirst(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.addFirst(String) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.addLast(java.util.LinkedHashSet<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.addLast(java.util.LinkedHashSet<String>,String) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.ends(java.util.LinkedHashSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.ends(java.util.LinkedHashSet<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.reversed(java.util.LinkedHashSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.reversed(java.util.LinkedHashSet<String>) with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.getFirstOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.getFirstOfEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.getLastOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.getLastOfEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.removeFirstOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.removeFirstOfEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedHashSet.removeLastOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashSet.removeLastOfEmpty() with prover !!!! - no warnings
+Completed proving methods in TestLinkedHashSet

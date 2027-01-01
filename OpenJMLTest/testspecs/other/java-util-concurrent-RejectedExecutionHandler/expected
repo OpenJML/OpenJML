@@ -1,0 +1,5 @@
+Proving methods in TestRejectedExecutionHandler
+Starting proof of TestRejectedExecutionHandler.rejected(java.util.concurrent.RejectedExecutionHandler,Runnable,java.util.concurrent.ThreadPoolExecutor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRejectedExecutionHandler.rejected(java.util.concurrent.RejectedExecutionHandler,Runnable,java.util.concurrent.ThreadPoolExecutor) with prover !!!! - no warnings
+Completed proving methods in TestRejectedExecutionHandler

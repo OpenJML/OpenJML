@@ -1,0 +1,19 @@
+Proving methods in TestAbstractExecutorService
+Proving methods in TestAbstractExecutorService.Direct
+Starting proof of TestAbstractExecutorService.Direct.Direct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractExecutorService.Direct.Direct() with prover !!!! - no warnings
+Completed proving methods in TestAbstractExecutorService.Direct
+Starting proof of TestAbstractExecutorService.submit(java.util.concurrent.AbstractExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractExecutorService.submit(java.util.concurrent.AbstractExecutorService) with prover !!!! - no warnings
+Starting proof of TestAbstractExecutorService.submit_null(java.util.concurrent.AbstractExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractExecutorService.submit_null(java.util.concurrent.AbstractExecutorService) with prover !!!! - no warnings
+Starting proof of TestAbstractExecutorService.invokeAll(java.util.concurrent.AbstractExecutorService,java.util.Collection<java.util.concurrent.Callable<Object>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractExecutorService.invokeAll(java.util.concurrent.AbstractExecutorService,java.util.Collection<java.util.concurrent.Callable<Object>>) with prover !!!! - no warnings
+Starting proof of TestAbstractExecutorService.invokeAny_null(java.util.concurrent.AbstractExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractExecutorService.invokeAny_null(java.util.concurrent.AbstractExecutorService) with prover !!!! - no warnings
+Completed proving methods in TestAbstractExecutorService

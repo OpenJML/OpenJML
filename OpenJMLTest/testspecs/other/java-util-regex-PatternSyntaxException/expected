@@ -1,0 +1,14 @@
+Proving methods in TestPatternSyntaxException
+Starting proof of TestPatternSyntaxException.construct(@Nullable String,@Nullable String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternSyntaxException.construct(@Nullable String,@Nullable String,int) with prover !!!! - no warnings
+Starting proof of TestPatternSyntaxException.construct_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternSyntaxException.construct_null() with prover !!!! - no warnings
+Starting proof of TestPatternSyntaxException.message() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternSyntaxException.message() with prover !!!! - no warnings
+Starting proof of TestPatternSyntaxException.initCause() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternSyntaxException.initCause() with prover !!!! - no warnings
+Completed proving methods in TestPatternSyntaxException

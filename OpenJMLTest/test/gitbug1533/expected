@@ -1,0 +1,31 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.clearSet(java.util.HashSet<String>,java.util.HashSet<String>) with prover !!!!
+test/gitbug1533/Test.java:10: verify: The prover cannot establish an assertion (Assert) in method clearSet
+        //@ check c.isEmpty(); // ERROR
+            ^
+Completed proof of Test.clearSet(java.util.HashSet<String>,java.util.HashSet<String>) with prover !!!! - with warnings
+Starting proof of Test.addToSet(java.util.HashSet<String>,java.util.HashSet<String>,String) with prover !!!!
+test/gitbug1533/Test.java:17: verify: The prover cannot establish an assertion (Assert) in method addToSet
+        //@ check c.isEmpty(); // ERROR
+            ^
+Completed proof of Test.addToSet(java.util.HashSet<String>,java.util.HashSet<String>,String) with prover !!!! - with warnings
+Starting proof of Test.clearDeque(java.util.ArrayDeque<String>,java.util.ArrayDeque<String>) with prover !!!!
+test/gitbug1533/Test.java:24: verify: The prover cannot establish an assertion (Assert) in method clearDeque
+        //@ check c.isEmpty(); // ERROR
+            ^
+Completed proof of Test.clearDeque(java.util.ArrayDeque<String>,java.util.ArrayDeque<String>) with prover !!!! - with warnings
+Starting proof of Test.clearList(java.util.ArrayList<String>,java.util.ArrayList<String>) with prover !!!!
+test/gitbug1533/Test.java:31: verify: The prover cannot establish an assertion (Assert) in method clearList
+        //@ check c.isEmpty(); // ERROR
+            ^
+Completed proof of Test.clearList(java.util.ArrayList<String>,java.util.ArrayList<String>) with prover !!!! - with warnings
+Starting proof of Test.clearCollection(java.util.Collection<String>,java.util.Collection<String>) with prover !!!!
+test/gitbug1533/Test.java:38: verify: The prover cannot establish an assertion (Assert) in method clearCollection
+        //@ check c.values == \old(c.values); // ERROR
+            ^
+Completed proof of Test.clearCollection(java.util.Collection<String>,java.util.Collection<String>) with prover !!!! - with warnings
+Completed proving methods in Test
+5 verification failures

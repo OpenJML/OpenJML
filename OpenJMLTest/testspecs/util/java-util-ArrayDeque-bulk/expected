@@ -12,19 +12,25 @@ Starting proof of TestArrayDequeBulk.cloned() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestArrayDequeBulk.cloned() with prover !!!! - no warnings
 Starting proof of TestArrayDequeBulk.wrong_addAll() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_addAll
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_addAll
         //@ check a.size() == 2;
             ^
 Completed proof of TestArrayDequeBulk.wrong_addAll() with prover !!!! - with warnings
 Starting proof of TestArrayDequeBulk.wrong_addAllOrder() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_addAllOrder
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_addAllOrder
         //@ check a.getFirst() == 3;
             ^
 Completed proof of TestArrayDequeBulk.wrong_addAllOrder() with prover !!!! - with warnings
 Starting proof of TestArrayDequeBulk.wrong_removeIf() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_removeIf
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque-bulk/TestArrayDequeBulk.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_removeIf
         //@ check a.size() == 2;
             ^
 Completed proof of TestArrayDequeBulk.wrong_removeIf() with prover !!!! - with warnings
+Starting proof of TestArrayDequeBulk.spliterators(java.util.ArrayDeque<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDequeBulk.spliterators(java.util.ArrayDeque<String>) with prover !!!! - no warnings
+Starting proof of TestArrayDequeBulk.spliterators(java.util.HashSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDequeBulk.spliterators(java.util.HashSet<String>) with prover !!!! - no warnings
 Completed proving methods in TestArrayDequeBulk
 3 verification failures

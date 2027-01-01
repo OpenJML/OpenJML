@@ -1,0 +1,104 @@
+Proving methods in TestIntStreamMore
+Starting proof of TestIntStreamMore.make(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.make(int[]) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.ofNull(int @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.ofNull(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.limits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.limits() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.badLimit(java.util.stream.IntStream,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.badLimit(java.util.stream.IntStream,long) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.badSkip(java.util.stream.IntStream,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.badSkip(java.util.stream.IntStream,long) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.map(java.util.function.IntUnaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.map(java.util.function.IntUnaryOperator) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.filter(java.util.function.IntPredicate) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.filter(java.util.function.IntPredicate) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.filterNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.filterNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.mapNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.mapNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.peekNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.peekNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.flatMapNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.flatMapNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.forEachNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.forEachNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.takeWhileNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.takeWhileNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.dropWhileNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.dropWhileNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.mapMultiNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.mapMultiNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.anyMatchNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.anyMatchNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.mapToObjNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.mapToObjNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.reduceNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.reduceNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.collectNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.collectNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.emptyResults() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.emptyResults() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.extremes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.extremes() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.match() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.match() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.reduce(java.util.function.IntBinaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.reduce(java.util.function.IntBinaryOperator) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.array() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.array() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.concat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.concat() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.concatNull(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.concatNull(java.util.stream.IntStream) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.build() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.build() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.addAfterBuild() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.addAfterBuild() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.infinite() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.infinite() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.generateNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.generateNull() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.iterateNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.iterateNull() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.range(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.range(int,int) with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.minimum() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.minimum() with prover !!!! - no warnings
+Starting proof of TestIntStreamMore.effects(java.util.stream.IntStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStreamMore.effects(java.util.stream.IntStream) with prover !!!! - no warnings
+Completed proving methods in TestIntStreamMore

@@ -566,6 +566,12 @@ public class racfiles extends RacBase {
         helpCompileRun("L");
     }
 
+    @Test
+    public void gitbug1517() {
+        // Postconditions about an argument that is a lambda or method reference (#1517)
+        helpCompileRun("Args");
+    }
+
     // The program of gitbug1207, at runtime
     @Test
     public void gitbug1207_rac() {
@@ -1176,6 +1182,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1488_represents", "test/gitbug1488_represents", "A");
     }
 
+    // Boolean's model field theBoolean, and the library clauses that use it
+    @Test
+    public void gitbug1548() {
+        helpRac("test/gitbug1548", "test/gitbug1548", "A");
+    }
+
     @Test
     public void gitbug1488_libSkip() {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip",
@@ -1312,6 +1324,12 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1464() {
         helpRac("test/gitbug1464/TestJava.java", "test/gitbug1464", "TestJava");
+    }
+
+    // Calls of signature-polymorphic methods; also an ESC test in escfiles3 (#1543)
+    @Test
+    public void gitbug1543() {
+        helpRac("test/gitbug1543/TestJava.java", "test/gitbug1543", "TestJava");
     }
 
     // \nonnullelements of the built-in types \seq, \array, \set and \map (#1361)

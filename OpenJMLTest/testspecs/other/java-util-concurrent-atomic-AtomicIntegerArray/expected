@@ -1,0 +1,139 @@
+Proving methods in TestAtomicIntegerArray
+Starting proof of TestAtomicIntegerArray.construct_length(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.construct_length(int) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.construct_array(int[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.construct_array(int[]) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.construct_copy() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.construct_copy() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.construct_negative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.construct_negative() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.construct_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.construct_null() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.get_high() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.get_high() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.set_low() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.set_low() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.compareAndSet_high() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.compareAndSet_high() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.others(java.util.concurrent.atomic.AtomicIntegerArray,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.others(java.util.concurrent.atomic.AtomicIntegerArray,int,int) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.set() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.lazySet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.lazySet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.setPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.setPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.setOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.setOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.setRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.setRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.compareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.compareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.compareAndExchange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.compareAndExchange() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.compareAndExchangeAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.compareAndExchangeAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.compareAndExchangeRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.compareAndExchangeRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.weakCompareAndSetPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.weakCompareAndSetPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.weakCompareAndSetVolatile() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.weakCompareAndSetVolatile() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.weakCompareAndSetAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.weakCompareAndSetAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.weakCompareAndSetRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.weakCompareAndSetRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.weakCompareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.weakCompareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getAndUpdate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAndUpdate() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getAndUpdate_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAndUpdate_null() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.updateAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.updateAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.updateAndGet_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.updateAndGet_null() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getAndAccumulate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAndAccumulate() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getAndAccumulate_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAndAccumulate_null() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.accumulateAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.accumulateAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.accumulateAndGet_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.accumulateAndGet_null() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.wrong_getAndUpdate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicIntegerArray/TestAtomicIntegerArray.java:336: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndUpdate
+        //@ check a.get(1) != 2;
+            ^
+Completed proof of TestAtomicIntegerArray.wrong_getAndUpdate() with prover !!!! - with warnings
+Starting proof of TestAtomicIntegerArray.getAndIncrement() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAndIncrement() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getAndDecrement() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAndDecrement() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.incrementAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.incrementAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.decrementAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.decrementAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.getAndAdd() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.getAndAdd() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.addAndGet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.addAndGet() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.arithmetic(java.util.concurrent.atomic.AtomicIntegerArray,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.arithmetic(java.util.concurrent.atomic.AtomicIntegerArray,int,int) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerArray.text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerArray.text() with prover !!!! - no warnings
+Completed proving methods in TestAtomicIntegerArray
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicIntegerArray/TestAtomicIntegerArray.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 verification failure

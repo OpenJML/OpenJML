@@ -1,0 +1,42 @@
+Proving methods in TestDoublePredicate
+Proving methods in TestDoublePredicate.Impl
+Starting proof of TestDoublePredicate.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoublePredicate.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestDoublePredicate.Impl.test(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDoublePredicate.Impl.test(double) with prover !!!! - no warnings
+Completed proving methods in TestDoublePredicate.Impl
+Starting proof of TestDoublePredicate.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoublePredicate.implementation() with prover !!!! - no warnings
+Starting proof of TestDoublePredicate.arbitrary(java.util.function.DoublePredicate) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoublePredicate.arbitrary(java.util.function.DoublePredicate) with prover !!!! - no warnings
+Starting proof of TestDoublePredicate.wrong_arbitrary(java.util.function.DoublePredicate) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoublePredicate/TestDoublePredicate.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check !r;
+            ^
+Completed proof of TestDoublePredicate.wrong_arbitrary(java.util.function.DoublePredicate) with prover !!!! - with warnings
+Starting proof of TestDoublePredicate.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoublePredicate/TestDoublePredicate.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check !r;
+            ^
+Completed proof of TestDoublePredicate.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestDoublePredicate.and() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoublePredicate.and() with prover !!!! - no warnings
+Starting proof of TestDoublePredicate.and_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoublePredicate.and_null() with prover !!!! - no warnings
+Starting proof of TestDoublePredicate.or() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoublePredicate.or() with prover !!!! - no warnings
+Starting proof of TestDoublePredicate.or_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoublePredicate.or_null() with prover !!!! - no warnings
+Starting proof of TestDoublePredicate.negate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoublePredicate.negate() with prover !!!! - no warnings
+Completed proving methods in TestDoublePredicate
+2 verification failures

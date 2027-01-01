@@ -1015,9 +1015,8 @@ public class Utils {
             return interfaces;
         }
 
-        if (ct instanceof Symbol.TypeVariableSymbol) {
+        while (ct instanceof Symbol.TypeVariableSymbol) { // the bound may be a type variable too (#1513)
             ct = ct.type.getUpperBound().tsym;
-            // FIXME - what if bound is also a type variable?
         }
         if (!(ct instanceof ClassSymbol)) return interfaces;
         ClassSymbol c = (ClassSymbol)ct; // FIXME - what if we want the parents of a type variable?
@@ -1753,6 +1752,19 @@ public class Utils {
         }
     }
     
+    /** The fully-qualified signature of a method as a user would write it. It differs from uniqueSymbolName in having no
+     * annotations on the parameter types, which may come from nullness modifiers in the specifications, and in the
+     * name of an anonymous class: p.X.1.run(), as it is printed, not p.X.m()..run() */
+    private String plainSignature(MethodSymbol sym) {
+        String s = sym.toString();
+        int k = s.indexOf('(');
+        if (k >= 0) {
+            var types = sym.type.getParameterTypes().map(t -> t.stripMetadata());
+            s = s.substring(0, k) + "(" + new Type.MethodType(types, null, null, null).argtypes(sym.isVarArgs()) + ")";
+        }
+        return classQualifiedName(sym.owner) + "." + s;
+    }
+
     /** Return null if the method is to be checked, a reason string if it is to be skipped.
      */
     public String filter(JCMethodDecl methodDecl) {
@@ -1763,7 +1775,8 @@ public class Utils {
             fullyQualifiedName = fullyQualifiedName.replace("<init>", constructorName);
             simpleName = simpleName.replace("<init>", constructorName);
         }
-        String fullyQualifiedSig = uniqueSymbolName(methodDecl.sym);
+        // The LSP server uses the first as an item (#1572)
+        String[] signatures = { uniqueSymbolName(methodDecl.sym), plainSignature(methodDecl.sym) };
 
         boolean isConstructor = methodDecl.sym.isConstructor();
 
@@ -1774,7 +1787,7 @@ public class Utils {
         if (methodsToDo != null && !methodsToDo.isEmpty()) {
             boolean selected = false;
             for (String item: methodItems(methodsToDo)) {
-                if (matchItem(item, simpleName, fullyQualifiedName, fullyQualifiedSig, isConstructor) != ItemMatch.NONE) {
+                if (matchItem(item, simpleName, fullyQualifiedName, signatures, isConstructor) != ItemMatch.NONE) {
                     matchedMethodItems.add(item);
                     selected = true;
                 }
@@ -1785,7 +1798,7 @@ public class Utils {
         String excludes = JmlOption.EXCLUDE.value(context);
         if (excludes != null && !excludes.isEmpty()) {
             for (String item: methodItems(excludes)) {
-                switch (matchItem(item, simpleName, fullyQualifiedName, fullyQualifiedSig, isConstructor)) {
+                switch (matchItem(item, simpleName, fullyQualifiedName, signatures, isConstructor)) {
                     case LITERAL: return ("Skipping " + fullyQualifiedName + " because it matches the exclusion " + item); //$NON-NLS-1$ //$NON-NLS-2$
                     case PATTERN: return ("Skipping " + fullyQualifiedName + " because it matches the exclusion pattern " + item); //$NON-NLS-1$ //$NON-NLS-2$
                     case NONE: break;
@@ -1819,22 +1832,26 @@ public class Utils {
      * <li> a regular expression that matches the fully-qualified name or signature
      * </ul> An item with a * is a wildcard pattern if it satisfies both SIGNATURE_CHARS and WILDCARD_STAR.
      */
-    private static ItemMatch matchItem(String item, String simpleName, String qualifiedName, String signature, boolean isConstructor) {
+    private static ItemMatch matchItem(String item, String simpleName, String qualifiedName, String[] signatures, boolean isConstructor) {
         if (isConstructor && item.equals("<init>")) return ItemMatch.LITERAL;
         boolean isWildcard = SIGNATURE_CHARS.matcher(item).matches() && WILDCARD_STAR.matcher(item).find();
         String regex = isWildcard ? Pattern.quote(item).replace("*", "\\E.*\\Q") : Pattern.quote(item);
-        if (item.contains("(") ? Pattern.matches(SIGNATURE_BEGINNING + regex, signature)
+        if (item.contains("(") ? anyMatches(SIGNATURE_BEGINNING + regex, signatures)
                 : Pattern.matches(regex, simpleName) || Pattern.matches(regex, qualifiedName)) {
             return isWildcard ? ItemMatch.PATTERN : ItemMatch.LITERAL;
         }
         // As a regular expression, the () of a signature without parameters is an empty group, which would match every overload
         if (isWildcard || item.endsWith("()")) return ItemMatch.NONE;
         try {
-            if (Pattern.matches(item, signature) || Pattern.matches(item, qualifiedName)) return ItemMatch.PATTERN;
+            if (anyMatches(item, signatures) || Pattern.matches(item, qualifiedName)) return ItemMatch.PATTERN;
         } catch (PatternSyntaxException e) {
             // The item need not be a legal regular expression
         }
         return ItemMatch.NONE;
+    }
+
+    private static boolean anyMatches(String regex, String[] signatures) {
+        return java.util.Arrays.stream(signatures).anyMatch(s -> Pattern.matches(regex, s));
     }
 
     /** The items of the --method option that have matched at least one method */
