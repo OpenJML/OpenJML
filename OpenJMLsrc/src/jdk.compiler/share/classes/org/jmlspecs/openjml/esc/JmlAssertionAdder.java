@@ -1401,7 +1401,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        checkAccessEnabled = pv;
 			    }
 			}
-            allocCounter = 2;
+            // Not less than the value used above, which bounds alloc__ of the objects that exist at entry (#1254)
+            allocCounter = Math.max(2, allocCounter);
             preBodyAllocCounter = allocCounter;
             // \fresh in the body and postconditions means allocated during the body: objects of the precondition
             // evaluation (alloc__ 1..2) are not program allocations (#1392)
@@ -14274,6 +14275,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                             readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>()).add(group);
                                         } else {
                                             anyAssigns = true;
+                                            group.scase = cs;
                                             assignsListsBuffer.add(group);
                                         }
                                     }
@@ -14283,8 +14285,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                         List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(StoreRefGroup.Kind.NOTHING))));
                                 }
                                 if (!anyAssigns) {
-                                    assignsListsBuffer.add(new StoreRefGroup(copy(pre), List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(
-                                        isPure(parentSym) ? StoreRefGroup.Kind.NOTHING : StoreRefGroup.Kind.EVERYTHING))));
+                                    var group = new StoreRefGroup(copy(pre), List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(
+                                        isPure(parentSym) ? StoreRefGroup.Kind.NOTHING : StoreRefGroup.Kind.EVERYTHING)));
+                                    group.scase = cs;
+                                    assignsListsBuffer.add(group);
                                 }
                             }
                         } finally {
@@ -15509,8 +15513,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        // reads clause need not list them, so no frame survives the write (#1300)
 	        if (writesFinalField(writesList)) return treeutils.falseLit;
 	        @SuppressWarnings("unchecked")  // FIXME - do better on the type of havocs
-	        var hasIntersection = simplifyNonDisjoint(pos, readItems, (List<StoreRefGroup>)writesList);
-	        disjoint = treeutils.makeNotSimp(pos, hasIntersection);
+	        var writes = (List<StoreRefGroup>)writesList;
+	        var hasIntersection = simplifyNonDisjoint(pos, readItems, writes);
+	        disjoint = treeutils.makeOrSimp(pos, treeutils.makeNotSimp(pos, hasIntersection), disjointCaseHolds(pos, readItems, writes));
 	        //System.out.println(" RESULT DISJOINT " + disjoint);
 	    } else {
 	        JCExpression hasIntersection = treeutils.falseLit;
@@ -15545,6 +15550,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        disjoint = treeutils.makeAndSimp(hasIntersection, disjoint, treeutils.makeNotSimp(hasIntersection, hasIntersection));
 	    }
 	    return disjoint;
+	}
+
+	/** An expression that is true when some spec case that holds at the call that made 'writes' writes nothing that 'reads'
+	 * may overlap. The call writes only what all such cases allow, as in its havoc, so it leaves 'reads' unchanged (#1254).
+	 * A case with a possible overlap is not used, to keep the expression small. */
+	protected JCExpression disjointCaseHolds(DiagnosticPosition pos, java.util.List<StoreRefGroup> reads, List<StoreRefGroup> writes) {
+	    JCExpression result = treeutils.falseLit;
+	    var byCase = new java.util.LinkedHashMap<JmlSpecificationCase, java.util.List<StoreRefGroup>>();
+	    for (var w: writes) if (w.scase != null) byCase.computeIfAbsent(w.scase, k -> new java.util.ArrayList<>()).add(w);
+	    if (byCase.size() <= 1) return result;
+	    for (var groups: byCase.values()) {
+	        if (treeutils.isFalseLit(simplifyNonDisjoint(pos, reads, groups))) {
+	            result = treeutils.makeOrSimp(pos, result, copy(groups.get(0).guard));
+	        }
+	    }
+	    return result;
 	}
 
 	/** True when no reference in 'args' was allocated by the pure constructor call that produced heap 'h'

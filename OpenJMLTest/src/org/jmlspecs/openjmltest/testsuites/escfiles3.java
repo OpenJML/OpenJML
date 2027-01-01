@@ -687,6 +687,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A value survives a call if the writes of one spec case that holds miss its reads clause (#1254)
+    @Test
+    public void gitbug1254_cases() {
+        helpEscSimple();
+    }
+
+    // Objects that exist at method entry are not fresh, however many calls the axioms make (#1254)
+    @Test
+    public void gitbug1254_entry() {
+        helpEscSimple();
+    }
+
     // A call havocs p.f for a formal p whose type is unrelated to the callee's class (#1373)
     @Test
     public void gitbug1373() {

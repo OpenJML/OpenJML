@@ -2,6 +2,7 @@ package org.jmlspecs.openjml.esc;
 
 import org.jmlspecs.openjml.Utils;
 import org.jmlspecs.openjml.JmlTree.JmlRange;
+import org.jmlspecs.openjml.JmlTree.JmlSpecificationCase;
 
 import com.sun.tools.javac.tree.JCTree.*;
 import com.sun.tools.javac.code.Symbol;
@@ -53,6 +54,9 @@ public class StoreRefGroup {
     }
     
     public JCExpression guard;
+    
+    /** For the writes of a call, the callee's spec case that the group comes from; otherwise null */
+    public JmlSpecificationCase scase;
     
     public List<Item> items = List.<Item>nil();
     
