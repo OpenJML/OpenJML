@@ -294,7 +294,7 @@ public class escm extends EscBase {
                   /*@ requires i > 0; pure */public TestJava() {}}
                 """
                 ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:9:) in method m1",20
-                ,"/tt/TestJava.java:9: verify: Associated declaration: /tt/TestJava.java:5:",7
+                ,"/tt/TestJava.java:9: verify: Associated declaration: /tt/TestJava.java:5:",37
                 ,"/tt/TestJava.java:9: verify: Precondition conjunct is false: i > 0",18
         );
     }
