@@ -1392,4 +1392,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1546() {
         helpEscSimple();
     }
+
+    // assignable t.*, where the type of t is a type variable, with nested and multiple bounds (#1513)
+    @Test
+    public void gitbug1513_bounds() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
 }
