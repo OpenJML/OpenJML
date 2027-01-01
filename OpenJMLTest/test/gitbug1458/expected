@@ -1,0 +1,64 @@
+use/Use.java:7: verify: The prover cannot establish an assertion (Precondition: specs/Lib.jml:33:) in method anonymous
+    void anonymous() { new Lib.P(-1) { }; } // the constructor of P
+                       ^
+specs/Lib.jml:33: verify: Associated declaration: use/Use.java:7:
+        public P(int x);
+               ^
+specs/Lib.jml:31: verify: Precondition conjunct is false: x > 0
+        //@ requires x > 0;
+                       ^
+use/Use.java:3: verify: The prover cannot establish an assertion (Precondition: specs/Lib.jml:10:) in method declared
+    void declared(Lib.I c) { c.m(-1); } // I.m
+                                ^
+specs/Lib.jml:10: verify: Associated declaration: use/Use.java:3:
+        void m(int x);
+             ^
+specs/Lib.jml:3: verify: Precondition conjunct is false: x > 0
+        //@ requires x > 0;
+                       ^
+specs/Lib.jml:8: verify: Precondition conjunct is false: x > 1
+        //@ requires x > 1;
+                       ^
+use/Use.java:6: verify: The prover cannot establish an assertion (Precondition: specs/Lib.jml:26:) in method implicit
+    void implicit(Lib.Implicit c) { c.n(null); } // N.n, though its only clause is true
+                                       ^
+specs/Lib.jml:26: verify: Associated declaration: use/Use.java:6:
+        void n(String s);
+             ^
+use/Use.java:6: verify: Precondition conjunct is false: s != null
+    void implicit(Lib.Implicit c) { c.n(null); } // N.n, though its only clause is true
+                                        ^
+use/Use.java:4: verify: The prover cannot establish an assertion (Precondition: specs/Lib.jml:10:) in method nearest
+    void nearest(Lib.One c) { c.m(-1); } // I.m: NoClauses.m has no specifications, and I.m overrides Base.m
+                                 ^
+specs/Lib.jml:10: verify: Associated declaration: use/Use.java:4:
+        void m(int x);
+             ^
+specs/Lib.jml:8: verify: Precondition conjunct is false: x > 1
+        //@ requires x > 1;
+                       ^
+specs/Lib.jml:3: verify: Precondition conjunct is false: x > 0
+        //@ requires x > 0;
+                       ^
+use/Use.java:8: verify: The prover cannot establish an assertion (Precondition) in method undeclared
+    void undeclared(Lib.Undeclared c) { c.u(null); } // none
+                                           ^
+use/Use.java:8: verify: Precondition conjunct is false: arg0 != null
+    void undeclared(Lib.Undeclared c) { c.u(null); } // none
+                                            ^
+use/Use.java:5: verify: The prover cannot establish an assertion (Precondition: specs/Lib.jml:10:) in method unrelated
+    void unrelated(Lib.Two c) { c.m(-1); } // I.m or K.m
+                                   ^
+specs/Lib.jml:10: verify: Associated declaration: use/Use.java:5:
+        void m(int x);
+             ^
+specs/Lib.jml:8: verify: Precondition conjunct is false: x > 1
+        //@ requires x > 1;
+                       ^
+specs/Lib.jml:13: verify: Precondition conjunct is false: x > 2
+        //@ requires x > 2;
+                       ^
+specs/Lib.jml:3: verify: Precondition conjunct is false: x > 0
+        //@ requires x > 0;
+                       ^
+21 verification failures

@@ -8,8 +8,8 @@ test/gitbug1431_reports/Test.java:9: verify: The prover cannot establish an asse
   static void queue(PriorityQueue<Object> q) { q.add(null); }
                                                     ^
 $SPECS/java/util/Queue.jml:*: verify: Associated declaration: test/gitbug1431_reports/Test.java:9:
-      @   recommends e != null | containsNull else NullPointerException;
-          ^
+    public boolean add(/*@ nullable @*/ E e) throws IllegalStateException,ClassCastException, NullPointerException, IllegalArgumentException;
+                   ^
 test/gitbug1431_reports/Test.java:9: verify: Precondition conjunct is false: o != null
   static void queue(PriorityQueue<Object> q) { q.add(null); }
                                                      ^

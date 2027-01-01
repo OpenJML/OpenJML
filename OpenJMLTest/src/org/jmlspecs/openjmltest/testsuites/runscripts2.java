@@ -119,4 +119,9 @@ public class runscripts2 extends RunBase {
     @Test public void gitbug1490() {
         doTest();
     }
+
+    // The associated declaration of a precondition failure is a method declaration
+    @Test public void gitbug1458() {
+        doTest();
+    }
 }
