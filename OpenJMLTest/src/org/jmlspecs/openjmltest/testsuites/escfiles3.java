@@ -1433,4 +1433,16 @@ public class escfiles3 extends EscBaseFiles {
         expectedExit = 6;
         helpEscSimple();
     }
+
+    // Model methods of a container, isEqualTo and uniqueHash() among them, after a write to an element (#1386)
+    @Test
+    public void gitbug1386() {
+        helpEscSimple();
+    }
+
+    // A model field that contains a group named in a maps clause, after a write to the mapped location (#1386)
+    @Test
+    public void gitbug1386_fields() {
+        helpEscSimple();
+    }
 }

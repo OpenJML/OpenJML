@@ -1,0 +1,56 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Elem
+Starting proof of TestJava.Elem.Elem() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.Elem() with prover !!!! - no warnings
+Completed proving methods in TestJava.Elem
+Proving methods in TestJava.D
+Starting proof of TestJava.D.D() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.D.D() with prover !!!! - no warnings
+Completed proving methods in TestJava.D
+Starting proof of TestJava.touch(TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.touch(TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.setCall(TestJava.D,TestJava.Elem) with prover !!!!
+test/gitbug1386_fields/TestJava.java:26: verify: The prover cannot establish an assertion (Assert) in method setCall
+        //@ check u == a.h; // ERROR
+            ^
+Completed proof of TestJava.setCall(TestJava.D,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.setAssign(TestJava.D,TestJava.Elem) with prover !!!!
+test/gitbug1386_fields/TestJava.java:33: verify: The prover cannot establish an assertion (Assert) in method setAssign
+        //@ check u == a.h; // ERROR
+            ^
+Completed proof of TestJava.setAssign(TestJava.D,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.singleCall(TestJava.D,TestJava.Elem) with prover !!!!
+test/gitbug1386_fields/TestJava.java:40: verify: The prover cannot establish an assertion (Assert) in method singleCall
+        //@ check u == a.h; // ERROR
+            ^
+Completed proof of TestJava.singleCall(TestJava.D,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.singleAssign(TestJava.D) with prover !!!!
+test/gitbug1386_fields/TestJava.java:46: verify: The prover cannot establish an assertion (Assert) in method singleAssign
+        //@ check u == a.h; // ERROR
+            ^
+Completed proof of TestJava.singleAssign(TestJava.D) with prover !!!! - with warnings
+Starting proof of TestJava.ownAssign(TestJava.D) with prover !!!!
+test/gitbug1386_fields/TestJava.java:52: verify: The prover cannot establish an assertion (Assert) in method ownAssign
+        //@ check u == a.h; // ERROR
+            ^
+Completed proof of TestJava.ownAssign(TestJava.D) with prover !!!! - with warnings
+Starting proof of TestJava.unrelated(TestJava.D,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.unrelated(TestJava.D,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.otherField(TestJava.D,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.otherField(TestJava.D,TestJava.Elem) with prover !!!! - no warnings
+Completed proving methods in TestJava
+5 verification failures
