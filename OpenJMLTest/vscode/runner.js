@@ -30,6 +30,9 @@ const RESOURCES_DIR = path.resolve(SCRIPT_DIR, 'resources');
 const EXTRA_DIR     = path.resolve(SCRIPT_DIR, 'resources/extra');
 const STORAGE_DIR   = path.resolve(SCRIPT_DIR, '.test-resources');
 const SETTINGS_OUT  = path.resolve(STORAGE_DIR, 'test-settings.json');
+// The workspace the tests run in. It lists both resource folders, since vscode-extension-tester
+// passes each resource as its own launch argument and VS Code then opens only the last folder.
+const WORKSPACE_OUT = path.resolve(STORAGE_DIR, 'tests.code-workspace');
 // The test instance's own extensions folder. Without it VS Code uses ~/.vscode/extensions:
 // the tests then install the dev extension over the user's and run with the user's extensions.
 const EXTENSIONS_DIR = path.resolve(STORAGE_DIR, 'extensions');
@@ -70,8 +73,14 @@ function writeSettings() {
     fs.writeFileSync(SETTINGS_OUT, JSON.stringify(settings, null, 2));
 }
 
+function writeWorkspace() {
+    const folders = [RESOURCES_DIR, EXTRA_DIR].map(dir => ({ path: dir }));
+    fs.writeFileSync(WORKSPACE_OUT, JSON.stringify({ folders }, null, 2));
+}
+
 async function main() {
     writeSettings();
+    writeWorkspace();
 
     // ExTester's VSBrowser.start() calls fs-extra.removeSync() on settings/User,
     // which uses Node.js rmdirSync and fails with ENOTEMPTY when the Red Hat Java
@@ -131,7 +140,7 @@ async function main() {
     // by installVsix above, so VS Code finds it without EXTENSION_DEV_PATH.
     // Disable third-party extensions that crash the test VS Code instance.
     const result = await tester.runTests(TEST_GLOB, {
-        resources:  [RESOURCES_DIR, EXTRA_DIR],
+        resources:  [WORKSPACE_OUT],
         settings:   SETTINGS_OUT,
         config:     path.join(SCRIPT_DIR, '.mocharc.yml'),
         vscodeLaunchArgs: [
