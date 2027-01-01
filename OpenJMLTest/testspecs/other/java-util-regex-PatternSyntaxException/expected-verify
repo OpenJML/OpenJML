@@ -1,0 +1,15 @@
+Proving methods in java.util.regex.PatternSyntaxException
+Starting proof of java.util.regex.PatternSyntaxException.PatternSyntaxException(String,String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.regex.PatternSyntaxException.PatternSyntaxException(String,String,int) with prover !!!! - no warnings
+Starting proof of java.util.regex.PatternSyntaxException.getIndex() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.regex.PatternSyntaxException.getIndex() with prover !!!! - no warnings
+Starting proof of java.util.regex.PatternSyntaxException.getDescription() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.regex.PatternSyntaxException.getDescription() with prover !!!! - no warnings
+Starting proof of java.util.regex.PatternSyntaxException.getPattern() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.regex.PatternSyntaxException.getPattern() with prover !!!! - no warnings
+Skipping proof of java.util.regex.PatternSyntaxException.getMessage() (Skipping java.util.regex.PatternSyntaxException.getMessage because it matches the exclusion getMessage)
+Completed proving methods in java.util.regex.PatternSyntaxException

@@ -1,11 +1,86 @@
 Proving methods in TestTreeSet
-Starting proof of TestTreeSet.empty() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestTreeSet.empty() with prover !!!! - no warnings
 Starting proof of TestTreeSet.wrong_null() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeSet/TestTreeSet.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_null
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeSet/TestTreeSet.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_null
         //@ check s == null;
             ^
 Completed proof of TestTreeSet.wrong_null() with prover !!!! - with warnings
+Starting proof of TestTreeSet.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.empty() with prover !!!! - no warnings
+Starting proof of TestTreeSet.comparator(java.util.@Nullable Comparator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.comparator(java.util.@Nullable Comparator<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.ofCollection(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.ofCollection(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.ofSorted(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.ofSorted(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.add(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.add(String) with prover !!!! - no warnings
+Starting proof of TestTreeSet.ends(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.ends(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.pollFirst(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.pollFirst(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.pollLast(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.pollLast(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.pollEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.pollEmpty() with prover !!!! - no warnings
+Starting proof of TestTreeSet.removeEnds(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.removeEnds(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.nearEmpty(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.nearEmpty(String) with prover !!!! - no warnings
+Starting proof of TestTreeSet.near(java.util.TreeSet<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.near(java.util.TreeSet<String>,String) with prover !!!! - no warnings
+Starting proof of TestTreeSet.views(java.util.TreeSet<String>,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.views(java.util.TreeSet<String>,String,String) with prover !!!! - no warnings
+Starting proof of TestTreeSet.viewChange(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.viewChange(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.descendingFirst(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.descendingFirst(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.iterators(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.iterators(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.clear(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.clear(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.firstOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.firstOfEmpty() with prover !!!! - no warnings
+Starting proof of TestTreeSet.lastOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.lastOfEmpty() with prover !!!! - no warnings
+Starting proof of TestTreeSet.removeFirstOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.removeFirstOfEmpty() with prover !!!! - no warnings
+Starting proof of TestTreeSet.addFirst(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.addFirst(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.addLast(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.addLast(java.util.TreeSet<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.nullCollection(java.util.@Nullable Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.nullCollection(java.util.@Nullable Collection<String>) with prover !!!! - no warnings
+Starting proof of TestTreeSet.lowerNullOfEmpty(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.lowerNullOfEmpty(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestTreeSet.lowerNull(java.util.TreeSet<String>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.lowerNull(java.util.TreeSet<String>,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestTreeSet.copy(java.util.TreeSet<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.copy(java.util.TreeSet<String>) with prover !!!! - no warnings
 Completed proving methods in TestTreeSet
 1 verification failure

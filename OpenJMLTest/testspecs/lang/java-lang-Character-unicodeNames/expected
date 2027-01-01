@@ -1,0 +1,15 @@
+Proving methods in TestCharacterUnicodeNames
+Starting proof of TestCharacterUnicodeNames.byName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicodeNames.byName() with prover !!!! - no warnings
+Starting proof of TestCharacterUnicodeNames.nullBlock(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacterUnicodeNames.nullBlock(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestCharacterUnicodeNames.nullScript(@Nullable String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character-unicodeNames/TestCharacterUnicodeNames.java:33: verify: Feasibility is unknown - time or memory limit reached: : Aborted feasibility check: timeout
+    public static void nullScript(/*@ nullable */ String z) {
+                       ^
+Aborted feasibility check:  timeout
+Completed proof of TestCharacterUnicodeNames.nullScript(@Nullable String) with prover !!!! - TIMEOUT
+Completed proving methods in TestCharacterUnicodeNames
+1 verification failure

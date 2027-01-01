@@ -1,0 +1,44 @@
+Proving methods in TestTimeZone
+Starting proof of TestTimeZone.get(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.get(String) with prover !!!! - no warnings
+Starting proof of TestTimeZone.getNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.getNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestTimeZone.setRawOffset(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.setRawOffset(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.setID(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.setID(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.setNullID(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.setNullID(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.useDefault(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.useDefault(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.names(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.names(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.badStyle(java.util.TimeZone,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.badStyle(java.util.TimeZone,int) with prover !!!! - no warnings
+Starting proof of TestTimeZone.localeNull(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.localeNull(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.dateNull(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.dateNull(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.copy(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.copy(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.rules(java.util.TimeZone,java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.rules(java.util.TimeZone,java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.savings(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.savings(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestTimeZone.ids() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZone.ids() with prover !!!! - no warnings
+Completed proving methods in TestTimeZone

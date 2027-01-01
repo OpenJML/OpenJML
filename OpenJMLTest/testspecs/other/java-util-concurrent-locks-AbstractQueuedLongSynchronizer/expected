@@ -1,0 +1,52 @@
+Proving methods in TestAbstractQueuedLongSynchronizer
+Proving methods in TestAbstractQueuedLongSynchronizer.Simple
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.Simple() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.Simple() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.get() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.get() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.set(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.set(long) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.cas(long,long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.cas(long,long) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.tryAcquire(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.tryAcquire(long) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.tryRelease(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.tryRelease(long) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.tryAcquireShared(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.tryAcquireShared(long) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.tryReleaseShared(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.tryReleaseShared(long) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.Simple.isHeldExclusively() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.Simple.isHeldExclusively() with prover !!!! - no warnings
+Completed proving methods in TestAbstractQueuedLongSynchronizer.Simple
+Starting proof of TestAbstractQueuedLongSynchronizer.state(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.state(long) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.cas() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.cas() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.acquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.acquire() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.interruptibly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.interruptibly() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.queries(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.queries(Thread) with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.nulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.nulls() with prover !!!! - no warnings
+Starting proof of TestAbstractQueuedLongSynchronizer.condition() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractQueuedLongSynchronizer.condition() with prover !!!! - no warnings
+Completed proving methods in TestAbstractQueuedLongSynchronizer

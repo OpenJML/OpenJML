@@ -1,0 +1,17 @@
+Proving methods in TestJarEntry
+Starting proof of TestJarEntry.create(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarEntry.create(String) with prover !!!! - no warnings
+Starting proof of TestJarEntry.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarEntry.nullName(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestJarEntry.nullEntry(java.util.zip.@Nullable ZipEntry) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarEntry.nullEntry(java.util.zip.@Nullable ZipEntry) with prover !!!! - no warnings
+Starting proof of TestJarEntry.copy(java.util.zip.ZipEntry) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarEntry.copy(java.util.zip.ZipEntry) with prover !!!! - no warnings
+Starting proof of TestJarEntry.attributes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarEntry.attributes() with prover !!!! - no warnings
+Completed proving methods in TestJarEntry

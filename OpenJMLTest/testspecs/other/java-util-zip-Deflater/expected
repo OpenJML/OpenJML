@@ -1,0 +1,50 @@
+Proving methods in TestDeflater
+Starting proof of TestDeflater.compress(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.compress(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflater.compressRange(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.compressRange(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflater.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.create() with prover !!!! - no warnings
+Starting proof of TestDeflater.settings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.settings() with prover !!!! - no warnings
+Starting proof of TestDeflater.reset(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.reset(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflater.buffers(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.buffers(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestDeflater.dictionary(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.dictionary(byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflater.ended(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.ended(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflater.badLevel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.badLevel() with prover !!!! - no warnings
+Starting proof of TestDeflater.badStrategy() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.badStrategy() with prover !!!! - no warnings
+Starting proof of TestDeflater.badFlush(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.badFlush(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflater.badInput(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.badInput(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflater.badOutput(byte[],byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.badOutput(byte[],byte[]) with prover !!!! - no warnings
+Starting proof of TestDeflater.nullInput(byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.nullInput(byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestDeflater.nullOutput(byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.nullOutput(byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestDeflater.readOnly(java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDeflater.readOnly(java.nio.ByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestDeflater

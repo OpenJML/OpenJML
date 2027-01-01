@@ -1,0 +1,28 @@
+OUT:
+testspecs/other/java-lang-reflect-MalformedParameterizedTypeException/TestMalformedParameterizedTypeException.java:50: verify: JML assertion is false
+        //@ check msg0 != null;
+            ^
+testspecs/other/java-lang-reflect-MalformedParameterizedTypeException/TestMalformedParameterizedTypeException.java:55: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-lang-reflect-MalformedParameterizedTypeException/TestMalformedParameterizedTypeException.java:63: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/other/java-lang-reflect-MalformedParameterizedTypeException/TestMalformedParameterizedTypeException.java:69: verify: JML assertion is false
+        //@ check !(msg0.equals("m"));
+            ^
+testspecs/other/java-lang-reflect-MalformedParameterizedTypeException/TestMalformedParameterizedTypeException.java:74: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-lang-reflect-MalformedParameterizedTypeException/TestMalformedParameterizedTypeException.java:82: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/other/java-lang-reflect-MalformedParameterizedTypeException/TestMalformedParameterizedTypeException.java:92: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-lang-reflect-MalformedParameterizedTypeException/TestMalformedParameterizedTypeException.java:101: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

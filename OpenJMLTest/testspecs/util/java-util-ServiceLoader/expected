@@ -1,0 +1,16 @@
+Proving methods in TestServiceLoader
+Proving methods in TestServiceLoader.Service
+Completed proving methods in TestServiceLoader.Service
+Starting proof of TestServiceLoader.load() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServiceLoader.load() with prover !!!! - no warnings
+Starting proof of TestServiceLoader.first(java.util.ServiceLoader<TestServiceLoader.Service>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServiceLoader.first(java.util.ServiceLoader<TestServiceLoader.Service>) with prover !!!! - no warnings
+Starting proof of TestServiceLoader.loadNull(@Nullable Class<TestServiceLoader.Service>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServiceLoader.loadNull(@Nullable Class<TestServiceLoader.Service>) with prover !!!! - no warnings
+Starting proof of TestServiceLoader.layerNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServiceLoader.layerNull() with prover !!!! - no warnings
+Completed proving methods in TestServiceLoader

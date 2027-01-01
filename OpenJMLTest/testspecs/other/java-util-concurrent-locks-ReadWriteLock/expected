@@ -1,0 +1,5 @@
+Proving methods in TestReadWriteLock
+Starting proof of TestReadWriteLock.locks(java.util.concurrent.locks.ReadWriteLock) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReadWriteLock.locks(java.util.concurrent.locks.ReadWriteLock) with prover !!!! - no warnings
+Completed proving methods in TestReadWriteLock

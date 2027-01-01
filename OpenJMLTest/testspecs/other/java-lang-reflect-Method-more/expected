@@ -1,0 +1,39 @@
+Proving methods in TestMethodMore
+Proving methods in TestMethodMore.Box
+Starting proof of TestMethodMore.Box.Box() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.Box.Box() with prover !!!! - no warnings
+Starting proof of TestMethodMore.Box.twice(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestMethodMore.Box.twice(int) with prover !!!! - no warnings
+Starting proof of TestMethodMore.Box.none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.Box.none() with prover !!!! - no warnings
+Starting proof of TestMethodMore.Box.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.Box.<clinit>() with prover !!!! - no warnings
+Completed proving methods in TestMethodMore.Box
+Starting proof of TestMethodMore.query(reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.query(reflect.Method) with prover !!!! - no warnings
+Starting proof of TestMethodMore.types(reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.types(reflect.Method) with prover !!!! - no warnings
+Starting proof of TestMethodMore.generic(reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.generic(reflect.Method) with prover !!!! - no warnings
+Starting proof of TestMethodMore.annotations(reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.annotations(reflect.Method) with prover !!!! - no warnings
+Starting proof of TestMethodMore.invoke(reflect.Method,TestMethodMore.Box) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.invoke(reflect.Method,TestMethodMore.Box) with prover !!!! - no warnings
+Starting proof of TestMethodMore.invokeNull(reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.invokeNull(reflect.Method) with prover !!!! - no warnings
+Starting proof of TestMethodMore.access(reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodMore.access(reflect.Method) with prover !!!! - no warnings
+Completed proving methods in TestMethodMore
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-Method-more/TestMethodMore.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

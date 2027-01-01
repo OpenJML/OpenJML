@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-DoubleBinaryOperator/TestDoubleBinaryOperator.java:40: verify: JML assertion is false
+        //@ check r != 4.0;
+            ^
+testspecs/other/java-util-function-DoubleBinaryOperator/TestDoubleBinaryOperator.java:46: verify: JML assertion is false
+        //@ check r != 4.0;
+            ^
+DONE
+
+ERR:

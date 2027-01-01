@@ -1,0 +1,5 @@
+Proving methods in TestCheckedInputStream
+Starting proof of TestCheckedInputStream.read(java.io.InputStream,java.util.zip.Checksum) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCheckedInputStream.read(java.io.InputStream,java.util.zip.Checksum) with prover !!!! - no warnings
+Completed proving methods in TestCheckedInputStream

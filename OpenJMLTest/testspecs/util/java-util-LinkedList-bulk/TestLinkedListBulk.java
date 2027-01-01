@@ -1,4 +1,5 @@
 import java.util.LinkedList;
+import java.util.*;
 
 // Tests of addAll, removeIf; the lists are short because the feasibility checks of longer ones are slow
 public class TestLinkedListBulk {
@@ -22,6 +23,7 @@ public class TestLinkedListBulk {
         } catch (RuntimeException e) {
             System.out.println("CAUGHT " + e.getClass().getSimpleName());
         }
+        spliterators(new LinkedList<String>(List.of("a", "b")));
         System.out.println("DONE");
     }
 
@@ -137,5 +139,11 @@ public class TestLinkedListBulk {
         LinkedList<Integer> b = new LinkedList<Integer>();
         b.add(3);
         a.addAll(2, b);
+    }
+
+    public static void spliterators(LinkedList<String> v) {
+        Spliterator<String> s = v.spliterator();
+        long n = s.estimateSize();
+        //@ check n >= 0;
     }
 }

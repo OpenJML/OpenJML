@@ -1,0 +1,23 @@
+Proving methods in TestConstantBootstraps
+Starting proof of TestConstantBootstraps.nullConstant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantBootstraps.nullConstant() with prover !!!! - no warnings
+Starting proof of TestConstantBootstraps.nullPrimitive() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantBootstraps.nullPrimitive() with prover !!!! - no warnings
+Starting proof of TestConstantBootstraps.primitive() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantBootstraps.primitive() with prover !!!! - no warnings
+Starting proof of TestConstantBootstraps.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantBootstraps.constants() with prover !!!! - no warnings
+Starting proof of TestConstantBootstraps.invoke(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantBootstraps.invoke(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestConstantBootstraps.variables() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantBootstraps.variables() with prover !!!! - no warnings
+Starting proof of TestConstantBootstraps.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConstantBootstraps.nullName(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestConstantBootstraps

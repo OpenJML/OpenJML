@@ -1,0 +1,25 @@
+Proving methods in TestLocaleNameProvider
+Proving methods in TestLocaleNameProvider.Sample
+Starting proof of TestLocaleNameProvider.Sample.Sample() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocaleNameProvider.Sample.Sample() with prover !!!! - no warnings
+Starting proof of TestLocaleNameProvider.Sample.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLocaleNameProvider.Sample.getAvailableLocales() with prover !!!! - no warnings
+Starting proof of TestLocaleNameProvider.Sample.getDisplayLanguage(String,java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLocaleNameProvider.Sample.getDisplayLanguage(String,java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocaleNameProvider.Sample.getDisplayCountry(String,java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLocaleNameProvider.Sample.getDisplayCountry(String,java.util.Locale) with prover !!!! - no warnings
+Starting proof of TestLocaleNameProvider.Sample.getDisplayVariant(String,java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLocaleNameProvider.Sample.getDisplayVariant(String,java.util.Locale) with prover !!!! - no warnings
+Completed proving methods in TestLocaleNameProvider.Sample
+Starting proof of TestLocaleNameProvider.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLocaleNameProvider.sample() with prover !!!! - no warnings
+Starting proof of TestLocaleNameProvider.use(java.util.spi.LocaleNameProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocaleNameProvider.use(java.util.spi.LocaleNameProvider) with prover !!!! - no warnings
+Completed proving methods in TestLocaleNameProvider

@@ -1,0 +1,62 @@
+Proving methods in TestStringLines
+Starting proof of TestStringLines.index(String,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.index(String,int,int) with prover !!!! - no warnings
+Starting proof of TestStringLines.indexString(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.indexString(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.indexOut(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.indexOut(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.indexStringOut(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.indexStringOut(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.split(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.split(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.join() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.join() with prover !!!! - no warnings
+Starting proof of TestStringLines.joinList(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.joinList(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestStringLines.joinNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.joinNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestStringLines.strip(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.strip(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.stripEnds(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.stripEnds(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.blank() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.blank() with prover !!!! - no warnings
+Starting proof of TestStringLines.notBlank(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.notBlank(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.lines() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.lines() with prover !!!! - no warnings
+Starting proof of TestStringLines.stripIndent(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.stripIndent(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.escapes(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.escapes(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.transform(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.transform(String) with prover !!!! - no warnings
+Starting proof of TestStringLines.transformNull(String,java.util.function.@Nullable Function<String,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.transformNull(String,java.util.function.@Nullable Function<String,String>) with prover !!!! - no warnings
+Starting proof of TestStringLines.format() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.format() with prover !!!! - no warnings
+Starting proof of TestStringLines.repeat(String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.repeat(String,int) with prover !!!! - no warnings
+Starting proof of TestStringLines.repeatNegative(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringLines.repeatNegative(String) with prover !!!! - no warnings
+Completed proving methods in TestStringLines

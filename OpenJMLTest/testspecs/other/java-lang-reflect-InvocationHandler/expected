@@ -1,0 +1,16 @@
+Proving methods in TestInvocationHandler
+Proving methods in TestInvocationHandler.Zero
+Starting proof of TestInvocationHandler.Zero.Zero() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvocationHandler.Zero.Zero() with prover !!!! - no warnings
+Starting proof of TestInvocationHandler.Zero.invoke(Object,reflect.Method,Object @Nullable []) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestInvocationHandler.Zero.invoke(Object,reflect.Method,Object @Nullable []) with prover !!!! - no warnings
+Completed proving methods in TestInvocationHandler.Zero
+Starting proof of TestInvocationHandler.invoke(reflect.InvocationHandler,reflect.Method) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvocationHandler.invoke(reflect.InvocationHandler,reflect.Method) with prover !!!! - no warnings
+Starting proof of TestInvocationHandler.nullProxy(reflect.Method,@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvocationHandler.nullProxy(reflect.Method,@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestInvocationHandler

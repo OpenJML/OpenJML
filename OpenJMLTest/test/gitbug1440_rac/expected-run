@@ -28,7 +28,7 @@ forbidParse: error
 test/gitbug1440_rac/Test.java:33: verify: JML a call throws an exception that a line annotation forbids: java.lang.Integer.parseInt(java.lang.String)
         Integer.parseInt(s); //@ forbid NumberFormatException;
                         ^
-$SPECS/java/lang/Integer.jml:170: verify: Associated declaration: test/gitbug1440_rac/Test.java:33:
+$SPECS/java/lang/Integer.jml:173: verify: Associated declaration: test/gitbug1440_rac/Test.java:33:
     public static /*@ spec_pure @*/ int parseInt(String s)
                                         ^
 thrown: java.lang.NumberFormatException

@@ -1,0 +1,44 @@
+Proving methods in TestMethodHandlesCombine
+Starting proof of TestMethodHandlesCombine.arguments(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.arguments(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.convert(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.convert(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.match(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.match(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.filter(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.filter(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.fold(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.fold(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.choose(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.choose(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.protect(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.protect(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.finish(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.finish(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.table(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.table(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.loops() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.loops() with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.iterate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.iterate() with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.nullTarget(invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.nullTarget(invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.nullFilter(invoke.MethodHandle,invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.nullFilter(invoke.MethodHandle,invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Starting proof of TestMethodHandlesCombine.nullBody(invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandlesCombine.nullBody(invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Completed proving methods in TestMethodHandlesCombine

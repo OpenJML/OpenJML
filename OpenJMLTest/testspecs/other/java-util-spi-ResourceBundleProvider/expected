@@ -1,0 +1,8 @@
+Proving methods in TestResourceBundleProvider
+Starting proof of TestResourceBundleProvider.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestResourceBundleProvider.sample() with prover !!!! - no warnings
+Starting proof of TestResourceBundleProvider.use(java.util.spi.ResourceBundleProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResourceBundleProvider.use(java.util.spi.ResourceBundleProvider) with prover !!!! - no warnings
+Completed proving methods in TestResourceBundleProvider

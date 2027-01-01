@@ -1,6 +1,8 @@
 import org.jmlspecs.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.*;
+import java.util.function.IntFunction;
 
 // A collection whose type argument is @Nullable holds null (#1340)
 public class TestCollection {
@@ -12,6 +14,7 @@ public class TestCollection {
         wrong_nulls_2();
         wrong_nulls_3();
         wrong_nulls_4();
+        toArrayNullGenerator(List.of("a"), null);
     }
 
     public static void nulls() {
@@ -52,5 +55,14 @@ public class TestCollection {
         b = a.contains(null);
         b = a.remove(null);
         //@ check !(a.size() == 0);
+    }
+
+    public static void toArrayNullGenerator(Collection<String> c, /*@ nullable */ IntFunction<String[]> f) {
+        //@ assume f == null;
+        try {
+            c.toArray(f);
+            //@ unreachable;
+        } catch (NullPointerException e) {
+        }
     }
 }

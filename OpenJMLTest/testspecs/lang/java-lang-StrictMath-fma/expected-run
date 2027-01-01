@@ -8,7 +8,7 @@ testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:201: verify: JML 
 testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:206: verify: JML precondition is false
         StrictMath.clamp(5.0f, 3.0f, max);
                         ^
-$SPECS/java/lang/StrictMath.jml:1272: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:206:
+$SPECS/java/lang/StrictMath.jml:1275: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:206:
     public static /*@ spec_pure @*/ float clamp(float value, float min, float max);
                                           ^
 CAUGHT

@@ -1,0 +1,11 @@
+Proving methods in TestSoftReference
+Starting proof of TestSoftReference.create(String,ref.ReferenceQueue<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSoftReference.create(String,ref.ReferenceQueue<String>) with prover !!!! - no warnings
+Starting proof of TestSoftReference.clear(ref.SoftReference<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSoftReference.clear(ref.SoftReference<String>) with prover !!!! - no warnings
+Starting proof of TestSoftReference.refers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSoftReference.refers() with prover !!!! - no warnings
+Completed proving methods in TestSoftReference

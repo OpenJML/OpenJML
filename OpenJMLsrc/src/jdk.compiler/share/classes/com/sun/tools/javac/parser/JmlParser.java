@@ -2417,6 +2417,14 @@ public class JmlParser extends JavacParser {
         }
     }
 
+    /** JML modifiers may come between 'sealed' or 'non-sealed' and the next Java modifier or keyword (#1544) */
+    @Override
+    protected boolean allowedAfterSealedOrNonSealed(Token next, boolean local, boolean currentIsNonSealed) {
+        int k = currentIsNonSealed ? 3 : 1;
+        while (isStartJml(next) || isEndJml(next) || isJmlModifier(next)) next = S.token(++k);
+        return super.allowedAfterSealedOrNonSealed(next, local, currentIsNonSealed);
+    }
+
     @Override
     public JCPrimitiveTypeTree basicType() {
         var jtk = jmlTokenClauseKind();

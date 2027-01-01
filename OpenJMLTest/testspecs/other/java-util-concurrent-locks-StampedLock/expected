@@ -1,0 +1,38 @@
+Proving methods in TestStampedLock
+Starting proof of TestStampedLock.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.construct() with prover !!!! - no warnings
+Starting proof of TestStampedLock.write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.write() with prover !!!! - no warnings
+Starting proof of TestStampedLock.read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.read() with prover !!!! - no warnings
+Starting proof of TestStampedLock.tryWrite() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.tryWrite() with prover !!!! - no warnings
+Starting proof of TestStampedLock.tryRead() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.tryRead() with prover !!!! - no warnings
+Starting proof of TestStampedLock.timed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.timed() with prover !!!! - no warnings
+Starting proof of TestStampedLock.interruptibly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.interruptibly() with prover !!!! - no warnings
+Starting proof of TestStampedLock.optimistic() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.optimistic() with prover !!!! - no warnings
+Starting proof of TestStampedLock.convert() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.convert() with prover !!!! - no warnings
+Starting proof of TestStampedLock.tryUnlock() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.tryUnlock() with prover !!!! - no warnings
+Starting proof of TestStampedLock.stamps(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.stamps(long) with prover !!!! - no warnings
+Starting proof of TestStampedLock.views() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStampedLock.views() with prover !!!! - no warnings
+Completed proving methods in TestStampedLock

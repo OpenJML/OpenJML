@@ -1,0 +1,95 @@
+Proving methods in TestSimpleTimeZone
+Starting proof of TestSimpleTimeZone.noDaylight(int,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.noDaylight(int,String) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.daylight() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.daylight() with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.savings(java.util.SimpleTimeZone,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.savings(java.util.SimpleTimeZone,int) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badSavings(java.util.SimpleTimeZone,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badSavings(java.util.SimpleTimeZone,int) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.nullID(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.nullID(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badConstructor() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badConstructor() with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.zeroSavings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.zeroSavings() with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.setStart(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.setStart(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.clearStart(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.clearStart(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badMonthStart(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badMonthStart(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badDayStart(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badDayStart(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badTimeStart(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badTimeStart(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badWeekStart(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badWeekStart(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badInMonthStart(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badInMonthStart(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badAfterStart(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badAfterStart(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.setEnd(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.setEnd(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.clearEnd(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.clearEnd(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badMonthEnd(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badMonthEnd(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badDayEnd(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badDayEnd(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badTimeEnd(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badTimeEnd(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badWeekEnd(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badWeekEnd(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badInMonthEnd(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badInMonthEnd(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badAfterEnd(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badAfterEnd(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.turnOn() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.turnOn() with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badEra(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badEra(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badDayOfWeek(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badDayOfWeek(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.badMillis(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.badMillis(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.offset(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.offset(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.setRaw(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.setRaw(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.copy(java.util.SimpleTimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.copy(java.util.SimpleTimeZone) with prover !!!! - no warnings
+Starting proof of TestSimpleTimeZone.compare(java.util.SimpleTimeZone,@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleTimeZone.compare(java.util.SimpleTimeZone,@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestSimpleTimeZone

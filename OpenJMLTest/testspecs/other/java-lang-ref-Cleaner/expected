@@ -1,0 +1,14 @@
+Proving methods in TestCleaner
+Starting proof of TestCleaner.clean(ref.Cleaner,Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCleaner.clean(ref.Cleaner,Object) with prover !!!! - no warnings
+Starting proof of TestCleaner.nullObject(ref.Cleaner,@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCleaner.nullObject(ref.Cleaner,@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestCleaner.nullAction(ref.Cleaner,@Nullable Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCleaner.nullAction(ref.Cleaner,@Nullable Runnable) with prover !!!! - no warnings
+Starting proof of TestCleaner.nullFactory(java.util.concurrent.@Nullable ThreadFactory) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCleaner.nullFactory(java.util.concurrent.@Nullable ThreadFactory) with prover !!!! - no warnings
+Completed proving methods in TestCleaner

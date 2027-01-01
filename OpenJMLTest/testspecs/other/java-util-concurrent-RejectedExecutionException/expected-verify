@@ -1,0 +1,14 @@
+Proving methods in java.util.concurrent.RejectedExecutionException
+Starting proof of java.util.concurrent.RejectedExecutionException.RejectedExecutionException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.RejectedExecutionException.RejectedExecutionException() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.RejectedExecutionException.RejectedExecutionException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.RejectedExecutionException.RejectedExecutionException(String) with prover !!!! - no warnings
+Starting proof of java.util.concurrent.RejectedExecutionException.RejectedExecutionException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.RejectedExecutionException.RejectedExecutionException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.util.concurrent.RejectedExecutionException.RejectedExecutionException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.RejectedExecutionException.RejectedExecutionException(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.util.concurrent.RejectedExecutionException

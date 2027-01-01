@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-UnaryOperator/TestUnaryOperator.java:40: verify: JML assertion is false
+        //@ check r != Boolean.FALSE;
+            ^
+testspecs/other/java-util-function-UnaryOperator/TestUnaryOperator.java:46: verify: JML assertion is false
+        //@ check r != Boolean.FALSE;
+            ^
+DONE
+
+ERR:

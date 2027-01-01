@@ -1,4 +1,5 @@
 import java.util.concurrent.TimeUnit;
+import java.time.temporal.ChronoUnit;
 public class TestTimeUnit {
 
     @org.jmlspecs.annotation.SkipEsc
@@ -11,18 +12,22 @@ public class TestTimeUnit {
         wrong_toLarger();
         wrong_convert_1();
         wrong_convert_2();
-        wrong_overflow_1();
-        wrong_overflow_2();
-        wrong_overflow_3();
-        wrong_overflow_4();
-        wrong_overflow_5();
-        wrong_overflow_6();
-        wrong_overflow_7();
-        wrong_overflow_8();
-        wrong_overflow_9();
-        wrong_overflow_10();
-        wrong_overflow_11();
-        wrong_overflow_12();
+        overflow_1();
+        overflow_2();
+        overflow_3();
+        overflow_4();
+        overflow_5();
+        overflow_6();
+        overflow_7();
+        overflow_8();
+        overflow_9();
+        overflow_10();
+        overflow_11();
+        overflow_12();
+        saturate();
+        chronoUnit();
+        convert_null();
+        waits(new Object(), new Thread());
         System.out.println("DONE");
     }
 
@@ -115,51 +120,100 @@ public class TestTimeUnit {
     }
 
     // These conversions are out of range, which their preconditions exclude (#1359)
-    public static void wrong_overflow_1() {
-        TimeUnit.DAYS.toNanos(Long.MAX_VALUE);
+    public static void overflow_1() {
+        long r = TimeUnit.DAYS.toNanos(Long.MAX_VALUE);
+        //@ check r == Long.MAX_VALUE;
     }
 
-    public static void wrong_overflow_2() {
-        TimeUnit.DAYS.toNanos(Long.MIN_VALUE);
+    public static void overflow_2() {
+        long r = TimeUnit.DAYS.toNanos(Long.MIN_VALUE);
+        //@ check r == Long.MIN_VALUE;
     }
 
-    public static void wrong_overflow_3() {
-        TimeUnit.DAYS.toMicros(Long.MAX_VALUE);
+    public static void overflow_3() {
+        long r = TimeUnit.DAYS.toMicros(Long.MAX_VALUE);
+        //@ check r == Long.MAX_VALUE;
     }
 
-    public static void wrong_overflow_4() {
-        TimeUnit.DAYS.toMicros(Long.MIN_VALUE);
+    public static void overflow_4() {
+        long r = TimeUnit.DAYS.toMicros(Long.MIN_VALUE);
+        //@ check r == Long.MIN_VALUE;
     }
 
-    public static void wrong_overflow_5() {
-        TimeUnit.DAYS.toMillis(Long.MAX_VALUE);
+    public static void overflow_5() {
+        long r = TimeUnit.DAYS.toMillis(Long.MAX_VALUE);
+        //@ check r == Long.MAX_VALUE;
     }
 
-    public static void wrong_overflow_6() {
-        TimeUnit.DAYS.toMillis(Long.MIN_VALUE);
+    public static void overflow_6() {
+        long r = TimeUnit.DAYS.toMillis(Long.MIN_VALUE);
+        //@ check r == Long.MIN_VALUE;
     }
 
-    public static void wrong_overflow_7() {
-        TimeUnit.DAYS.toSeconds(Long.MAX_VALUE);
+    public static void overflow_7() {
+        long r = TimeUnit.DAYS.toSeconds(Long.MAX_VALUE);
+        //@ check r == Long.MAX_VALUE;
     }
 
-    public static void wrong_overflow_8() {
-        TimeUnit.DAYS.toSeconds(Long.MIN_VALUE);
+    public static void overflow_8() {
+        long r = TimeUnit.DAYS.toSeconds(Long.MIN_VALUE);
+        //@ check r == Long.MIN_VALUE;
     }
 
-    public static void wrong_overflow_9() {
-        TimeUnit.DAYS.toMinutes(Long.MAX_VALUE);
+    public static void overflow_9() {
+        long r = TimeUnit.DAYS.toMinutes(Long.MAX_VALUE);
+        //@ check r == Long.MAX_VALUE;
     }
 
-    public static void wrong_overflow_10() {
-        TimeUnit.DAYS.toMinutes(Long.MIN_VALUE);
+    public static void overflow_10() {
+        long r = TimeUnit.DAYS.toMinutes(Long.MIN_VALUE);
+        //@ check r == Long.MIN_VALUE;
     }
 
-    public static void wrong_overflow_11() {
-        TimeUnit.DAYS.toHours(Long.MAX_VALUE);
+    public static void overflow_11() {
+        long r = TimeUnit.DAYS.toHours(Long.MAX_VALUE);
+        //@ check r == Long.MAX_VALUE;
     }
 
-    public static void wrong_overflow_12() {
-        TimeUnit.DAYS.toHours(Long.MIN_VALUE);
+    public static void overflow_12() {
+        long r = TimeUnit.DAYS.toHours(Long.MIN_VALUE);
+        //@ check r == Long.MIN_VALUE;
+    }
+
+    public static void saturate() {
+        long a = TimeUnit.DAYS.toNanos(Long.MAX_VALUE);
+        long b = TimeUnit.DAYS.toNanos(Long.MIN_VALUE);
+        long c = TimeUnit.HOURS.toMillis(Long.MAX_VALUE);
+        //@ check a == Long.MAX_VALUE && b == Long.MIN_VALUE && c == Long.MAX_VALUE;
+    }
+
+    public static void chronoUnit() {
+        //@ check TimeUnit.SECONDS.toChronoUnit() == ChronoUnit.SECONDS && TimeUnit.DAYS.toChronoUnit() == ChronoUnit.DAYS;
+        //@ check TimeUnit.of(ChronoUnit.HOURS).toChronoUnit() == ChronoUnit.HOURS;
+        boolean t1 = false, t2 = false;
+        try { TimeUnit.of(ChronoUnit.WEEKS); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t1;
+        try { TimeUnit.of(null); } catch (NullPointerException e) { t2 = true; }
+        //@ check t2;
+    }
+
+    public static void convert_null() {
+        boolean thrown = false;
+        try { TimeUnit.SECONDS.convert(null); } catch (NullPointerException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void waits(Object o, Thread t) {
+        int k = 0;
+        try {
+            TimeUnit.SECONDS.timedWait(o, 0L);
+            TimeUnit.SECONDS.timedJoin(t, -1L);
+            TimeUnit.SECONDS.sleep(0L);
+            k = 1;
+        } catch (InterruptedException e) {
+        }
+        //@ check k == 1;
+        try { TimeUnit.NANOSECONDS.sleep(1L); k = 2; } catch (InterruptedException e) { k = 2; }
+        //@ check k == 2;
     }
 }

@@ -12,186 +12,72 @@ Starting proof of TestTimeUnit.limits() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestTimeUnit.limits() with prover !!!! - no warnings
 Starting proof of TestTimeUnit.wrong_toSmaller() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_toSmaller
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_toSmaller
         //@ check r != -48;
             ^
 Completed proof of TestTimeUnit.wrong_toSmaller() with prover !!!! - with warnings
 Starting proof of TestTimeUnit.wrong_toLarger() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_toLarger
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_toLarger
         //@ check r != 1;
             ^
 Completed proof of TestTimeUnit.wrong_toLarger() with prover !!!! - with warnings
 Starting proof of TestTimeUnit.wrong_convert_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_1
         //@ check r != 7200;
             ^
 Completed proof of TestTimeUnit.wrong_convert_1() with prover !!!! - with warnings
 Starting proof of TestTimeUnit.wrong_convert_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_2
         //@ check r != Long.MIN_VALUE;
             ^
 Completed proof of TestTimeUnit.wrong_convert_2() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:119: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:48:) in method wrong_overflow_1
-        TimeUnit.DAYS.toNanos(Long.MAX_VALUE);
-                             ^
-$SPECS/java/util/concurrent/TimeUnit.jml:48: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:119:
-  public long toNanos(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:45: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * this._scale <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * this._scale <= Long.MAX_VALUE;
-                                                       ^
-Completed proof of TestTimeUnit.wrong_overflow_1() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:123: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:48:) in method wrong_overflow_2
-        TimeUnit.DAYS.toNanos(Long.MIN_VALUE);
-                             ^
-$SPECS/java/util/concurrent/TimeUnit.jml:48: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:123:
-  public long toNanos(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:45: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * this._scale <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * this._scale <= Long.MAX_VALUE;
-                                                       ^
-Completed proof of TestTimeUnit.wrong_overflow_2() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:127: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:58:) in method wrong_overflow_3
-        TimeUnit.DAYS.toMicros(Long.MAX_VALUE);
-                              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:58: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:127:
-  public long toMicros(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:52: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / MICROSECONDS._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / MICROSECONDS._scale) <= Long.MAX_VALUE;
-                                                                               ^
-$SPECS/java/util/concurrent/TimeUnit.jml:55: verify: Precondition conjunct is false: this._scale < MICROSECONDS._scale
-  //-RAC@   requires this._scale < MICROSECONDS._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_3() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:131: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:58:) in method wrong_overflow_4
-        TimeUnit.DAYS.toMicros(Long.MIN_VALUE);
-                              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:58: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:131:
-  public long toMicros(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:52: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / MICROSECONDS._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / MICROSECONDS._scale) <= Long.MAX_VALUE;
-                                                                               ^
-$SPECS/java/util/concurrent/TimeUnit.jml:55: verify: Precondition conjunct is false: this._scale < MICROSECONDS._scale
-  //-RAC@   requires this._scale < MICROSECONDS._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_4() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_5() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:135: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:68:) in method wrong_overflow_5
-        TimeUnit.DAYS.toMillis(Long.MAX_VALUE);
-                              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:68: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:135:
-  public long toMillis(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:62: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / MILLISECONDS._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / MILLISECONDS._scale) <= Long.MAX_VALUE;
-                                                                               ^
-$SPECS/java/util/concurrent/TimeUnit.jml:65: verify: Precondition conjunct is false: this._scale < MILLISECONDS._scale
-  //-RAC@   requires this._scale < MILLISECONDS._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_5() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_6() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:139: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:68:) in method wrong_overflow_6
-        TimeUnit.DAYS.toMillis(Long.MIN_VALUE);
-                              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:68: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:139:
-  public long toMillis(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:62: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / MILLISECONDS._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / MILLISECONDS._scale) <= Long.MAX_VALUE;
-                                                                               ^
-$SPECS/java/util/concurrent/TimeUnit.jml:65: verify: Precondition conjunct is false: this._scale < MILLISECONDS._scale
-  //-RAC@   requires this._scale < MILLISECONDS._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_6() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_7() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:143: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:78:) in method wrong_overflow_7
-        TimeUnit.DAYS.toSeconds(Long.MAX_VALUE);
-                               ^
-$SPECS/java/util/concurrent/TimeUnit.jml:78: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:143:
-  public long toSeconds(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:72: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / SECONDS._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / SECONDS._scale) <= Long.MAX_VALUE;
-                                                                          ^
-$SPECS/java/util/concurrent/TimeUnit.jml:75: verify: Precondition conjunct is false: this._scale < SECONDS._scale
-  //-RAC@   requires this._scale < SECONDS._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_7() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_8() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:147: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:78:) in method wrong_overflow_8
-        TimeUnit.DAYS.toSeconds(Long.MIN_VALUE);
-                               ^
-$SPECS/java/util/concurrent/TimeUnit.jml:78: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:147:
-  public long toSeconds(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:72: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / SECONDS._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / SECONDS._scale) <= Long.MAX_VALUE;
-                                                                          ^
-$SPECS/java/util/concurrent/TimeUnit.jml:75: verify: Precondition conjunct is false: this._scale < SECONDS._scale
-  //-RAC@   requires this._scale < SECONDS._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_8() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_9() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:151: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:88:) in method wrong_overflow_9
-        TimeUnit.DAYS.toMinutes(Long.MAX_VALUE);
-                               ^
-$SPECS/java/util/concurrent/TimeUnit.jml:88: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:151:
-  public long toMinutes(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:82: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / MINUTES._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / MINUTES._scale) <= Long.MAX_VALUE;
-                                                                          ^
-$SPECS/java/util/concurrent/TimeUnit.jml:85: verify: Precondition conjunct is false: this._scale < MINUTES._scale
-  //-RAC@   requires this._scale < MINUTES._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_9() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_10() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:155: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:88:) in method wrong_overflow_10
-        TimeUnit.DAYS.toMinutes(Long.MIN_VALUE);
-                               ^
-$SPECS/java/util/concurrent/TimeUnit.jml:88: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:155:
-  public long toMinutes(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:82: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / MINUTES._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / MINUTES._scale) <= Long.MAX_VALUE;
-                                                                          ^
-$SPECS/java/util/concurrent/TimeUnit.jml:85: verify: Precondition conjunct is false: this._scale < MINUTES._scale
-  //-RAC@   requires this._scale < MINUTES._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_10() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_11() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:159: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:98:) in method wrong_overflow_11
-        TimeUnit.DAYS.toHours(Long.MAX_VALUE);
-                             ^
-$SPECS/java/util/concurrent/TimeUnit.jml:98: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:159:
-  public long toHours(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:92: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / HOURS._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / HOURS._scale) <= Long.MAX_VALUE;
-                                                                        ^
-$SPECS/java/util/concurrent/TimeUnit.jml:95: verify: Precondition conjunct is false: this._scale < HOURS._scale
-  //-RAC@   requires this._scale < HOURS._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_11() with prover !!!! - with warnings
-Starting proof of TestTimeUnit.wrong_overflow_12() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:163: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:98:) in method wrong_overflow_12
-        TimeUnit.DAYS.toHours(Long.MIN_VALUE);
-                             ^
-$SPECS/java/util/concurrent/TimeUnit.jml:98: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-TimeUnit/TestTimeUnit.java:163:
-  public long toHours(long t);
-              ^
-$SPECS/java/util/concurrent/TimeUnit.jml:92: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * (this._scale / HOURS._scale) <= Long.MAX_VALUE
-  //-RAC@   requires Long.MIN_VALUE <= t * (this._scale / HOURS._scale) <= Long.MAX_VALUE;
-                                                                        ^
-$SPECS/java/util/concurrent/TimeUnit.jml:95: verify: Precondition conjunct is false: this._scale < HOURS._scale
-  //-RAC@   requires this._scale < HOURS._scale;
-                                 ^
-Completed proof of TestTimeUnit.wrong_overflow_12() with prover !!!! - with warnings
+Starting proof of TestTimeUnit.overflow_1() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_1() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_2() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_3() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_3() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_4() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_4() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_5() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_5() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_6() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_6() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_7() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_7() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_8() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_8() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_9() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_9() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_10() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_10() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_11() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_11() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.overflow_12() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.overflow_12() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.saturate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.saturate() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.chronoUnit() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.chronoUnit() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.convert_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.convert_null() with prover !!!! - no warnings
+Starting proof of TestTimeUnit.waits(Object,Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeUnit.waits(Object,Thread) with prover !!!! - no warnings
 Completed proving methods in TestTimeUnit
-50 verification failures
+4 verification failures

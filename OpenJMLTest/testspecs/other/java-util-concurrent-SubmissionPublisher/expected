@@ -1,0 +1,17 @@
+Proving methods in TestSubmissionPublisher
+Starting proof of TestSubmissionPublisher.construct(java.util.concurrent.Executor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSubmissionPublisher.construct(java.util.concurrent.Executor) with prover !!!! - no warnings
+Starting proof of TestSubmissionPublisher.construct_bad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSubmissionPublisher.construct_bad() with prover !!!! - no warnings
+Starting proof of TestSubmissionPublisher.close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSubmissionPublisher.close() with prover !!!! - no warnings
+Starting proof of TestSubmissionPublisher.submit(java.util.concurrent.SubmissionPublisher<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSubmissionPublisher.submit(java.util.concurrent.SubmissionPublisher<Object>) with prover !!!! - no warnings
+Starting proof of TestSubmissionPublisher.queries(java.util.concurrent.SubmissionPublisher<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSubmissionPublisher.queries(java.util.concurrent.SubmissionPublisher<Object>) with prover !!!! - no warnings
+Completed proving methods in TestSubmissionPublisher

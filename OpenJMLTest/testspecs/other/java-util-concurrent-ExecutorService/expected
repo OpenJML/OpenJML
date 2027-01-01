@@ -1,0 +1,26 @@
+Proving methods in TestExecutorService
+Starting proof of TestExecutorService.shutdown(java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorService.shutdown(java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Starting proof of TestExecutorService.shutdownNow(java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorService.shutdownNow(java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Starting proof of TestExecutorService.close(java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorService.close(java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Starting proof of TestExecutorService.awaitTermination(java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorService.awaitTermination(java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Starting proof of TestExecutorService.submit(java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorService.submit(java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Starting proof of TestExecutorService.nulls(java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorService.nulls(java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Starting proof of TestExecutorService.invoke(java.util.concurrent.ExecutorService,java.util.Collection<java.util.concurrent.Callable<Object>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorService.invoke(java.util.concurrent.ExecutorService,java.util.Collection<java.util.concurrent.Callable<Object>>) with prover !!!! - no warnings
+Starting proof of TestExecutorService.invokeAny_null(java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutorService.invokeAny_null(java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Completed proving methods in TestExecutorService

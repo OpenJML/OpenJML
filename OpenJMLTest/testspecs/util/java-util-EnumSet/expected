@@ -1,0 +1,73 @@
+Proving methods in TestEnumSet
+Proving methods in TestEnumSet.Color
+Starting proof of TestEnumSet.Color.Color() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.Color.Color() with prover !!!! - no warnings
+Completed proving methods in TestEnumSet.Color
+Starting proof of TestEnumSet.noneOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.noneOf() with prover !!!! - no warnings
+Starting proof of TestEnumSet.allOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.allOf() with prover !!!! - no warnings
+Starting proof of TestEnumSet.of1(TestEnumSet.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.of1(TestEnumSet.Color) with prover !!!! - no warnings
+Starting proof of TestEnumSet.of2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.of2() with prover !!!! - no warnings
+Starting proof of TestEnumSet.ofSame(TestEnumSet.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.ofSame(TestEnumSet.Color) with prover !!!! - no warnings
+Starting proof of TestEnumSet.of3() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.of3() with prover !!!! - no warnings
+Starting proof of TestEnumSet.of4(TestEnumSet.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.of4(TestEnumSet.Color) with prover !!!! - no warnings
+Starting proof of TestEnumSet.of5(TestEnumSet.Color,TestEnumSet.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.of5(TestEnumSet.Color,TestEnumSet.Color) with prover !!!! - no warnings
+Starting proof of TestEnumSet.ofMany(TestEnumSet.Color[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.ofMany(TestEnumSet.Color[]) with prover !!!! - no warnings
+Starting proof of TestEnumSet.ofNull(TestEnumSet.@Nullable Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.ofNull(TestEnumSet.@Nullable Color) with prover !!!! - no warnings
+Starting proof of TestEnumSet.ofNull2(TestEnumSet.@Nullable Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.ofNull2(TestEnumSet.@Nullable Color) with prover !!!! - no warnings
+Starting proof of TestEnumSet.noneOfNull(@Nullable Class<TestEnumSet.Color>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.noneOfNull(@Nullable Class<TestEnumSet.Color>) with prover !!!! - no warnings
+Starting proof of TestEnumSet.range() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.range() with prover !!!! - no warnings
+Starting proof of TestEnumSet.rangeSymbolic(TestEnumSet.Color,TestEnumSet.Color) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.rangeSymbolic(TestEnumSet.Color,TestEnumSet.Color) with prover !!!! - no warnings
+Starting proof of TestEnumSet.badRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.badRange() with prover !!!! - no warnings
+Starting proof of TestEnumSet.copyOf(java.util.EnumSet<TestEnumSet.Color>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.copyOf(java.util.EnumSet<TestEnumSet.Color>) with prover !!!! - no warnings
+Starting proof of TestEnumSet.copy(java.util.EnumSet<TestEnumSet.Color>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.copy(java.util.EnumSet<TestEnumSet.Color>) with prover !!!! - no warnings
+Starting proof of TestEnumSet.copyOfList(java.util.List<TestEnumSet.Color>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.copyOfList(java.util.List<TestEnumSet.Color>) with prover !!!! - no warnings
+Starting proof of TestEnumSet.copyOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.copyOfEmpty() with prover !!!! - no warnings
+Starting proof of TestEnumSet.complementOf(java.util.EnumSet<TestEnumSet.Color>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.complementOf(java.util.EnumSet<TestEnumSet.Color>) with prover !!!! - no warnings
+Starting proof of TestEnumSet.add(java.util.EnumSet<TestEnumSet.Color>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.add(java.util.EnumSet<TestEnumSet.Color>) with prover !!!! - no warnings
+Starting proof of TestEnumSet.remove(java.util.EnumSet<TestEnumSet.Color>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumSet.remove(java.util.EnumSet<TestEnumSet.Color>) with prover !!!! - no warnings
+Completed proving methods in TestEnumSet

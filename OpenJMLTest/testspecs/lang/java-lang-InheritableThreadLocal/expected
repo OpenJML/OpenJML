@@ -1,0 +1,5 @@
+Proving methods in TestInheritableThreadLocal
+Starting proof of TestInheritableThreadLocal.set_get(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInheritableThreadLocal.set_get(Object) with prover !!!! - no warnings
+Completed proving methods in TestInheritableThreadLocal

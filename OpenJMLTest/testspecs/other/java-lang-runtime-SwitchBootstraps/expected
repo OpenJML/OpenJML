@@ -1,0 +1,8 @@
+Proving methods in TestSwitchBootstraps
+Starting proof of TestSwitchBootstraps.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSwitchBootstraps.create() with prover !!!! - no warnings
+Starting proof of TestSwitchBootstraps.nullType(invoke.@Nullable MethodType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSwitchBootstraps.nullType(invoke.@Nullable MethodType) with prover !!!! - no warnings
+Completed proving methods in TestSwitchBootstraps

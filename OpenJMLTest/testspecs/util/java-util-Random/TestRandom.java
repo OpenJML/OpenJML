@@ -1,4 +1,6 @@
 import java.util.Random;
+import java.util.*;
+import java.util.random.RandomGenerator;
 
 public class TestRandom {
 
@@ -13,6 +15,8 @@ public class TestRandom {
         wrong_bounded_1();
         wrong_bounded_2();
         badBound();
+        fromRandom(new Random(5));
+        fromNull(null);
         System.out.println("DONE");
     }
 
@@ -89,5 +93,19 @@ public class TestRandom {
         int x = a.nextInt(10);
         double d = a.nextDouble();
         //@ check !(0 <= d < 1.0);
+    }
+
+    public static void fromRandom(Random r) {
+        Random s = Random.from(r);
+        //@ check s == r;
+    }
+
+    public static void fromNull(/*@ nullable */ RandomGenerator g) {
+        //@ assume g == null;
+        try {
+            Random.from(g);
+            //@ unreachable;
+        } catch (NullPointerException e) {
+        }
     }
 }

@@ -1,0 +1,22 @@
+Proving methods in TestDelayQueue
+Proving methods in TestDelayQueue.Item
+Starting proof of TestDelayQueue.Item.Item() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDelayQueue.Item.Item() with prover !!!! - no warnings
+Starting proof of TestDelayQueue.Item.getDelay(java.util.concurrent.TimeUnit) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDelayQueue.Item.getDelay(java.util.concurrent.TimeUnit) with prover !!!! - no warnings
+Starting proof of TestDelayQueue.Item.compareTo(java.util.concurrent.Delayed) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDelayQueue.Item.compareTo(java.util.concurrent.Delayed) with prover !!!! - no warnings
+Completed proving methods in TestDelayQueue.Item
+Starting proof of TestDelayQueue.offer(TestDelayQueue.Item) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDelayQueue.offer(TestDelayQueue.Item) with prover !!!! - no warnings
+Starting proof of TestDelayQueue.put(TestDelayQueue.Item) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDelayQueue.put(TestDelayQueue.Item) with prover !!!! - no warnings
+Starting proof of TestDelayQueue.capacity() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDelayQueue.capacity() with prover !!!! - no warnings
+Completed proving methods in TestDelayQueue

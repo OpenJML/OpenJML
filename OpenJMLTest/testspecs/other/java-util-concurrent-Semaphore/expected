@@ -1,0 +1,40 @@
+Proving methods in TestSemaphore
+Proving methods in TestSemaphore.Sub
+Starting proof of TestSemaphore.Sub.Sub(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.Sub.Sub(int) with prover !!!! - no warnings
+Starting proof of TestSemaphore.Sub.reduce(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.Sub.reduce(int) with prover !!!! - no warnings
+Starting proof of TestSemaphore.Sub.queued() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSemaphore.Sub.queued() with prover !!!! - no warnings
+Completed proving methods in TestSemaphore.Sub
+Starting proof of TestSemaphore.construct(int,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.construct(int,boolean) with prover !!!! - no warnings
+Starting proof of TestSemaphore.tryAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.tryAcquire() with prover !!!! - no warnings
+Starting proof of TestSemaphore.tryAcquire_n(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.tryAcquire_n(int) with prover !!!! - no warnings
+Starting proof of TestSemaphore.acquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.acquire() with prover !!!! - no warnings
+Starting proof of TestSemaphore.tryAcquire_time() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.tryAcquire_time() with prover !!!! - no warnings
+Starting proof of TestSemaphore.drain(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.drain(int) with prover !!!! - no warnings
+Starting proof of TestSemaphore.negative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.negative() with prover !!!! - no warnings
+Starting proof of TestSemaphore.queries() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.queries() with prover !!!! - no warnings
+Starting proof of TestSemaphore.sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSemaphore.sub() with prover !!!! - no warnings
+Completed proving methods in TestSemaphore

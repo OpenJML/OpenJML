@@ -1,0 +1,17 @@
+Proving methods in TestPhaser
+Starting proof of TestPhaser.construct(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPhaser.construct(int) with prover !!!! - no warnings
+Starting proof of TestPhaser.construct_bad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPhaser.construct_bad() with prover !!!! - no warnings
+Starting proof of TestPhaser.tree(java.util.concurrent.Phaser) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPhaser.tree(java.util.concurrent.Phaser) with prover !!!! - no warnings
+Starting proof of TestPhaser.negative(java.util.concurrent.Phaser) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPhaser.negative(java.util.concurrent.Phaser) with prover !!!! - no warnings
+Starting proof of TestPhaser.arrive() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPhaser.arrive() with prover !!!! - no warnings
+Completed proving methods in TestPhaser

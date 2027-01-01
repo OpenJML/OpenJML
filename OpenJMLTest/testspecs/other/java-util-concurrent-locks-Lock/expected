@@ -1,0 +1,17 @@
+Proving methods in TestLock
+Starting proof of TestLock.lock(java.util.concurrent.locks.Lock) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLock.lock(java.util.concurrent.locks.Lock) with prover !!!! - no warnings
+Starting proof of TestLock.tryLock(java.util.concurrent.locks.Lock) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLock.tryLock(java.util.concurrent.locks.Lock) with prover !!!! - no warnings
+Starting proof of TestLock.tryLock_time(java.util.concurrent.locks.Lock) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLock.tryLock_time(java.util.concurrent.locks.Lock) with prover !!!! - no warnings
+Starting proof of TestLock.lockInterruptibly(java.util.concurrent.locks.Lock) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLock.lockInterruptibly(java.util.concurrent.locks.Lock) with prover !!!! - no warnings
+Starting proof of TestLock.newCondition(java.util.concurrent.locks.Lock) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLock.newCondition(java.util.concurrent.locks.Lock) with prover !!!! - no warnings
+Completed proving methods in TestLock

@@ -1,0 +1,19 @@
+Proving methods in TestTimeZoneNameProvider
+Proving methods in TestTimeZoneNameProvider.Sample
+Starting proof of TestTimeZoneNameProvider.Sample.Sample() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZoneNameProvider.Sample.Sample() with prover !!!! - no warnings
+Starting proof of TestTimeZoneNameProvider.Sample.getAvailableLocales() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestTimeZoneNameProvider.Sample.getAvailableLocales() with prover !!!! - no warnings
+Starting proof of TestTimeZoneNameProvider.Sample.getDisplayName(String,boolean,int,java.util.Locale) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestTimeZoneNameProvider.Sample.getDisplayName(String,boolean,int,java.util.Locale) with prover !!!! - no warnings
+Completed proving methods in TestTimeZoneNameProvider.Sample
+Starting proof of TestTimeZoneNameProvider.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestTimeZoneNameProvider.sample() with prover !!!! - no warnings
+Starting proof of TestTimeZoneNameProvider.use(java.util.spi.TimeZoneNameProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimeZoneNameProvider.use(java.util.spi.TimeZoneNameProvider) with prover !!!! - no warnings
+Completed proving methods in TestTimeZoneNameProvider

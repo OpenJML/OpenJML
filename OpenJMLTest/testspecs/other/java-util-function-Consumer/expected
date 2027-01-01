@@ -1,0 +1,28 @@
+Proving methods in TestConsumer
+Proving methods in TestConsumer.Impl
+Starting proof of TestConsumer.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConsumer.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestConsumer.Impl.accept(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConsumer.Impl.accept(Object) with prover !!!! - no warnings
+Completed proving methods in TestConsumer.Impl
+Starting proof of TestConsumer.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConsumer.implementation() with prover !!!! - no warnings
+Starting proof of TestConsumer.arbitrary(java.util.function.Consumer<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConsumer.arbitrary(java.util.function.Consumer<Object>) with prover !!!! - no warnings
+Starting proof of TestConsumer.wrong_arbitrary(java.util.function.Consumer<Object>,TestConsumer.Impl) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-Consumer/TestConsumer.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check g.last != null;
+            ^
+Completed proof of TestConsumer.wrong_arbitrary(java.util.function.Consumer<Object>,TestConsumer.Impl) with prover !!!! - with warnings
+Starting proof of TestConsumer.andThen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConsumer.andThen() with prover !!!! - no warnings
+Starting proof of TestConsumer.andThen_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConsumer.andThen_null() with prover !!!! - no warnings
+Completed proving methods in TestConsumer
+1 verification failure

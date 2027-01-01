@@ -1,0 +1,44 @@
+Proving methods in TestZipEntry
+Starting proof of TestZipEntry.create(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.create(String) with prover !!!! - no warnings
+Starting proof of TestZipEntry.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.nullName(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestZipEntry.nullEntry(java.util.zip.@Nullable ZipEntry) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.nullEntry(java.util.zip.@Nullable ZipEntry) with prover !!!! - no warnings
+Starting proof of TestZipEntry.copy(java.util.zip.ZipEntry) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.copy(java.util.zip.ZipEntry) with prover !!!! - no warnings
+Starting proof of TestZipEntry.sizes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.sizes() with prover !!!! - no warnings
+Starting proof of TestZipEntry.comment() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.comment() with prover !!!! - no warnings
+Starting proof of TestZipEntry.times(java.time.LocalDateTime,java.nio.file.attribute.FileTime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.times(java.time.LocalDateTime,java.nio.file.attribute.FileTime) with prover !!!! - no warnings
+Starting proof of TestZipEntry.cloned() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.cloned() with prover !!!! - no warnings
+Starting proof of TestZipEntry.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.badSize() with prover !!!! - no warnings
+Starting proof of TestZipEntry.badCrc() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.badCrc() with prover !!!! - no warnings
+Starting proof of TestZipEntry.badMethod() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.badMethod() with prover !!!! - no warnings
+Starting proof of TestZipEntry.badExtra() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.badExtra() with prover !!!! - no warnings
+Starting proof of TestZipEntry.nullTime(java.nio.file.attribute.@Nullable FileTime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.nullTime(java.nio.file.attribute.@Nullable FileTime) with prover !!!! - no warnings
+Starting proof of TestZipEntry.nullTimeLocal(java.time.@Nullable LocalDateTime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipEntry.nullTimeLocal(java.time.@Nullable LocalDateTime) with prover !!!! - no warnings
+Completed proving methods in TestZipEntry

@@ -1,0 +1,28 @@
+Proving methods in TestDoubleConsumer
+Proving methods in TestDoubleConsumer.Impl
+Starting proof of TestDoubleConsumer.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleConsumer.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestDoubleConsumer.Impl.accept(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleConsumer.Impl.accept(double) with prover !!!! - no warnings
+Completed proving methods in TestDoubleConsumer.Impl
+Starting proof of TestDoubleConsumer.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleConsumer.implementation() with prover !!!! - no warnings
+Starting proof of TestDoubleConsumer.arbitrary(java.util.function.DoubleConsumer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleConsumer.arbitrary(java.util.function.DoubleConsumer) with prover !!!! - no warnings
+Starting proof of TestDoubleConsumer.wrong_arbitrary(java.util.function.DoubleConsumer,TestDoubleConsumer.Impl) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoubleConsumer/TestDoubleConsumer.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check g.last != 0.0;
+            ^
+Completed proof of TestDoubleConsumer.wrong_arbitrary(java.util.function.DoubleConsumer,TestDoubleConsumer.Impl) with prover !!!! - with warnings
+Starting proof of TestDoubleConsumer.andThen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleConsumer.andThen() with prover !!!! - no warnings
+Starting proof of TestDoubleConsumer.andThen_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleConsumer.andThen_null() with prover !!!! - no warnings
+Completed proving methods in TestDoubleConsumer
+1 verification failure

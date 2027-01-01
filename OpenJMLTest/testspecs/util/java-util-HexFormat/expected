@@ -1,0 +1,65 @@
+Proving methods in TestHexFormat
+Starting proof of TestHexFormat.plain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.plain() with prover !!!! - no warnings
+Starting proof of TestHexFormat.with(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.with(String) with prover !!!! - no warnings
+Starting proof of TestHexFormat.lower(java.util.HexFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.lower(java.util.HexFormat) with prover !!!! - no warnings
+Starting proof of TestHexFormat.nullDelimiter(java.util.HexFormat,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.nullDelimiter(java.util.HexFormat,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestHexFormat.nullPrefix(java.util.HexFormat,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.nullPrefix(java.util.HexFormat,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestHexFormat.nullSuffix(java.util.HexFormat,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.nullSuffix(java.util.HexFormat,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestHexFormat.format() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.format() with prover !!!! - no warnings
+Starting proof of TestHexFormat.formatDelimited() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.formatDelimited() with prover !!!! - no warnings
+Starting proof of TestHexFormat.formatNone(java.util.HexFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.formatNone(java.util.HexFormat) with prover !!!! - no warnings
+Starting proof of TestHexFormat.formatRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.formatRange() with prover !!!! - no warnings
+Starting proof of TestHexFormat.formatNull(java.util.HexFormat,byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.formatNull(java.util.HexFormat,byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestHexFormat.formatBadRange(java.util.HexFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.formatBadRange(java.util.HexFormat) with prover !!!! - no warnings
+Starting proof of TestHexFormat.parse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.parse() with prover !!!! - no warnings
+Starting proof of TestHexFormat.parseNull(java.util.HexFormat,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.parseNull(java.util.HexFormat,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestHexFormat.digits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.digits() with prover !!!! - no warnings
+Starting proof of TestHexFormat.lengths(java.util.HexFormat,byte,short,char,int,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.lengths(java.util.HexFormat,byte,short,char,int,long) with prover !!!! - no warnings
+Starting proof of TestHexFormat.badDigits(java.util.HexFormat,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.badDigits(java.util.HexFormat,int) with prover !!!! - no warnings
+Starting proof of TestHexFormat.isDigit() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.isDigit() with prover !!!! - no warnings
+Starting proof of TestHexFormat.notDigit(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.notDigit(int) with prover !!!! - no warnings
+Starting proof of TestHexFormat.tooManyDigits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.tooManyDigits() with prover !!!! - no warnings
+Starting proof of TestHexFormat.nullDigits(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHexFormat.nullDigits(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestHexFormat
