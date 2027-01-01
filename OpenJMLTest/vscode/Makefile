@@ -3,21 +3,21 @@ mkfile_dir  := $(dir $(mkfile_path))
 
 ## Machine-specific settings: ../../include.mk at the top of the checkout, a gitignored file (usually a
 ## symlink to a file shared by several projects), read if present (see CONTRIBUTING.md). Variables used from it:
-##   NODE - path of the node (18 or later) to use; npm is taken from the same folder
-##          (default: node on the PATH if 18 or later, else the newest v20/v22 under ~/.nvm)
+##   NODE - path of the node (22 or later) to use; npm is taken from the same folder
+##          (default: node on the PATH if 22 or later, else a v22 or v24 under ~/.nvm)
 -include $(mkfile_dir)../../include.mk
 
-# vscode-extension-tester v8 requires Node >= 18.
-# If the current `node` is too old, fall back to any Node 20 found under ~/.nvm.
+# vscode-extension-tester 8.33 and @vscode/vsce 4 require Node >= 22.
+# If the current `node` is too old, fall back to any Node 22 or 24 found under ~/.nvm.
 ifdef NODE
 NPM  := $(dir $(NODE))npm
 else
-NODE_VER := $(shell node -e "process.exit(parseInt(process.versions.node) >= 18 ? 0 : 1)" 2>/dev/null && echo ok)
+NODE_VER := $(shell node -e "process.exit(parseInt(process.versions.node) >= 22 ? 0 : 1)" 2>/dev/null && echo ok)
 ifeq ($(NODE_VER),ok)
 NODE := node
 NPM  := npm
 else
-NODE := $(firstword $(wildcard $(HOME)/.nvm/versions/node/v20*/bin/node $(HOME)/.nvm/versions/node/v22*/bin/node))
+NODE := $(firstword $(wildcard $(HOME)/.nvm/versions/node/v22*/bin/node $(HOME)/.nvm/versions/node/v24*/bin/node))
 NPM  := $(dir $(NODE))npm
 endif
 endif
