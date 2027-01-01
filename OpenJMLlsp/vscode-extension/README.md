@@ -31,7 +31,7 @@ release installed in WSL instead; the Windows release cannot run its LSP server 
 
 **Version requirements:**
 - VS Code 1.79 or later (the extension manifest declares `engines.vscode: ^1.79.0`; tested against 1.118).
-- The UI test suite (`OpenJMLTest/vscode/`) requires Node.js ≥ 20 (`@vscode/vsce` and ExTester both require Node 16+; Node 20 LTS is the minimum recommended version).
+- The UI test suite (`OpenJMLTest/vscode/`) requires Node.js ≥ 22 (as do `@vscode/vsce` and ExTester).
 - `vscode-extension-tester` ≥ 8.23 is required; versions targeting VS Code ≤ 1.110 use `@redhat-developer/locators` which does not support the xterm.js output panel used in 1.117+.
 
 ## Features

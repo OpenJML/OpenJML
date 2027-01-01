@@ -1,0 +1,217 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.constantInteger() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constantInteger() with prover !!!! - no warnings
+Starting proof of TestJava.variableInteger(int,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.variableInteger(int,int) with prover !!!! - no warnings
+Starting proof of TestJava.valueOfInteger(int,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.valueOfInteger(int,int) with prover !!!! - no warnings
+Starting proof of TestJava.constructedInteger(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constructedInteger(int) with prover !!!! - no warnings
+Starting proof of TestJava.wrongSameInteger() with prover !!!!
+test/gitbug1554_cache/TestJava.java:29: verify: The prover cannot establish an assertion (Assert) in method wrongSameInteger
+        //@ check i != j; // ERROR
+            ^
+Completed proof of TestJava.wrongSameInteger() with prover !!!! - with warnings
+Starting proof of TestJava.wrongConstantInteger() with prover !!!!
+test/gitbug1554_cache/TestJava.java:33: verify: The prover cannot establish an assertion (Assert) in method wrongConstantInteger
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongConstantInteger() with prover !!!! - with warnings
+Starting proof of TestJava.wrongDistinctInteger() with prover !!!!
+test/gitbug1554_cache/TestJava.java:37: verify: The prover cannot establish an assertion (Assert) in method wrongDistinctInteger
+        //@ check i != j; // ERROR: the cache may be larger
+            ^
+Completed proof of TestJava.wrongDistinctInteger() with prover !!!! - with warnings
+Starting proof of TestJava.wrongVariableInteger(int) with prover !!!!
+test/gitbug1554_cache/TestJava.java:41: verify: The prover cannot establish an assertion (Assert) in method wrongVariableInteger
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongVariableInteger(int) with prover !!!! - with warnings
+Starting proof of TestJava.wrongValueOfInteger(int) with prover !!!!
+test/gitbug1554_cache/TestJava.java:45: verify: The prover cannot establish an assertion (Assert) in method wrongValueOfInteger
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongValueOfInteger(int) with prover !!!! - with warnings
+Starting proof of TestJava.constantLong() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constantLong() with prover !!!! - no warnings
+Starting proof of TestJava.variableLong(long,long) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.variableLong(long,long) with prover !!!! - no warnings
+Starting proof of TestJava.valueOfLong(long,long) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.valueOfLong(long,long) with prover !!!! - no warnings
+Starting proof of TestJava.constructedLong(long) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constructedLong(long) with prover !!!! - no warnings
+Starting proof of TestJava.wrongSameLong() with prover !!!!
+test/gitbug1554_cache/TestJava.java:71: verify: The prover cannot establish an assertion (Assert) in method wrongSameLong
+        //@ check i != j; // ERROR
+            ^
+Completed proof of TestJava.wrongSameLong() with prover !!!! - with warnings
+Starting proof of TestJava.wrongConstantLong() with prover !!!!
+test/gitbug1554_cache/TestJava.java:75: verify: The prover cannot establish an assertion (Assert) in method wrongConstantLong
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongConstantLong() with prover !!!! - with warnings
+Starting proof of TestJava.wrongDistinctLong() with prover !!!!
+test/gitbug1554_cache/TestJava.java:79: verify: The prover cannot establish an assertion (Assert) in method wrongDistinctLong
+        //@ check i != j; // ERROR: the cache may be larger
+            ^
+Completed proof of TestJava.wrongDistinctLong() with prover !!!! - with warnings
+Starting proof of TestJava.wrongVariableLong(long) with prover !!!!
+test/gitbug1554_cache/TestJava.java:83: verify: The prover cannot establish an assertion (Assert) in method wrongVariableLong
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongVariableLong(long) with prover !!!! - with warnings
+Starting proof of TestJava.wrongValueOfLong(long) with prover !!!!
+test/gitbug1554_cache/TestJava.java:87: verify: The prover cannot establish an assertion (Assert) in method wrongValueOfLong
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongValueOfLong(long) with prover !!!! - with warnings
+Starting proof of TestJava.constantShort() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constantShort() with prover !!!! - no warnings
+Starting proof of TestJava.variableShort(short,short) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.variableShort(short,short) with prover !!!! - no warnings
+Starting proof of TestJava.valueOfShort(short,short) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.valueOfShort(short,short) with prover !!!! - no warnings
+Starting proof of TestJava.constructedShort(short) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constructedShort(short) with prover !!!! - no warnings
+Starting proof of TestJava.wrongSameShort() with prover !!!!
+test/gitbug1554_cache/TestJava.java:113: verify: The prover cannot establish an assertion (Assert) in method wrongSameShort
+        //@ check i != j; // ERROR
+            ^
+Completed proof of TestJava.wrongSameShort() with prover !!!! - with warnings
+Starting proof of TestJava.wrongConstantShort() with prover !!!!
+test/gitbug1554_cache/TestJava.java:117: verify: The prover cannot establish an assertion (Assert) in method wrongConstantShort
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongConstantShort() with prover !!!! - with warnings
+Starting proof of TestJava.wrongDistinctShort() with prover !!!!
+test/gitbug1554_cache/TestJava.java:121: verify: The prover cannot establish an assertion (Assert) in method wrongDistinctShort
+        //@ check i != j; // ERROR: the cache may be larger
+            ^
+Completed proof of TestJava.wrongDistinctShort() with prover !!!! - with warnings
+Starting proof of TestJava.wrongVariableShort(short) with prover !!!!
+test/gitbug1554_cache/TestJava.java:125: verify: The prover cannot establish an assertion (Assert) in method wrongVariableShort
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongVariableShort(short) with prover !!!! - with warnings
+Starting proof of TestJava.wrongValueOfShort(short) with prover !!!!
+test/gitbug1554_cache/TestJava.java:129: verify: The prover cannot establish an assertion (Assert) in method wrongValueOfShort
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongValueOfShort(short) with prover !!!! - with warnings
+Starting proof of TestJava.constantByte() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constantByte() with prover !!!! - no warnings
+Starting proof of TestJava.variableByte(byte,byte) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.variableByte(byte,byte) with prover !!!! - no warnings
+Starting proof of TestJava.valueOfByte(byte,byte) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.valueOfByte(byte,byte) with prover !!!! - no warnings
+Starting proof of TestJava.constructedByte(byte) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constructedByte(byte) with prover !!!! - no warnings
+Starting proof of TestJava.wrongSameByte() with prover !!!!
+test/gitbug1554_cache/TestJava.java:153: verify: The prover cannot establish an assertion (Assert) in method wrongSameByte
+        //@ check i != j; // ERROR
+            ^
+Completed proof of TestJava.wrongSameByte() with prover !!!! - with warnings
+Starting proof of TestJava.constantCharacter() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constantCharacter() with prover !!!! - no warnings
+Starting proof of TestJava.variableCharacter(char,char) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.variableCharacter(char,char) with prover !!!! - no warnings
+Starting proof of TestJava.valueOfCharacter(char,char) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.valueOfCharacter(char,char) with prover !!!! - no warnings
+Starting proof of TestJava.constructedCharacter(char) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constructedCharacter(char) with prover !!!! - no warnings
+Starting proof of TestJava.wrongSameCharacter() with prover !!!!
+test/gitbug1554_cache/TestJava.java:179: verify: The prover cannot establish an assertion (Assert) in method wrongSameCharacter
+        //@ check i != j; // ERROR
+            ^
+Completed proof of TestJava.wrongSameCharacter() with prover !!!! - with warnings
+Starting proof of TestJava.wrongConstantCharacter() with prover !!!!
+test/gitbug1554_cache/TestJava.java:183: verify: The prover cannot establish an assertion (Assert) in method wrongConstantCharacter
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongConstantCharacter() with prover !!!! - with warnings
+Starting proof of TestJava.wrongDistinctCharacter() with prover !!!!
+test/gitbug1554_cache/TestJava.java:187: verify: The prover cannot establish an assertion (Assert) in method wrongDistinctCharacter
+        //@ check i != j; // ERROR: the cache may be larger
+            ^
+Completed proof of TestJava.wrongDistinctCharacter() with prover !!!! - with warnings
+Starting proof of TestJava.wrongVariableCharacter(char) with prover !!!!
+test/gitbug1554_cache/TestJava.java:191: verify: The prover cannot establish an assertion (Assert) in method wrongVariableCharacter
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongVariableCharacter(char) with prover !!!! - with warnings
+Starting proof of TestJava.wrongValueOfCharacter(char) with prover !!!!
+test/gitbug1554_cache/TestJava.java:195: verify: The prover cannot establish an assertion (Assert) in method wrongValueOfCharacter
+        //@ check i == j; // ERROR
+            ^
+Completed proof of TestJava.wrongValueOfCharacter(char) with prover !!!! - with warnings
+Starting proof of TestJava.toObject() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.toObject() with prover !!!! - no warnings
+Starting proof of TestJava.havoc() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.havoc() with prover !!!! - no warnings
+Starting proof of TestJava.acrossCall() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.acrossCall() with prover !!!! - no warnings
+Starting proof of TestJava.inArray(byte) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.inArray(byte) with prover !!!! - no warnings
+Starting proof of TestJava.returned(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.returned(int) with prover !!!! - no warnings
+Starting proof of TestJava.wrongFloating() with prover !!!!
+test/gitbug1554_cache/TestJava.java:220: verify: The prover cannot establish an assertion (Assert) in method wrongFloating
+        //@ check d == e; // ERROR
+            ^
+Completed proof of TestJava.wrongFloating() with prover !!!! - with warnings
+Completed proving methods in TestJava
+22 verification failures

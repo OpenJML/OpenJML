@@ -1,0 +1,68 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.I
+Starting proof of TestJava.I.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.I.f(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.I
+Proving methods in TestJava.Good
+Starting proof of TestJava.Good.Good() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Good.Good() with prover !!!! - no warnings
+Proving methods in TestJava.Good.1
+Starting proof of TestJava.Good.1.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Good.1.f(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.Good.1
+Starting proof of TestJava.Good.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Good.f(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.Good
+Proving methods in TestJava.Wrong
+Starting proof of TestJava.Wrong.Wrong() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Wrong.Wrong() with prover !!!! - no warnings
+Proving methods in TestJava.Wrong.1
+Starting proof of TestJava.Wrong.1.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Wrong.1.f(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.Wrong.1
+Starting proof of TestJava.Wrong.f(int) with prover !!!!
+test/gitbug1529_esc/TestJava.java:24: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1529_esc/TestJava.java:7:) in method f
+            return 5; // wrong if i < 0
+            ^
+test/gitbug1529_esc/TestJava.java:7: verify: Associated declaration: test/gitbug1529_esc/TestJava.java:24:
+        //@ requires i < 0; ensures \result < 0;
+                            ^
+Completed proof of TestJava.Wrong.f(int) with prover !!!! - with warnings
+Completed proving methods in TestJava.Wrong
+Proving methods in TestJava.WrongInner
+Starting proof of TestJava.WrongInner.WrongInner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.WrongInner.WrongInner() with prover !!!! - no warnings
+Proving methods in TestJava.WrongInner.1
+Starting proof of TestJava.WrongInner.1.f(int) with prover !!!!
+test/gitbug1529_esc/TestJava.java:30: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1529_esc/TestJava.java:7:) in method f
+            I n = new I() { public int f(int j) { return 5; } }; // wrong if j < 0
+                                                  ^
+test/gitbug1529_esc/TestJava.java:7: verify: Associated declaration: test/gitbug1529_esc/TestJava.java:30:
+        //@ requires i < 0; ensures \result < 0;
+                            ^
+Completed proof of TestJava.WrongInner.1.f(int) with prover !!!! - with warnings
+Completed proving methods in TestJava.WrongInner.1
+Starting proof of TestJava.WrongInner.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.WrongInner.f(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.WrongInner
+Completed proving methods in TestJava
+4 verification failures
