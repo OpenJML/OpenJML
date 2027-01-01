@@ -1,0 +1,11 @@
+Proving methods in TestModuleReader
+Starting proof of TestModuleReader.read(module.ModuleReader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleReader.read(module.ModuleReader) with prover !!!! - no warnings
+Starting proof of TestModuleReader.nullName(module.ModuleReader,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleReader.nullName(module.ModuleReader,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestModuleReader.nullBuffer(module.ModuleReader,java.nio.@Nullable ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleReader.nullBuffer(module.ModuleReader,java.nio.@Nullable ByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestModuleReader

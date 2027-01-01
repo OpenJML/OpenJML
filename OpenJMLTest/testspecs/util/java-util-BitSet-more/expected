@@ -1,0 +1,26 @@
+Proving methods in TestBitSetMore
+Starting proof of TestBitSetMore.ofLongs(long[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetMore.ofLongs(long[]) with prover !!!! - no warnings
+Starting proof of TestBitSetMore.ofBytes(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetMore.ofBytes(byte[]) with prover !!!! - no warnings
+Starting proof of TestBitSetMore.previous(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetMore.previous(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetMore.previousClear(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetMore.previousClear(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetMore.previousNone() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetMore.previousNone() with prover !!!! - no warnings
+Starting proof of TestBitSetMore.previousBad(java.util.BitSet,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetMore.previousBad(java.util.BitSet,int) with prover !!!! - no warnings
+Starting proof of TestBitSetMore.arrays(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetMore.arrays(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetMore.ofNull(long @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetMore.ofNull(long @Nullable []) with prover !!!! - no warnings
+Completed proving methods in TestBitSetMore

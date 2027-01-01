@@ -1,0 +1,35 @@
+Proving methods in TestAtomicStampedReference
+Starting proof of TestAtomicStampedReference.construct(Object,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.construct(Object,int) with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.getters() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.getters() with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.get() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.get() with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.get_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.get_null() with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.get_empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.get_empty() with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.set() with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.compareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.compareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.weakCompareAndSet() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.weakCompareAndSet() with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.attemptStamp() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicStampedReference.attemptStamp() with prover !!!! - no warnings
+Starting proof of TestAtomicStampedReference.wrong_attemptStamp() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicStampedReference/TestAtomicStampedReference.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_attemptStamp
+        //@ check !r;
+            ^
+Completed proof of TestAtomicStampedReference.wrong_attemptStamp() with prover !!!! - with warnings
+Completed proving methods in TestAtomicStampedReference
+1 verification failure

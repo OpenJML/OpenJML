@@ -1,0 +1,11 @@
+Proving methods in TestModifierMore
+Starting proof of TestModifierMore.flags() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModifierMore.flags() with prover !!!! - no warnings
+Starting proof of TestModifierMore.none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModifierMore.none() with prover !!!! - no warnings
+Starting proof of TestModifierMore.sets() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModifierMore.sets() with prover !!!! - no warnings
+Completed proving methods in TestModifierMore

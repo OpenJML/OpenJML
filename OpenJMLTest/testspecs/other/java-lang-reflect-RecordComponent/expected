@@ -1,0 +1,22 @@
+Proving methods in TestRecordComponent
+Proving methods in TestRecordComponent.Pair
+Starting proof of TestRecordComponent.Pair.Pair(int,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecordComponent.Pair.Pair(int,String) with prover !!!! - no warnings
+Starting proof of TestRecordComponent.Pair.a() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestRecordComponent.Pair.a() with prover !!!! - no warnings
+Starting proof of TestRecordComponent.Pair.b() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestRecordComponent.Pair.b() with prover !!!! - no warnings
+Completed proving methods in TestRecordComponent.Pair
+Starting proof of TestRecordComponent.query(reflect.RecordComponent) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecordComponent.query(reflect.RecordComponent) with prover !!!! - no warnings
+Starting proof of TestRecordComponent.annotations(reflect.RecordComponent) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecordComponent.annotations(reflect.RecordComponent) with prover !!!! - no warnings
+Starting proof of TestRecordComponent.type(reflect.RecordComponent) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRecordComponent.type(reflect.RecordComponent) with prover !!!! - no warnings
+Completed proving methods in TestRecordComponent

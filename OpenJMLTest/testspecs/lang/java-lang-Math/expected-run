@@ -135,6 +135,12 @@ testspecs/lang/java-lang-Math/TestMath.java:327: verify: JML model field or meth
 testspecs/lang/java-lang-Math/TestMath.java:331: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
         //@ check Math.gcd(12, 18) == 12;
             ^
+testspecs/lang/java-lang-Math/TestMath.java:41: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Math.divides (not compiled with RAC)
+        wrong_gcd_3(6, 12);
+                   ^
+testspecs/lang/java-lang-Math/TestMath.java:335: verify: Associated declaration: testspecs/lang/java-lang-Math/TestMath.java:41:
+    //@ requires a > 0 && b > 0 && Math.divides(a, b);
+                                ^
 testspecs/lang/java-lang-Math/TestMath.java:337: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Math.gcd (not compiled with RAC)
         //@ check Math.gcd(a, b) < a;
             ^

@@ -38,7 +38,7 @@ public class TestMath {
         gcdValue();
         wrong_gcd_1();
         wrong_gcd_2();
-        wrong_gcd_3(12, 18);
+        wrong_gcd_3(6, 12);
         exactOther();
         absMinMax();
         addExactInt(2, 3);
@@ -332,7 +332,7 @@ public class TestMath {
     }
 
     // Not so if a divides b
-    //@ requires a > 0 && b > 0;
+    //@ requires a > 0 && b > 0 && Math.divides(a, b);
     public static void wrong_gcd_3(int a, int b) {
         //@ check Math.gcd(a, b) < a;
     }

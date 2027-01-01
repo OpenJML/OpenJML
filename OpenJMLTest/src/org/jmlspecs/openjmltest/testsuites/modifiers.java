@@ -1979,8 +1979,8 @@ public class modifiers extends TCBase {
 
     // Reports no errors because it does not reference Math
     @Test public void testBinaryModsNoRef() {
-        addMockFile("$A/java/lang/Math.jml",
-                "package java.lang; public final class Math {\n"
+        addMockFile("$A/java/lang/StrictMath.jml",
+                "package java.lang; public final class StrictMath {\n"
                 +"//@ spec_public spec_protected\n"
                 +"public int addExact(int x, int y);}");
         helpTCText("A.java",
@@ -1992,61 +1992,61 @@ public class modifiers extends TCBase {
     }
 
     @Test public void testBinaryMods() {
-        addMockFile("$A/java/lang/Math.jml",
-                "package java.lang; public final class Math {\n"
+        addMockFile("$A/java/lang/StrictMath.jml",
+                "package java.lang; public final class StrictMath {\n"
                 +"//@ spec_public spec_protected\n"
                 +"public int addExact(int x, int y);}");
         helpTCText("A.java",
                 """
                 public class A{ A(int i) {}
-                  boolean m() { int i = Math.addExact(5,6); } }
+                  boolean m() { int i = StrictMath.addExact(5,6); } }
                 """
-                ,"/$A/java/lang/Math.jml:2: error: A declaration may not be both spec_public and spec_protected",5
-                ,"/$A/java/lang/Math.jml:2: error: Associated declaration: /$A/java/lang/Math.jml:2:", 17
-                ,"/$A/java/lang/Math.jml:2: warning: [jml-lint] There is no point to a declaration being both public and spec_protected",17
-                ,"/$A/java/lang/Math.jml:2: warning: [jml-lint] There is no point to a declaration being both public and spec_public",5
-                ,"/$A/java/lang/Math.jml:3: error: The method java.lang.Math.addExact(int,int) in the specification matches a Java method with different modifiers: static",12
+                ,"/$A/java/lang/StrictMath.jml:2: error: A declaration may not be both spec_public and spec_protected",5
+                ,"/$A/java/lang/StrictMath.jml:2: error: Associated declaration: /$A/java/lang/StrictMath.jml:2:", 17
+                ,"/$A/java/lang/StrictMath.jml:2: warning: [jml-lint] There is no point to a declaration being both public and spec_protected",17
+                ,"/$A/java/lang/StrictMath.jml:2: warning: [jml-lint] There is no point to a declaration being both public and spec_public",5
+                ,"/$A/java/lang/StrictMath.jml:3: error: The method java.lang.StrictMath.addExact(int,int) in the specification matches a Java method with different modifiers: static",12
                 );
     }
 
     @Test public void testBinaryModsNN() {
-        addMockFile("$A/java/lang/Math.jml",
-                "package java.lang; /*@ non_null */ public class Math {\n"
+        addMockFile("$A/java/lang/StrictMath.jml",
+                "package java.lang; /*@ non_null */ public class StrictMath {\n"
                 +"public int addExact(int x, int y);}");
         helpTCText("A.java",
                 """
                 public class A{ A(int i) {}
-                  boolean m() {  int i = Math.addExact(5,6); } }
+                  boolean m() {  int i = StrictMath.addExact(5,6); } }
                 """
-                ,"/$A/java/lang/Math.jml:1: error: The type java.lang.Math in the specification matches a Java type with different modifiers: final", 43
-                ,"/$A/java/lang/Math.jml:1: error: This JML modifier is not allowed for a type declaration",24
-                ,"/$A/java/lang/Math.jml:2: error: The method java.lang.Math.addExact(int,int) in the specification matches a Java method with different modifiers: static",12
+                ,"/$A/java/lang/StrictMath.jml:1: error: The type java.lang.StrictMath in the specification matches a Java type with different modifiers: final", 43
+                ,"/$A/java/lang/StrictMath.jml:1: error: This JML modifier is not allowed for a type declaration",24
+                ,"/$A/java/lang/StrictMath.jml:2: error: The method java.lang.StrictMath.addExact(int,int) in the specification matches a Java method with different modifiers: static",12
                 );
     }
 
     // Checking for missing package declaration
     @Test public void testBinaryPackage1() {
-        addMockFile("$A/java/lang/Math.jml",
-                "public class Math {}\n");
+        addMockFile("$A/java/lang/StrictMath.jml",
+                "public class StrictMath {}\n");
         helpTCText("A.java",
                 """
                 public class A{ A(int i) {}
-                  boolean m() {  int i = Math.addExact(5,6); } }
+                  boolean m() {  int i = StrictMath.addExact(5,6); } }
                 """
-                ,"/$A/java/lang/Math.jml:1: error: Specification package does not match Java package: unnamed package vs. java.lang",2
+                ,"/$A/java/lang/StrictMath.jml:1: error: Specification package does not match Java package: unnamed package vs. java.lang",2
                 );
     }
 
     // Checking for incorrect package declaration
     @Test public void testBinaryPackage2() {
-        addMockFile("$A/java/lang/Math.jml",
-        		"  package java.utils; \n public class Math {}\n");
+        addMockFile("$A/java/lang/StrictMath.jml",
+        		"  package java.utils; \n public class StrictMath {}\n");
         helpTCText("A.java",
                 """
                 public class A{ A(int i) {}
-                  boolean m() {  int i = Math.addExact(5,6); } }
+                  boolean m() {  int i = StrictMath.addExact(5,6); } }
                 """
-                ,"/$A/java/lang/Math.jml:1: error: Specification package does not match Java package: java.utils vs. java.lang",3
+                ,"/$A/java/lang/StrictMath.jml:1: error: Specification package does not match Java package: java.utils vs. java.lang",3
                 );
     }
 

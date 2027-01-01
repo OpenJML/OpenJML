@@ -1,0 +1,11 @@
+Proving methods in TestReferenceQueue
+Starting proof of TestReferenceQueue.poll(ref.ReferenceQueue<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReferenceQueue.poll(ref.ReferenceQueue<String>) with prover !!!! - no warnings
+Starting proof of TestReferenceQueue.remove(ref.ReferenceQueue<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReferenceQueue.remove(ref.ReferenceQueue<String>) with prover !!!! - no warnings
+Starting proof of TestReferenceQueue.badTime(ref.ReferenceQueue<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReferenceQueue.badTime(ref.ReferenceQueue<String>) with prover !!!! - no warnings
+Completed proving methods in TestReferenceQueue

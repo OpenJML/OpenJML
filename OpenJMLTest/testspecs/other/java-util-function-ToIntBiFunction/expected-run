@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-ToIntBiFunction/TestToIntBiFunction.java:39: verify: JML assertion is false
+        //@ check r != 3;
+            ^
+testspecs/other/java-util-function-ToIntBiFunction/TestToIntBiFunction.java:45: verify: JML assertion is false
+        //@ check r != 3;
+            ^
+DONE
+
+ERR:

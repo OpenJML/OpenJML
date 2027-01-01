@@ -1,14 +1,14 @@
 OUT:
-testspecs/util/java-util-Collection/TestCollection.java:31: verify: JML assertion is false
+testspecs/util/java-util-Collection/TestCollection.java:34: verify: JML assertion is false
         //@ check !(b);
             ^
-testspecs/util/java-util-Collection/TestCollection.java:38: verify: JML assertion is false
+testspecs/util/java-util-Collection/TestCollection.java:41: verify: JML assertion is false
         //@ check !(b);
             ^
-testspecs/util/java-util-Collection/TestCollection.java:46: verify: JML assertion is false
+testspecs/util/java-util-Collection/TestCollection.java:49: verify: JML assertion is false
         //@ check !(b);
             ^
-testspecs/util/java-util-Collection/TestCollection.java:54: verify: JML assertion is false
+testspecs/util/java-util-Collection/TestCollection.java:57: verify: JML assertion is false
         //@ check !(a.size() == 0);
             ^
 

@@ -4,18 +4,21 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Test.Test() with prover !!!! - no warnings
 Starting proof of Test.queue(java.util.PriorityQueue<Object>) with prover !!!!
-test/gitbug1431_reports/Test.java:9: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Queue.jml:*:) in method queue
+test/gitbug1431_reports/Test.java:9: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/PriorityQueue.jml:*:) in method queue
   static void queue(PriorityQueue<Object> q) { q.add(null); }
                                                     ^
-$SPECS/java/util/Queue.jml:*: verify: Associated declaration: test/gitbug1431_reports/Test.java:9:
-    public boolean add(/*@ nullable @*/ E e) throws IllegalStateException,ClassCastException, NullPointerException, IllegalArgumentException;
-                   ^
+$SPECS/java/util/PriorityQueue.jml:*: verify: Associated declaration: test/gitbug1431_reports/Test.java:9:
+  public boolean add(/*@ nullable */ E e);
+                 ^
 test/gitbug1431_reports/Test.java:9: verify: Precondition conjunct is false: o != null
   static void queue(PriorityQueue<Object> q) { q.add(null); }
                                                      ^
 $SPECS/java/util/Queue.jml:*: verify: Precondition conjunct is false: e != null | containsNull
       @   recommends e != null | containsNull else NullPointerException;
                                ^
+$SPECS/java/util/PriorityQueue.jml:*: verify: Precondition conjunct is false: e != null
+  //-RAC@   requires e != null;
+                       ^
 Completed proof of Test.queue(java.util.PriorityQueue<Object>) with prover !!!! - with warnings
 Starting proof of Test.mapKey(java.util.Map<String,Integer>,Integer) with prover !!!!
 test/gitbug1431_reports/Test.java:10: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Map.jml:*:) in method mapKey
@@ -104,4 +107,4 @@ $SPECS/javax/crypto/Cipher.jml:*: verify: Precondition conjunct is false: isInit
                          ^
 Completed proof of Test.otherCatch(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
 Completed proving methods in Test
-28 verification failures
+29 verification failures

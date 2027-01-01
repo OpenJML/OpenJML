@@ -1,0 +1,5 @@
+Proving methods in TestEnumeration
+Starting proof of TestEnumeration.asIterator(java.util.Enumeration<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEnumeration.asIterator(java.util.Enumeration<String>) with prover !!!! - no warnings
+Completed proving methods in TestEnumeration

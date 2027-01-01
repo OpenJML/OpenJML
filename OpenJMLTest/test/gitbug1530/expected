@@ -1,0 +1,32 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.sortedFirst(java.util.TreeSet<String>,String) with prover !!!!
+test/gitbug1530/Test.java:10: verify: The prover cannot establish an assertion (Assert) in method sortedFirst
+            //@ check false; // ERROR
+                ^
+Completed proof of Test.sortedFirst(java.util.TreeSet<String>,String) with prover !!!! - with warnings
+Starting proof of Test.sortedLast(java.util.TreeSet<String>,String) with prover !!!!
+test/gitbug1530/Test.java:18: verify: The prover cannot establish an assertion (Assert) in method sortedLast
+            //@ check false; // ERROR
+                ^
+Completed proof of Test.sortedLast(java.util.TreeSet<String>,String) with prover !!!! - with warnings
+Starting proof of Test.linkedFirst(java.util.LinkedHashSet<String>,String) with prover !!!!
+test/gitbug1530/Test.java:26: verify: The prover cannot establish an assertion (Assert) in method linkedFirst
+        //@ check s.size() == 2; // ERROR
+            ^
+Completed proof of Test.linkedFirst(java.util.LinkedHashSet<String>,String) with prover !!!! - with warnings
+Starting proof of Test.linkedLast(java.util.LinkedHashSet<String>,String) with prover !!!!
+test/gitbug1530/Test.java:33: verify: The prover cannot establish an assertion (Assert) in method linkedLast
+        //@ check s.size() == 2; // ERROR
+            ^
+Completed proof of Test.linkedLast(java.util.LinkedHashSet<String>,String) with prover !!!! - with warnings
+Starting proof of Test.list(java.util.List<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.list(java.util.List<String>,String) with prover !!!! - no warnings
+Starting proof of Test.deque(java.util.Deque<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.deque(java.util.Deque<String>,String) with prover !!!! - no warnings
+Completed proving methods in Test
+4 verification failures

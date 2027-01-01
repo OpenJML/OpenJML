@@ -1,0 +1,7 @@
+Proving methods in TestReference
+Starting proof of TestReference.enqueue(ref.Reference<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReference.enqueue(ref.Reference<String>) with prover !!!! - no warnings
+Completed proving methods in TestReference
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-ref-Reference/TestReference.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

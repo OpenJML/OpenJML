@@ -1,0 +1,62 @@
+Proving methods in TestCollectionsLists
+Starting proof of TestCollectionsLists.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCollectionsLists.sample() with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.reverse(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.reverse(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.swap(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.swap(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.swapOut(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.swapOut(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.fill(java.util.List<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.fill(java.util.List<String>,String) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.copy(java.util.List<String>,java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.copy(java.util.List<String>,java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.copyShort(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.copyShort(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.rotate(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.rotate(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.replaceAll(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.replaceAll(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.shuffle(java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.shuffle(java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.subLists(java.util.List<String>,java.util.List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.subLists(java.util.List<String>,java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.search(java.util.List<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.search(java.util.List<String>,String) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.extremes(java.util.Collection<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.extremes(java.util.Collection<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.minOfNone() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.minOfNone() with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.maxOfNone() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.maxOfNone() with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.reverseNull(java.util.@Nullable List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.reverseNull(java.util.@Nullable List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.shuffleNull(java.util.@Nullable List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.shuffleNull(java.util.@Nullable List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.rotateNull(java.util.@Nullable List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.rotateNull(java.util.@Nullable List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.swapNull(java.util.@Nullable List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.swapNull(java.util.@Nullable List<String>) with prover !!!! - no warnings
+Starting proof of TestCollectionsLists.fillNull(java.util.@Nullable List<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectionsLists.fillNull(java.util.@Nullable List<String>) with prover !!!! - no warnings
+Completed proving methods in TestCollectionsLists

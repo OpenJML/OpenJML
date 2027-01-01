@@ -1,0 +1,8 @@
+Proving methods in TestStringConcatFactory
+Starting proof of TestStringConcatFactory.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringConcatFactory.create() with prover !!!! - no warnings
+Starting proof of TestStringConcatFactory.nullType(invoke.@Nullable MethodType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringConcatFactory.nullType(invoke.@Nullable MethodType) with prover !!!! - no warnings
+Completed proving methods in TestStringConcatFactory

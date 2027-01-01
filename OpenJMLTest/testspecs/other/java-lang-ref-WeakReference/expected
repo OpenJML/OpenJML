@@ -1,0 +1,11 @@
+Proving methods in TestWeakReference
+Starting proof of TestWeakReference.create(String,ref.ReferenceQueue<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakReference.create(String,ref.ReferenceQueue<String>) with prover !!!! - no warnings
+Starting proof of TestWeakReference.clear(ref.WeakReference<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakReference.clear(ref.WeakReference<String>) with prover !!!! - no warnings
+Starting proof of TestWeakReference.refers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWeakReference.refers() with prover !!!! - no warnings
+Completed proving methods in TestWeakReference

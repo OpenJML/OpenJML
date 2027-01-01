@@ -1,0 +1,8 @@
+Proving methods in java.util.zip.ZipException
+Starting proof of java.util.zip.ZipException.ZipException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.zip.ZipException.ZipException() with prover !!!! - no warnings
+Starting proof of java.util.zip.ZipException.ZipException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.zip.ZipException.ZipException(String) with prover !!!! - no warnings
+Completed proving methods in java.util.zip.ZipException

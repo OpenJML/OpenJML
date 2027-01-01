@@ -1,0 +1,29 @@
+Proving methods in TestPatternMore
+Starting proof of TestPatternMore.compile() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.compile() with prover !!!! - no warnings
+Starting proof of TestPatternMore.compileNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.compileNull() with prover !!!! - no warnings
+Starting proof of TestPatternMore.badFlags(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.badFlags(int) with prover !!!! - no warnings
+Starting proof of TestPatternMore.matcherNull(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.matcherNull(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestPatternMore.splitNull(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.splitNull(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestPatternMore.quoteNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.quoteNull() with prover !!!! - no warnings
+Starting proof of TestPatternMore.split(java.util.regex.Pattern,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.split(java.util.regex.Pattern,String) with prover !!!! - no warnings
+Starting proof of TestPatternMore.other(java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.other(java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestPatternMore.matches() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPatternMore.matches() with prover !!!! - no warnings
+Completed proving methods in TestPatternMore

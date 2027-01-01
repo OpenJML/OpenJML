@@ -1,0 +1,11 @@
+Proving methods in TestCompletionStage
+Starting proof of TestCompletionStage.then(java.util.concurrent.CompletionStage<Object>,java.util.concurrent.CompletionStage<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionStage.then(java.util.concurrent.CompletionStage<Object>,java.util.concurrent.CompletionStage<Object>) with prover !!!! - no warnings
+Starting proof of TestCompletionStage.nulls(java.util.concurrent.CompletionStage<Object>,java.util.concurrent.CompletionStage<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionStage.nulls(java.util.concurrent.CompletionStage<Object>,java.util.concurrent.CompletionStage<Object>) with prover !!!! - no warnings
+Starting proof of TestCompletionStage.toCompletableFuture(java.util.concurrent.CompletionStage<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionStage.toCompletableFuture(java.util.concurrent.CompletionStage<Object>) with prover !!!! - no warnings
+Completed proving methods in TestCompletionStage

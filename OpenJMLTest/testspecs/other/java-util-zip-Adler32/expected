@@ -1,0 +1,29 @@
+Proving methods in TestAdler32
+Starting proof of TestAdler32.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.create() with prover !!!! - no warnings
+Starting proof of TestAdler32.update(java.util.zip.Adler32,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.update(java.util.zip.Adler32,byte[]) with prover !!!! - no warnings
+Starting proof of TestAdler32.nothing(java.util.zip.Adler32,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.nothing(java.util.zip.Adler32,byte[]) with prover !!!! - no warnings
+Starting proof of TestAdler32.reset(java.util.zip.Adler32) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.reset(java.util.zip.Adler32) with prover !!!! - no warnings
+Starting proof of TestAdler32.buffer(java.util.zip.Adler32,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.buffer(java.util.zip.Adler32,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestAdler32.badRange(java.util.zip.Adler32,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.badRange(java.util.zip.Adler32,byte[]) with prover !!!! - no warnings
+Starting proof of TestAdler32.negative(java.util.zip.Adler32,byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.negative(java.util.zip.Adler32,byte[]) with prover !!!! - no warnings
+Starting proof of TestAdler32.nullArray(java.util.zip.Adler32,byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.nullArray(java.util.zip.Adler32,byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestAdler32.nullBuffer(java.util.zip.Adler32,java.nio.@Nullable ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAdler32.nullBuffer(java.util.zip.Adler32,java.nio.@Nullable ByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestAdler32

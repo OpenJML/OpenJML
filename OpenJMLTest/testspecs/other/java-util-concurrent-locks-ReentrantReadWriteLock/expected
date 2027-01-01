@@ -1,0 +1,58 @@
+Proving methods in TestReentrantReadWriteLock
+Proving methods in TestReentrantReadWriteLock.Sub
+Starting proof of TestReentrantReadWriteLock.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.Sub.owner() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReentrantReadWriteLock.Sub.owner() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.Sub.queued() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReentrantReadWriteLock.Sub.queued() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.Sub.readers() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReentrantReadWriteLock.Sub.readers() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.Sub.writers() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReentrantReadWriteLock.Sub.writers() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.Sub.waiting(java.util.concurrent.locks.Condition) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReentrantReadWriteLock.Sub.waiting(java.util.concurrent.locks.Condition) with prover !!!! - no warnings
+Completed proving methods in TestReentrantReadWriteLock.Sub
+Starting proof of TestReentrantReadWriteLock.construct(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.construct(boolean) with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.views() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.views() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.write() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.write_try() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.write_try() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.write_interruptibly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.write_interruptibly() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.read() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.read_try() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.read_try() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.conditions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.conditions() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.queries(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.queries(Thread) with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.hasWaiters() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.hasWaiters() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.nulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.nulls() with prover !!!! - no warnings
+Starting proof of TestReentrantReadWriteLock.sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReentrantReadWriteLock.sub() with prover !!!! - no warnings
+Completed proving methods in TestReentrantReadWriteLock

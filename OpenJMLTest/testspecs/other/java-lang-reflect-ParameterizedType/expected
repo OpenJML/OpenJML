@@ -1,0 +1,10 @@
+Proving methods in TestParameterizedType
+Proving methods in TestParameterizedType.Lists
+Starting proof of TestParameterizedType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestParameterizedType.Lists.Lists(java.util.List<String>,T[],java.util.List<? extends T>) with prover !!!! - no warnings
+Completed proving methods in TestParameterizedType.Lists
+Starting proof of TestParameterizedType.parts(reflect.ParameterizedType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestParameterizedType.parts(reflect.ParameterizedType) with prover !!!! - no warnings
+Completed proving methods in TestParameterizedType

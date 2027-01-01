@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-concurrent-atomic-AtomicIntegerArray/TestAtomicIntegerArray.java:336: verify: JML assertion is false
+        //@ check a.get(1) != 2;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,19 @@
+Proving methods in TestToolProvider
+Proving methods in TestToolProvider.1
+Starting proof of TestToolProvider.1.name() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestToolProvider.1.name() with prover !!!! - no warnings
+Starting proof of TestToolProvider.1.run(java.io.PrintWriter,java.io.PrintWriter,String...) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestToolProvider.1.run(java.io.PrintWriter,java.io.PrintWriter,String...) with prover !!!! - no warnings
+Completed proving methods in TestToolProvider.1
+Starting proof of TestToolProvider.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestToolProvider.sample() with prover !!!! - no warnings
+Starting proof of TestToolProvider.use(java.util.spi.ToolProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToolProvider.use(java.util.spi.ToolProvider) with prover !!!! - no warnings
+Starting proof of TestToolProvider.find() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToolProvider.find() with prover !!!! - no warnings
+Completed proving methods in TestToolProvider

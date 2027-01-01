@@ -1,0 +1,11 @@
+Proving methods in TestCondition
+Starting proof of TestCondition.awaitNanos(java.util.concurrent.locks.Condition) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCondition.awaitNanos(java.util.concurrent.locks.Condition) with prover !!!! - no warnings
+Starting proof of TestCondition.signals(java.util.concurrent.locks.Condition) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCondition.signals(java.util.concurrent.locks.Condition) with prover !!!! - no warnings
+Starting proof of TestCondition.awaits(java.util.concurrent.locks.Condition) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCondition.awaits(java.util.concurrent.locks.Condition) with prover !!!! - no warnings
+Completed proving methods in TestCondition

@@ -1,0 +1,20 @@
+Proving methods in TestCollectorsMore
+Starting proof of TestCollectorsMore.collect() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorsMore.collect() with prover !!!! - no warnings
+Starting proof of TestCollectorsMore.fresh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorsMore.fresh() with prover !!!! - no warnings
+Starting proof of TestCollectorsMore.functions(java.util.function.Function<String,String>,java.util.function.Predicate<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorsMore.functions(java.util.function.Function<String,String>,java.util.function.Predicate<String>) with prover !!!! - no warnings
+Starting proof of TestCollectorsMore.numbers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorsMore.numbers() with prover !!!! - no warnings
+Starting proof of TestCollectorsMore.teeingNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorsMore.teeingNull() with prover !!!! - no warnings
+Starting proof of TestCollectorsMore.mapNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorsMore.mapNull() with prover !!!! - no warnings
+Completed proving methods in TestCollectorsMore

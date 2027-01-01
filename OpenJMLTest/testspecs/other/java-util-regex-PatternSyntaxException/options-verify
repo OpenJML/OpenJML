@@ -1,0 +1,2 @@
+# getMessage: composes the text in a loop without a loop specification
+--exclude=getMessage

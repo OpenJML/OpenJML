@@ -1,0 +1,22 @@
+Proving methods in TestBooleanSupplier
+Proving methods in TestBooleanSupplier.Impl
+Starting proof of TestBooleanSupplier.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBooleanSupplier.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestBooleanSupplier.Impl.getAsBoolean() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBooleanSupplier.Impl.getAsBoolean() with prover !!!! - no warnings
+Completed proving methods in TestBooleanSupplier.Impl
+Starting proof of TestBooleanSupplier.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBooleanSupplier.implementation() with prover !!!! - no warnings
+Starting proof of TestBooleanSupplier.arbitrary(java.util.function.BooleanSupplier) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBooleanSupplier.arbitrary(java.util.function.BooleanSupplier) with prover !!!! - no warnings
+Starting proof of TestBooleanSupplier.wrong_arbitrary(java.util.function.BooleanSupplier) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-BooleanSupplier/TestBooleanSupplier.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check !r;
+            ^
+Completed proof of TestBooleanSupplier.wrong_arbitrary(java.util.function.BooleanSupplier) with prover !!!! - with warnings
+Completed proving methods in TestBooleanSupplier
+1 verification failure

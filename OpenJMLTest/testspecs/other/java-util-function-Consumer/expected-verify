@@ -1,0 +1,15 @@
+Proving methods in java.util.function.Consumer
+Starting proof of java.util.function.Consumer.accept(T) with prover !!!!
+Completed proof of java.util.function.Consumer.accept(T) with prover !!!! - no warnings
+Starting proof of java.util.function.Consumer.andThen(java.util.function.@Nullable Consumer<? super T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.Consumer.andThen(java.util.function.@Nullable Consumer<? super T>) with prover !!!! - no warnings
+Proving methods in java.util.function.Consumer.Local
+Starting proof of java.util.function.Consumer.Local.accept(TT) with prover !!!!
+Completed proof of java.util.function.Consumer.Local.accept(TT) with prover !!!! - no warnings
+Completed proving methods in java.util.function.Consumer.Local
+Proving methods in java.util.function.Consumer.Pure
+Starting proof of java.util.function.Consumer.Pure.accept(TT) with prover !!!!
+Completed proof of java.util.function.Consumer.Pure.accept(TT) with prover !!!! - no warnings
+Completed proving methods in java.util.function.Consumer.Pure
+Completed proving methods in java.util.function.Consumer

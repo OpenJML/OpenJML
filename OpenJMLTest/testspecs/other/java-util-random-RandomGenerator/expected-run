@@ -1,28 +1,53 @@
 OUT:
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:35: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:54: verify: JML assertion is false
         //@ check a == null;
             ^
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:114: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:133: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:125: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:144: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:136: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:155: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:147: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:166: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:158: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:177: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:169: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:188: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:175: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:194: verify: JML assertion is false
         //@ check d >= 0;
             ^
 DONE
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:34: verify: JML model field or method has no implementation; the specification case is skipped: java.util.random.RandomGenerator.isImplemented (not compiled with RAC)
+        split(RandomGenerator.SplittableGenerator.of("L64X128MixRandom"));
+                                                    ^
+$SPECS/java/util/random/RandomGenerator.jml:*: verify: Associated declaration: testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:34:
+      //@   requires name == null || isImplemented(name) else IllegalArgumentException;
+                                  ^
+    (see the option --rac-missing-model-rep)
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:34: verify: JML model field or method has no implementation; the specification case is skipped: java.util.random.RandomGenerator.isImplemented (not compiled with RAC)
+        split(RandomGenerator.SplittableGenerator.of("L64X128MixRandom"));
+                                                    ^
+$SPECS/java/util/random/RandomGenerator.jml:*: verify: Associated declaration: testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:34:
+      //@   recommends name != null else NullPointerException;
+                            ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:36: verify: JML model field or method has no implementation; the specification case is skipped: java.util.random.RandomGenerator.isImplemented (not compiled with RAC)
+        jump(RandomGenerator.LeapableGenerator.of("Xoshiro256PlusPlus"));
+                                                 ^
+$SPECS/java/util/random/RandomGenerator.jml:*: verify: Associated declaration: testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:36:
+      //@   requires name == null || isImplemented(name) else IllegalArgumentException;
+                                  ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:36: verify: JML model field or method has no implementation; the specification case is skipped: java.util.random.RandomGenerator.isImplemented (not compiled with RAC)
+        jump(RandomGenerator.LeapableGenerator.of("Xoshiro256PlusPlus"));
+                                                 ^
+$SPECS/java/util/random/RandomGenerator.jml:*: verify: Associated declaration: testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:36:
+      //@   recommends name != null else NullPointerException;
+                            ^
 
 ERR:

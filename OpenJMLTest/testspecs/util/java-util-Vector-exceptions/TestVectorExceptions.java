@@ -1,5 +1,6 @@
 import org.jmlspecs.annotation.Nullable;
 import java.util.Vector;
+import java.util.*;
 
 // Each wrong_ method negates every check of its twin, so each of its checks is reported (#1347).
 // An exception test catches RuntimeException and checks the exception type and that the state is unchanged.
@@ -86,6 +87,11 @@ public class TestVectorExceptions {
         subListBad();
         wrong_subListBad_1();
         wrong_subListBad_2();
+        spliterators(new Vector<String>(List.of("a", "b")));
+        iterators(new Vector<String>(List.of("a", "b")));
+        listIterators(new Vector<String>(List.of("a", "b")));
+        badListIterator(new Vector<String>(List.of("a", "b")));
+        sortNullForEach(new Vector<String>(List.of("a", "b")));
     }
 
     public static void ctorNegative() {
@@ -960,6 +966,41 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void spliterators(Vector<String> v) {
+        Spliterator<String> s = v.spliterator();
+        long n = s.estimateSize();
+        //@ check n >= 0;
+    }
+
+    public static void iterators(Vector<String> v) {
+        //@ assume !v.isEmpty();
+        Iterator<String> i = v.iterator();
+        boolean b = i.hasNext();
+        //@ check b;
+    }
+
+    public static void listIterators(Vector<String> v) {
+        ListIterator<String> i = v.listIterator();
+        ListIterator<String> j = v.listIterator(0);
+        //@ check i != null && j != null;
+    }
+
+    public static void badListIterator(Vector<String> v) {
+        try {
+            v.listIterator(-1);
+            //@ unreachable;
+        } catch (IndexOutOfBoundsException e) {
+        }
+    }
+
+    public static void sortNullForEach(Vector<String> v) {
+        try {
+            v.forEach(null);
+            //@ unreachable;
+        } catch (NullPointerException e) {
         }
     }
 }

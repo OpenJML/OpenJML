@@ -1,0 +1,30 @@
+Proving methods in TestUnaryOperator
+Proving methods in TestUnaryOperator.Impl
+Starting proof of TestUnaryOperator.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnaryOperator.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestUnaryOperator.Impl.apply(Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestUnaryOperator.Impl.apply(Object) with prover !!!! - no warnings
+Completed proving methods in TestUnaryOperator.Impl
+Starting proof of TestUnaryOperator.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnaryOperator.implementation() with prover !!!! - no warnings
+Starting proof of TestUnaryOperator.arbitrary(java.util.function.UnaryOperator<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnaryOperator.arbitrary(java.util.function.UnaryOperator<Object>) with prover !!!! - no warnings
+Starting proof of TestUnaryOperator.wrong_arbitrary(java.util.function.UnaryOperator<Object>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-UnaryOperator/TestUnaryOperator.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != Boolean.FALSE;
+            ^
+Completed proof of TestUnaryOperator.wrong_arbitrary(java.util.function.UnaryOperator<Object>) with prover !!!! - with warnings
+Starting proof of TestUnaryOperator.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-UnaryOperator/TestUnaryOperator.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != Boolean.FALSE;
+            ^
+Completed proof of TestUnaryOperator.wrong_lambda() with prover !!!! - with warnings
+Starting proof of TestUnaryOperator.identity() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnaryOperator.identity() with prover !!!! - no warnings
+Completed proving methods in TestUnaryOperator
+2 verification failures

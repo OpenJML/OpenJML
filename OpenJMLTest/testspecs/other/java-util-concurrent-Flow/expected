@@ -1,0 +1,39 @@
+Proving methods in TestFlow
+Proving methods in TestFlow.Ticket
+Starting proof of TestFlow.Ticket.Ticket() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.Ticket.Ticket() with prover !!!! - no warnings
+Starting proof of TestFlow.Ticket.request(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.Ticket.request(long) with prover !!!! - no warnings
+Starting proof of TestFlow.Ticket.cancel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.Ticket.cancel() with prover !!!! - no warnings
+Completed proving methods in TestFlow.Ticket
+Proving methods in TestFlow.Sub
+Starting proof of TestFlow.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestFlow.Sub.onSubscribe(java.util.concurrent.Flow.Subscription) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.Sub.onSubscribe(java.util.concurrent.Flow.Subscription) with prover !!!! - no warnings
+Starting proof of TestFlow.Sub.onNext(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.Sub.onNext(Object) with prover !!!! - no warnings
+Starting proof of TestFlow.Sub.onError(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.Sub.onError(Throwable) with prover !!!! - no warnings
+Starting proof of TestFlow.Sub.onComplete() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.Sub.onComplete() with prover !!!! - no warnings
+Completed proving methods in TestFlow.Sub
+Starting proof of TestFlow.defaultBufferSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.defaultBufferSize() with prover !!!! - no warnings
+Starting proof of TestFlow.subscribe_null(java.util.concurrent.Flow.Publisher<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.subscribe_null(java.util.concurrent.Flow.Publisher<Object>) with prover !!!! - no warnings
+Starting proof of TestFlow.subscriber(java.util.concurrent.Flow.Subscriber<Object>,java.util.concurrent.Flow.Subscription) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFlow.subscriber(java.util.concurrent.Flow.Subscriber<Object>,java.util.concurrent.Flow.Subscription) with prover !!!! - no warnings
+Completed proving methods in TestFlow

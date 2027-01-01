@@ -1,0 +1,20 @@
+Proving methods in TestStreamSupport
+Starting proof of TestStreamSupport.make() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamSupport.make() with prover !!!! - no warnings
+Starting proof of TestStreamSupport.streamNull(java.util.@Nullable Spliterator<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamSupport.streamNull(java.util.@Nullable Spliterator<String>) with prover !!!! - no warnings
+Starting proof of TestStreamSupport.streamNullSupplier() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamSupport.streamNullSupplier() with prover !!!! - no warnings
+Starting proof of TestStreamSupport.intStreamNull(java.util.Spliterator.@Nullable OfInt) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamSupport.intStreamNull(java.util.Spliterator.@Nullable OfInt) with prover !!!! - no warnings
+Starting proof of TestStreamSupport.longStreamNull(java.util.Spliterator.@Nullable OfLong) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamSupport.longStreamNull(java.util.Spliterator.@Nullable OfLong) with prover !!!! - no warnings
+Starting proof of TestStreamSupport.doubleStreamNull(java.util.Spliterator.@Nullable OfDouble) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamSupport.doubleStreamNull(java.util.Spliterator.@Nullable OfDouble) with prover !!!! - no warnings
+Completed proving methods in TestStreamSupport

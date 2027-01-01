@@ -1,0 +1,17 @@
+Proving methods in TestMethodHandleDesc
+Starting proof of TestMethodHandleDesc.create(constant.ClassDesc,constant.MethodTypeDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleDesc.create(constant.ClassDesc,constant.MethodTypeDesc) with prover !!!! - no warnings
+Starting proof of TestMethodHandleDesc.type(constant.MethodHandleDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleDesc.type(constant.MethodHandleDesc) with prover !!!! - no warnings
+Starting proof of TestMethodHandleDesc.resolve(constant.MethodHandleDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleDesc.resolve(constant.MethodHandleDesc) with prover !!!! - no warnings
+Starting proof of TestMethodHandleDesc.asType(constant.MethodHandleDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleDesc.asType(constant.MethodHandleDesc) with prover !!!! - no warnings
+Starting proof of TestMethodHandleDesc.nullOwner(constant.@Nullable ClassDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandleDesc.nullOwner(constant.@Nullable ClassDesc) with prover !!!! - no warnings
+Completed proving methods in TestMethodHandleDesc

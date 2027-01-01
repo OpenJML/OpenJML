@@ -1,0 +1,11 @@
+Proving methods in TestLambdaMetafactory
+Starting proof of TestLambdaMetafactory.create(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLambdaMetafactory.create(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestLambdaMetafactory.createAlt(invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLambdaMetafactory.createAlt(invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestLambdaMetafactory.nullName(invoke.MethodHandle,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLambdaMetafactory.nullName(invoke.MethodHandle,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestLambdaMetafactory

@@ -1,0 +1,17 @@
+Proving methods in TestThreadLocal
+Starting proof of TestThreadLocal.set_get(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadLocal.set_get(Object) with prover !!!! - no warnings
+Starting proof of TestThreadLocal.initial() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadLocal.initial() with prover !!!! - no warnings
+Starting proof of TestThreadLocal.separate(Object,Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadLocal.separate(Object,Object) with prover !!!! - no warnings
+Starting proof of TestThreadLocal.withInitial(java.util.function.Supplier<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadLocal.withInitial(java.util.function.Supplier<Object>) with prover !!!! - no warnings
+Starting proof of TestThreadLocal.withInitial_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThreadLocal.withInitial_null() with prover !!!! - no warnings
+Completed proving methods in TestThreadLocal

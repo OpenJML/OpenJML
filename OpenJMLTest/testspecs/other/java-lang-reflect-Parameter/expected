@@ -1,0 +1,25 @@
+Proving methods in TestParameter
+Proving methods in TestParameter.Box
+Starting proof of TestParameter.Box.Box() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestParameter.Box.Box() with prover !!!! - no warnings
+Starting proof of TestParameter.Box.twice(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestParameter.Box.twice(int) with prover !!!! - no warnings
+Starting proof of TestParameter.Box.none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestParameter.Box.none() with prover !!!! - no warnings
+Starting proof of TestParameter.Box.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestParameter.Box.<clinit>() with prover !!!! - no warnings
+Completed proving methods in TestParameter.Box
+Starting proof of TestParameter.query(reflect.Parameter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestParameter.query(reflect.Parameter) with prover !!!! - no warnings
+Starting proof of TestParameter.annotations(reflect.Parameter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestParameter.annotations(reflect.Parameter) with prover !!!! - no warnings
+Starting proof of TestParameter.type(reflect.Parameter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestParameter.type(reflect.Parameter) with prover !!!! - no warnings
+Completed proving methods in TestParameter

@@ -7,5 +7,6 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 (diff actual expected && rm -f actual) || exit 1
 . ./run.sh &> actual
 
-diff actual expected && rm -f actual
+## With JML, when A.class is used, ./A.java supplies its specifications, and so must match A.class (#1528)
+diff actual expected-jml && rm -f actual
 exit $?

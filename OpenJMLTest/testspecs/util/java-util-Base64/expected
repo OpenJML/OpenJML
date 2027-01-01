@@ -1,0 +1,44 @@
+Proving methods in TestBase64
+Starting proof of TestBase64.encode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.encode() with prover !!!! - no warnings
+Starting proof of TestBase64.encodeSymbolic(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.encodeSymbolic(byte[]) with prover !!!! - no warnings
+Starting proof of TestBase64.unpadded() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.unpadded() with prover !!!! - no warnings
+Starting proof of TestBase64.encodeString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.encodeString() with prover !!!! - no warnings
+Starting proof of TestBase64.encodeInto() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.encodeInto() with prover !!!! - no warnings
+Starting proof of TestBase64.encodeSmall() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.encodeSmall() with prover !!!! - no warnings
+Starting proof of TestBase64.mime(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.mime(byte[]) with prover !!!! - no warnings
+Starting proof of TestBase64.badSeparator() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.badSeparator() with prover !!!! - no warnings
+Starting proof of TestBase64.nullSeparator(byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.nullSeparator(byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestBase64.encodeNull(byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.encodeNull(byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestBase64.decodeNull(byte @Nullable []) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.decodeNull(byte @Nullable []) with prover !!!! - no warnings
+Starting proof of TestBase64.decode(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.decode(byte[]) with prover !!!! - no warnings
+Starting proof of TestBase64.decodeString(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.decodeString(String) with prover !!!! - no warnings
+Starting proof of TestBase64.wrapNull(java.io.@Nullable OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBase64.wrapNull(java.io.@Nullable OutputStream) with prover !!!! - no warnings
+Completed proving methods in TestBase64

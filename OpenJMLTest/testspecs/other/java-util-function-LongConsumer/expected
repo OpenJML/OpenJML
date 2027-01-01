@@ -1,0 +1,28 @@
+Proving methods in TestLongConsumer
+Proving methods in TestLongConsumer.Impl
+Starting proof of TestLongConsumer.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongConsumer.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestLongConsumer.Impl.accept(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongConsumer.Impl.accept(long) with prover !!!! - no warnings
+Completed proving methods in TestLongConsumer.Impl
+Starting proof of TestLongConsumer.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongConsumer.implementation() with prover !!!! - no warnings
+Starting proof of TestLongConsumer.arbitrary(java.util.function.LongConsumer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongConsumer.arbitrary(java.util.function.LongConsumer) with prover !!!! - no warnings
+Starting proof of TestLongConsumer.wrong_arbitrary(java.util.function.LongConsumer,TestLongConsumer.Impl) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongConsumer/TestLongConsumer.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check g.last != 0L;
+            ^
+Completed proof of TestLongConsumer.wrong_arbitrary(java.util.function.LongConsumer,TestLongConsumer.Impl) with prover !!!! - with warnings
+Starting proof of TestLongConsumer.andThen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongConsumer.andThen() with prover !!!! - no warnings
+Starting proof of TestLongConsumer.andThen_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongConsumer.andThen_null() with prover !!!! - no warnings
+Completed proving methods in TestLongConsumer
+1 verification failure

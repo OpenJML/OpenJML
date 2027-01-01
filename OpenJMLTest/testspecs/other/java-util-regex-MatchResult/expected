@@ -1,0 +1,14 @@
+Proving methods in TestMatchResult
+Starting proof of TestMatchResult.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestMatchResult.sample() with prover !!!! - no warnings
+Starting proof of TestMatchResult.get(java.util.regex.MatchResult) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatchResult.get(java.util.regex.MatchResult) with prover !!!! - no warnings
+Starting proof of TestMatchResult.badGroup(java.util.regex.MatchResult) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatchResult.badGroup(java.util.regex.MatchResult) with prover !!!! - no warnings
+Starting proof of TestMatchResult.nullName(java.util.regex.MatchResult) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMatchResult.nullName(java.util.regex.MatchResult) with prover !!!! - no warnings
+Completed proving methods in TestMatchResult

@@ -1,0 +1,55 @@
+Proving methods in TestAtomicReferenceFieldUpdater
+Proving methods in TestAtomicReferenceFieldUpdater.Cell
+Starting proof of TestAtomicReferenceFieldUpdater.Cell.Cell() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.Cell.Cell() with prover !!!! - no warnings
+Completed proving methods in TestAtomicReferenceFieldUpdater.Cell
+Starting proof of TestAtomicReferenceFieldUpdater.newUpdater() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.newUpdater() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.newUpdater_none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.newUpdater_none() with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.set(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.set(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.lazySet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.lazySet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.get(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.get(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.getAndSet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.getAndSet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.compareAndSet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.compareAndSet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.weakCompareAndSet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.weakCompareAndSet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.getAndUpdate(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.getAndUpdate(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.getAndUpdate_null(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.getAndUpdate_null(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.updateAndGet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.updateAndGet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.updateAndGet_null(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.updateAndGet_null(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.getAndAccumulate(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.getAndAccumulate(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.getAndAccumulate_null(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.getAndAccumulate_null(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.accumulateAndGet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.accumulateAndGet(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Starting proof of TestAtomicReferenceFieldUpdater.accumulateAndGet_null(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicReferenceFieldUpdater.accumulateAndGet_null(java.util.concurrent.atomic.AtomicReferenceFieldUpdater<TestAtomicReferenceFieldUpdater.Cell,Object>,TestAtomicReferenceFieldUpdater.Cell) with prover !!!! - no warnings
+Completed proving methods in TestAtomicReferenceFieldUpdater

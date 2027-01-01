@@ -124,4 +124,14 @@ public class runscripts2 extends RunBase {
     @Test public void gitbug1458() {
         doTest();
     }
+
+    // The JML in the .java file of a class read from its class file
+    @Test public void gitbug1528() {
+        doTest();
+    }
+
+    // Specifications for a class file compiled with RAC
+    @Test public void gitbug1496() {
+        doTest();
+    }
 }

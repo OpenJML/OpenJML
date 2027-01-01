@@ -1,0 +1,17 @@
+Proving methods in TestManifest
+Starting proof of TestManifest.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestManifest.create() with prover !!!! - no warnings
+Starting proof of TestManifest.copy(java.util.jar.Manifest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestManifest.copy(java.util.jar.Manifest) with prover !!!! - no warnings
+Starting proof of TestManifest.write(java.util.jar.Manifest,java.io.OutputStream,java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestManifest.write(java.util.jar.Manifest,java.io.OutputStream,java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestManifest.nullCopy(java.util.jar.@Nullable Manifest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestManifest.nullCopy(java.util.jar.@Nullable Manifest) with prover !!!! - no warnings
+Starting proof of TestManifest.nullStream(java.io.@Nullable InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestManifest.nullStream(java.io.@Nullable InputStream) with prover !!!! - no warnings
+Completed proving methods in TestManifest

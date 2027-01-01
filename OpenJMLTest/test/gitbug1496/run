@@ -1,0 +1,25 @@
+#! /usr/bin/env bash
+
+## A class with model methods, ghost fields and spec_public fields, compiled with RAC, is used from its class file,
+## with a .jml file that declares those members (#1496)
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+rm -rf out actual; mkdir -p out/rac out/plain out/use
+(
+expect_exit 0 openjml --rac -d out/rac lib/A.java
+expect_exit 0 openjml -java -d out/plain lib/A.java
+for d in rac plain; do
+    for c in --check --esc; do
+        echo "## $c, A compiled in out/$d"
+        expect_exit 0 openjml $c -cp out/$d --specs-path specs use/B.java
+    done
+done
+echo "## --rac"
+expect_exit 0 openjml --rac -cp out/rac --specs-path specs -d out/use use/B.java
+expect_exit 0 openjml-java -cp out/use:out/rac B
+echo "## A model method in the .jml file with the signature of a Java method"
+expect_exit 1 openjml --check -cp out/plain --specs-path bad use/B.java 2>&1 | grep "bad/"
+) >& actual
+diff expected actual && rm -rf actual out

@@ -1,0 +1,8 @@
+Proving methods in TestJarInputStream
+Starting proof of TestJarInputStream.entries(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarInputStream.entries(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestJarInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!! - no warnings
+Completed proving methods in TestJarInputStream

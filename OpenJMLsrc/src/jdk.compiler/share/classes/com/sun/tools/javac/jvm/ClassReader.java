@@ -177,6 +177,8 @@ public class ClassReader {
 
     /** The module containing the class currently being read.
      */
+    private final Context context; // OPENJML -- cf Issue 1496
+
     public ModuleSymbol currentModule = null; // OPENJML - changed protected to public
 
     /** The buffer containing the currently read class file.
@@ -263,6 +265,7 @@ public class ClassReader {
     /** Construct a new class reader. */
     @SuppressWarnings("this-escape")
     protected ClassReader(Context context) {
+        this.context = context; // OPENJML -- cf Issue 1496
         context.put(classReaderKey, this);
         annotate = Annotate.instance(context);
         names = Names.instance(context);
@@ -1491,6 +1494,7 @@ public class ClassReader {
         }
         ListBuffer<CompoundAnnotationProxy> proxies = new ListBuffer<>();
         for (CompoundAnnotationProxy proxy : annotations) {
+            if (proxy.type.tsym.flatName().contentEquals("org.jmlspecs.annotation.RACCompiled") && org.jmlspecs.openjml.Utils.isJMLContext(context)) org.jmlspecs.openjml.JmlSpecs.instance(context).racCompiled.add(sym); // OPENJML -- cf Issue 1496
             if (proxy.type.tsym.flatName() == syms.proprietaryType.tsym.flatName())
                 sym.flags_field |= PROPRIETARY;
             else if (proxy.type.tsym.flatName() == syms.profileType.tsym.flatName()) {

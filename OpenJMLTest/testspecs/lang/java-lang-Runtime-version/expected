@@ -1,0 +1,16 @@
+Proving methods in TestRuntimeVersion
+Starting proof of TestRuntimeVersion.parts(Runtime.Version) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeVersion.parts(Runtime.Version) with prover !!!! - no warnings
+Starting proof of TestRuntimeVersion.compare(Runtime.Version) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeVersion.compare(Runtime.Version) with prover !!!! - no warnings
+Starting proof of TestRuntimeVersion.parse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeVersion.parse() with prover !!!! - no warnings
+Starting proof of TestRuntimeVersion.parseNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimeVersion.parseNull(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestRuntimeVersion
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Runtime-version/TestRuntimeVersion.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

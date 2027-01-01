@@ -1,0 +1,86 @@
+Proving methods in TestBitSetBits
+Starting proof of TestBitSetBits.sample() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBitSetBits.sample() with prover !!!! - no warnings
+Starting proof of TestBitSetBits.set(java.util.BitSet,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.set(java.util.BitSet,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.setOther(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.setOther(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.setValue(java.util.BitSet,int,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.setValue(java.util.BitSet,int,boolean) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.clear(java.util.BitSet,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.clear(java.util.BitSet,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.flip(java.util.BitSet,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.flip(java.util.BitSet,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.setClear(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.setClear(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.setRange(java.util.BitSet,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.setRange(java.util.BitSet,int,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.setRangeValue(java.util.BitSet,int,int,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.setRangeValue(java.util.BitSet,int,int,boolean) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.clearRange(java.util.BitSet,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.clearRange(java.util.BitSet,int,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.flipRange(java.util.BitSet,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.flipRange(java.util.BitSet,int,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.emptyRange(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.emptyRange(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.and(java.util.BitSet,java.util.BitSet,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.and(java.util.BitSet,java.util.BitSet,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.nextSet(java.util.BitSet,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.nextSet(java.util.BitSet,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.nextSetNone() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.nextSetNone() with prover !!!! - no warnings
+Starting proof of TestBitSetBits.nextClear(java.util.BitSet,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.nextClear(java.util.BitSet,int) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.clone(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.clone(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badSet(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badSet(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badSetValue(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badSetValue(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badClear(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badClear(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badFlip(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badFlip(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badNextSet(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badNextSet(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badNextClear(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badNextClear(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badSetRange(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badSetRange(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badSetRangeValue(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badSetRangeValue(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badClearRange(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badClearRange(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.badFlipRange(java.util.BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.badFlipRange(java.util.BitSet) with prover !!!! - no warnings
+Starting proof of TestBitSetBits.andNull(java.util.BitSet,java.util.@Nullable BitSet) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSetBits.andNull(java.util.BitSet,java.util.@Nullable BitSet) with prover !!!! - no warnings
+Completed proving methods in TestBitSetBits

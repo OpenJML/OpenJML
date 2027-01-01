@@ -10506,6 +10506,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	static final Set<Label> bodilessContractLabels = Set.of(Label.POSTCONDITION, Label.POSSIBLY_NULL_RETURN, Label.POSSIBLY_FRESH_RETURN, Label.NULL_FIELD, Label.SIGNALS, Label.SIGNALS_ONLY,
 			Label.INVARIANT_EXIT, Label.CONSTRAINT);
 
+	/** The class of a type or, for a type variable, of its bound */
+	private static ClassSymbol boundSymbol(Type t) {
+		Symbol tsym = t.tsym;
+		while (tsym instanceof TypeVariableSymbol tv) tsym = ((Type.TypeVar)tv.type).getUpperBound().tsym;
+		return (ClassSymbol)tsym;
+	}
+
 	/** Havocs the locations of one assignable clause of spec case cs of calleeMethodSym, evaluated in calleeEnv
 	 * (receiver newThisId, or null for the method's own). Used at a call (atCall) and, for a method without a body,
 	 * at its end (#896; then 'that' may be null). Returns whether any havoc was added. */
@@ -10515,11 +10522,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				((JmlMethodClauseStoreRef) clause).list, 
 				currentEnv.currentReceiver != null ? currentEnv.currentReceiver.type : calleeMethodSym.owner.type);
 		//System.out.println(" EXPANDED LIST " + storerefs);
-		Symbol tsym = newThisId == null ? calleeMethodSym.owner : newThisId.type.tsym;
-		while (tsym instanceof TypeVariableSymbol tv) tsym = ((Type.TypeVar)tv.type).getUpperBound().tsym;
+		ClassSymbol tsym = newThisId == null ? (ClassSymbol)calleeMethodSym.owner : boundSymbol(newThisId.type);
 		//System.out.println("   WAS " + ((JmlMethodClauseStoreRef) clause).list);
 		//System.out.println("   NOW " + storerefs);
-		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, (ClassSymbol)tsym, true, Expand.MORE);
+		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, tsym, true, Expand.MORE);
 		if (esc && linkedAtCall != null) noteLinkedInvariants(cs, ((JmlMethodInvocation)lsexpr.expression).args, linkedAtCall);
 		// At the end of the method's own body the caller guards by the case's precondition
 		return havocLocations(clause, clause.source(), cs, ((JmlMethodInvocation)lsexpr.expression).args, calleeEnv, currentPreLabel,
@@ -10560,12 +10566,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             addStat(comment(item, ".......... Havocing " + item + " " + prex, null));
 			// For a[*].g or s.g: the element collection and the element fields havocked for all objects (#1254)
 			JCIdent elemCollXout = null;
+			JmlRange elemRange = null;
 			java.util.List<VarSymbol> elemFields = java.util.List.of();
 			if (item.field != null && item.receiver instanceof JmlStoreRef.ElementSet es) {
 				ClassSymbol ecs = elementClass(es.coll);
 				elemCollXout = newTemp(item, es.coll.type);
+				JCIdent lo = es.range == null || es.range.lo == null ? null : newTemp(item, es.range.lo.type);
+				JCIdent hi = es.range == null || es.range.hi == null ? null : newTemp(item, es.range.hi.type);
 				check4 = pushBlock();
 				addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, elemCollXout, convertJML(es.coll, calleeEnv)));
+				if (lo != null) addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, lo, convertJML(es.range.lo, calleeEnv)));
+				if (hi != null) addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, hi, convertJML(es.range.hi, calleeEnv)));
+				if (es.range != null) elemRange = (JmlRange)M.at(item.pos).JmlRange(lo, hi).setType(RANGE);
 				elemFields = ecs == null ? java.util.List.of() : elementGroupFields(ecs, item.field);
 				for (VarSymbol f: elemFields) {
 					JCFieldAccess all = M.at(item.pos).Select(null, f); // f of every object
@@ -10712,7 +10724,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					int p = item.pos;
 					var d = newTempDecl(item, f.owner.type);
 					var o = treeutils.makeIdent(p, d.sym);
-					var notElem = treeutils.makeNot(p, elementMembership(item, elemCollXout, treeutils.makeIdent(p, d.sym)));
+					var notElem = treeutils.makeNot(p, elementMembership(item, elemCollXout, elemRange, treeutils.makeIdent(p, d.sym)));
 					var range = treeutils.makeAnd(p, treeutils.makeNotNull(p, o), notElem);
 					var now = treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f);
 					var before = treeutils.makeOld(item, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f),
@@ -11276,7 +11288,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, nt, null, null, e);
                 }
                 //System.out.println("MJSRN-A " + e + " " + isStatic + " " + s + " " + sym + " : " + sr);
-                if (expand) list.addAll(collectModelFieldContents(fa,(ClassSymbol)(isStatic ? sym : fa.selected.type.tsym), sr.receiver, null, mode));
+                if (expand) list.addAll(collectModelFieldContents(fa,isStatic ? (ClassSymbol)sym : boundSymbol(fa.selected.type), sr.receiver, null, mode));
                 else list.add(sr);
                 //System.out.println("MJSRN-B " + e + " : " + list);
 
@@ -11285,9 +11297,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 sr = M.at(e.pos).JmlStoreRef(false, null, convertJML(e), null, null, null, e);
                 list.add(sr);
             } else if (fa.sym instanceof VarSymbol v && !utils.isJMLStatic(v) && elementSetCollection(fa) != null) {
-                // the field v of every element of an array or \seq: a[*].v or s.v (#1254)
+                // the field v of every element of an array or \seq: a[*].v or s.v (#1254), or of those in a range: a[i..j].v (#1569)
                 var coll = newTempIfNeeded(convertPath(elementSetCollection(fa)));
-                sr = M.at(e.pos).JmlStoreRef(false, null, null, new JmlStoreRef.ElementSet(coll), null, v, e);
+                var range = convertElementSetRange(fa, coll);
+                JCExpression guard = nullArrayGuard(fa.pos, coll);
+                if (condition != null) guard = guard == null ? condition : treeutils.makeAndSimp(fa.pos, condition, guard);
+                if (range != null && range.lo != null) addJavaCheck(range.lo, treeutils.makeImpliesSimp(range.lo, guard, treeutils.makeArrayRangeCheckLo(range.lo)),
+                        Label.POSSIBLY_NEGATIVEINDEX, Label.UNDEFINED_NEGATIVEINDEX, "java.lang.ArrayIndexOutOfBoundsException");
+                if (range != null && range.hi != null) addJavaCheck(range.hi, treeutils.makeImpliesSimp(range.hi, guard, treeutils.makeArrayRangeCheckHi(range.hi, coll)),
+                        Label.POSSIBLY_TOOLARGEINDEX, Label.UNDEFINED_TOOLARGEINDEX, "java.lang.ArrayIndexOutOfBoundsException");
+                sr = M.at(e.pos).JmlStoreRef(false, null, null, new JmlStoreRef.ElementSet(coll, range), null, v, e);
                 sr.setType(LOCSET);
                 list.add(sr);
             } else {
@@ -11447,7 +11466,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, fa.selected, null, null, e);
                 }
-                if (expand) list.addAll(collectModelFieldContents(fa,(ClassSymbol)(isStatic ? sym : fa.selected.type.tsym), sr.receiver, null, Expand.FEWER));
+                if (expand) list.addAll(collectModelFieldContents(fa,isStatic ? (ClassSymbol)sym : boundSymbol(fa.selected.type), sr.receiver, null, Expand.FEWER));
                 else list.add(sr);
                 //System.out.println("MJSRN-B " + e + " : " + list);
 
@@ -11582,8 +11601,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            } else if (fa.sym.isStatic()) {
 	                item = new StoreRefGroup.Item((VarSymbol)fa.sym); // static field
 	            } else if (elementSetCollection(fa) != null) {
-	                // the field of every element of an array or \seq (#1254)
-	                item = StoreRefGroup.Item.elements(convertPath(elementSetCollection(fa)), (VarSymbol)fa.sym);
+	                // the field of every element of an array, or a range of it, or of a \seq (#1254, #1569)
+	                var coll = convertPath(elementSetCollection(fa));
+	                item = StoreRefGroup.Item.elements(coll, convertElementSetRange(fa, coll), (VarSymbol)fa.sym);
 	            } else {
 	                var r = convertPath(fa.selected);
 	                item = new StoreRefGroup.Item(r,(VarSymbol)fa.sym); // instance field
@@ -11736,6 +11756,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (!translatingJML)
 			checkThatMethodIsCallable(that, treeutils.getSym(that.meth));
 
+		if (esc && isPolymorphicInstance(methsym)) {
+		    result = eresult = convertPolymorphicCall(that, (MethodSymbol)methsym.baseSymbol());
+		    return;
+		}
 		if (methsym.isVarArgs()) {
 		    // If the method is varargs, we collect the argument list into an array of the varargs element type.
 		    // We do this here so that (1) we don't have to have special cases in applyHelper
@@ -12218,7 +12242,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (a instanceof JCMemberReference) {
 					a = convertExpr(a);
 				}
-				out.add(a);
+				out.add(saveFunctionalArg(a));
 				continue;
 			}
 			a = convertExpr(a);
@@ -12251,7 +12275,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (useMethodAxioms && translatingJML) {
 			} else if ((a instanceof JCIdent) && ((JCIdent) a).name.toString().startsWith(Strings.tmpVarString)) {
 			} else if ((a instanceof JCIdent) && localVariables.containsKey(((JCIdent) a).sym)) {
-			} else if (!localVariables.isEmpty() || a instanceof JCLambda || a instanceof JCMemberReference) {
+			} else if (!localVariables.isEmpty()) {
+			} else if (a instanceof JCLambda || a instanceof JCMemberReference) {
+				a = saveFunctionalArg(a);
 			} else if (splitExpressions) { // FIXME - at least we need to prevent temporaries when formulating Method
 											// axioms
 				// This check is a hack and a bit expensive. It makes sure that
@@ -12284,6 +12310,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			out = newout;
 //		}
 		return out.toList();
+	}
+
+	/** For RAC, saves an argument that is a lambda or method reference in a temporary, so that the callee's specifications are
+	 * checked for the argument itself and not a copy of it (#1517). ESC needs to see the lambda. */
+	private JCExpression saveFunctionalArg(JCExpression a) {
+		return rac && splitExpressions && !translatingJML && localVariables.isEmpty()
+				&& (a instanceof JCLambda || a instanceof JCMemberReference) ? newTemp(a) : a;
 	}
 
 	public boolean useMethodAxioms;
@@ -12641,6 +12674,27 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
     int cpreindex3 = 0;
 
+    /** Whether the symbol is the instance, for one call, of a signature-polymorphic method (JLS 15.12.3) */
+    private boolean isPolymorphicInstance(Symbol m) {
+        return m.baseSymbol() != m && (m.baseSymbol().flags() & Flags.SIGNATURE_POLYMORPHIC) != 0;
+    }
+
+    /** ESC: converts a call of a signature-polymorphic method as a call of the declared method, whose specs refer to
+     *  the array of arguments; a primitive result is the unboxed value of the declared Object result (#1543) */
+    private JCExpression convertPolymorphicCall(JCMethodInvocation that, MethodSymbol declared) {
+        JCExpression meth = that.meth instanceof JCFieldAccess fa ? M.at(fa).Select(fa.selected, declared) : M.at(that.meth).Ident(declared);
+        meth.type = declared.type;
+        boolean unbox = that.type.isPrimitive() && !declared.getReturnType().isPrimitive();
+        JCMethodInvocation call = M.at(that).Apply(that.typeargs, meth, that.args);
+        call.varargsElement = syms.objectType;
+        call.setType(unbox ? types.boxedClass(that.type).type : that.type);
+        JCExpression converted = convertExpr(call);
+        if (!unbox) return converted;
+        JCIdent boxed = newTemp(converted);
+        addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that, boxed));
+        return newTemp(createUnboxingExpr(boxed));
+    }
+
     /** Helper method to do the work of visitApply and visitNewObject */
     protected void applyHelper(JCExpression that) {
         MethodSymbol savedCallee = locksetCallee;
@@ -12762,7 +12816,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCExpression newThisExpr = null; // The translated receiver
 			List<JCExpression> untrArgs; // The untranslated arguments
 			boolean qualifiedAnonymous = false; // p.new A() {...}: trArgs begins with p, a formal of the anonymous class's constructor only
-			List<JCExpression> trArgs; // The untranslated arguments
+			List<JCExpression> trArgs; // The translated arguments
 			List<JCExpression> typeargs;
 			// The un/translated type arguments
 			/* @ nullable */ JCExpression meth = null;
@@ -12947,6 +13001,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				mExpr.setType(that.type);
 				mExpr.varargsElement = null; // We have combined the arargs elements into an array
 				trExpr = mExpr; // rewritten expression - for RAC
+				if (rac && isPolymorphicInstance(fa.sym)) {
+					// The call built above keeps its arguments, whose types matter; the checks and specs are those of the
+					// declared method, whose parameter is the array of arguments (#1543)
+					JCNewArray array = M.at(that.pos).NewArray(treeutils.makeType(that.pos, syms.objectType), List.<JCExpression>nil(), trArgs);
+					array.type = types.makeArrayType(syms.objectType);
+					trArgs = List.<JCExpression>of(newTemp(array));
+					meth = M.at(meth.pos).Select(fa.selected, calleeMethodSym).setType(calleeMethodSym.type);
+				}
 				enclosingMethod = calleeMethodSym;
 				enclosingClass = (ClassSymbol)calleeMethodSym.owner;
 
@@ -20464,7 +20526,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			aa.setType(rac ? that.type : convertType(that.type));
 			if (print) Utils.debugOut().println("INDEXED TYPE " + aa.type);
 			aa.arraysId = that instanceof JmlBBArrayAccess ? ((JmlBBArrayAccess) that).arraysId : null;
-			JCExpression save = (translatingJML || convertingAssignable) && !translatingFrame ? aa : newTemp(aa);
+			// As in visitSelect: the element is that of the current label's state (#1512). An element of a value type
+			// (\seq, \map, ...) does not depend on the state.
+			JCExpression elem = esc && currentEnv.stateLabel != null && !translatingLHS && !convertingAssignable
+					&& that.indexed.type instanceof Type.ArrayType ? makeOld(that.pos, aa, currentEnv.stateLabel) : aa;
+			JCExpression save = (translatingJML || convertingAssignable) && !translatingFrame ? elem : newTemp(elem);
 
 			if (types.isJmlType(that.indexed.type)) {
 			    // continue
@@ -20718,8 +20784,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			Type type = that.selected.type;
-			if (type instanceof Type.TypeVar)
-				type = ((Type.TypeVar) type).getUpperBound();
+			while (type instanceof Type.TypeVar tv) type = tv.getUpperBound(); // the bound may be a type variable too (#1534)
 			// result = eresult = treeutils.makeSelect(that.pos, selected, s);
 			// The following method sets result and eresult
 			if (s != null && !reps.contains(s)) {
@@ -27144,8 +27209,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         if (e instanceof JCFieldAccess fa && fa.selected == null) {
             return e; // the field of every object
         } else if (e instanceof JCFieldAccess fa && fa.selected instanceof JCArrayAccess sel && elementSetCollection(fa) != null) {
-            // a[*].f: only the array is evaluated (#1444)
-            var elems = M.at(sel.pos).Indexed(newTempIfNeeded(convertPath(sel.indexed)), M.at(sel.pos).JmlRange(null, null).setType(RANGE));
+            // a[*].f or a[i..j].f: only the array and the bounds are evaluated (#1444, #1569)
+            var arr = newTempIfNeeded(convertPath(sel.indexed));
+            var range = convertElementSetRange(fa, arr);
+            var elems = M.at(sel.pos).Indexed(arr, range != null ? range : M.at(sel.pos).JmlRange(null, null).setType(RANGE));
             elems.setType(sel.type);
             return M.at(fa.pos).Select(elems, fa.sym).setType(e.type);
         } else if (e instanceof JCArrayAccess aa && indexedModelField(aa) != null) {
@@ -30307,7 +30374,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			} else if (sr.receiver instanceof JmlStoreRef.ElementSet es) {
 			    result = containsElementSet(smaller, targetEnv, isSmallerConverted, es, sr.field, bigger);
 			    if (!treeutils.isTrueLit(result)) {
-			        result = treeutils.makeOrSimp(smaller, result, containsEachElement(smaller, targetEnv, isSmallerConverted, es, sr.field, bigger));
+			        result = treeutils.makeOrSimp(smaller, result, containsEachElement(smaller, targetEnv, isSmallerConverted, es, sr.field, bigger, includeFreshTest));
 			    }
 			} else {
 			    // fields
@@ -30398,8 +30465,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             if (br.isEverything) return treeutils.makeBooleanLiteral(pos, true);
             if (br.receiver instanceof JmlStoreRef.ElementSet bes && br.field != null
                     && (field == br.field || isContainedIn(field, br.field))) {
+                int p = pos.getPreferredPosition();
                 var sc = isSmallerConverted ? es.coll : convertJML(es.coll);
-                return treeutils.makeEquality(pos.getPreferredPosition(), sc, convertJML(bes.coll, targetEnv));
+                var same = treeutils.makeEquality(p, sc, convertJML(bes.coll, targetEnv));
+                if (bes.range == null) return same;
+                var sr = isSmallerConverted ? es.range : convertRange(es.range, currentEnv);
+                var br1 = convertRange(bes.range, targetEnv);
+                var within = withinRange(p, sr == null ? null : sr.lo, sr == null ? null : sr.hi, br1.lo, br1.hi, copy(sc));
+                return within == null ? treeutils.makeBooleanLiteral(pos, false) : treeutils.makeAnd(p, same, within);
             }
             if (br.expression != null) {
                 return expand(pos, targetEnv, br.expression,
@@ -30411,29 +30484,52 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     }
 
     /** Whether bigger contains the field 'field' of each element of es that is not null; a null element, or a null array,
-     * contributes no location (#1257) */
+     * contributes no location (#1257). If includeFreshTest, an element that is new since targetEnv is allowed too, unless a maps
+     * clause puts locations of another object, which may not be new, into its field (#1569) */
     protected JCExpression containsEachElement(DiagnosticPosition pos, TranslationEnv targetEnv, boolean isSmallerConverted,
-            JmlStoreRef.ElementSet es, VarSymbol field, JCExpression bigger) {
+            JmlStoreRef.ElementSet es, VarSymbol field, JCExpression bigger, boolean includeFreshTest) {
         int p = pos.getPreferredPosition();
         JCExpression coll = isSmallerConverted ? es.coll : convertJML(es.coll);
         var d = newTempDecl(pos, coll.type instanceof Type.ArrayType ? syms.intType : BIGINT);
         JCExpression elem = elementAt(p, coll, d);
-        JCExpression ok = treeutils.makeOrSimp(p, treeutils.makeEqNull(p, elem),
-                containsField(pos, targetEnv, true, elem, field, bigger));
-        JCExpression all = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qforallKind, List.of(d), elementRange(pos, coll, d), ok)
+        JCExpression ok = containsField(pos, targetEnv, true, elem, field, bigger);
+        ClassSymbol ecs = elementClass(coll);
+        // (as in mappedAllowed, a link that is not final is not considered)
+        if (includeFreshTest && ecs != null && !(isModel(field) && mappedInto(ecs, field).stream().anyMatch(m -> linkOf(m) == null || linkOf(m).isFinal()))) {
+            JCExpression fresh = freshTest(pos, elementAt(p, copy(coll), d), targetEnv.allocCount);
+            if (fresh != null) ok = treeutils.makeOrSimp(p, fresh, ok);
+        }
+        ok = treeutils.makeOrSimp(p, treeutils.makeEqNull(p, elementAt(p, copy(coll), d)), ok);
+        JmlRange range = isSmallerConverted ? es.range : convertRange(es.range, currentEnv);
+        JCExpression all = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qforallKind, List.of(d), elementRange(pos, coll, range, d), ok)
                 .setType(syms.booleanType);
         return nullArrayGuard(p, coll) == null ? all : treeutils.makeOrSimp(p, treeutils.makeEqNull(p, copy(coll)), all);
     }
 
-    /** That d is an index of the collection coll, an array or \seq */
-    private JCExpression elementRange(DiagnosticPosition pos, JCExpression coll, JCVariableDecl d) {
+    /** The range with its bounds converted in env; null if range is null */
+    private /*@ nullable */ JmlRange convertRange(/*@ nullable */ JmlRange range, TranslationEnv env) {
+        if (range == null) return null;
+        JCExpression lo = range.lo == null ? null : convertJML(range.lo, env);
+        JCExpression hi = range.hi == null ? null : convertJML(range.hi, env);
+        return (JmlRange)M.at(range.pos).JmlRange(lo, hi).setType(RANGE);
+    }
+
+    /** That d is an index of the collection coll, an array or \seq, and within range, if that is not null */
+    private JCExpression elementRange(DiagnosticPosition pos, JCExpression coll, /*@ nullable */ JmlRange range, JCVariableDecl d) {
         int p = pos.getPreferredPosition();
         boolean isArray = coll.type instanceof Type.ArrayType;
         JCExpression zero = isArray ? treeutils.makeIntLiteral(p, 0) : treeutils.makeZeroEquivalentLit(pos, BIGINT);
         JCExpression len = treeutils.makeLength(pos, coll);
         if (!isArray) len.type = BIGINT;
-        return treeutils.makeAnd(p, treeutils.makeBinary(p, Tag.LE, zero, treeutils.makeIdent(p, d.sym)),
+        JCExpression result = treeutils.makeAnd(p, treeutils.makeBinary(p, Tag.LE, zero, treeutils.makeIdent(p, d.sym)),
                                     treeutils.makeBinary(p, Tag.LT, treeutils.makeIdent(p, d.sym), len));
+        if (range != null && range.lo != null) {
+            result = treeutils.makeAnd(p, result, treeutils.makeBinary(p, Tag.LE, copy(range.lo), treeutils.makeIdent(p, d.sym)));
+        }
+        if (range != null && range.hi != null) {
+            result = treeutils.makeAnd(p, result, treeutils.makeBinary(p, Tag.LE, treeutils.makeIdent(p, d.sym), copy(range.hi)));
+        }
+        return result;
     }
 
     /** The element of the collection coll, an array or \seq, at index d */
@@ -30443,17 +30539,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return new JmlBBArrayAccess(null, coll, treeutils.makeIdent(p, d.sym)).setType(et);
     }
 
-    /** For a store-ref a[*].g (a an array) or s.g (s a \seq), the collection a or s whose elements' field g it
-     * denotes; otherwise null. Only one level: a is not itself a range (#1254). */
+    /** For a store-ref a[*].g or a[i..j].g (a an array) or s.g (s a \seq), the collection a or s whose elements' field g it
+     * denotes, for a[i..j] only the elements in the range that convertElementSetRange gives; otherwise null. Only one level: a is not itself a range (#1254, #1569). */
     protected /*@ nullable */ JCExpression elementSetCollection(JCFieldAccess fa) {
         JCExpression sel = fa.selected;
         if (sel instanceof JCArrayAccess aa && aa.indexed.type instanceof Type.ArrayType
-                && (aa.index == null || (aa.index instanceof JmlRange r && r.isDefaultRange()))
+                && (aa.index == null || aa.index instanceof JmlRange)
                 && !hasRanges(aa.indexed)) {
             return aa.indexed;
         }
         if (sel.type != null && sel.type.tsym == SEQ.tsym && !hasRanges(sel)) return sel;
         return null;
+    }
+
+    /** For a store-ref with an elementSetCollection, whose conversion is coll, the converted range of its elements, or null if it denotes
+     * all of them; the bounds are not checked (#1569) */
+    private /*@ nullable */ JmlRange convertElementSetRange(JCFieldAccess fa, JCExpression coll) {
+        if (!(fa.selected instanceof JCArrayAccess aa && aa.index instanceof JmlRange r) || r.isDefaultRange()) return null;
+        JCExpression lo = r.lo == null ? null : newTempIfNeeded(convertIfNotNull(r.lo, coll));
+        JCExpression hi = r.hi == null ? null : newTempIfNeeded(convertIfNotNull(r.hi, coll));
+        return (JmlRange)M.at(r.pos).JmlRange(lo, hi).setType(RANGE);
     }
 
     /** The class of the elements of a collection that elementSetCollection returned, or null */
@@ -30464,12 +30569,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return t != null && t.tsym instanceof ClassSymbol cs ? cs : null;
     }
 
-    /** Whether r is an element of the collection coll; both are already translated (#1254) */
-    protected JCExpression elementMembership(DiagnosticPosition pos, JCExpression coll, JCExpression r) {
+    /** Whether r is an element of the collection coll, with an index in range if that is not null; all are already translated (#1254, #1569) */
+    protected JCExpression elementMembership(DiagnosticPosition pos, JCExpression coll, /*@ nullable */ JmlRange range, JCExpression r) {
         int p = pos.getPreferredPosition();
         var d = newTempDecl(pos, coll.type instanceof Type.ArrayType ? syms.intType : BIGINT);
         var eq = treeutils.makeEqObject(p, r, elementAt(p, coll, d));
-        JCExpression some = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qexistsKind, List.of(d), elementRange(pos, coll, d), eq)
+        JCExpression some = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qexistsKind, List.of(d), elementRange(pos, coll, range, d), eq)
                 .setType(syms.booleanType);
         JCExpression guard = nullArrayGuard(p, coll); // a null array has no elements (#1257)
         return guard == null ? some : treeutils.makeAnd(p, guard, some);
@@ -30495,7 +30600,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     /** The frame item for sr; \everything for one that is not a field or an array range */
     private StoreRefGroup.Item frameItem(JmlStoreRef sr) {
         if (!sr.isEverything() && sr.receiver instanceof JmlStoreRef.ElementSet es && sr.field != null) {
-            return StoreRefGroup.Item.elements(es.coll, sr.field);
+            return StoreRefGroup.Item.elements(es.coll, es.range, sr.field);
         } else if (!sr.isEverything() && sr.field != null && sr.range == null) {
             return sr.receiver == null ? new StoreRefGroup.Item(sr.field) : new StoreRefGroup.Item(sr.receiver, sr.field);
         } else if (!sr.isEverything() && sr.field == null && sr.range != null && !(sr.receiver instanceof JmlStoreRef.ArrayRangeSet)) {
@@ -30531,6 +30636,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return isContainedIn(x, y) || isContainedIn(y, x);
     }
 
+    /** Whether the receivers (or arrays) a and b of two store-refs are the same object; a null one denotes no locations (#1569) */
+    private JCExpression sameNonNull(DiagnosticPosition pos, JCExpression a, JCExpression b) {
+        int p = pos.getPreferredPosition();
+        JCExpression same = treeutils.makeEqObject(p, a, b);
+        if (treeutils.isATypeTree(a) || treeutils.isATypeTree(b) || nullArrayGuard(p, b) == null) return same;
+        JCExpression guard = nullArrayGuard(p, a);
+        return guard == null ? same : treeutils.makeAnd(p, guard, same);
+    }
+
+    /** Whether the receiver r of a store-ref is an element of the collection of elems, an ELEMENT_FIELDS item, and not null (#1569) */
+    private JCExpression isNonNullElement(DiagnosticPosition pos, StoreRefGroup.Item elems, JCExpression r) {
+        int p = pos.getPreferredPosition();
+        JCExpression member = elementMembership(pos, elems.receiver, elems.range, r);
+        JCExpression guard = treeutils.isATypeTree(r) ? null : nullArrayGuard(p, r);
+        return guard == null ? member : treeutils.makeAnd(p, guard, member);
+    }
+
 	public JCExpression simplifyNonDisjoint(DiagnosticPosition pos, java.util.List<StoreRefGroup> reads, java.util.List<StoreRefGroup> writes) {
 	    JCExpression tLit = treeutils.makeBooleanLiteral(pos, true);
 	    JCExpression fLit = treeutils.makeBooleanLiteral(pos, false);
@@ -30560,12 +30682,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 case NOTHING -> fLit;
                                 case INSTANCE_FIELD -> // FIXME - what if datagroups overlap but one is not in the other
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? 
-                                        fLit : treeutils.makeEqObject(pos, ritem.receiver, witem.receiver);
+                                        fLit : sameNonNull(pos, ritem.receiver, witem.receiver);
                                 case STATIC_FIELD -> // a static datagroup may hold instance fields
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? fLit : tLit;
                                 case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem.field) ? tLit : fLit;
                                 case ELEMENT_FIELDS -> !fieldsOverlap(ritem.field, witem.field) ? fLit
-                                        : elementMembership(pos, witem.receiver, ritem.receiver);
+                                        : isNonNullElement(pos, witem, ritem.receiver);
                                 case EXPRESSION -> tLit; // FIXME - depends what expression evaluates to
                                 default -> tLit;
                             };
@@ -30573,7 +30695,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             switch (witem.kind) {
                                 case NOTHING -> fLit;
                                 case INSTANCE_FIELD -> !fieldsOverlap(ritem.field, witem.field) ? fLit
-                                        : elementMembership(pos, ritem.receiver, witem.receiver);
+                                        : isNonNullElement(pos, ritem, witem.receiver);
                                 case STATIC_FIELD, ELEMENT_FIELDS -> !fieldsOverlap(ritem.field, witem.field) ? fLit : tLit;
                                 case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem.field) ? tLit : fLit;
                                 default -> tLit;
@@ -30593,7 +30715,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                            case ARRAY_ELEMENTS -> {
 	                                // A null receiver is an array not identified (#1320)
 	                                if (ritem.receiver == null || witem.receiver == null) yield tLit;
-	                                JCExpression sameArray = treeutils.makeEqObject(pos, ritem.receiver, witem.receiver);
+	                                JCExpression sameArray = sameNonNull(pos, ritem.receiver, witem.receiver);
                                     JCExpression rlo = ritem.range.lo;
                                     if (rlo == null) rlo = treeutils.makeIntLiteral(pos.getPreferredPosition(), 0);
                                     JCExpression wlo = witem.range.lo;
@@ -30810,7 +30932,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							|| !(field == sr.field || isContainedIn(field, sr.field))) {
 						return treeutils.makeBooleanLiteral(pos, false);
 					}
-					return elementMembership(pos, convertJML(es.coll, targetEnv),
+					return elementMembership(pos, convertJML(es.coll, targetEnv), convertRange(es.range, targetEnv),
 							isSmallerConverted ? receiver : convertJML(receiver));
 				}
 				if (field == sr.field || (field != null && !sr.noContents && isContainedIn(field, sr.field))) {
@@ -31102,12 +31224,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             others = treeutils.makeAnd(p, others, treeutils.makeNeqObject(p, treeutils.makeIdent(p, d.sym), o));
             for (VarSymbol k : links) others = treeutils.makeAnd(p, others, notLinked(p, d.sym, k, o));
             // The objects that hold the elements of the same array; the elements of the array are havocked too, below
-            for (var link : arrayLinks()) if (link.f() == f) {
+            // Only if o can have the link: nothing is known about the viewedArray, a field of List, of a HashSet (#1533)
+            for (var link : arrayLinks()) if (link.f() == f && mayHaveLink(rcs, link.k())) {
                 var array = treeutils.makeSelect(p, copy(o), link.k());
                 others = treeutils.makeAnd(p, others, treeutils.makeOr(p, treeutils.makeEqNull(p, array), notLinked(p, d.sym, link.k(), array)));
             }
         }
         return unchangedFor(p, d, others, f, before.label);
+    }
+
+    /** Whether an object of static type cs may have the field link: cs is a subtype or a supertype of the type that declares it (#1533) */
+    private boolean mayHaveLink(ClassSymbol cs, VarSymbol link) {
+        Type t = jmltypes.erasure(cs.type), owner = jmltypes.erasure(link.owner.type);
+        return jmltypes.isSubtype(t, owner) || jmltypes.isSubtype(owner, t);
     }
 
     /** Whether item comes from a clause 'maps k[*] \\into f', for an o.f that is also among items: the havoc of o.f includes o.k[*]

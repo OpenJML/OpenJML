@@ -1,0 +1,20 @@
+Proving methods in TestModuleDescriptorDirectives
+Starting proof of TestModuleDescriptorDirectives.requires(module.ModuleDescriptor.Requires) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorDirectives.requires(module.ModuleDescriptor.Requires) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorDirectives.exports(module.ModuleDescriptor.Exports) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorDirectives.exports(module.ModuleDescriptor.Exports) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorDirectives.opens(module.ModuleDescriptor.Opens) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorDirectives.opens(module.ModuleDescriptor.Opens) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorDirectives.provides(module.ModuleDescriptor.Provides) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorDirectives.provides(module.ModuleDescriptor.Provides) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorDirectives.version() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorDirectives.version() with prover !!!! - no warnings
+Starting proof of TestModuleDescriptorDirectives.nullVersion(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptorDirectives.nullVersion(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestModuleDescriptorDirectives

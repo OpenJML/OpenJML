@@ -4883,7 +4883,8 @@ public class JavacParser implements Parser {
         return false;
     }
 
-    private boolean allowedAfterSealedOrNonSealed(Token next, boolean local, boolean currentIsNonSealed) {
+    protected boolean allowedAfterSealedOrNonSealed( // OPENJML - private to protected (Issue 1544)
+                       Token next, boolean local, boolean currentIsNonSealed) {
         return local ?
             switch (next.kind) {
                 case MONKEYS_AT -> {

@@ -1,0 +1,83 @@
+Proving methods in TestHashMap
+Starting proof of TestHashMap.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.empty() with prover !!!! - no warnings
+Starting proof of TestHashMap.getOrDefault(String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.getOrDefault(String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.putIfAbsent(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.putIfAbsent(String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.putIfAbsentPresent(java.util.HashMap<String,Integer>,String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.putIfAbsentPresent(java.util.HashMap<String,Integer>,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.removeKeyValue(java.util.HashMap<String,Integer>,String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.removeKeyValue(java.util.HashMap<String,Integer>,String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.removeOther(java.util.HashMap<String,Integer>,String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.removeOther(java.util.HashMap<String,Integer>,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.replacePresent(java.util.HashMap<String,Integer>,String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.replacePresent(java.util.HashMap<String,Integer>,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.replaceValue(java.util.HashMap<String,Integer>,String,Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.replaceValue(java.util.HashMap<String,Integer>,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.mergeRemove(java.util.HashMap<String,Integer>,String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.mergeRemove(java.util.HashMap<String,Integer>,String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.removeFromEmpty(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.removeFromEmpty(String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.replaceAbsent(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.replaceAbsent(String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.computeIfAbsent(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.computeIfAbsent(String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.computeIfAbsentNew(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.computeIfAbsentNew(String) with prover !!!! - no warnings
+Starting proof of TestHashMap.computeIfPresent(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.computeIfPresent(String) with prover !!!! - no warnings
+Starting proof of TestHashMap.compute(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.compute(String) with prover !!!! - no warnings
+Starting proof of TestHashMap.merge(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.merge(String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.clear(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.clear(String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.forEachNull(java.util.function.@Nullable BiConsumer<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.forEachNull(java.util.function.@Nullable BiConsumer<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestHashMap.replaceAllNull(java.util.function.@Nullable BiFunction<String,Integer,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.replaceAllNull(java.util.function.@Nullable BiFunction<String,Integer,Integer>) with prover !!!! - no warnings
+Starting proof of TestHashMap.computeNull(java.util.function.@Nullable BiFunction<String,Integer,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.computeNull(java.util.function.@Nullable BiFunction<String,Integer,Integer>) with prover !!!! - no warnings
+Starting proof of TestHashMap.mergeNull(@Nullable Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.mergeNull(@Nullable Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.nulls(@Nullable String,@Nullable Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.nulls(@Nullable String,@Nullable Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.capacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.capacity(int) with prover !!!! - no warnings
+Starting proof of TestHashMap.badCapacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.badCapacity(int) with prover !!!! - no warnings
+Starting proof of TestHashMap.badLoad(float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.badLoad(float) with prover !!!! - no warnings
+Starting proof of TestHashMap.copy(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.copy(String,Integer) with prover !!!! - no warnings
+Starting proof of TestHashMap.newHashMap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHashMap.newHashMap() with prover !!!! - no warnings
+Completed proving methods in TestHashMap
