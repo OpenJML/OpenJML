@@ -1,0 +1,14 @@
+Proving methods in TestVolatileCallSite
+Starting proof of TestVolatileCallSite.create(invoke.MethodHandle,invoke.MethodType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVolatileCallSite.create(invoke.MethodHandle,invoke.MethodType) with prover !!!! - no warnings
+Starting proof of TestVolatileCallSite.set(invoke.VolatileCallSite,invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVolatileCallSite.set(invoke.VolatileCallSite,invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestVolatileCallSite.badType(invoke.VolatileCallSite,invoke.MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVolatileCallSite.badType(invoke.VolatileCallSite,invoke.MethodHandle) with prover !!!! - no warnings
+Starting proof of TestVolatileCallSite.nullTarget(invoke.VolatileCallSite,invoke.@Nullable MethodHandle) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVolatileCallSite.nullTarget(invoke.VolatileCallSite,invoke.@Nullable MethodHandle) with prover !!!! - no warnings
+Completed proving methods in TestVolatileCallSite

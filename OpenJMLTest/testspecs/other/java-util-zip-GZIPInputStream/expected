@@ -1,0 +1,20 @@
+Proving methods in TestGZIPInputStream
+Starting proof of TestGZIPInputStream.read(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPInputStream.read(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestGZIPInputStream.available(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPInputStream.available(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestGZIPInputStream.closed(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPInputStream.closed(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestGZIPInputStream.reset(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPInputStream.reset(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestGZIPInputStream.badSize(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPInputStream.badSize(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestGZIPInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGZIPInputStream.nullStream(java.io.@Nullable InputStream) with prover !!!! - no warnings
+Completed proving methods in TestGZIPInputStream

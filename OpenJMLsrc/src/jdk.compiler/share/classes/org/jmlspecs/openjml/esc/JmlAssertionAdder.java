@@ -10480,6 +10480,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	static final Set<Label> bodilessContractLabels = Set.of(Label.POSTCONDITION, Label.POSSIBLY_NULL_RETURN, Label.POSSIBLY_FRESH_RETURN, Label.NULL_FIELD, Label.SIGNALS, Label.SIGNALS_ONLY,
 			Label.INVARIANT_EXIT, Label.CONSTRAINT);
 
+	/** The class of a type or, for a type variable, of its bound */
+	private static ClassSymbol boundSymbol(Type t) {
+		Symbol tsym = t.tsym;
+		while (tsym instanceof TypeVariableSymbol tv) tsym = ((Type.TypeVar)tv.type).getUpperBound().tsym;
+		return (ClassSymbol)tsym;
+	}
+
 	/** Havocs the locations of one assignable clause of spec case cs of calleeMethodSym, evaluated in calleeEnv
 	 * (receiver newThisId, or null for the method's own). Used at a call (atCall) and, for a method without a body,
 	 * at its end (#896; then 'that' may be null). Returns whether any havoc was added. */
@@ -10489,11 +10496,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				((JmlMethodClauseStoreRef) clause).list, 
 				currentEnv.currentReceiver != null ? currentEnv.currentReceiver.type : calleeMethodSym.owner.type);
 		//System.out.println(" EXPANDED LIST " + storerefs);
-		Symbol tsym = newThisId == null ? calleeMethodSym.owner : newThisId.type.tsym;
-		while (tsym instanceof TypeVariableSymbol tv) tsym = ((Type.TypeVar)tv.type).getUpperBound().tsym;
+		ClassSymbol tsym = newThisId == null ? (ClassSymbol)calleeMethodSym.owner : boundSymbol(newThisId.type);
 		//System.out.println("   WAS " + ((JmlMethodClauseStoreRef) clause).list);
 		//System.out.println("   NOW " + storerefs);
-		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, (ClassSymbol)tsym, true, Expand.MORE);
+		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, tsym, true, Expand.MORE);
 		if (esc && linkedAtCall != null) noteLinkedInvariants(cs, ((JmlMethodInvocation)lsexpr.expression).args, linkedAtCall);
 		// At the end of the method's own body the caller guards by the case's precondition
 		return havocLocations(clause, clause.source(), cs, ((JmlMethodInvocation)lsexpr.expression).args, calleeEnv, currentPreLabel,
@@ -11256,11 +11262,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, nt, null, null, e);
                 }
                 //System.out.println("MJSRN-A " + e + " " + isStatic + " " + s + " " + sym + " : " + sr);
-                if (expand && jmltypes.skipTypeVars(fa.selected.type, false).tsym instanceof ClassSymbol csym) { // the bound of a type variable (#1513)
-                    list.addAll(collectModelFieldContents(fa, csym, sr.receiver, null, mode));
-                } else {
-                    list.add(sr);
-                }
+                if (expand) list.addAll(collectModelFieldContents(fa,isStatic ? (ClassSymbol)sym : boundSymbol(fa.selected.type), sr.receiver, null, mode));
+                else list.add(sr);
                 //System.out.println("MJSRN-B " + e + " : " + list);
 
             } else if (e.type == locsetType) {
@@ -11437,11 +11440,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, fa.selected, null, null, e);
                 }
-                if (expand && jmltypes.skipTypeVars(fa.selected.type, false).tsym instanceof ClassSymbol csym) { // the bound of a type variable (#1513)
-                    list.addAll(collectModelFieldContents(fa, csym, sr.receiver, null, Expand.FEWER));
-                } else {
-                    list.add(sr);
-                }
+                if (expand) list.addAll(collectModelFieldContents(fa,isStatic ? (ClassSymbol)sym : boundSymbol(fa.selected.type), sr.receiver, null, Expand.FEWER));
+                else list.add(sr);
                 //System.out.println("MJSRN-B " + e + " : " + list);
 
             } else if (e.type == locsetType) {
@@ -11730,6 +11730,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (!translatingJML)
 			checkThatMethodIsCallable(that, treeutils.getSym(that.meth));
 
+		if (esc && isPolymorphicInstance(methsym)) {
+		    result = eresult = convertPolymorphicCall(that, (MethodSymbol)methsym.baseSymbol());
+		    return;
+		}
 		if (methsym.isVarArgs()) {
 		    // If the method is varargs, we collect the argument list into an array of the varargs element type.
 		    // We do this here so that (1) we don't have to have special cases in applyHelper
@@ -12212,7 +12216,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (a instanceof JCMemberReference) {
 					a = convertExpr(a);
 				}
-				out.add(a);
+				out.add(saveFunctionalArg(a));
 				continue;
 			}
 			a = convertExpr(a);
@@ -12245,7 +12249,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (useMethodAxioms && translatingJML) {
 			} else if ((a instanceof JCIdent) && ((JCIdent) a).name.toString().startsWith(Strings.tmpVarString)) {
 			} else if ((a instanceof JCIdent) && localVariables.containsKey(((JCIdent) a).sym)) {
-			} else if (!localVariables.isEmpty() || a instanceof JCLambda || a instanceof JCMemberReference) {
+			} else if (!localVariables.isEmpty()) {
+			} else if (a instanceof JCLambda || a instanceof JCMemberReference) {
+				a = saveFunctionalArg(a);
 			} else if (splitExpressions) { // FIXME - at least we need to prevent temporaries when formulating Method
 											// axioms
 				// This check is a hack and a bit expensive. It makes sure that
@@ -12278,6 +12284,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			out = newout;
 //		}
 		return out.toList();
+	}
+
+	/** For RAC, saves an argument that is a lambda or method reference in a temporary, so that the callee's specifications are
+	 * checked for the argument itself and not a copy of it (#1517). ESC needs to see the lambda. */
+	private JCExpression saveFunctionalArg(JCExpression a) {
+		return rac && splitExpressions && !translatingJML && localVariables.isEmpty()
+				&& (a instanceof JCLambda || a instanceof JCMemberReference) ? newTemp(a) : a;
 	}
 
 	public boolean useMethodAxioms;
@@ -12635,6 +12648,27 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
     int cpreindex3 = 0;
 
+    /** Whether the symbol is the instance, for one call, of a signature-polymorphic method (JLS 15.12.3) */
+    private boolean isPolymorphicInstance(Symbol m) {
+        return m.baseSymbol() != m && (m.baseSymbol().flags() & Flags.SIGNATURE_POLYMORPHIC) != 0;
+    }
+
+    /** ESC: converts a call of a signature-polymorphic method as a call of the declared method, whose specs refer to
+     *  the array of arguments; a primitive result is the unboxed value of the declared Object result (#1543) */
+    private JCExpression convertPolymorphicCall(JCMethodInvocation that, MethodSymbol declared) {
+        JCExpression meth = that.meth instanceof JCFieldAccess fa ? M.at(fa).Select(fa.selected, declared) : M.at(that.meth).Ident(declared);
+        meth.type = declared.type;
+        boolean unbox = that.type.isPrimitive() && !declared.getReturnType().isPrimitive();
+        JCMethodInvocation call = M.at(that).Apply(that.typeargs, meth, that.args);
+        call.varargsElement = syms.objectType;
+        call.setType(unbox ? types.boxedClass(that.type).type : that.type);
+        JCExpression converted = convertExpr(call);
+        if (!unbox) return converted;
+        JCIdent boxed = newTemp(converted);
+        addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that, boxed));
+        return newTemp(createUnboxingExpr(boxed));
+    }
+
     /** Helper method to do the work of visitApply and visitNewObject */
     protected void applyHelper(JCExpression that) {
         MethodSymbol savedCallee = locksetCallee;
@@ -12756,7 +12790,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCExpression newThisExpr = null; // The translated receiver
 			List<JCExpression> untrArgs; // The untranslated arguments
 			boolean qualifiedAnonymous = false; // p.new A() {...}: trArgs begins with p, a formal of the anonymous class's constructor only
-			List<JCExpression> trArgs; // The untranslated arguments
+			List<JCExpression> trArgs; // The translated arguments
 			List<JCExpression> typeargs;
 			// The un/translated type arguments
 			/* @ nullable */ JCExpression meth = null;
@@ -12941,6 +12975,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				mExpr.setType(that.type);
 				mExpr.varargsElement = null; // We have combined the arargs elements into an array
 				trExpr = mExpr; // rewritten expression - for RAC
+				if (rac && isPolymorphicInstance(fa.sym)) {
+					// The call built above keeps its arguments, whose types matter; the checks and specs are those of the
+					// declared method, whose parameter is the array of arguments (#1543)
+					JCNewArray array = M.at(that.pos).NewArray(treeutils.makeType(that.pos, syms.objectType), List.<JCExpression>nil(), trArgs);
+					array.type = types.makeArrayType(syms.objectType);
+					trArgs = List.<JCExpression>of(newTemp(array));
+					meth = M.at(meth.pos).Select(fa.selected, calleeMethodSym).setType(calleeMethodSym.type);
+				}
 				enclosingMethod = calleeMethodSym;
 				enclosingClass = (ClassSymbol)calleeMethodSym.owner;
 
@@ -20464,7 +20506,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			aa.setType(rac ? that.type : convertType(that.type));
 			if (print) Utils.debugOut().println("INDEXED TYPE " + aa.type);
 			aa.arraysId = that instanceof JmlBBArrayAccess ? ((JmlBBArrayAccess) that).arraysId : null;
-			JCExpression save = (translatingJML || convertingAssignable) && !translatingFrame ? aa : newTemp(aa);
+			// As in visitSelect: the element is that of the current label's state (#1512). An element of a value type
+			// (\seq, \map, ...) does not depend on the state.
+			JCExpression elem = esc && currentEnv.stateLabel != null && !translatingLHS && !convertingAssignable
+					&& that.indexed.type instanceof Type.ArrayType ? makeOld(that.pos, aa, currentEnv.stateLabel) : aa;
+			JCExpression save = (translatingJML || convertingAssignable) && !translatingFrame ? elem : newTemp(elem);
 
 			if (types.isJmlType(that.indexed.type)) {
 			    // continue
@@ -20718,8 +20764,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			Type type = that.selected.type;
-			if (type instanceof Type.TypeVar)
-				type = ((Type.TypeVar) type).getUpperBound();
+			while (type instanceof Type.TypeVar tv) type = tv.getUpperBound(); // the bound may be a type variable too (#1534)
 			// result = eresult = treeutils.makeSelect(that.pos, selected, s);
 			// The following method sets result and eresult
 			if (s != null && !reps.contains(s)) {
@@ -31159,12 +31204,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             others = treeutils.makeAnd(p, others, treeutils.makeNeqObject(p, treeutils.makeIdent(p, d.sym), o));
             for (VarSymbol k : links) others = treeutils.makeAnd(p, others, notLinked(p, d.sym, k, o));
             // The objects that hold the elements of the same array; the elements of the array are havocked too, below
-            for (var link : arrayLinks()) if (link.f() == f) {
+            // Only if o can have the link: nothing is known about the viewedArray, a field of List, of a HashSet (#1533)
+            for (var link : arrayLinks()) if (link.f() == f && mayHaveLink(rcs, link.k())) {
                 var array = treeutils.makeSelect(p, copy(o), link.k());
                 others = treeutils.makeAnd(p, others, treeutils.makeOr(p, treeutils.makeEqNull(p, array), notLinked(p, d.sym, link.k(), array)));
             }
         }
         return unchangedFor(p, d, others, f, before.label);
+    }
+
+    /** Whether an object of static type cs may have the field link: cs is a subtype or a supertype of the type that declares it (#1533) */
+    private boolean mayHaveLink(ClassSymbol cs, VarSymbol link) {
+        Type t = jmltypes.erasure(cs.type), owner = jmltypes.erasure(link.owner.type);
+        return jmltypes.isSubtype(t, owner) || jmltypes.isSubtype(owner, t);
     }
 
     /** Whether item comes from a clause 'maps k[*] \\into f', for an o.f that is also among items: the havoc of o.f includes o.k[*]

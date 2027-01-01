@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-concurrent-atomic-AtomicReference/TestAtomicReference.java:260: verify: JML assertion is false
+        //@ check a.get() != Boolean.TRUE;
+            ^
+DONE
+
+ERR:

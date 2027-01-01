@@ -1,0 +1,5 @@
+Proving methods in TestBlockingDeque
+Starting proof of TestBlockingDeque.ends(java.util.concurrent.LinkedBlockingDeque<String>,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBlockingDeque.ends(java.util.concurrent.LinkedBlockingDeque<String>,String) with prover !!!! - no warnings
+Completed proving methods in TestBlockingDeque

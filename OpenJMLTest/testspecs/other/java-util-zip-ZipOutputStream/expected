@@ -1,0 +1,23 @@
+Proving methods in TestZipOutputStream
+Starting proof of TestZipOutputStream.entries(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipOutputStream.entries(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestZipOutputStream.settings(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipOutputStream.settings(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestZipOutputStream.badMethod(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipOutputStream.badMethod(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestZipOutputStream.badLevel(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipOutputStream.badLevel(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of TestZipOutputStream.nullEntry(java.io.OutputStream,java.util.zip.@Nullable ZipEntry) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipOutputStream.nullEntry(java.io.OutputStream,java.util.zip.@Nullable ZipEntry) with prover !!!! - no warnings
+Starting proof of TestZipOutputStream.nullCharset(java.io.OutputStream,java.nio.charset.@Nullable Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipOutputStream.nullCharset(java.io.OutputStream,java.nio.charset.@Nullable Charset) with prover !!!! - no warnings
+Starting proof of TestZipOutputStream.nullStream(java.io.@Nullable OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestZipOutputStream.nullStream(java.io.@Nullable OutputStream) with prover !!!! - no warnings
+Completed proving methods in TestZipOutputStream

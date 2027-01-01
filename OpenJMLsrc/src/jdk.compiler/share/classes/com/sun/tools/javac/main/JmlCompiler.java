@@ -33,6 +33,7 @@ import org.jmlspecs.openjml.visitors.JmlUseSubstitutions;
 
 import com.google.gson.JsonElement;
 import com.sun.tools.javac.code.Attribute;
+import com.sun.tools.javac.code.Flags;
 import com.sun.tools.javac.code.Symbol;
 import com.sun.tools.javac.code.Symbol.ClassSymbol;
 import com.sun.tools.javac.comp.AttrContext;
@@ -519,7 +520,8 @@ public class JmlCompiler extends JavaCompiler {
     /** Parses the specs for a class - used when we need the specs corresponding to a binary file;
      * this may only be called for public top-level classes (the specs for non-public or
      * nested classes are part of the same file with the corresponding public class).
-     * Returns null if no specifications file is found.
+     * Returns null if no specifications file is found. For --esc and --check, the specifications are found as if there
+     * were no class file: they may also be in a .jml file next to the .java file, or in the .java file itself (#1528).
      * @param typeSymbol the symbol of the type whose specs are sought
      * @return the possibly null parsed compilation unit, as an AST
      */
@@ -528,6 +530,7 @@ public class JmlCompiler extends JavaCompiler {
     	// TODO - what output writer to use?
         if (debugParse) Utils.debugOut().println("parser: Seeking specfile for type symbol: " + typeSymbol + " " + typeSymbol.hashCode());
         JavaFileObject specFile = JmlSpecs.instance(context).findSpecFile(typeSymbol);
+        if (specFile == null && (utils.esc || utils.check)) specFile = findSpecsOfSource(typeSymbol);
     	if (debugParse) Utils.debugOut().println("parser: Parsing specs " + typeSymbol + " " + specFile);
         if (specFile == null) return null;
 
@@ -544,7 +547,7 @@ public class JmlCompiler extends JavaCompiler {
                 throw new PropagatedException(new org.jmlspecs.openjml.JmlInternalAbort());
             }
         } else {
-            specCU = (JmlCompilationUnit)super.parse(specFile);
+            specCU = specFile instanceof SourceAsSpecs s ? parseSourceAsSpecs(s) : (JmlCompilationUnit)super.parse(specFile);
         }
 
     	if (debugParse && specCU == null) Utils.debugOut().println("parser: Parsing failed: " + specFile);
@@ -569,6 +572,73 @@ public class JmlCompiler extends JavaCompiler {
         org.jmlspecs.openjml.visitors.JmlCheckParsedAST.check(context, specCU, specFile);
         if (debugParse) Utils.debugOut().println("parser: Parsed specs " + typeSymbol + " " + specFile);
         return specCU;
+    }
+
+    /** A .java file that is used only for the JML in it. It is not of Kind.SOURCE, so it is treated as a .jml file is (#1528) */
+    private static class SourceAsSpecs extends javax.tools.ForwardingJavaFileObject<JavaFileObject> {
+        SourceAsSpecs(JavaFileObject file) { super(file); }
+        @Override public Kind getKind() { return Kind.OTHER; }
+        @Override public boolean equals(Object o) { return o instanceof SourceAsSpecs s && fileObject.equals(s.fileObject); }
+        @Override public int hashCode() { return fileObject.hashCode(); }
+        @Override public String toString() { return fileObject.toString(); }
+    }
+
+    /** Finds the .java file that javac would use for the class if there were no class file; returns the .jml file next to
+     *  it, if there is one, or else the .java file as a SourceAsSpecs. Returns null if there is no .java file. */
+    private /*@ nullable */ JavaFileObject findSpecsOfSource(ClassSymbol typeSymbol) {
+        Symbol.ModuleSymbol module = typeSymbol.packge().modle;
+        if (module == null) return null; // e.g. the class of array types
+        // As in ClassFinder.fillIn
+        javax.tools.JavaFileManager.Location location = module.sourceLocation;
+        if (module.classLocation == javax.tools.StandardLocation.CLASS_PATH && !fileManager.hasLocation(javax.tools.StandardLocation.SOURCE_PATH)) {
+            location = javax.tools.StandardLocation.CLASS_PATH;
+        }
+        if (location == null) return null;
+        try {
+            JavaFileObject file = fileManager.getJavaFileForInput(location, typeSymbol.flatname.toString(), JavaFileObject.Kind.SOURCE);
+            CharSequence content = file == null ? null : readContent(file);
+            if (content == null) return null;
+            JavaFileObject jmlFile = checkForSpecsFile(file, content);
+            return jmlFile != null ? jmlFile : new SourceAsSpecs(file);
+        } catch (java.io.IOException e) {
+            utils.error("jml.message", "Could not search for the .java file of " + typeSymbol + ": " + JavacFileManager.getMessage(e));
+            return null;
+        }
+    }
+
+    /** Parses the file and removes its Java code, leaving what a .jml file contains. The file is not added to inputFiles,
+     *  so its methods are not verified. */
+    private /*@ nullable */ JmlCompilationUnit parseSourceAsSpecs(SourceAsSpecs file) {
+        CharSequence content = readContent(file);
+        if (content == null) return null;
+        JavaFileObject prev = log.useSource(file);
+        try {
+            JmlCompilationUnit cu = (JmlCompilationUnit)parse(file, content);
+            if (cu.endPositions != null) log.setEndPosTable(file, cu.endPositions);
+            for (JCTree t: cu.defs) if (t instanceof JmlTree.JmlClassDecl cd) removeJavaCode(cd);
+            return cu;
+        } finally {
+            log.useSource(prev);
+        }
+    }
+
+    /** Removes method bodies, field initializers, initializer blocks and the bodies of enum constants, except in JML declarations */
+    private void removeJavaCode(JmlTree.JmlClassDecl decl) {
+        if (Utils.isJML(decl.mods)) return;
+        ListBuffer<JCTree> defs = new ListBuffer<>();
+        for (JCTree t: decl.defs) {
+            if (t instanceof JmlTree.JmlBlock b && b.isInitializerBlock) continue;
+            if (t instanceof JmlTree.JmlClassDecl cd) {
+                removeJavaCode(cd);
+            } else if (t instanceof JmlTree.JmlMethodDecl md && !utils.isJML(md)) {
+                md.body = null;
+            } else if (t instanceof JmlTree.JmlVariableDecl vd && !Utils.isJML(vd.mods)) {
+                if ((vd.mods.flags & Flags.ENUM) == 0) vd.init = null;
+                else if (vd.init instanceof JCTree.JCNewClass nc) nc.def = null;
+            }
+            defs.add(t);
+        }
+        decl.defs = defs.toList();
     }
 
     /** This is overridden to do the JML attribution (via completeTodo) */

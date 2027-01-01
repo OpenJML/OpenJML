@@ -1,0 +1,22 @@
+Proving methods in TestObjLongConsumer
+Proving methods in TestObjLongConsumer.Impl
+Starting proof of TestObjLongConsumer.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjLongConsumer.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestObjLongConsumer.Impl.accept(Object,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjLongConsumer.Impl.accept(Object,long) with prover !!!! - no warnings
+Completed proving methods in TestObjLongConsumer.Impl
+Starting proof of TestObjLongConsumer.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjLongConsumer.implementation() with prover !!!! - no warnings
+Starting proof of TestObjLongConsumer.arbitrary(java.util.function.ObjLongConsumer<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjLongConsumer.arbitrary(java.util.function.ObjLongConsumer<Object>) with prover !!!! - no warnings
+Starting proof of TestObjLongConsumer.wrong_arbitrary(java.util.function.ObjLongConsumer<Object>,TestObjLongConsumer.Impl) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ObjLongConsumer/TestObjLongConsumer.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check g.last != 0L;
+            ^
+Completed proof of TestObjLongConsumer.wrong_arbitrary(java.util.function.ObjLongConsumer<Object>,TestObjLongConsumer.Impl) with prover !!!! - with warnings
+Completed proving methods in TestObjLongConsumer
+1 verification failure

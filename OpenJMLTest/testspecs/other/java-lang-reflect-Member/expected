@@ -1,0 +1,19 @@
+Proving methods in TestMember
+Proving methods in TestMember.Box
+Starting proof of TestMember.Box.Box() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMember.Box.Box() with prover !!!! - no warnings
+Starting proof of TestMember.Box.twice(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestMember.Box.twice(int) with prover !!!! - no warnings
+Starting proof of TestMember.Box.none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMember.Box.none() with prover !!!! - no warnings
+Starting proof of TestMember.Box.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMember.Box.<clinit>() with prover !!!! - no warnings
+Completed proving methods in TestMember.Box
+Starting proof of TestMember.query(reflect.Member) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMember.query(reflect.Member) with prover !!!! - no warnings
+Completed proving methods in TestMember

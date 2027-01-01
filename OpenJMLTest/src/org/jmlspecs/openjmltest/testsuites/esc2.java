@@ -34,7 +34,7 @@ public class esc2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:123:) in method m4", 15
                 ,"$SPECS/java/util/List.jml:123: verify: Associated declaration: /tt/TestJava.java:7:", 13
-                ,"$SPECS/java/util/Collection.jml:150: verify: Precondition conjunct is false: containsNull | o != null", 33
+                ,"$SPECS/java/util/Collection.jml:152: verify: Precondition conjunct is false: containsNull | o != null", 33
                 ,"$SPECS/java/util/List.jml:112: verify: Precondition conjunct is false: containsNull | o != null", 33
                 );
 

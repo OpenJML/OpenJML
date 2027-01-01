@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-function-ObjIntConsumer/TestObjIntConsumer.java:41: verify: JML assertion is false
+        //@ check g.last != 0;
+            ^
+DONE
+
+ERR:

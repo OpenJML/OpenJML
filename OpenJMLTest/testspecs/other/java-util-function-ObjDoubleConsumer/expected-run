@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-function-ObjDoubleConsumer/TestObjDoubleConsumer.java:42: verify: JML assertion is false
+        //@ check g.last != 0.0;
+            ^
+DONE
+
+ERR:

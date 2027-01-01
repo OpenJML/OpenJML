@@ -1,0 +1,5 @@
+Proving methods in TestExchanger
+Starting proof of TestExchanger.exchange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExchanger.exchange() with prover !!!! - no warnings
+Completed proving methods in TestExchanger

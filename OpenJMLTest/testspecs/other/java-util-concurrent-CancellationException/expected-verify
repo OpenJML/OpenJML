@@ -1,0 +1,8 @@
+Proving methods in java.util.concurrent.CancellationException
+Starting proof of java.util.concurrent.CancellationException.CancellationException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.CancellationException.CancellationException() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.CancellationException.CancellationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.CancellationException.CancellationException(String) with prover !!!! - no warnings
+Completed proving methods in java.util.concurrent.CancellationException

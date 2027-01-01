@@ -1,0 +1,27 @@
+Proving methods in TestLongToIntFunction
+Proving methods in TestLongToIntFunction.Impl
+Starting proof of TestLongToIntFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongToIntFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestLongToIntFunction.Impl.applyAsInt(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestLongToIntFunction.Impl.applyAsInt(long) with prover !!!! - no warnings
+Completed proving methods in TestLongToIntFunction.Impl
+Starting proof of TestLongToIntFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongToIntFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestLongToIntFunction.arbitrary(java.util.function.LongToIntFunction) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongToIntFunction.arbitrary(java.util.function.LongToIntFunction) with prover !!!! - no warnings
+Starting proof of TestLongToIntFunction.wrong_arbitrary(java.util.function.LongToIntFunction) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongToIntFunction/TestLongToIntFunction.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 4;
+            ^
+Completed proof of TestLongToIntFunction.wrong_arbitrary(java.util.function.LongToIntFunction) with prover !!!! - with warnings
+Starting proof of TestLongToIntFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-LongToIntFunction/TestLongToIntFunction.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 4;
+            ^
+Completed proof of TestLongToIntFunction.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestLongToIntFunction
+2 verification failures

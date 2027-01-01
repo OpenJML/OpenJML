@@ -1,0 +1,7 @@
+Proving methods in java.util.function.BiConsumer
+Starting proof of java.util.function.BiConsumer.accept(@Nullable T,@Nullable U) with prover !!!!
+Completed proof of java.util.function.BiConsumer.accept(@Nullable T,@Nullable U) with prover !!!! - no warnings
+Starting proof of java.util.function.BiConsumer.andThen(java.util.function.@Nullable BiConsumer<? super T,? super U>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.BiConsumer.andThen(java.util.function.@Nullable BiConsumer<? super T,? super U>) with prover !!!! - no warnings
+Completed proving methods in java.util.function.BiConsumer

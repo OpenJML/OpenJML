@@ -1,0 +1,17 @@
+Proving methods in java.util.function.IntUnaryOperator
+Starting proof of java.util.function.IntUnaryOperator.applyAsInt(int) with prover !!!!
+Completed proof of java.util.function.IntUnaryOperator.applyAsInt(int) with prover !!!! - no warnings
+Starting proof of java.util.function.IntUnaryOperator.compose(java.util.function.@Nullable IntUnaryOperator) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.IntUnaryOperator.compose(java.util.function.@Nullable IntUnaryOperator) with prover !!!! - no warnings
+Starting proof of java.util.function.IntUnaryOperator.andThen(java.util.function.@Nullable IntUnaryOperator) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.IntUnaryOperator.andThen(java.util.function.@Nullable IntUnaryOperator) with prover !!!! - no warnings
+Starting proof of java.util.function.IntUnaryOperator.identity() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.IntUnaryOperator.identity() with prover !!!! - no warnings
+Proving methods in java.util.function.IntUnaryOperator.Pure
+Starting proof of java.util.function.IntUnaryOperator.Pure.applyAsInt(int) with prover !!!!
+Completed proof of java.util.function.IntUnaryOperator.Pure.applyAsInt(int) with prover !!!! - no warnings
+Completed proving methods in java.util.function.IntUnaryOperator.Pure
+Completed proving methods in java.util.function.IntUnaryOperator

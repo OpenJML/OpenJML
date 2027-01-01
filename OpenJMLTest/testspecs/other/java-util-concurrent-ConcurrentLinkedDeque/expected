@@ -1,0 +1,56 @@
+Proving methods in TestConcurrentLinkedDeque
+Starting proof of TestConcurrentLinkedDeque.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.empty() with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.offer(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.offer(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.order(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.order(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.elementEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.elementEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.removeEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.removeEmpty() with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.offerNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.offerNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.contains(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.contains(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.removeAbsent(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.removeAbsent(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.removePresent(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.removePresent(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.clear(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.clear(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.fromCollection(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.fromCollection(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.fromNull(java.util.@Nullable ArrayList<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.fromNull(java.util.@Nullable ArrayList<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.removeIfNull(java.util.function.@Nullable Predicate<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.removeIfNull(java.util.function.@Nullable Predicate<String>) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.removeIf(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.removeIf(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.toArray(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.toArray(String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.ends(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.ends(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.stack(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.stack(String,String) with prover !!!! - no warnings
+Starting proof of TestConcurrentLinkedDeque.occurrences(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentLinkedDeque.occurrences(String) with prover !!!! - no warnings
+Completed proving methods in TestConcurrentLinkedDeque

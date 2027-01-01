@@ -1,0 +1,27 @@
+Proving methods in TestDoubleToIntFunction
+Proving methods in TestDoubleToIntFunction.Impl
+Starting proof of TestDoubleToIntFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleToIntFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestDoubleToIntFunction.Impl.applyAsInt(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDoubleToIntFunction.Impl.applyAsInt(double) with prover !!!! - no warnings
+Completed proving methods in TestDoubleToIntFunction.Impl
+Starting proof of TestDoubleToIntFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleToIntFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestDoubleToIntFunction.arbitrary(java.util.function.DoubleToIntFunction) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleToIntFunction.arbitrary(java.util.function.DoubleToIntFunction) with prover !!!! - no warnings
+Starting proof of TestDoubleToIntFunction.wrong_arbitrary(java.util.function.DoubleToIntFunction) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoubleToIntFunction/TestDoubleToIntFunction.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 4;
+            ^
+Completed proof of TestDoubleToIntFunction.wrong_arbitrary(java.util.function.DoubleToIntFunction) with prover !!!! - with warnings
+Starting proof of TestDoubleToIntFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoubleToIntFunction/TestDoubleToIntFunction.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 4;
+            ^
+Completed proof of TestDoubleToIntFunction.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestDoubleToIntFunction
+2 verification failures

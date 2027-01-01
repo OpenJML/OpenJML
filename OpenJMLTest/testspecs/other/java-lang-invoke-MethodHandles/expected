@@ -1,0 +1,32 @@
+Proving methods in TestMethodHandles
+Starting proof of TestMethodHandles.arrays(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.arrays(Class<?>) with prover !!!! - no warnings
+Starting proof of TestMethodHandles.notArray(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.notArray(Class<?>) with prover !!!! - no warnings
+Starting proof of TestMethodHandles.views(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.views(Class<?>) with prover !!!! - no warnings
+Starting proof of TestMethodHandles.values() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.values() with prover !!!! - no warnings
+Starting proof of TestMethodHandles.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.constant() with prover !!!! - no warnings
+Starting proof of TestMethodHandles.voidConstant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.voidConstant() with prover !!!! - no warnings
+Starting proof of TestMethodHandles.voidIdentity() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.voidIdentity() with prover !!!! - no warnings
+Starting proof of TestMethodHandles.invokers(invoke.MethodType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.invokers(invoke.MethodType) with prover !!!! - no warnings
+Starting proof of TestMethodHandles.varInvokers(invoke.MethodType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.varInvokers(invoke.MethodType) with prover !!!! - no warnings
+Starting proof of TestMethodHandles.badSpread(invoke.MethodType) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMethodHandles.badSpread(invoke.MethodType) with prover !!!! - no warnings
+Completed proving methods in TestMethodHandles

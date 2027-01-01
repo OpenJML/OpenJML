@@ -1,0 +1,27 @@
+Proving methods in TestToIntFunction
+Proving methods in TestToIntFunction.Impl
+Starting proof of TestToIntFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToIntFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestToIntFunction.Impl.applyAsInt(Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestToIntFunction.Impl.applyAsInt(Object) with prover !!!! - no warnings
+Completed proving methods in TestToIntFunction.Impl
+Starting proof of TestToIntFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToIntFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestToIntFunction.arbitrary(java.util.function.ToIntFunction<Object>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestToIntFunction.arbitrary(java.util.function.ToIntFunction<Object>) with prover !!!! - no warnings
+Starting proof of TestToIntFunction.wrong_arbitrary(java.util.function.ToIntFunction<Object>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ToIntFunction/TestToIntFunction.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 3;
+            ^
+Completed proof of TestToIntFunction.wrong_arbitrary(java.util.function.ToIntFunction<Object>) with prover !!!! - with warnings
+Starting proof of TestToIntFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-ToIntFunction/TestToIntFunction.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 3;
+            ^
+Completed proof of TestToIntFunction.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestToIntFunction
+2 verification failures

@@ -1,0 +1,8 @@
+Proving methods in TestLockSupport
+Starting proof of TestLockSupport.all(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLockSupport.all(Thread) with prover !!!! - no warnings
+Starting proof of TestLockSupport.getBlocker_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLockSupport.getBlocker_null() with prover !!!! - no warnings
+Completed proving methods in TestLockSupport

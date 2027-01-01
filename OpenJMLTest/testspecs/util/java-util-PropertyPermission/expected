@@ -1,0 +1,23 @@
+Proving methods in TestPropertyPermission
+Starting proof of TestPropertyPermission.make(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyPermission.make(String,String) with prover !!!! - no warnings
+Starting proof of TestPropertyPermission.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyPermission.nullName(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestPropertyPermission.noName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyPermission.noName() with prover !!!! - no warnings
+Starting proof of TestPropertyPermission.nullActions(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyPermission.nullActions(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestPropertyPermission.queries(java.util.PropertyPermission,java.security.Permission) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyPermission.queries(java.util.PropertyPermission,java.security.Permission) with prover !!!! - no warnings
+Starting proof of TestPropertyPermission.actions(java.util.PropertyPermission) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyPermission.actions(java.util.PropertyPermission) with prover !!!! - no warnings
+Starting proof of TestPropertyPermission.collections(java.util.PropertyPermission) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPropertyPermission.collections(java.util.PropertyPermission) with prover !!!! - no warnings
+Completed proving methods in TestPropertyPermission

@@ -1,99 +1,25 @@
-Proving methods in Z
-Starting proof of Z.Z() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Z.Z() with prover !!!! - no warnings
-Completed proving methods in Z
-Proving methods in A
-Starting proof of A.A() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of A.A() with prover !!!! - no warnings
-Completed proving methods in A
-Proving methods in I
-Completed proving methods in I
-Proving methods in AI
-Starting proof of AI.AI() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of AI.AI() with prover !!!! - no warnings
-Completed proving methods in AI
-Proving methods in Unbounded
-Starting proof of Unbounded.Unbounded() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Unbounded.Unbounded() with prover !!!! - no warnings
-Starting proof of Unbounded.set(T) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Unbounded.set(T) with prover !!!! - no warnings
-Starting proof of Unbounded.client(Unbounded<Object>,Object) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Unbounded.client(Unbounded<Object>,Object) with prover !!!! - no warnings
-Completed proving methods in Unbounded
-Proving methods in TestJava
-Starting proof of TestJava.TestJava() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of TestJava.TestJava() with prover !!!! - no warnings
-Starting proof of TestJava.set(T) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of TestJava.set(T) with prover !!!! - no warnings
-Starting proof of TestJava.setOther(T,T) with prover !!!!
-test/gitbug1513/TestJava.java:24: verify: The prover cannot establish an assertion (Assignable: test/gitbug1513/TestJava.java:23:) in method setOther: s.x
-    public void setOther(T t, T s) { s.x = 1; } // ERROR: s may not be t
-                                         ^
-test/gitbug1513/TestJava.java:23: verify: Associated declaration: test/gitbug1513/TestJava.java:24:
-    //@   assignable t.*;
-          ^
-Completed proof of TestJava.setOther(T,T) with prover !!!! - with warnings
-Starting proof of TestJava.havoc(TestJava<A>,A,A) with prover !!!!
-test/gitbug1513/TestJava.java:31: verify: The prover cannot establish an assertion (Assert) in method havoc
-        //@ check a.x == x; // ERROR
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Proving methods in Test.Cell
+Starting proof of Test.Cell.Cell() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.Cell.Cell() with prover !!!! - no warnings
+Completed proving methods in Test.Cell
+Starting proof of Test.set(T) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.set(T) with prover !!!! - no warnings
+Starting proof of Test.setBound(U) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.setBound(U) with prover !!!! - no warnings
+Starting proof of Test.client(Test<Test.Cell,Test.Cell>,Test.Cell,Test.Cell) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of Test.client(Test<Test.Cell,Test.Cell>,Test.Cell,Test.Cell) with prover !!!! - no warnings
+Starting proof of Test.feasible(Test<Test.Cell,Test.Cell>,Test.Cell) with prover !!!!
+test/gitbug1513/Test.java:33: verify: The prover cannot establish an assertion (Assert) in method feasible
+        //@ assert false; // ERROR
             ^
-test/gitbug1513/TestJava.java:32: verify: The prover cannot establish an assertion (Assert) in method havoc
-        //@ check a.z == z; // ERROR
-            ^
-Completed proof of TestJava.havoc(TestJava<A>,A,A) with prover !!!! - with warnings
-Starting proof of TestJava.frameOK(TestJava<A>,A) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of TestJava.frameOK(TestJava<A>,A) with prover !!!! - no warnings
-Starting proof of TestJava.frameBad(TestJava<A>,A) with prover !!!!
-test/gitbug1513/TestJava.java:42: verify: The prover cannot establish an assertion (Assignable: test/gitbug1513/TestJava.java:40:) in method frameBad: t.*
-        u.set(a); // ERROR
-             ^
-test/gitbug1513/TestJava.java:40: verify: Associated declaration: test/gitbug1513/TestJava.java:42:
-    //@ assignable \nothing;
-        ^
-Completed proof of TestJava.frameBad(TestJava<A>,A) with prover !!!! - with warnings
-Completed proving methods in TestJava
-Proving methods in Nested
-Starting proof of Nested.Nested() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Nested.Nested() with prover !!!! - no warnings
-Starting proof of Nested.setU(U) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Nested.setU(U) with prover !!!! - no warnings
-Starting proof of Nested.<V>setV(V) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Nested.<V>setV(V) with prover !!!! - no warnings
-Starting proof of Nested.frameOK(Nested<A,A>,A,AI) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Nested.frameOK(Nested<A,A>,A,AI) with prover !!!! - no warnings
-Starting proof of Nested.havoc(Nested<A,A>,A,AI) with prover !!!!
-test/gitbug1513/TestJava.java:65: verify: The prover cannot establish an assertion (Assert) in method havoc
-        //@ check a.x == x; // ERROR
-            ^
-test/gitbug1513/TestJava.java:68: verify: The prover cannot establish an assertion (Assert) in method havoc
-        //@ check b.x == y; // ERROR
-            ^
-Completed proof of Nested.havoc(Nested<A,A>,A,AI) with prover !!!! - with warnings
-Completed proving methods in Nested
-8 verification failures
+Completed proof of Test.feasible(Test<Test.Cell,Test.Cell>,Test.Cell) with prover !!!! - with warnings
+Completed proving methods in Test
+1 verification failure

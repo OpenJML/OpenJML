@@ -1,0 +1,17 @@
+Proving methods in TestDynamicCallSiteDesc
+Starting proof of TestDynamicCallSiteDesc.create(constant.DirectMethodHandleDesc,constant.MethodTypeDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicCallSiteDesc.create(constant.DirectMethodHandleDesc,constant.MethodTypeDesc) with prover !!!! - no warnings
+Starting proof of TestDynamicCallSiteDesc.defaults(constant.DirectMethodHandleDesc,constant.MethodTypeDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicCallSiteDesc.defaults(constant.DirectMethodHandleDesc,constant.MethodTypeDesc) with prover !!!! - no warnings
+Starting proof of TestDynamicCallSiteDesc.rename(constant.DirectMethodHandleDesc,constant.MethodTypeDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicCallSiteDesc.rename(constant.DirectMethodHandleDesc,constant.MethodTypeDesc) with prover !!!! - no warnings
+Starting proof of TestDynamicCallSiteDesc.nullType(constant.DirectMethodHandleDesc,constant.@Nullable MethodTypeDesc) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicCallSiteDesc.nullType(constant.DirectMethodHandleDesc,constant.@Nullable MethodTypeDesc) with prover !!!! - no warnings
+Starting proof of TestDynamicCallSiteDesc.nullLookup(constant.DirectMethodHandleDesc,constant.MethodTypeDesc,invoke.MethodHandles.@Nullable Lookup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDynamicCallSiteDesc.nullLookup(constant.DirectMethodHandleDesc,constant.MethodTypeDesc,invoke.MethodHandles.@Nullable Lookup) with prover !!!! - no warnings
+Completed proving methods in TestDynamicCallSiteDesc

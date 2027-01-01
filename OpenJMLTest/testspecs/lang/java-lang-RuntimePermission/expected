@@ -1,0 +1,11 @@
+Proving methods in TestRuntimePermission
+Starting proof of TestRuntimePermission.create() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimePermission.create() with prover !!!! - no warnings
+Starting proof of TestRuntimePermission.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimePermission.nullName(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestRuntimePermission.emptyName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuntimePermission.emptyName() with prover !!!! - no warnings
+Completed proving methods in TestRuntimePermission

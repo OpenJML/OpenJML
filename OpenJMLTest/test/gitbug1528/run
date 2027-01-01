@@ -1,0 +1,52 @@
+#! /usr/bin/env bash
+
+## --esc and --check take the JML of a class read from its class file from its .java file, if it has no .jml file (#1528).
+## The classes in lib are compiled; those in use are checked against the class files.
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+## Runs the given commands, which are independent, a few at a time; then shows their outputs in order
+parallel() {
+    local i=0 c n=$#
+    for c in "$@"; do i=$((i+1)); (eval "$c") > out/log$i 2>&1 & [ $((i%4)) = 0 ] && wait; done
+    wait
+    for ((i=1; i<=n; i++)); do cat out/log$i; done
+}
+## use <exit code> <class> <options> : applies OpenJML to a class in use
+use() { local e=$1 c=$2; shift 2; echo "## $c $@"; expect_exit $e openjml "$@" use/$c.java; }
+
+rm -rf out actual; mkdir -p out/plain out/rac out/old
+(
+expect_exit 0 openjml -java -d out/plain lib/*.java lib/p/*.java
+expect_exit 0 openjml -java -d out/old old/Changed.java
+expect_exit 0 openjml --rac -d out/rac lib/Members.java
+rm out/plain/Unavailable.class
+sleep 1; touch out/*/*.class out/*/p/*.class   ## newer than the .java files
+ESC="--esc -cp out/plain --source-path lib"
+parallel \
+  "use 0 UseBasic $ESC" \
+  "use 0 UseBasic --esc -cp out/plain:lib" \
+  "use 0 UseBasic --esc -cp out/plain:lib --specs-path empty" \
+  "use 6 UseBasic --esc -cp out/plain --specs-path lib" \
+  "use 0 UseBasic $ESC -Xprefer:source" \
+  "use 0 UseBasic --esc -cp out/plain --source-path sibling" \
+  "use 0 UseBasic --check -cp out/plain --source-path lib" \
+  "use 0 UseMembers $ESC" \
+  "use 0 UseMembers --check -cp out/plain --source-path lib" \
+  "use 0 UseMembers --esc -cp out/rac --source-path lib" \
+  "use 0 UseMembers --check -cp out/rac --source-path lib" \
+  "use 0 UseKinds $ESC" \
+  "use 0 UseRecords $ESC" \
+  "use 0 UseSecond $ESC" \
+  "use 6 UseWrong $ESC" \
+  "use 0 UseRecords $ESC -Xprefer:source" \
+  "use 6 UseSecondOnly $ESC" \
+  "use 1 UseChanged --esc -cp out/old --source-path lib" \
+  "use 1 UseUnavailable --esc -cp out/plain --source-path missing"
+echo "## --rac of a caller does not use the .java file"
+mkdir out/caller
+expect_exit 0 openjml --rac -cp out/plain --source-path lib -d out/caller use/UseBasic.java
+(cd out/caller; ls)
+) >& actual
+diff expected actual && rm -rf actual out

@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.*;
 
 // Tests of addAll, removeIf
 public class TestArrayListBulk {
@@ -17,6 +18,7 @@ public class TestArrayListBulk {
         } catch (RuntimeException e) {
             System.out.println("CAUGHT " + e.getClass().getSimpleName());
         }
+        spliterators(new ArrayList<String>(List.of("a", "b")));
         System.out.println("DONE");
     }
 
@@ -96,5 +98,11 @@ public class TestArrayListBulk {
         ArrayList<Integer> b = new ArrayList<Integer>();
         b.add(3);
         a.addAll(2, b);
+    }
+
+    public static void spliterators(ArrayList<String> v) {
+        Spliterator<String> s = v.spliterator();
+        long n = s.estimateSize();
+        //@ check n >= 0;
     }
 }

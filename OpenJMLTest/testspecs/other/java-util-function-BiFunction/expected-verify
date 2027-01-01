@@ -1,0 +1,7 @@
+Proving methods in java.util.function.BiFunction
+Starting proof of java.util.function.BiFunction.apply(T,U) with prover !!!!
+Completed proof of java.util.function.BiFunction.apply(T,U) with prover !!!! - no warnings
+Starting proof of java.util.function.BiFunction.<V>andThen(java.util.function.@Nullable Function<? super R,? extends V>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.function.BiFunction.<V>andThen(java.util.function.@Nullable Function<? super R,? extends V>) with prover !!!! - no warnings
+Completed proving methods in java.util.function.BiFunction

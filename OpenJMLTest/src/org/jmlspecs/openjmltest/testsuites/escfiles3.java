@@ -1242,6 +1242,72 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--trace");
     }
 
+    // Counterexamples with lambda expressions whose text has unbalanced parentheses or quotes (#1511)
+    @Test
+    public void gitbug1511() {
+        helpEscSimple();
+    }
+
+    // \old of a pure method that reads array elements uses the elements of the pre-state (#1512)
+    @Test
+    public void gitbug1512() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // assignable t.*, where the type of t is a type variable (#1513)
+    @Test
+    public void gitbug1513() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // remove(Object) of the collection classes compares with equals (#1520)
+    @Test
+    public void gitbug1520() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // Only some queues add an element at the end (#1521)
+    @Test
+    public void gitbug1521() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // addFirst and addLast of a set need not add an element (#1530)
+    @Test
+    public void gitbug1530() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // The postconditions of Set.removeAll are about the set (#1531)
+    @Test
+    public void gitbug1531() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // A change of one collection leaves the others unchanged (#1533)
+    @Test
+    public void gitbug1533() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // Model fields of a value whose type is a type variable bounded by another type variable (#1534)
+    @Test
+    public void gitbug1534() {
+        helpEscSimple("--check-feasibility=return");
+    }
+
+    // Calls of signature-polymorphic methods; also a RAC test in racfiles (#1543)
+    @Test
+    public void gitbug1543() {
+        helpEscSimple();
+    }
+
+    // JML modifiers after 'sealed' and 'non-sealed' (#1544)
+    @Test
+    public void gitbug1544() {
+        helpEscSimple();
+    }
+
     // Only the classes of listed files are verified; the specifications of other source files are used (#1518)
     @Test
     public void gitbug1518() {
@@ -1327,9 +1393,9 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
-    // assignable t.*, where the type of t is a type variable (#1513)
+    // assignable t.*, where the type of t is a type variable, with nested and multiple bounds (#1513)
     @Test
-    public void gitbug1513() {
+    public void gitbug1513_bounds() {
         expectedExit = 6;
         helpEscSimple();
     }

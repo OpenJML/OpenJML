@@ -1,0 +1,26 @@
+Proving methods in TestModuleDescriptor
+Starting proof of TestModuleDescriptor.query(module.ModuleDescriptor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptor.query(module.ModuleDescriptor) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptor.directives(module.ModuleDescriptor) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptor.directives(module.ModuleDescriptor) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptor.readStream(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptor.readStream(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptor.readStreamPackages(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptor.readStreamPackages(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptor.readBuffer(java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptor.readBuffer(java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptor.readBufferPackages(java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptor.readBufferPackages(java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptor.nullStream(java.io.@Nullable InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptor.nullStream(java.io.@Nullable InputStream) with prover !!!! - no warnings
+Starting proof of TestModuleDescriptor.nullName(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestModuleDescriptor.nullName(@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestModuleDescriptor

@@ -1,0 +1,11 @@
+Proving methods in TestCollectorOf
+Starting proof of TestCollectorOf.of(java.util.function.Supplier<java.util.List<String>>,java.util.function.BiConsumer<java.util.List<String>,String>,java.util.function.BinaryOperator<java.util.List<String>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorOf.of(java.util.function.Supplier<java.util.List<String>>,java.util.function.BiConsumer<java.util.List<String>,String>,java.util.function.BinaryOperator<java.util.List<String>>) with prover !!!! - no warnings
+Starting proof of TestCollectorOf.ofNull(java.util.function.@Nullable Supplier<java.util.List<String>>,java.util.function.Supplier<java.util.List<String>>,java.util.function.BiConsumer<java.util.List<String>,String>,java.util.function.BinaryOperator<java.util.List<String>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorOf.ofNull(java.util.function.@Nullable Supplier<java.util.List<String>>,java.util.function.Supplier<java.util.List<String>>,java.util.function.BiConsumer<java.util.List<String>,String>,java.util.function.BinaryOperator<java.util.List<String>>) with prover !!!! - no warnings
+Starting proof of TestCollectorOf.ofNullFinisher(java.util.function.@Nullable Function<java.util.List<String>,String>,java.util.function.Supplier<java.util.List<String>>,java.util.function.BiConsumer<java.util.List<String>,String>,java.util.function.BinaryOperator<java.util.List<String>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollectorOf.ofNullFinisher(java.util.function.@Nullable Function<java.util.List<String>,String>,java.util.function.Supplier<java.util.List<String>>,java.util.function.BiConsumer<java.util.List<String>,String>,java.util.function.BinaryOperator<java.util.List<String>>) with prover !!!! - no warnings
+Completed proving methods in TestCollectorOf

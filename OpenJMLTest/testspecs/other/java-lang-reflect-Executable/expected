@@ -1,0 +1,28 @@
+Proving methods in TestExecutable
+Proving methods in TestExecutable.Box
+Starting proof of TestExecutable.Box.Box() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutable.Box.Box() with prover !!!! - no warnings
+Starting proof of TestExecutable.Box.twice(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestExecutable.Box.twice(int) with prover !!!! - no warnings
+Starting proof of TestExecutable.Box.none() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutable.Box.none() with prover !!!! - no warnings
+Starting proof of TestExecutable.Box.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutable.Box.<clinit>() with prover !!!! - no warnings
+Completed proving methods in TestExecutable.Box
+Starting proof of TestExecutable.query(reflect.Executable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutable.query(reflect.Executable) with prover !!!! - no warnings
+Starting proof of TestExecutable.annotated(reflect.Executable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutable.annotated(reflect.Executable) with prover !!!! - no warnings
+Starting proof of TestExecutable.annotations(reflect.Executable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutable.annotations(reflect.Executable) with prover !!!! - no warnings
+Starting proof of TestExecutable.generic(reflect.Executable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestExecutable.generic(reflect.Executable) with prover !!!! - no warnings
+Completed proving methods in TestExecutable

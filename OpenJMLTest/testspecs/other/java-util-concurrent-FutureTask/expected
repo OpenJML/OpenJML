@@ -1,0 +1,11 @@
+Proving methods in TestFutureTask
+Starting proof of TestFutureTask.construct_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFutureTask.construct_null() with prover !!!! - no warnings
+Starting proof of TestFutureTask.cancel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFutureTask.cancel() with prover !!!! - no warnings
+Starting proof of TestFutureTask.run() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFutureTask.run() with prover !!!! - no warnings
+Completed proving methods in TestFutureTask

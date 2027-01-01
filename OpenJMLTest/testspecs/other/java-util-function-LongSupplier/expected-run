@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-LongSupplier/TestLongSupplier.java:39: verify: JML assertion is false
+        //@ check r != 4L;
+            ^
+testspecs/other/java-util-function-LongSupplier/TestLongSupplier.java:45: verify: JML assertion is false
+        //@ check r != 4L;
+            ^
+DONE
+
+ERR:

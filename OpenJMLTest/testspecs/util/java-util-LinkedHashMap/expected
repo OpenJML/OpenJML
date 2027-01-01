@@ -1,0 +1,41 @@
+Proving methods in TestLinkedHashMap
+Starting proof of TestLinkedHashMap.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.empty() with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.capacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.capacity(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.badCapacity(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.badCapacity(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.badCapacity2(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.badCapacity2(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.badCapacity3(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.badCapacity3(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.badNumber(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.badNumber(int) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.nullMap(java.util.@Nullable Map<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.nullMap(java.util.@Nullable Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.ofMap(java.util.LinkedHashMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.ofMap(java.util.LinkedHashMap<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.put(String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.put(String,Integer) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.putFirst(java.util.LinkedHashMap<String,Integer>,String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.putFirst(java.util.LinkedHashMap<String,Integer>,String,Integer) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.putLast(java.util.LinkedHashMap<String,Integer>,String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.putLast(java.util.LinkedHashMap<String,Integer>,String,Integer) with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.entriesOfEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.entriesOfEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedHashMap.sequenced(java.util.LinkedHashMap<String,Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedHashMap.sequenced(java.util.LinkedHashMap<String,Integer>) with prover !!!! - no warnings
+Completed proving methods in TestLinkedHashMap

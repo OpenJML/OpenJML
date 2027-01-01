@@ -1,0 +1,5 @@
+Proving methods in TestConcurrentMap
+Starting proof of TestConcurrentMap.putIfAbsent(java.util.concurrent.ConcurrentMap<String,Integer>,String,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConcurrentMap.putIfAbsent(java.util.concurrent.ConcurrentMap<String,Integer>,String,Integer) with prover !!!! - no warnings
+Completed proving methods in TestConcurrentMap

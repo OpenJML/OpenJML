@@ -1,0 +1,27 @@
+Proving methods in TestDoubleToLongFunction
+Proving methods in TestDoubleToLongFunction.Impl
+Starting proof of TestDoubleToLongFunction.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleToLongFunction.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestDoubleToLongFunction.Impl.applyAsLong(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDoubleToLongFunction.Impl.applyAsLong(double) with prover !!!! - no warnings
+Completed proving methods in TestDoubleToLongFunction.Impl
+Starting proof of TestDoubleToLongFunction.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleToLongFunction.implementation() with prover !!!! - no warnings
+Starting proof of TestDoubleToLongFunction.arbitrary(java.util.function.DoubleToLongFunction) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleToLongFunction.arbitrary(java.util.function.DoubleToLongFunction) with prover !!!! - no warnings
+Starting proof of TestDoubleToLongFunction.wrong_arbitrary(java.util.function.DoubleToLongFunction) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoubleToLongFunction/TestDoubleToLongFunction.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 4L;
+            ^
+Completed proof of TestDoubleToLongFunction.wrong_arbitrary(java.util.function.DoubleToLongFunction) with prover !!!! - with warnings
+Starting proof of TestDoubleToLongFunction.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-DoubleToLongFunction/TestDoubleToLongFunction.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 4L;
+            ^
+Completed proof of TestDoubleToLongFunction.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestDoubleToLongFunction
+2 verification failures

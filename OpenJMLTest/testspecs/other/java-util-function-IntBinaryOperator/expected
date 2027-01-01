@@ -1,0 +1,27 @@
+Proving methods in TestIntBinaryOperator
+Proving methods in TestIntBinaryOperator.Impl
+Starting proof of TestIntBinaryOperator.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBinaryOperator.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestIntBinaryOperator.Impl.applyAsInt(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestIntBinaryOperator.Impl.applyAsInt(int,int) with prover !!!! - no warnings
+Completed proving methods in TestIntBinaryOperator.Impl
+Starting proof of TestIntBinaryOperator.implementation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBinaryOperator.implementation() with prover !!!! - no warnings
+Starting proof of TestIntBinaryOperator.arbitrary(java.util.function.IntBinaryOperator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBinaryOperator.arbitrary(java.util.function.IntBinaryOperator) with prover !!!! - no warnings
+Starting proof of TestIntBinaryOperator.wrong_arbitrary(java.util.function.IntBinaryOperator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-IntBinaryOperator/TestIntBinaryOperator.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_arbitrary
+        //@ check r != 4;
+            ^
+Completed proof of TestIntBinaryOperator.wrong_arbitrary(java.util.function.IntBinaryOperator) with prover !!!! - with warnings
+Starting proof of TestIntBinaryOperator.wrong_lambda() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-function-IntBinaryOperator/TestIntBinaryOperator.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_lambda
+        //@ check r != 4;
+            ^
+Completed proof of TestIntBinaryOperator.wrong_lambda() with prover !!!! - with warnings
+Completed proving methods in TestIntBinaryOperator
+2 verification failures

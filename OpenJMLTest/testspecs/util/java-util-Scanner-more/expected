@@ -1,0 +1,59 @@
+Proving methods in TestScannerMore
+Starting proof of TestScannerMore.make(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.make(String) with prover !!!! - no warnings
+Starting proof of TestScannerMore.useRadix(java.util.Scanner,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.useRadix(java.util.Scanner,int) with prover !!!! - no warnings
+Starting proof of TestScannerMore.badRadix(java.util.Scanner,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.badRadix(java.util.Scanner,int) with prover !!!! - no warnings
+Starting proof of TestScannerMore.settings(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.settings(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.delimiter(java.util.Scanner,java.util.regex.Pattern) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.delimiter(java.util.Scanner,java.util.regex.Pattern) with prover !!!! - no warnings
+Starting proof of TestScannerMore.delimiterNull(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.delimiterNull(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.sourceNull(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.sourceNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestScannerMore.charsetNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.charsetNull() with prover !!!! - no warnings
+Starting proof of TestScannerMore.read(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.read(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.readClosed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.readClosed() with prover !!!! - no warnings
+Starting proof of TestScannerMore.hasNextClosed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.hasNextClosed() with prover !!!! - no warnings
+Starting proof of TestScannerMore.hasRadix(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.hasRadix(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.horizon(java.util.Scanner,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.horizon(java.util.Scanner,int) with prover !!!! - no warnings
+Starting proof of TestScannerMore.skipNull(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.skipNull(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.findNull(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.findNull(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.remove(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.remove(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.lines(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.lines(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.error(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.error(java.util.Scanner) with prover !!!! - no warnings
+Starting proof of TestScannerMore.streams(java.util.Scanner) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScannerMore.streams(java.util.Scanner) with prover !!!! - no warnings
+Completed proving methods in TestScannerMore

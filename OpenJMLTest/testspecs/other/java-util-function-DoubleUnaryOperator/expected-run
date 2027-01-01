@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-function-DoubleUnaryOperator/TestDoubleUnaryOperator.java:44: verify: JML assertion is false
+        //@ check r != 3.0;
+            ^
+testspecs/other/java-util-function-DoubleUnaryOperator/TestDoubleUnaryOperator.java:50: verify: JML assertion is false
+        //@ check r != 3.0;
+            ^
+DONE
+
+ERR:

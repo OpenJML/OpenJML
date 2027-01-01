@@ -1,14 +1,14 @@
 OUT:
-testspecs/util/java-util-TreeMap/TestTreeMap.java:30: verify: JML assertion is false
+testspecs/util/java-util-TreeMap/TestTreeMap.java:49: verify: JML assertion is false
         //@ check t.size() != 0;
             ^
-testspecs/util/java-util-TreeMap/TestTreeMap.java:40: verify: JML assertion is false
+testspecs/util/java-util-TreeMap/TestTreeMap.java:59: verify: JML assertion is false
         //@ check t.size() != 0;
             ^
-testspecs/util/java-util-TreeMap/TestTreeMap.java:50: verify: JML assertion is false
+testspecs/util/java-util-TreeMap/TestTreeMap.java:69: verify: JML assertion is false
         //@ check t.size() < m.size();
             ^
-testspecs/util/java-util-TreeMap/TestTreeMap.java:60: verify: JML assertion is false
+testspecs/util/java-util-TreeMap/TestTreeMap.java:79: verify: JML assertion is false
         //@ check t.size() != m.size();
             ^
 END
