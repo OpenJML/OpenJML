@@ -26,5 +26,8 @@ Starting proof of javax.naming.LinkException.setLinkResolvedObj(Object) with pro
 Feasibility check - at implicit return : OK
 Completed proof of javax.naming.LinkException.setLinkResolvedObj(Object) with prover !!!! - no warnings
 Skipping proof of javax.naming.LinkException.toString() (Skipping javax.naming.LinkException.toString because it matches the exclusion javax.naming.LinkException.toString())
-Skipping proof of javax.naming.LinkException.toString(boolean) (Skipping javax.naming.LinkException.toString because it matches the exclusion pattern javax.naming.LinkException.toString())
+Starting proof of javax.naming.LinkException.toString(boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.LinkException.toString(boolean) with prover !!!! - no warnings
 Completed proving methods in javax.naming.LinkException

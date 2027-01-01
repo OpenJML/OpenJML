@@ -8,8 +8,8 @@ Proving methods in java.nio.file.FileSystems.DefaultFileSystemHolder.1
 Skipping proof of java.nio.file.FileSystems.DefaultFileSystemHolder.1.run() (Skipping java.nio.file.FileSystems.DefaultFileSystemHolder.1.run because it does not match .*java\.nio\.file\.FileSystems\.(FileSystems)\(.*)
 Completed proving methods in java.nio.file.FileSystems.DefaultFileSystemHolder.1
 Skipping proof of java.nio.file.FileSystems.DefaultFileSystemHolder.defaultFileSystem() (Skipping java.nio.file.FileSystems.DefaultFileSystemHolder.defaultFileSystem because it does not match .*java\.nio\.file\.FileSystems\.(FileSystems)\(.*)
-Skipping proof of java.nio.file.FileSystems.DefaultFileSystemHolder.getDefaultProvider() (Skipping java.nio.file.FileSystems.DefaultFileSystemHolder.getDefaultProvider because it does not match .*java\.nio\.file\.FileSystems\.(FileSystems)\(.*)
-Skipping proof of java.nio.file.FileSystems.DefaultFileSystemHolder.<clinit>() (Skipping java.nio.file.FileSystems.DefaultFileSystemHolder.<clinit> because it does not match .*java\.nio\.file\.FileSystems\.(FileSystems)\(.*)
+Skipping proof of java.nio.file.FileSystems.DefaultFileSystemHolder.getDefaultProvider() (Skipping java.nio.file.FileSystems.DefaultFileSystemHolder.getDefaultProvider because it matches the exclusion pattern java\.nio\.file\.FileSystems\.DefaultFileSystemHolder\.getDefaultProvider\(.*)
+Skipping proof of java.nio.file.FileSystems.DefaultFileSystemHolder.<clinit>() (Skipping java.nio.file.FileSystems.DefaultFileSystemHolder.<clinit> because it matches the exclusion pattern java\.nio\.file\.FileSystems\.DefaultFileSystemHolder\.<clinit>\(.*)
 Completed proving methods in java.nio.file.FileSystems.DefaultFileSystemHolder
 Skipping proof of java.nio.file.FileSystems.getDefault() (Skipping java.nio.file.FileSystems.getDefault because it does not match .*java\.nio\.file\.FileSystems\.(FileSystems)\(.*)
 Skipping proof of java.nio.file.FileSystems.getFileSystem(java.net.URI) (Skipping java.nio.file.FileSystems.getFileSystem because it does not match .*java\.nio\.file\.FileSystems\.(FileSystems)\(.*)
