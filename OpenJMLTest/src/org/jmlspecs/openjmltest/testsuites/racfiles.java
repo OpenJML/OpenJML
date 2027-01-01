@@ -1338,6 +1338,24 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1344/TestJava.java", "test/gitbug1344", "TestJava");
     }
 
+    // Refining statements with a signals clause in initializer blocks and field initializers (#1515)
+    @Test
+    public void gitbug1515() {
+        helpRac("test/gitbug1515/TestJava.java", "test/gitbug1515", "TestJava");
+    }
+
+    // Refining statements with a signals clause in anonymous, local and member classes (#1516)
+    @Test
+    public void gitbug1516() {
+        helpRac("test/gitbug1516/TestJava.java", "test/gitbug1516", "TestJava");
+    }
+
+    // An anonymous class created with a qualifier: p.new A(...) {...} (#1500)
+    @Test
+    public void gitbug1500() {
+        helpRac("test/gitbug1500/TestJava.java", "test/gitbug1500", "TestJava");
+    }
+
     // The superclass constructor's specification at the creation of an anonymous object (#1239)
     @Test
     public void gitbug1239_rac() {

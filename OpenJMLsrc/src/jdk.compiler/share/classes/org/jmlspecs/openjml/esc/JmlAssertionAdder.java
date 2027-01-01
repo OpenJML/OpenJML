@@ -12988,8 +12988,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				typeargs = convert(typeargs);
                 addStat(comment("Converting arguments for " + that));
 				// The constructor of an anonymous class has the qualifier of the 'new' as its first parameter, for outer.super(...).
-				// The qualifier is not the enclosing instance of the anonymous class itself. (RAC leaves this to javac's Lower.) (#1455)
-				qualifiedAnonymous = esc && newclass.def != null && convertedReceiver != null;
+				// The qualifier is not the enclosing instance of the anonymous class itself. (#1455)
+				qualifiedAnonymous = newclass.def != null && convertedReceiver != null;
 				List<Type> ctorArgTypes = calleeMethodSym.type.asMethodType().argtypes;
 				if (qualifiedAnonymous) convertedReceiver = newTempIfNeeded(convertedReceiver);
 				trArgs = convertArgs(that, untrArgs, qualifiedAnonymous ? ctorArgTypes.tail : ctorArgTypes);
@@ -12998,7 +12998,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					convertedReceiver = null;
 				}
 
-				JCNewClass expr = M.at(that).NewClass(convertedReceiver, typeargs, convert(newclass.clazz), trArgs,
+				// For RAC the qualifier stays in place: javac's TransTypes makes it the first argument (#1500)
+				boolean keepQualifier = rac && qualifiedAnonymous;
+				JCNewClass expr = M.at(that).NewClass(keepQualifier ? copy(trArgs.head) : convertedReceiver, typeargs,
+						convert(newclass.clazz), keepQualifier ? trArgs.tail : trArgs,
 						convert(newclass.def)); // This call will recursively translate the methods in the body of the
 												// new (anonymous) class
 				expr.constructor = newclass.constructor;
@@ -13649,7 +13652,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     JCExpression nnFormals = treeutils.makeBooleanLiteral(calleeSpecs.pos, true);
                     if (mpsym.params != null) { // Cases of no formal parameters can have params be null
                         //System.out.println("SIZES " + trArgs.length() + " " + paramTypes.length() + " " + calleeMethodSym.params.size() + " " + calleeMethodSym + " " + that);
+                        // The superclass constructor has no formal for the qualifier, which is the first of trArgs (#1500)
+                        int skip = qualifiedAnonymous && mpsym != calleeMethodSym ? 1 : 0;
                         for (int i = 0; i < mpsym.params.size(); i++) {
+                            int iarg = i + skip;
                             VarSymbol v = mpsym.params.get(i);
                             if (i >= paramTypes.length()) {
                                 //System.out.println("TYPEARGS " + typeargs);
@@ -13660,7 +13666,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             //System.out.println("NN-ARGS " + (meth != null ? meth.type : newclass.type));
                             Type ft;
                             if (meth == null) {
-                                ft = ((Type.MethodType)newclass.constructorType).argtypes.get(i);
+                                ft = ((Type.MethodType)newclass.constructorType).argtypes.get(iarg);
                             } else if (meth.type instanceof Type.MethodType mt) {
                                 ft = mt.argtypes.get(i);
                             } else if (meth.type instanceof Type.ForAll fat) {
@@ -13680,18 +13686,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 // without them mpsym's own declaration decides (#1066)
                                 ft = ft.stripMetadata();
                             }
-                            boolean nn = specs.isCheckNonNullFormal(ft, i, calleeSpecs, mpsym, trArgs.get(i).type, methodDecl.sym); // FIXME - adjust for varargs
+                            boolean nn = specs.isCheckNonNullFormal(ft, i, calleeSpecs, mpsym, trArgs.get(iarg).type, methodDecl.sym); // FIXME - adjust for varargs
                             //System.out.println("NN " + calleeMethodSym + " " + mpsym + " " + v.type + " " + v + " " + nn);
                             if (nn) {
-                                var arg = trArgs.get(i);
+                                var arg = trArgs.get(iarg);
                                 // FIXME - why this if?
                                 var formalName = calleeSpecs.decl == null ? v.name : calleeSpecs.decl.params.get(i).name;
                                 nnFormals = treeutils.makeBitAndSimp(nnFormals.pos, nnFormals, makeNotNull(arg.pos, arg, formalName.toString()));
-                                if (nnNames[i] == null || mpsym == calleeMethodSym) nnNames[i] = formalName.toString();
+                                if (nnNames[iarg] == null || mpsym == calleeMethodSym) nnNames[iarg] = formalName.toString();
                                 addStat(comment("Parameter " + (calleeSpecs.decl == null ? v : calleeSpecs.decl.params.get(i)) + " is non_null"));
                             } else {
                                 addStat(comment("Parameter " + (calleeSpecs.decl == null ? v : calleeSpecs.decl.params.get(i)) + " is nullable"));
-                                nnAll[i] = false;
+                                nnAll[iarg] = false;
                             }
                         }
                     }
@@ -22103,6 +22109,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// Initializers of this class set these; an enclosing method still needs its own (#1459)
 		VarSymbol savedExceptionSym = this.exceptionSym;
 		VarSymbol savedTerminationSym = this.terminationSym;
+		// Initializers are translated outside any method, but may bind variables, e.g. of a signals clause (#1515)
+		var savedParamActuals = this.paramActuals_;
+		if (savedParamActuals == null) this.paramActuals_ = new HashMap<>();
 		this.currentEnv = this.currentEnv.pushEnvCopy();
 //		JCExpression savedThisExpr = this.currentEnv.currentReceiver;
 //		IArithmeticMode savedMode = this.currentEnv.arithmeticMode;
@@ -22270,6 +22279,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.isAllocSym = savedIsAllocSym;
 			this.exceptionSym = savedExceptionSym;
 			this.terminationSym = savedTerminationSym;
+			this.paramActuals_ = savedParamActuals;
 			this.currentEnv = this.currentEnv.popEnv();
 			this.enclosingExpr = null;
 			JmlOptions.instance(context).popOptions();
@@ -28071,7 +28081,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         JCExpression prev = paramActuals_.put(vdo.sym, treeutils.makeIdent(vdo.pos, vd.sym));
         ListBuffer<JCStatement> check = pushBlock();
         try {
-            vd.init = exception;
+            vd.init = rac ? M.at(vdo).TypeCast(vdo.type, exception) : exception; // 'exception' may be a Throwable (#1516)
             addStat(vd);
             body.run();
         } finally {

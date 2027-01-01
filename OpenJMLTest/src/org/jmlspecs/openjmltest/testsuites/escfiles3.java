@@ -1336,6 +1336,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Nullness of the arguments of an anonymous class created with a qualifier: p.new A(...) {...} (#1500)
+    @Test
+    public void gitbug1500_esc() {
+        helpEscSimple();
+    }
+
     // The superclass constructor's specification at the creation of an anonymous object (#1239)
     @Test
     public void gitbug1239() {
