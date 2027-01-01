@@ -26,12 +26,12 @@ Completed proof of TestJava.one(TestJava,Object) with prover !!!! - no warnings
 Proving methods in TestJava.2
 Completed proving methods in TestJava.2
 Starting proof of TestJava.wrong_one(TestJava) with prover !!!!
-test/gitbug1500_esc/TestJava.java:15: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:15:) in method wrong_one
+test/gitbug1500_esc/TestJava.java:15: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:5:) in method wrong_one
         A a = p.new A(null) { }; // ERROR
                 ^
-test/gitbug1500_esc/TestJava.java:15: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:15:
-        A a = p.new A(null) { }; // ERROR
-                      ^
+test/gitbug1500_esc/TestJava.java:5: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:15:
+        public A(Object o) { }
+               ^
 test/gitbug1500_esc/TestJava.java:15: verify: Precondition conjunct is false: o != null
         A a = p.new A(null) { }; // ERROR
                       ^
@@ -45,12 +45,12 @@ Completed proof of TestJava.nullable(TestJava,Object) with prover !!!! - no warn
 Proving methods in TestJava.4
 Completed proving methods in TestJava.4
 Starting proof of TestJava.wrong_first(TestJava) with prover !!!!
-test/gitbug1500_esc/TestJava.java:21: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:21:) in method wrong_first
+test/gitbug1500_esc/TestJava.java:21: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:7:) in method wrong_first
         A a = p.new A(null, null) { }; // ERROR
                 ^
-test/gitbug1500_esc/TestJava.java:21: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:21:
-        A a = p.new A(null, null) { }; // ERROR
-                      ^
+test/gitbug1500_esc/TestJava.java:7: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:21:
+        public A(Object o, /*@ nullable */ Object r) { }
+               ^
 test/gitbug1500_esc/TestJava.java:21: verify: Precondition conjunct is false: o != null
         A a = p.new A(null, null) { }; // ERROR
                       ^
@@ -64,12 +64,12 @@ Completed proof of TestJava.nullableFirst(TestJava,Object) with prover !!!! - no
 Proving methods in TestJava.6
 Completed proving methods in TestJava.6
 Starting proof of TestJava.wrong_last(TestJava,Object) with prover !!!!
-test/gitbug1500_esc/TestJava.java:27: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:27:) in method wrong_last
+test/gitbug1500_esc/TestJava.java:27: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:9:) in method wrong_last
         A a = p.new A(o, 1, null) { }; // ERROR
                 ^
-test/gitbug1500_esc/TestJava.java:27: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:27:
-        A a = p.new A(o, 1, null) { }; // ERROR
-                                  ^
+test/gitbug1500_esc/TestJava.java:9: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:27:
+        public A(/*@ nullable */ Object o, int i, Object r) { }
+               ^
 test/gitbug1500_esc/TestJava.java:27: verify: Precondition conjunct is false: r != null
         A a = p.new A(o, 1, null) { }; // ERROR
                             ^
