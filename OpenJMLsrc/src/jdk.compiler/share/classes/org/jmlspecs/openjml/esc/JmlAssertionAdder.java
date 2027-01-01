@@ -17116,6 +17116,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	protected JCExpression createBoxingStatsAndExpr(JCExpression expr, Type newtype, boolean alreadyConverted) {
 		TypeTag tag = expr.type.getTag();
+		Object constant = expr.type.constValue();
 		Type unboxedNewtype = unboxedType(newtype);
 		if (!unboxedNewtype.isPrimitive()) {
 			// e.g. Object o = 42
@@ -17163,12 +17164,43 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCExpression value = treeutils.makeConditional(expr.pos, createUnboxingExpr(tmp), t, f);
 			addAssume(expr, Label.IMPLICIT_ASSUME, convertExpr(treeutils.makeEqObject(expr.pos, tmp, value)));
 		}
+		assumeCachedBox(expr, tmp, constant);
 
 		// assume the type conditions about the boxed value
 		addAssume(expr, Label.IMPLICIT_ASSUME, treeutils.makeDynamicTypeEquality(expr,
 				treeutils.makeIdent(expr.getPreferredPosition(), tmp.sym), newtype));
 		return tmp;
 
+	}
+
+	/** Assumes that 'box', a value just boxed, is the object that valueOf caches for it, if it is in the range in which JLS 5.1.7
+	 * and the valueOf methods guarantee that: all bytes, chars up to 127, and -128..127 for short, int and long (#1554).
+	 * The model method 'cached' of the box classes gives that object. 'constant' is the value, if it is a constant, else null. */
+	protected void assumeCachedBox(DiagnosticPosition pos, JCIdent box, /*@ nullable */ Object constant) {
+		Type prim = unboxedType(box.type);
+		boolean isChar = prim.hasTag(TypeTag.CHAR), isByte = prim.hasTag(TypeTag.BYTE);
+		if (!isChar && !isByte && !prim.hasTag(TypeTag.SHORT) && !prim.hasTag(TypeTag.INT) && !prim.hasTag(TypeTag.LONG)) return;
+		MethodSymbol cached = getMethod(box.type, names.fromString("cached"));
+		if (cached == null) return; // The user's own specs of the class may not have it
+		int p = pos.getPreferredPosition();
+		int low = isChar ? 0 : -128, high = 127;
+		JCExpression e = treeutils.makeEqObject(p, box,
+				treeutils.makeMethodInvocation(pos, treeutils.makeType(p, box.type), cached, createUnboxingExpr(box)));
+		if (constant instanceof Number n) {
+			if (n.longValue() < low || n.longValue() > high) return;
+		} else if (!isByte) {
+			Type t = prim.hasTag(TypeTag.LONG) ? syms.longType : syms.intType;
+			JCExpression range = treeutils.makeAnd(p,
+					treeutils.makeBinary(p, JCTree.Tag.LE, treeutils.makeLit(p, t, literalValue(t, low)), createUnboxingExpr(box)),
+					treeutils.makeBinary(p, JCTree.Tag.LE, createUnboxingExpr(box), treeutils.makeLit(p, t, literalValue(t, high))));
+			e = treeutils.makeImplies(p, range, e);
+		}
+		addAssume(pos, Label.IMPLICIT_ASSUME, convertJML(e));
+	}
+
+	private static Object literalValue(Type t, int value) {
+		if (t.hasTag(TypeTag.LONG)) return Long.valueOf(value);
+		return Integer.valueOf(value);
 	}
 
 	// FIXME - document

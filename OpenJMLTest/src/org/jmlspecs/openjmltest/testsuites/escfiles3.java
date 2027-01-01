@@ -1283,4 +1283,11 @@ public class escfiles3 extends EscBaseFiles {
         expectedExit = 6;
         helpEscSimple();
     }
+
+    // Boxing and valueOf give the cached object for small integral values and characters (#1554)
+    @Test
+    public void gitbug1554_cache() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
 }
