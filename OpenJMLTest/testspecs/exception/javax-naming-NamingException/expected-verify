@@ -35,5 +35,8 @@ Starting proof of javax.naming.NamingException.initCause(Throwable) with prover 
 Feasibility check - at return statement : OK
 Completed proof of javax.naming.NamingException.initCause(Throwable) with prover !!!! - no warnings
 Skipping proof of javax.naming.NamingException.toString() (Skipping javax.naming.NamingException.toString because it matches the exclusion javax.naming.NamingException.toString())
-Skipping proof of javax.naming.NamingException.toString(boolean) (Skipping javax.naming.NamingException.toString because it matches the exclusion pattern javax.naming.NamingException.toString())
+Starting proof of javax.naming.NamingException.toString(boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.NamingException.toString(boolean) with prover !!!! - no warnings
 Completed proving methods in javax.naming.NamingException
