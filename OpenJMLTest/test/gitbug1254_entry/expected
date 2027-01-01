@@ -1,0 +1,27 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.value(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.value(int) with prover !!!! - no warnings
+Starting proof of TestJava.existing() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.existing() with prover !!!! - no warnings
+Starting proof of TestJava.allocated() with prover !!!!
+test/gitbug1254_entry/TestJava.java:18: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/gitbug1254_entry/TestJava.java:18:) in method allocated
+    public Object allocated() { // ERROR
+           ^
+test/gitbug1254_entry/TestJava.java:18: verify: Associated declaration: test/gitbug1254_entry/TestJava.java:18:
+    public Object allocated() { // ERROR
+                  ^
+Completed proof of TestJava.allocated() with prover !!!! - with warnings
+Starting proof of TestJava.distinct(TestJava) with prover !!!!
+test/gitbug1254_entry/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method distinct
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.distinct(TestJava) with prover !!!! - with warnings
+Completed proving methods in TestJava
+3 verification failures

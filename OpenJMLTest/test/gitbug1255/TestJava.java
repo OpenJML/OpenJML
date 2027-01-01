@@ -27,7 +27,7 @@ public class TestJava {
         //@ assume a.values.length > 0 && a.values[0] == e;
         //@ ghost boolean r = a.isEqualTo(b);
         touch(e);
-        //@ check r == a.isEqualTo(b); // ERROR (not reported: #1386)
+        //@ check r == a.isEqualTo(b); // ERROR
     }
 
     public static void listOther(List<Elem> a, List<Elem> b, Elem e) {
@@ -42,7 +42,7 @@ public class TestJava {
         //@ ghost boolean r = a.isEqualTo(b);
         //@ assume a.abstractKey != null;
         touch(a.getKey());
-        //@ check r == a.isEqualTo(b); // ERROR (not reported: #1386)
+        //@ check r == a.isEqualTo(b); // ERROR
     }
 
     public static void entryOther(Map.Entry<Elem,Elem> a, Map.Entry<Elem,Elem> b, Elem e) {
@@ -135,6 +135,6 @@ public class TestJava {
         Short s = Short.valueOf((short)42); // 'Short s = 42' is tested in gitbug1377
         Integer i = Integer.valueOf(42);
         //@ check !s.isEqualTo(i);
-        //@ check s.uniqueHash != i.uniqueHash;
+        //@ check s.uniqueHash() != i.uniqueHash();
     }
 }

@@ -21,17 +21,19 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.touchZone(java.util.Calendar) with prover !!!! - no warnings
 Starting proof of TestJava.listElement(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of TestJava.listElement(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - no warnings
+test/gitbug1255/TestJava.java:30: verify: The prover cannot establish an assertion (Assert) in method listElement
+        //@ check r == a.isEqualTo(b); // ERROR
+            ^
+Completed proof of TestJava.listElement(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - with warnings
 Starting proof of TestJava.listOther(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.listOther(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - no warnings
 Starting proof of TestJava.entryKey(java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,java.util.Map.Entry<TestJava.Elem,TestJava.Elem>) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of TestJava.entryKey(java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,java.util.Map.Entry<TestJava.Elem,TestJava.Elem>) with prover !!!! - no warnings
+test/gitbug1255/TestJava.java:45: verify: The prover cannot establish an assertion (Assert) in method entryKey
+        //@ check r == a.isEqualTo(b); // ERROR
+            ^
+Completed proof of TestJava.entryKey(java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,java.util.Map.Entry<TestJava.Elem,TestJava.Elem>) with prover !!!! - with warnings
 Starting proof of TestJava.entryOther(java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,TestJava.Elem) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -90,4 +92,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.shortInteger() with prover !!!! - no warnings
 Completed proving methods in TestJava
-9 verification failures
+11 verification failures
