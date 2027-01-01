@@ -1,0 +1,8 @@
+Proving methods in TestCMMException
+Starting proof of TestCMMException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCMMException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestCMMException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCMMException.constant() with prover !!!! - no warnings
+Completed proving methods in TestCMMException

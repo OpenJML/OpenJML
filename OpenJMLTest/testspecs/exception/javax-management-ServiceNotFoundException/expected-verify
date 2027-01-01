@@ -1,0 +1,8 @@
+Proving methods in javax.management.ServiceNotFoundException
+Starting proof of javax.management.ServiceNotFoundException.ServiceNotFoundException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.ServiceNotFoundException.ServiceNotFoundException() with prover !!!! - no warnings
+Starting proof of javax.management.ServiceNotFoundException.ServiceNotFoundException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.ServiceNotFoundException.ServiceNotFoundException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.ServiceNotFoundException

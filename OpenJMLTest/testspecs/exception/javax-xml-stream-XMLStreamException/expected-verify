@@ -1,0 +1,22 @@
+Proving methods in javax.xml.stream.XMLStreamException
+Starting proof of javax.xml.stream.XMLStreamException.XMLStreamException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.stream.XMLStreamException.XMLStreamException() with prover !!!! - no warnings
+Starting proof of javax.xml.stream.XMLStreamException.XMLStreamException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.stream.XMLStreamException.XMLStreamException(String) with prover !!!! - no warnings
+Starting proof of javax.xml.stream.XMLStreamException.XMLStreamException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.stream.XMLStreamException.XMLStreamException(Throwable) with prover !!!! - no warnings
+Starting proof of javax.xml.stream.XMLStreamException.XMLStreamException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.stream.XMLStreamException.XMLStreamException(String,Throwable) with prover !!!! - no warnings
+Skipping proof of javax.xml.stream.XMLStreamException.XMLStreamException(String,javax.xml.stream.Location,Throwable) (Skipping javax.xml.stream.XMLStreamException.XMLStreamException because it matches the exclusion javax.xml.stream.XMLStreamException.XMLStreamException(java.lang.String,javax.xml.stream.Location,java.lang.Throwable))
+Skipping proof of javax.xml.stream.XMLStreamException.XMLStreamException(String,javax.xml.stream.Location) (Skipping javax.xml.stream.XMLStreamException.XMLStreamException because it matches the exclusion javax.xml.stream.XMLStreamException.XMLStreamException(java.lang.String,javax.xml.stream.Location))
+Starting proof of javax.xml.stream.XMLStreamException.getNestedException() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.xml.stream.XMLStreamException.getNestedException() with prover !!!! - no warnings
+Starting proof of javax.xml.stream.XMLStreamException.getLocation() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.xml.stream.XMLStreamException.getLocation() with prover !!!! - no warnings
+Completed proving methods in javax.xml.stream.XMLStreamException

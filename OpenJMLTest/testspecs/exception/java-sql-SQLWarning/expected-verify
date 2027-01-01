@@ -1,0 +1,16 @@
+Proving methods in java.sql.SQLWarning
+Skipping proof of java.sql.SQLWarning.SQLWarning(String,String,int) (Skipping java.sql.SQLWarning.SQLWarning because it matches the exclusion java.sql.SQLWarning.SQLWarning(java.lang.String,java.lang.String,int))
+Skipping proof of java.sql.SQLWarning.SQLWarning(String,String) (Skipping java.sql.SQLWarning.SQLWarning because it matches the exclusion java.sql.SQLWarning.SQLWarning(java.lang.String,java.lang.String))
+Skipping proof of java.sql.SQLWarning.SQLWarning(String) (Skipping java.sql.SQLWarning.SQLWarning because it matches the exclusion java.sql.SQLWarning.SQLWarning(java.lang.String))
+Skipping proof of java.sql.SQLWarning.SQLWarning() (Skipping java.sql.SQLWarning.SQLWarning because it matches the exclusion java.sql.SQLWarning.SQLWarning())
+Skipping proof of java.sql.SQLWarning.SQLWarning(Throwable) (Skipping java.sql.SQLWarning.SQLWarning because it matches the exclusion pattern java.sql.SQLWarning.SQLWarning())
+Skipping proof of java.sql.SQLWarning.SQLWarning(String,Throwable) (Skipping java.sql.SQLWarning.SQLWarning because it matches the exclusion pattern java.sql.SQLWarning.SQLWarning())
+Skipping proof of java.sql.SQLWarning.SQLWarning(String,String,Throwable) (Skipping java.sql.SQLWarning.SQLWarning because it matches the exclusion pattern java.sql.SQLWarning.SQLWarning())
+Skipping proof of java.sql.SQLWarning.SQLWarning(String,String,int,Throwable) (Skipping java.sql.SQLWarning.SQLWarning because it matches the exclusion pattern java.sql.SQLWarning.SQLWarning())
+Starting proof of java.sql.SQLWarning.getNextWarning() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.sql.SQLWarning.getNextWarning() with prover !!!! - no warnings
+Starting proof of java.sql.SQLWarning.setNextWarning(java.sql.SQLWarning) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLWarning.setNextWarning(java.sql.SQLWarning) with prover !!!! - no warnings
+Completed proving methods in java.sql.SQLWarning

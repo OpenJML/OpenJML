@@ -1,0 +1,26 @@
+Proving methods in java.sql.SQLFeatureNotSupportedException
+Starting proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException() with prover !!!! - no warnings
+Starting proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,String,int) with prover !!!! - no warnings
+Starting proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,String,int,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLFeatureNotSupportedException.SQLFeatureNotSupportedException(String,String,int,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.sql.SQLFeatureNotSupportedException

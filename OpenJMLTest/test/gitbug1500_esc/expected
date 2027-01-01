@@ -1,0 +1,78 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.A
+Starting proof of TestJava.A.A(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.A.A(Object) with prover !!!! - no warnings
+Starting proof of TestJava.A.A(Object,@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.A.A(Object,@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestJava.A.A(@Nullable Object,int,Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.A.A(@Nullable Object,int,Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.A
+Proving methods in TestJava.1
+Completed proving methods in TestJava.1
+Starting proof of TestJava.one(TestJava,Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.one(TestJava,Object) with prover !!!! - no warnings
+Proving methods in TestJava.2
+Completed proving methods in TestJava.2
+Starting proof of TestJava.wrong_one(TestJava) with prover !!!!
+test/gitbug1500_esc/TestJava.java:15: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:15:) in method wrong_one
+        A a = p.new A(null) { }; // ERROR
+                ^
+test/gitbug1500_esc/TestJava.java:15: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:15:
+        A a = p.new A(null) { }; // ERROR
+                      ^
+test/gitbug1500_esc/TestJava.java:15: verify: Precondition conjunct is false: o != null
+        A a = p.new A(null) { }; // ERROR
+                      ^
+Completed proof of TestJava.wrong_one(TestJava) with prover !!!! - with warnings
+Proving methods in TestJava.3
+Completed proving methods in TestJava.3
+Starting proof of TestJava.nullable(TestJava,Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nullable(TestJava,Object) with prover !!!! - no warnings
+Proving methods in TestJava.4
+Completed proving methods in TestJava.4
+Starting proof of TestJava.wrong_first(TestJava) with prover !!!!
+test/gitbug1500_esc/TestJava.java:21: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:21:) in method wrong_first
+        A a = p.new A(null, null) { }; // ERROR
+                ^
+test/gitbug1500_esc/TestJava.java:21: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:21:
+        A a = p.new A(null, null) { }; // ERROR
+                      ^
+test/gitbug1500_esc/TestJava.java:21: verify: Precondition conjunct is false: o != null
+        A a = p.new A(null, null) { }; // ERROR
+                      ^
+Completed proof of TestJava.wrong_first(TestJava) with prover !!!! - with warnings
+Proving methods in TestJava.5
+Completed proving methods in TestJava.5
+Starting proof of TestJava.nullableFirst(TestJava,Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nullableFirst(TestJava,Object) with prover !!!! - no warnings
+Proving methods in TestJava.6
+Completed proving methods in TestJava.6
+Starting proof of TestJava.wrong_last(TestJava,Object) with prover !!!!
+test/gitbug1500_esc/TestJava.java:27: verify: The prover cannot establish an assertion (Precondition: test/gitbug1500_esc/TestJava.java:27:) in method wrong_last
+        A a = p.new A(o, 1, null) { }; // ERROR
+                ^
+test/gitbug1500_esc/TestJava.java:27: verify: Associated declaration: test/gitbug1500_esc/TestJava.java:27:
+        A a = p.new A(o, 1, null) { }; // ERROR
+                                  ^
+test/gitbug1500_esc/TestJava.java:27: verify: Precondition conjunct is false: r != null
+        A a = p.new A(o, 1, null) { }; // ERROR
+                            ^
+Completed proof of TestJava.wrong_last(TestJava,Object) with prover !!!! - with warnings
+Completed proving methods in TestJava
+9 verification failures

@@ -1,0 +1,11 @@
+Proving methods in TestSAXNotRecognizedException
+Starting proof of TestSAXNotRecognizedException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXNotRecognizedException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestSAXNotRecognizedException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXNotRecognizedException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestSAXNotRecognizedException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSAXNotRecognizedException.constant() with prover !!!! - no warnings
+Completed proving methods in TestSAXNotRecognizedException

@@ -1,0 +1,11 @@
+Proving methods in java.net.http.WebSocketHandshakeException
+Starting proof of java.net.http.WebSocketHandshakeException.WebSocketHandshakeException(java.net.http.HttpResponse<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.http.WebSocketHandshakeException.WebSocketHandshakeException(java.net.http.HttpResponse<?>) with prover !!!! - no warnings
+Starting proof of java.net.http.WebSocketHandshakeException.getResponse() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.http.WebSocketHandshakeException.getResponse() with prover !!!! - no warnings
+Starting proof of java.net.http.WebSocketHandshakeException.initCause(Throwable) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.http.WebSocketHandshakeException.initCause(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.net.http.WebSocketHandshakeException

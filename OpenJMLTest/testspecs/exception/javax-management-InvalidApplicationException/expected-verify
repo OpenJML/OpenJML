@@ -1,0 +1,5 @@
+Proving methods in javax.management.InvalidApplicationException
+Starting proof of javax.management.InvalidApplicationException.InvalidApplicationException(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.InvalidApplicationException.InvalidApplicationException(Object) with prover !!!! - no warnings
+Completed proving methods in javax.management.InvalidApplicationException

@@ -1,0 +1,14 @@
+Proving methods in javax.management.remote.JMXProviderException
+Starting proof of javax.management.remote.JMXProviderException.JMXProviderException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.remote.JMXProviderException.JMXProviderException() with prover !!!! - no warnings
+Starting proof of javax.management.remote.JMXProviderException.JMXProviderException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.remote.JMXProviderException.JMXProviderException(String) with prover !!!! - no warnings
+Starting proof of javax.management.remote.JMXProviderException.JMXProviderException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.remote.JMXProviderException.JMXProviderException(String,Throwable) with prover !!!! - no warnings
+Starting proof of javax.management.remote.JMXProviderException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.remote.JMXProviderException.getCause() with prover !!!! - no warnings
+Completed proving methods in javax.management.remote.JMXProviderException

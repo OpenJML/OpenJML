@@ -1,0 +1,8 @@
+Proving methods in TestConnectException
+Starting proof of TestConnectException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConnectException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestConnectException.construct_String_Exception(@Nullable String,@Nullable Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConnectException.construct_String_Exception(@Nullable String,@Nullable Exception) with prover !!!! - no warnings
+Completed proving methods in TestConnectException

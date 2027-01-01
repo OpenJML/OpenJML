@@ -1,0 +1,30 @@
+Proving methods in javax.naming.LinkException
+Starting proof of javax.naming.LinkException.LinkException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.LinkException.LinkException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.LinkException.LinkException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.LinkException.LinkException() with prover !!!! - no warnings
+Starting proof of javax.naming.LinkException.getLinkResolvedName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.LinkException.getLinkResolvedName() with prover !!!! - no warnings
+Starting proof of javax.naming.LinkException.getLinkRemainingName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.LinkException.getLinkRemainingName() with prover !!!! - no warnings
+Starting proof of javax.naming.LinkException.getLinkResolvedObj() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.LinkException.getLinkResolvedObj() with prover !!!! - no warnings
+Starting proof of javax.naming.LinkException.getLinkExplanation() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.naming.LinkException.getLinkExplanation() with prover !!!! - no warnings
+Starting proof of javax.naming.LinkException.setLinkExplanation(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.LinkException.setLinkExplanation(String) with prover !!!! - no warnings
+Skipping proof of javax.naming.LinkException.setLinkResolvedName(javax.naming.Name) (Skipping javax.naming.LinkException.setLinkResolvedName because it matches the exclusion javax.naming.LinkException.setLinkResolvedName(javax.naming.Name))
+Skipping proof of javax.naming.LinkException.setLinkRemainingName(javax.naming.Name) (Skipping javax.naming.LinkException.setLinkRemainingName because it matches the exclusion javax.naming.LinkException.setLinkRemainingName(javax.naming.Name))
+Starting proof of javax.naming.LinkException.setLinkResolvedObj(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.LinkException.setLinkResolvedObj(Object) with prover !!!! - no warnings
+Skipping proof of javax.naming.LinkException.toString() (Skipping javax.naming.LinkException.toString because it matches the exclusion javax.naming.LinkException.toString())
+Skipping proof of javax.naming.LinkException.toString(boolean) (Skipping javax.naming.LinkException.toString because it matches the exclusion pattern javax.naming.LinkException.toString())
+Completed proving methods in javax.naming.LinkException

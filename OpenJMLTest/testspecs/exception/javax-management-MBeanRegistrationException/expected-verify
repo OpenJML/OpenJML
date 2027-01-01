@@ -1,0 +1,8 @@
+Proving methods in javax.management.MBeanRegistrationException
+Starting proof of javax.management.MBeanRegistrationException.MBeanRegistrationException(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.MBeanRegistrationException.MBeanRegistrationException(Exception) with prover !!!! - no warnings
+Starting proof of javax.management.MBeanRegistrationException.MBeanRegistrationException(Exception,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.MBeanRegistrationException.MBeanRegistrationException(Exception,String) with prover !!!! - no warnings
+Completed proving methods in javax.management.MBeanRegistrationException

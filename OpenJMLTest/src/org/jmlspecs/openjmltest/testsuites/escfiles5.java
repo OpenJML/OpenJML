@@ -286,6 +286,12 @@ public class escfiles5 extends EscBaseFiles {
     }
 
     @Test
+    public void gitbug1536() {
+        // --method and --exclude match their items by the same rules (#1536; the rules: escoption.gitbug1536_items)
+        helpEscSimple("--check-feasibility=none","--method=*m;MethodItems.m(int);<init>","--exclude=MethodItems.MethodItems(); m() ;x*");
+    }
+
+    @Test
     public void gitbug997a() {
         // User-written gcd specifications with % and / by a quantified variable: refuted promptly, not
         // a matching loop; quantified % and / are still instantiated from % and / outside the quantifier

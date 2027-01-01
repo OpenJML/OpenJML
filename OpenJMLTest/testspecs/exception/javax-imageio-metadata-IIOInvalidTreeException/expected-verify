@@ -1,0 +1,11 @@
+Proving methods in javax.imageio.metadata.IIOInvalidTreeException
+Starting proof of javax.imageio.metadata.IIOInvalidTreeException.IIOInvalidTreeException(String,org.w3c.dom.Node) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.imageio.metadata.IIOInvalidTreeException.IIOInvalidTreeException(String,org.w3c.dom.Node) with prover !!!! - no warnings
+Starting proof of javax.imageio.metadata.IIOInvalidTreeException.IIOInvalidTreeException(String,Throwable,org.w3c.dom.Node) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.imageio.metadata.IIOInvalidTreeException.IIOInvalidTreeException(String,Throwable,org.w3c.dom.Node) with prover !!!! - no warnings
+Starting proof of javax.imageio.metadata.IIOInvalidTreeException.getOffendingNode() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.imageio.metadata.IIOInvalidTreeException.getOffendingNode() with prover !!!! - no warnings
+Completed proving methods in javax.imageio.metadata.IIOInvalidTreeException

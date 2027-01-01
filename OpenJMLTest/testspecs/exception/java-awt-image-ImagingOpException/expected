@@ -1,0 +1,8 @@
+Proving methods in TestImagingOpException
+Starting proof of TestImagingOpException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestImagingOpException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestImagingOpException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestImagingOpException.constant() with prover !!!! - no warnings
+Completed proving methods in TestImagingOpException

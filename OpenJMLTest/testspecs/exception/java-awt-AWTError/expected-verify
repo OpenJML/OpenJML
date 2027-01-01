@@ -1,0 +1,5 @@
+Proving methods in java.awt.AWTError
+Starting proof of java.awt.AWTError.AWTError(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.AWTError.AWTError(String) with prover !!!! - no warnings
+Completed proving methods in java.awt.AWTError

@@ -1,0 +1,5 @@
+Proving methods in java.rmi.ServerError
+Starting proof of java.rmi.ServerError.ServerError(String,Error) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.rmi.ServerError.ServerError(String,Error) with prover !!!! - no warnings
+Completed proving methods in java.rmi.ServerError

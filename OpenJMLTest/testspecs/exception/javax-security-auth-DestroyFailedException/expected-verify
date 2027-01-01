@@ -1,0 +1,8 @@
+Proving methods in javax.security.auth.DestroyFailedException
+Starting proof of javax.security.auth.DestroyFailedException.DestroyFailedException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.DestroyFailedException.DestroyFailedException() with prover !!!! - no warnings
+Starting proof of javax.security.auth.DestroyFailedException.DestroyFailedException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.DestroyFailedException.DestroyFailedException(String) with prover !!!! - no warnings
+Completed proving methods in javax.security.auth.DestroyFailedException

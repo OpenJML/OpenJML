@@ -1,0 +1,8 @@
+Proving methods in javax.management.relation.InvalidRelationTypeException
+Starting proof of javax.management.relation.InvalidRelationTypeException.InvalidRelationTypeException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.InvalidRelationTypeException.InvalidRelationTypeException() with prover !!!! - no warnings
+Starting proof of javax.management.relation.InvalidRelationTypeException.InvalidRelationTypeException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.relation.InvalidRelationTypeException.InvalidRelationTypeException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.relation.InvalidRelationTypeException

@@ -1,0 +1,11 @@
+Proving methods in javax.swing.text.ChangedCharSetException
+Starting proof of javax.swing.text.ChangedCharSetException.ChangedCharSetException(String,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.swing.text.ChangedCharSetException.ChangedCharSetException(String,boolean) with prover !!!! - no warnings
+Starting proof of javax.swing.text.ChangedCharSetException.getCharSetSpec() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.swing.text.ChangedCharSetException.getCharSetSpec() with prover !!!! - no warnings
+Starting proof of javax.swing.text.ChangedCharSetException.keyEqualsCharSet() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.swing.text.ChangedCharSetException.keyEqualsCharSet() with prover !!!! - no warnings
+Completed proving methods in javax.swing.text.ChangedCharSetException

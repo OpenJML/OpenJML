@@ -5,24 +5,24 @@ Usage: jml_exception.py [--force] <specs-dir> <testspecs-dir> <fully.qualified.C
        jml_exception.py --wrong <Test*.java>...
        jml_exception.py --jml <jdk-src-classes-dir> <specs-dir> <fully.qualified.Class>...
 
-The checks are derived from each constructor's postcondition in the .jml (standardThrowable*, `_message != null`),
-so SpecsEsc proves them from the specs and SpecsRac validates them against the JDK class. Each constructor gets its
-own test method: one call with non-null reference arguments (checking getMessage, getCause and whether initCause
-is still allowed), then one call per reference argument passed as null. Constructors of an abstract class, and
-protected constructors, are exercised through a nested subclass whose constructor states the checks.
-Each test method M with checks gets twins wrong_M_1, wrong_M_2, ..., each with one of the checks, negated (wrong_M if
-there is just one): ESC must report each as unprovable, and RAC reports each as false at run time. There is one failure
-per method because ESC can report the failures of a method in any order. A nested subclass Sub similarly gets the twins
-WrongSub_1, .... --wrong (re)derives these twins in an existing, possibly hand-edited, file.
---jml writes the template .jml for an exception class whose public and protected members are only constructors
-that pass their arguments (or null) straight to super(...); each spec follows from the super call. Any other class
-is reported and left unchanged, to be written by hand.
-Constructors or methods the generator cannot handle (other postconditions, other parameter types, getters and
-other methods) are reported and left as a TODO in the output, to be written by hand.
+The checks are derived from each constructor's postcondition in the .jml (standardThrowable*, messageIs, fields and
+getters), so SpecsEsc* proves them from the specs and SpecsRac validates them against the JDK class. Each constructor
+gets its own test method, with the constructor's parameters, which checks getMessage, getCause, the getters and whether
+initCause is still allowed; main calls it with non-null arguments and then with each nullable argument null. An argument
+that must not be null has a test null_... of the exception thrown; constant() checks a constant message. Constructors of
+an abstract class, and protected constructors, are exercised through a nested subclass whose constructor states the checks.
+There are no wrong_ twins: the feasibility check at the return shows that the checks are not vacuous. --wrong
+(re)derives the twins in an existing file that has them.
+--jml writes the .jml for an exception class whose public and protected members are only constructors, which call
+super(...) or this(...) and assign parameters or literals to fields, constants, and getters of such fields. The spec of a
+constructor is that of the superclass constructor it calls, read from the superclass's .jml (which must exist: do
+superclasses first), with the arguments substituted, and the assignments. Any other class is reported and left
+unchanged, to be written by hand.
+Postconditions and methods for which the generator writes no check are listed as TODO, to be written by hand.
 
 Patterns that need a custom spec. The template says that the message, cause and "initCause still allowed" are just what
-super(...) was given. That is wrong or too weak in these cases. --jml reports 1-6 as hand work, but NOT 7: check the
-superclass before accepting its output.
+super(...) was given. That is wrong or too weak in these cases. --jml does 7 and the simple cases of 1, and reports the
+others as hand work.
 1. Extra state with getters: `//@ spec_public` on the private field; constructors and getters state it. If a constructor
    dereferences an argument (parsedData.toString()), add `recommends arg != null else NullPointerException`.
    E.g. MissingResourceException; to do: DateTimeParseException.
@@ -39,12 +39,16 @@ superclass before accepting its output.
 6. Constructor that calls initCause, even initCause(null): the cause is then set, so use the forms with a cause argument,
    standardThrowable(s, null). ESC may not prove such a constructor, since initCause may change the message.
    E.g. ExceptionInInitializerError.
-7. Superclass that is itself one of these: the constructors only call super(...), so --jml writes the template, but the spec
-   must follow the superclass's constructor spec. E.g. java.rmi.NoSuchObjectException(s) extends RemoteException, which
-   has already set the cause: standardThrowable(s) would wrongly say that initCause is still allowed.
+7. Superclass that is itself one of these: the spec must follow the superclass's constructor spec (--jml does that).
+   E.g. java.rmi.NoSuchObjectException(s) extends RemoteException, which has already set the cause.
+8. getCause() returns a field of the class, but the constructors leave Throwable's cause unset and initCause() is not
+   overridden: then initCause() succeeds without changing getCause(). Use standardThrowableOwnCause, which says nothing
+   about initCause. E.g. javax.management.MBeanException.
 Methods that cannot be verified against the JDK code get a FIXME comment with the reason in the .jml, and an --exclude in
-options-verify. The client test of a custom spec is also partly by hand: check each getter, null arguments, and for 3
-that an assignment to the field loses the old message (test/gitbug1244).
+options-verify. In --exclude, an item is also a regular expression on the method's name, in which () matches nothing: so
+X.X() excludes every constructor of X, not only the one without parameters (#1536).
+The client test of a custom spec is also partly by hand: check each getter, null arguments, and for 3 that an
+assignment to the field loses the old message (test/gitbug1244).
 """
 
 import os
@@ -54,23 +58,30 @@ import sys
 sys.dont_write_bytecode = True  # no __pycache__ in tools
 import jml_wrong
 
-VALUES = {'String': '"m"', 'Throwable': 'c', 'int': '5', 'long': '5L', 'boolean': 'true', 'char': "'x'", 'float': '1.5f', 'double': '1.5'}
-STD = re.compile(r'^ensures\s+(standardThrowable(?:UnspecifiedMessage)?)\s*\((.*)\)\s*;$')
-IGNORED = re.compile(r'^((public|protected)\s+)?normal_behavior$|^pure$|^ensures\s+_message\s*!=\s*null\s*;$|^$')
-
-
-def spec_text(ln):
-    # the JML content of a spec line, without its comment and RAC markers
-    s = re.sub(r'^\s*(//[-+]RAC@|//@|/\*@|@)', '', ln)
-    return re.sub(r'@?\*/\s*$', '', s).strip()
+# A non-null argument (Java text, used in main only) for a parameter of the given simple type; null for other types
+VALUES = {'String': '"m"', 'Throwable': 'new RuntimeException("c")', 'Exception': 'new Exception("c")', 'Error': 'new Error("c")',
+          'RuntimeException': 'new RuntimeException("c")', 'IOException': 'new java.io.IOException("c")', 'Object': '"object"',
+          'int': '5', 'short': '(short) 5', 'long': '5L', 'boolean': 'true', 'char': "'x'", 'float': '1.5f', 'double': '1.5',
+          'int[]': 'new int[]{ 1, 2 }', 'long[]': 'new long[]{ 1L, 2L }', 'boolean[]': 'new boolean[]{ true }',
+          'Callback': 'new javax.security.auth.callback.NameCallback("p")',
+          'DataFlavor': 'java.awt.datatransfer.DataFlavor.stringFlavor',
+          'PropertyChangeEvent': 'new java.beans.PropertyChangeEvent("s", "p", "a", "b")',
+          'TreeExpansionEvent': 'new javax.swing.event.TreeExpansionEvent("s", new javax.swing.tree.TreePath("p"))',
+          'Locator': 'new org.xml.sax.helpers.LocatorImpl()', 'ValueExp': 'javax.management.Query.value("v")',
+          'Method': 'Object.class.getMethods()[0]',
+          'Location': 'new javax.xml.stream.Location() { public int getLineNumber() { return 1; } public int getColumnNumber() { return 2; }'
+                      ' public int getCharacterOffset() { return 3; } public String getPublicId() { return "p"; } public String getSystemId() { return "s"; } }',
+          'URIReference': 'new javax.xml.crypto.URIReference() { public String getURI() { return "u"; } public String getType() { return "t"; } }',
+          'List': 'new java.util.ArrayList<>()',
+          'Map': 'new java.util.HashMap<>()', 'Hashtable': 'new java.util.Hashtable<>()', 'Class': 'Override.class'}
+PRIMITIVE = {'int', 'short', 'long', 'boolean', 'char', 'float', 'double', 'byte'}
 
 
 def strip_comments(s):
-    s = re.sub(r'/\*@?|@?\*/', ' ', s)
-    return s
+    return re.sub(r'/\*@?|@?\*/', ' ', s)
 
 
-def parse_jml(path, cls):
+def parse_jml(path, cls, full=False):
     """Returns (abstract, superclass, ctors, methods); a ctor is (access, [(type, name)], [spec lines])."""
     lines = open(path).read().split('\n')
     text = '\n'.join(lines)
@@ -92,10 +103,9 @@ def parse_jml(path, cls):
                 spec.append(ln)
             continue
         if cm:
-            params = []
-            for p in [p.strip() for p in cm.group(2).split(',') if p.strip()]:
-                p = re.sub(r'\b(final|nullable|non_null)\b', '', p).split()
-                params.append((re.sub(r'<.*', '', p[-2]).split('.')[-1], p[-1]))
+            params = parse_params(re.sub(r'\b(final|nullable|non_null)\b', ' ', cm.group(2)))
+            if not full:
+                params = [(simple(t), n) for t, n in params]
             ctors.append((cm.group(1), params, spec))
         else:
             mm = re.match(r'\s*(public|protected)\s+[\w<>\[\]?,.\s]*?\b(\w+)\s*\(', code)
@@ -106,161 +116,227 @@ def parse_jml(path, cls):
     return abstract, sup, ctors, methods
 
 
-def checks(spec, args, params, recv):
-    """Checks implied by the spec for one call; None if the spec is not one the generator understands."""
-    kind = None
-    for ln in spec:
-        t = spec_text(ln)
-        m = STD.match(t)
-        if m:
-            if kind is not None:
-                return None
-            kind = (m.group(1), [a.strip() for a in m.group(2).split(',') if a.strip()])
-        elif not IGNORED.match(t):
-            return None
-    if kind is None:
-        return None
-    env = {n: a for (t, n), a in zip(params, args)}
+def clauses(spec):
+    """(keyword, expression) of the clauses of a specification case; lines of a multi-line clause are joined"""
+    text = ' '.join(re.sub(r'^\s*(//(?:[-+]RAC)?@)', '', ln).split(' //')[0].strip() for ln in spec if '@' in ln.split('//')[-1][:6] or '@' in ln[:12])
+    return [(k, ' '.join(e.split())) for k, e in re.findall(r'\b(ensures|recommends|requires|signals_only|signals)\s+([^;]*);', text)]
 
-    def val(e):
-        e = re.sub(r'^\((?:String|Throwable)\)\s*', '', e)
-        e = env.get(e, e)
-        return 'null' if re.fullmatch(r'\(\w+\) null', e) else e
-    name, eargs = kind
-    out = []
-    nonnull = any(re.search(r'ensures\s+_message\s*!=\s*null', ln) for ln in spec)
-    if name == 'standardThrowable':
-        if len(eargs) == 0:
-            msg, cause, causeset = 'null', 'null', False
-        elif len(eargs) == 1:
-            # one argument: a String message, or a Throwable cause (the message is then cause.toString() or null)
-            a = eargs[0]
-            ptype = dict((n, t) for t, n in params).get(re.sub(r'^\(\w+\)\s*', '', a))
-            if a.startswith('(Throwable)') or ptype == 'Throwable':
-                cause, causeset = val(a), True
-                msg = None
-                v = val(a)
-                if v in ('null', 'c'):
-                    out.append(f'{recv}.getMessage() {"==" if v == "null" else "!="} null')
-                else:
-                    out.append(f'({recv}.getMessage() == null) == ({v} == null)')
-            else:
-                msg, cause, causeset = val(a), 'null', False
+
+def conjuncts(ex):
+    """The operands of the top-level & and && of ex, which is one conjunct if it has a top-level ?"""
+    out, depth, cur = [], 0, ''
+    for tok in re.findall(r'"(?:[^"\\]|\\.)*"| &&? |.', ex):
+        if tok in '([{':
+            depth += 1
+        elif tok in ')]}':
+            depth -= 1
+        elif tok == '?' and depth == 0:
+            return [ex]
+        if tok in (' & ', ' && ') and depth == 0:
+            out.append(cur)
+            cur = ''
         else:
-            msg, cause, causeset = val(eargs[0]), val(eargs[1]), True
-        if msg is not None:
-            out.insert(0, f'{recv}.getMessage() == {msg}')
-    else:
-        cause = val(eargs[0]) if eargs else 'null'
-        causeset = bool(eargs)
-        if nonnull:
-            out.append(f'{recv}.getMessage() != null')
-    out.append(f'{recv}.getCause() == {cause}')
-    return out, causeset
+            cur += tok
+    return out + [cur]
 
 
-def argsets(params):
-    base = [VALUES.get(t) for t, n in params]
-    if None in base:
-        return None
-    sets = [base]
-    for i, (t, n) in enumerate(params):
-        if t in ('String', 'Throwable'):
-            sets.append(base[:i] + [f'({t}) null'] + base[i + 1:])
-    return sets
+def message_check(x, params):
+    """The check that msg0 has the characters of the String expression x"""
+    if x in ('null', '(String) null'):
+        return 'msg0 == null'
+    if x.startswith('"'):
+        return f'msg0 != null && msg0.equals({x})'
+    return f'({x} == null ? msg0 == null : {x}.equals(msg0))'
 
 
-def check_lines(cs, recv, indent, k):
-    """The check statements. A message is compared with equals, through a local variable msg<k>: the specs give its
-    characters but, for an object whose exact class is not known, not which String object it is."""
-    out = []
-    for x in cs:
-        get = recv + '.getMessage()'
-        if get in x:
-            v = f'msg{k}'
-            out.append(f'{indent}/*@ nullable */ String {v} = {get};\n')
-            m = re.fullmatch(re.escape(get) + r' == (.+)', x)
-            if m and m.group(1).startswith('"'):
-                x = f'{v}.equals({m.group(1)})'
-            elif m and m.group(1) != 'null':
-                x = f'({m.group(1)} == null ? {v} == null : {m.group(1)}.equals({v}))'
-            else:
-                x = x.replace(get, v)
-        out.append(f'{indent}//@ check {x};\n')
-    return out
+def checks(spec, params, getters, fields, todo):
+    """[(check, True if it is not for RAC)] implied by the specification of a constructor for the object 'obj', whose
+    getMessage() is 'msg0'; the last ones are about the result of initCause ('thrown'). Unknown clauses are added to todo"""
+    out, late = [], []
+    types = dict((n, simple(t)) for t, n in params)
+
+    def add(cond, x, norac=False):
+        out.append(((cond + ' ==> ' if cond else '') + (f'({x})' if cond and ('?' in x or '&&' in x) else x), norac))
+
+    def cause(cond, c, isset):
+        c = 'null' if c in ('(Throwable) null', '(Exception) null') else c
+        add(cond, f'obj.getCause() == {c}')
+        if isset is not None:
+            late.append((cond, f'(thrown && obj.getCause() == {c})' if isset else '(!thrown && obj.getCause() == c2)'))
+
+    for kw, ex in clauses(spec):
+        if kw != 'ensures':
+            continue
+        m = re.fullmatch(r'(.*?) ==> (.*)', ex)
+        cond, ex = (m.group(1), m.group(2)) if m else ('', ex)
+        if ' | ' in cond:
+            cond = f'({cond})'
+        for c in conjuncts(ex):
+            m = re.fullmatch(r'(standardThrowable\w*)\((.*)\)', c)
+            if m:
+                kind, args = m.group(1), split_args(m.group(2))
+                if kind == 'standardThrowableOwnCause':
+                    cause(cond, args[0], None)
+                    if '_cause' in getters:
+                        add(cond, f'obj.{getters["_cause"]}() == {args[0]}')
+                elif kind == 'standardThrowableUnspecifiedMessage':
+                    cause(cond, args[0] if args else 'null', bool(args))
+                elif not args:
+                    add(cond, 'msg0 == null')
+                    cause(cond, 'null', False)
+                elif len(args) == 1 and arg_type(args[0], types) not in ('String', None):
+                    add(cond, f'({args[0]} == null) == (msg0 == null)' if args[0] in types else 'msg0 == null')
+                    cause(cond, args[0], True)
+                else:
+                    add(cond, message_check(args[0], params))
+                    cause(cond, args[1] if len(args) > 1 else 'null', len(args) > 1)
+                continue
+            m = re.fullmatch(r'messageIs\((.*)\)', c)
+            if m:
+                add(cond, message_check(m.group(1), params))
+                continue
+            m = re.fullmatch(r'initMessage\((.*)\)', c)
+            if m:
+                add(cond, f'({m.group(1)} == null) == (msg0 == null)')
+                continue
+            if c == '_hasMessage':
+                add(cond, 'msg0 != null')
+                continue
+            m = re.fullmatch(r'_hasMessage == (.*)', c)
+            if m:
+                add(cond, f'(msg0 != null) == {m.group(1)}')
+                continue
+            if c.startswith('detailMessage == '):
+                continue
+            m = re.fullmatch(r'(?:this\.)?(\w+)(\(\))? (==) ([^?]*|\(.*\))', c)
+            if m:
+                f = m.group(1)
+                if m.group(2):
+                    add(cond, f'obj.{f}() == {m.group(4)}')
+                elif f in getters:
+                    add(cond, f'obj.{getters[f]}() == {m.group(4)}')
+                elif f in fields:
+                    add(cond, f'obj.{f} == {m.group(4)}', 'public' not in fields[f])
+                else:
+                    todo.append('ensures ' + c)
+                continue
+            m = re.fullmatch(r'String\.equals\((\w+\(\)), (.*)\)', c)
+            if m:
+                add(cond, f'({m.group(2)}).equals(obj.{m.group(1)})')
+                continue
+            todo.append('ensures ' + c)
+    # the specifications of a constructor can repeat a check
+    out = [x for i, x in enumerate(out) if x not in out[:i]]
+    return out, [f'({c} ==> {v})' if c else v[1:-1] if len(late) == 1 else v for c, v in late]
 
 
 def label(params):
-    return '_'.join(t for t, n in params) or 'noargs'
+    return '_'.join(simple(t).replace('[]', 'Array') for t, n in params) or 'noargs'
 
 
 def generate(specs, tdir, fq, force):
     pkg, cls = fq.rsplit('.', 1)
     path = os.path.join(specs, pkg.replace('.', '/'), cls + '.jml')
-    abstract, sup, ctors, methods = parse_jml(path, cls)
-    todo = []
-    calls, bodies, subctors = [], [], []
+    text = open(path).read()
+    abstract, sup, ctors, methods = parse_jml(path, cls, True)
+    getters = dict(x for x in re.findall(r'ensures\s+\\result == (?:this\.)?(\w+);\s*\n(?:\s*//@ spec_pure[^\n]*\n|(?=\s*public /\*@ spec_pure))\s*public [^;\n]*?\b(\w+)\s*\(\s*\);', text) if x[1] != 'getCause')
+    own = re.search(r'represents _cause = (\w+);', text)
+    if own and own.group(1) in getters:
+        getters['_cause'] = getters[own.group(1)]
+    fields = dict((n, m) for m, n in re.findall(r'^    ((?:public |protected |private |final |transient |volatile )*)[\w.]+(?:<[^;=()]*>)?(?:\[\])* (\w+);', text, re.M))
+    constants = re.findall(r'^    public static final \w+ (\w+)', text, re.M)
+    todo, calls, bodies, subctors, novalue = [], [], [], [], set()
+    const = None
     for access, params, spec in ctors:
-        sets = argsets(params)
-        if sets is None or checks(spec, sets[0], params, 'e') is None:
-            todo.append('constructor ' + cls + '(' + ', '.join(t + ' ' + n for t, n in params) + ')')
+        cl = clauses(spec)
+        nonnull = {}
+        special = [e for k, e in cl if k in ('recommends', 'requires')]
+        for r in special:
+            m = re.fullmatch(r'((?:\w+ != null(?: && )?)+) else (\w+)', r)
+            if m:
+                nonnull.update((n, m.group(2)) for n in re.findall(r'(\w+) != null', m.group(1)))
+        name = 'construct_' + label(params)
+        sig = cls + '(' + ', '.join(t + ' ' + n for t, n in params) + ')'
+        cs, late = checks(spec, params, getters, fields, todo)
+        if [r for r in special if not re.fullmatch(r'((?:\w+ != null(?: && )?)+) else (\w+)', r)] or not cs:
+            todo.append('constructor ' + sig)
             continue
-        lab = label(params)
-        if abstract or access == 'protected':
-            # through a nested subclass: the checks are stated in its constructor, after super(...)
-            ps = ', '.join(('/*@ nullable */ ' if t[0].isupper() else '') + t + ' ' + n for t, n in params)
-            cs, _ = checks(spec, [n for t, n in params], params, 'this')
-            subctors.append(f'        Sub({ps}) {{\n            super({", ".join(n for t, n in params)});\n'
-                            + ''.join(check_lines(cs, 'this', '            ', 0)) + '        }\n')
-            body = []
-            for i, a in enumerate(sets):
-                body.append(f'        new Sub({", ".join(a)});\n')
-            name = 'sub_' + lab
+
+        def ref(t):
+            return not (t in PRIMITIVE)
+        ps = ', '.join(('' if not ref(t) or n in nonnull else '/*@ nullable */ ' if '[' not in t else '') + (t if '[' not in t or n in nonnull else t.replace('[]', ' /*@ nullable */ []')) + ' ' + n for t, n in params)
+        args = ', '.join(n for t, n in params)
+        sub = abstract or access == 'protected'
+        ind = '            ' if sub else '        '
+        e = 'this' if sub else 'obj'
+        body = []
+        if any('msg0' in c for c, r in cs):
+            body.append(f'{ind}/*@ nullable */ String msg0 = {e}.getMessage();\n')
+        for c, norac in cs:
+            if constants:
+                c = re.sub(r'(?<![\w.])(' + '|'.join(constants) + r')\b', cls + r'.\1', c)
+            body.append(f'{ind}//{"-RAC" if norac else ""}@ check {c.replace("obj.", e + ".") if sub else c};\n')
+        if late:
+            body.append(f'{ind}Throwable c2 = new Error();\n{ind}boolean thrown = false;\n{ind}try {{ {e}.initCause(c2); }} catch (IllegalStateException x) {{ thrown = true; }}\n')
+            body.append(f'{ind}//@ check {" && ".join(late).replace("obj.", e + ".")};\n')
+        if sub:
+            subctors.append(f'        Sub({ps}) {{\n            super({args});\n' + ''.join(body) + '        }\n')
         else:
-            body = []
-            for i, a in enumerate(sets):
-                v = f'e{i}'
-                cs, causeset = checks(spec, a, params, v)
-                body.append(f'        {cls} {v} = new {cls}({", ".join(a)});\n')
-                body += check_lines(cs, v, '        ', i)
-                if i == 0:
-                    body.append('        boolean thrown = false;\n'
-                                f'        try {{ {v}.initCause(c2); }} catch (IllegalStateException x) {{ thrown = true; }}\n'
-                                + (f'        //@ check thrown & {v}.getCause() == {cs[-1].split("== ")[1]};\n' if causeset
-                                   else f'        //@ check !thrown & {v}.getCause() == c2;\n'))
-            if not any(b.startswith('    public static void construct_') for b in bodies):
-                body.append(f'        {sup} s = e0;\n')
-            name = 'construct_' + lab
-        calls.append(name)
-        text = ''.join(body)
-        decls = ''.join(f'        Throwable {v} = new RuntimeException();\n' for v in ('c', 'c2')
-                        if re.search(r'\b' + v + r'\b', text))
-        bodies.append(f'    public static void {name}() {{\n' + decls + text + '    }\n')
+            bodies.append(f'    public static void {name}({ps}) {{\n        {cls} obj = new {cls}({args});\n' + ''.join(body) + '    }\n')
+        vals = []
+        for t, n in params:
+            v = VALUES.get(simple(t))
+            if v is None:
+                novalue.add(t)
+                v = 'null'
+            vals.append(v)
+        target = 'new Sub' if sub else name
+        sets = [vals]
+        for i, (t, n) in enumerate(params):
+            if ref(t) and n not in nonnull and vals[i] != 'null':
+                sets.append(vals[:i] + [f'({t}) null' if sub else 'null'] + vals[i + 1:])
+        calls += [f'{target}({", ".join(v)});' for v in sets]
+        if nonnull:
+            nb = [f'        boolean thrown = false;\n']
+            for i, (t, n) in enumerate(params):
+                if n in nonnull:
+                    a = ', '.join(f'({t}) null' if j == i else m for j, (u, m) in enumerate(params))
+                    nb.append(f'        thrown = false;\n        try {{ new {cls}({a}); }} catch ({nonnull[n]} x) {{ thrown = true; }}\n        //@ check thrown;\n')
+            nb[1] = nb[1].replace('        thrown = false;\n', '', 1)
+            bodies.append(f'    public static void null_{label(params)}({ps}) {{\n' + ''.join(nb) + '    }\n')
+            calls.append(f'null_{label(params)}({", ".join(vals)});')
+        if const is None and not sub:
+            m = next((re.fullmatch(r'(?:standardThrowable|messageIs)\((\w+)(?:, .*)?\)', x) for k, x in cl if k == 'ensures' and re.fullmatch(r'(?:standardThrowable|messageIs)\((\w+)(?:, .*)?\)', x)), None)
+            if m and dict((n, simple(t)) for t, n in params).get(m.group(1)) == 'String' and not nonnull:
+                const = (', '.join('"abc"' if n == m.group(1) else f'({t}) null' if ref(t) else VALUES[simple(t)] for t, n in params))
+    if const:
+        bodies.append(f'    public static void constant() {{\n        {sup} obj = new {cls}({const});\n        /*@ nullable */ String msg0 = obj.getMessage();\n'
+                      '        //@ check msg0 != null && msg0.equals("abc") && msg0.length() == 3;\n    }\n')
+        calls.append('constant();')
+    covered = set(getters.values()) | {'getMessage', 'getCause', 'toString', 'printStackTrace', 'initCause'}
     for m in methods:
-        todo.append('method ' + m)
+        if re.search(r'(\w+)\s*\(', strip_comments(m)).group(1) not in covered:
+            todo.append('method ' + m)
     if not ctors:
         todo.append('no public or protected constructors')
-    if subctors:
-        sub = (f'    static class Sub extends {cls} {{\n' + '\n'.join(subctors) + '    }\n\n')
-    else:
-        sub = ''
-    todotext = ''.join(f'    // TODO hand: {t}\n' for t in todo)
-    imp = '' if pkg == 'java.lang' else f'import {pkg}.*;\n\n'
-    src = (f'{imp}public class Test{cls} {{\n\n'
-           '    @org.jmlspecs.annotation.SkipEsc\n    public static void main(String... args) {\n'
-           + ''.join(f'        {c}();\n' for c in calls)
-           + '        System.out.println("DONE");\n    }\n\n'
-           + sub + todotext + ('\n' if todotext else '') + '\n'.join(bodies) + '}\n')
-    # the existing class folder, in whichever group holds it, else a new one in group 'other'
+    for t in sorted(novalue):
+        todo.append('main uses null for ' + t)
+    imports = sorted(set(re.findall(r'^import\s+[\w.*]+;', text, re.M)) | ({f'import {pkg}.*;'} if pkg != 'java.lang' else set()))
+    src = ('\n'.join(imports) + '\n\n' if imports else '') + f'public class Test{cls} {{\n\n' \
+        + '    @org.jmlspecs.annotation.SkipEsc\n    public static void main(String... args) {\n' \
+        + ''.join(f'        {c}\n' for c in calls) + '        System.out.println("DONE");\n    }\n\n' \
+        + (f'    static class Sub extends {cls} {{\n\n' + '\n'.join(subctors) + '    }\n' + ('\n' if bodies else '') if subctors else '') \
+        + '\n'.join(bodies) + '}\n'
+    # the existing class folder, in whichever group holds it, else a new one in group 'exception'
     name = fq.replace('.', '-')
     d = next((os.path.join(tdir, g, name) for g in sorted(os.listdir(tdir))
-              if os.path.isdir(os.path.join(tdir, g, name))), os.path.join(tdir, 'other', name))
+              if os.path.isdir(os.path.join(tdir, g, name))), os.path.join(tdir, 'exception', name))
     f = os.path.join(d, f'Test{cls}.java')
     if os.path.exists(f) and not force:
         print(f'{fq}: exists, skipped')
         return
     os.makedirs(d, exist_ok=True)
-    open(f, 'w').write(add_wrong(src, f))
+    open(f, 'w').write(src)
     open(os.path.join(d, 'expected-compile'), 'w').write('')
     open(os.path.join(d, 'expected-run'), 'w').write('OUT:\nDONE\n\nERR:\n')
     print(f'{fq}: generated' + (''.join('\n    TODO ' + t for t in todo)))
@@ -327,88 +403,252 @@ def body_end(src, i):
     raise ValueError('unbalanced braces')
 
 
-def jml_for(jdk, fq):
-    """The template .jml text for class fq, or (None, reason) if it needs hand work."""
+OBJ = {'String', 'Throwable'}
+
+
+def simple(t):
+    return re.sub(r'<.*', '', t).split('.')[-1]
+
+
+def split_args(text):
+    """The comma-separated parts of text, not splitting within brackets or string literals"""
+    out, depth, cur = [], 0, ''
+    for tok in re.findall(r'"(?:[^"\\]|\\.)*"|.', text, re.S):
+        if tok in '([{<':
+            depth += 1
+        elif tok in ')]}>':
+            depth -= 1
+        if tok == ',' and depth == 0:
+            out.append(cur.strip())
+            cur = ''
+        else:
+            cur += tok
+    return out + ([cur.strip()] if cur.strip() else [])
+
+
+def final_params(text):
+    """The names of the parameters declared final; a .jml must repeat that modifier"""
+    return {re.search(r'(\w+)[\s\[\]]*$', p).group(1) for p in split_args(text) if re.search(r'\bfinal\b', p)}
+
+
+def parse_params(text):
+    """[(type, name)] of a parameter list; the type keeps its package and type arguments"""
+    out = []
+    for prm in split_args(text):
+        prm = re.sub(r'@\w+(\([^)]*\))?|/\*@.*?\*/|\bfinal\b', ' ', prm)
+        m = re.fullmatch(r'\s*(.*?[\s\]>])\s*(\w+)((?:\[\])*)\s*', prm, re.S)
+        out.append((' '.join((m.group(1).strip() + m.group(3)).split()), m.group(2)))
+    return out
+
+
+def arg_type(a, types):
+    """The simple type of an argument expression; '' is any reference type; None if it is not a simple argument"""
+    cast = re.fullmatch(r'\(\s*([\w.]+)\s*\)\s*null', a)
+    if a in types:
+        return simple(types[a])
+    if cast:
+        return simple(cast.group(1))
+    if a == 'null':
+        return ''
+    if a in ('true', 'false'):
+        return 'boolean'
+    if re.fullmatch(r'-?\d+', a):
+        return 'int'
+    if re.fullmatch(r'"(?:[^"\\]|\\.)*"', a):
+        return 'String'
+    return None
+
+
+def same_type(arg, param):
+    return arg == param or (arg == '' and param[0].isupper()) or (param == 'Throwable' and re.search(r'(Exception|Error)$', arg or ''))
+
+
+def substitute(line, env):
+    """The spec line with the parameters replaced by the arguments; not a field after 'this.'"""
+    def rep(m):
+        a = env.get(m.group(0))
+        return m.group(0) if a is None else a[0] if a[0] != 'null' or a[1] not in OBJ else f'({a[1]}) null'
+    return re.sub(r'(?<![\w.])\w+(?!\w|\()', rep, line)
+
+
+def delegated(ctors, args, types):
+    """The postconditions of the constructor, among ctors [(params, ensures)], that is called with args"""
+    ats = [arg_type(a, types) for a in args]
+    if None in ats:
+        return None
+    for exact in (True, False):
+        for params, ens in ctors:
+            pts = [simple(t) for t, n in params]
+            if len(pts) == len(ats) and all(x == y if exact else same_type(x, y) for x, y in zip(ats, pts)):
+                env = {n: (a, simple(t)) for (t, n), a in zip(params, args)}
+                return [substitute(e, env) for e in ens]
+    return None
+
+
+def super_ctors(specs, sup):
+    """[(params, ensures)] of the constructors in the superclass's .jml. A private field in a postcondition is replaced
+    by the getter whose specification is that it returns the field"""
+    path = os.path.join(specs, sup.replace('.', '/') + '.jml')
+    if not os.path.exists(path):
+        return None
+    text = open(path).read()
+    getters = dict((f, g) for f, g in re.findall(
+        r'ensures\s+\\result == (?:this\.)?(\w+);\s*\n(?:\s*//@[^\n]*\n)*\s*public [^;\n]*?\b(\w+)\s*\(\s*\);', text))
+    out = []
+    for access, params, spec in parse_jml(path, sup.rsplit('.', 1)[1], True)[2]:
+        ens = []
+        for ln in spec:
+            t = ln.strip()
+            if re.match(r'//(-RAC)?@\s*(ensures|recommends)\b', t) and '\\typeof(this)' not in t:
+                ens.append(re.sub(r'\bthis\.(\w+)', lambda m: getters[m.group(1)] + '()' if m.group(1) in getters else m.group(0), t))
+        out.append((params, ens))
+    return out
+
+
+def jml_for(jdk, specs, fq):
+    """The .jml text for class fq, or (None, reason) if it needs hand work."""
     pkg, cls = fq.rsplit('.', 1)
     path = os.path.join(jdk, fq.replace('.', '/') + '.java')
     if not os.path.exists(path):
         return None, 'no source in ' + jdk
-    raw = open(path).read()
-    src = strip_java_comments(raw)
-    m = re.search(r'^((?:@\w+(?:\([^)]*\))?\s*)*)public\s+([\w\s-]*?)class\s+' + cls
-                  + r'\s+extends\s+([\w.]+)\s*(permits\s+[\w\s,.]+)?\{', src, re.M)
+    src = strip_java_comments(open(path).read())
+    m = re.search(r'^((?:@\w+(?:\([^)]*\))?\s*)*)public\s+((?:[\w-]+\s+)*?)class\s+' + cls
+                  + r'\s+extends\s+([\w.]+)\s*(implements\s+[\w\s,.<>]+?)?\s*(permits\s+[\w\s,.]+)?\{', src, re.M)
     if not m:
         return None, 'class declaration not recognized'
-    deprecated = '@Deprecated' in m.group(1)
-    if deprecated:
+    if '@Deprecated' in m.group(1):
         return None, 'deprecated'
-    mods, sup, permits = m.group(2).split(), m.group(3), m.group(4)
+    mods, sup, permits = m.group(2).split(), m.group(3), m.group(5)
+    if m.group(4):
+        return None, 'implements an interface'
+    supfq = sup
     if '.' not in sup:
         im = re.search(r'^import\s+([\w.]+\.' + sup + r')\s*;', src, re.M)
-        if im and im.group(1).rsplit('.', 1)[0] not in (pkg, 'java.lang'):
-            sup = im.group(1)
+        if im:
+            supfq = im.group(1)
+        else:
+            star = [p for p in [pkg, 'java.lang'] + re.findall(r'^import\s+([\w.]+)\.\*;', src, re.M)
+                    if os.path.exists(os.path.join(specs, p.replace('.', '/'), sup + '.jml'))]
+            supfq = (star or [pkg])[0] + '.' + sup
+        if supfq.rsplit('.', 1)[0] not in (pkg, 'java.lang'):
+            sup = supfq
+    supers = super_ctors(specs, supfq)
+    if supers is None:
+        return None, 'the superclass has no .jml: ' + supfq
     body = src[m.end():]
-    ctors, reasons = [], []
+    finals = {}   # params -> the names of the final ones
+    ctors, getters, reasons = [], [], []   # ctors: (access, params, ensures)
+    pending = []
     i = 0
     while True:
-        cm = re.search(r'(?:^|\n)\s*(public\s+|protected\s+|private\s+|)(?:[\w<>\[\],.?]+\s+)*?(\w+)\s*\(([^)]*)\)\s*(?:throws[^{;]*)?\{', body[i:])
+        cm = re.search(r'(?:^|\n)\s*(?:@\w+(?:\([^)]*\))?\s*)*(public\s+|protected\s+|private\s+|)((?:[\w<>\[\],.?]+\s+)*?)(\w+)\s*\(([^)]*)\)\s*(?:throws[^{;]*)?\{', body[i:])
         if not cm:
             break
         start = i + cm.end() - 1
         end = body_end(body, start)
         block = body[start + 1:end - 1].strip()
         i = end
-        access = cm.group(1).strip()
-        if access == 'private' or (cm.group(2) != cls and not access):
+        access, rtype, name = cm.group(1).strip(), cm.group(2).strip(), cm.group(3)
+        if access == 'private' or not access:
             continue
-        if cm.group(2) != cls:
-            reasons.append('method ' + cm.group(2))
-            continue
-        params = []
-        for prm in [x.strip() for x in cm.group(3).split(',') if x.strip()]:
-            words = re.sub(r'@\w+', '', prm).split()
-            params.append((words[-2], words[-1]))
-        types = dict((n, t) for t, n in params)
-        sm = re.fullmatch(r'super\s*\(([^;]*)\)\s*;', block)
-        if block == '':
-            args = []
-        elif sm:
-            args = [a.strip() for a in sm.group(1).split(',') if a.strip()]
-        else:
-            reasons.append(f'constructor {cls}({", ".join(t for t, n in params)}) body: {" ".join(block.split())[:60]}')
-            continue
-        targs = []
-        for a in args:
-            cast = re.fullmatch(r'\((\w+)\)\s*null', a)
-            if a in types and types[a] in ('String', 'Throwable', 'boolean'):
-                targs.append(a)
-            elif cast and cast.group(1) in ('String', 'Throwable'):
-                targs.append(a)
-            elif a == 'null' and len(args) == 2:
-                targs.append(a)
+        if name != cls:
+            g = re.fullmatch(r'return\s+(?:this\s*\.\s*)?(\w+)\s*;', block)
+            if g and not cm.group(4).strip() and rtype.split()[0] != 'static':
+                getters.append((access, rtype, name, g.group(1)))
             else:
-                targs = None
-                break
-        if targs is None:
-            reasons.append(f'constructor {cls}({", ".join(t for t, n in params)}) super args {args}')
+                reasons.append('method ' + name)
             continue
-        ctors.append((access, params, targs))
-    for fm in re.finditer(r'^\s*(?:public|protected)\s+[^(){};=]*?\b(\w+)\s*(?:=[^;]*)?;', body, re.M):
-        reasons.append('field ' + fm.group(1))
+        params = parse_params(cm.group(4))
+        types = dict((n, t) for t, n in params)
+        finals[tuple(params)] = final_params(cm.group(4))
+        stmts = [x.strip() for x in block.split(';') if x.strip()]
+        call = re.fullmatch(r'(super|this)\s*\((.*)\)', stmts[0], re.S) if stmts else None
+        args = split_args(call.group(2)) if call else []
+        label = f'constructor {cls}({", ".join(simple(t) for t, n in params)})'
+        sets = []
+        for st in stmts[1 if call else 0:]:
+            a = re.fullmatch(r'(?:this\s*\.\s*)?(\w+)\s*=\s*(\S+)', st)
+            if not a or arg_type(a.group(2), types) is None:
+                reasons.append(f'{label} statement: {" ".join(st.split())[:60]}')
+                break
+            sets.append((a.group(1), a.group(2)))
+        else:
+            pending.append((access, params, types, call.group(1) if call else 'super', args, sets, label))
+    done = {}
+    while pending:
+        rest = []
+        for p in pending:
+            access, params, types, which, args, sets, label = p
+            known = supers if which == 'super' else [(ps, es) for a, ps, es in done.values()]
+            ens = delegated(known, args, types)
+            if ens is None and which == 'super' and len(args) == 1 and re.search(r'"\s*\+|\+\s*"', args[0]):
+                # a computed message; the superclass must have the constructor for a String
+                ens = delegated(supers, ['"x"'], types)
+                if ens == ['//-RAC@   ensures standardThrowable("x");']:
+                    ens = ['//-RAC@   ensures standardThrowableUnspecifiedMessage();', '//-RAC@   ensures _hasMessage;']
+                else:
+                    ens = None
+            if ens is None:
+                rest.append(p)
+                continue
+            done[label] = (access, params, ens + [f'//-RAC@   ensures this.{f} == {v};' for f, v in sets])
+        if len(rest) == len(pending):
+            reasons += [f'{p[6]} {p[3]} args {" ".join(str(p[4]).split())[:90]}' for p in rest]
+            break
+        pending = rest
+    ctors = list(done.values())
+    fields = {}
+    constants = []
+    depth0 = re.sub(r'\{[^{}]*\}', '{}', re.sub(r'\{[^{}]*\}', '{}', re.sub(r'\{[^{}]*\}', '{}', body)))
+    for fm in re.finditer(r'^[ \t]*((?:(?:public|protected|private|static|final|transient|volatile)\s+)*)([\w.]+(?:<[^=;(){}]*>)?(?:\[\])*)\s+(\w+)\s*(=[^;]*)?;', depth0, re.M):
+        fmods, t, n, init = fm.group(1).split(), fm.group(2), fm.group(3), fm.group(4)
+        if n in ('serialVersionUID', 'serialPersistentFields') or t in ('return', 'throw'):
+            continue
+        if 'static' in fmods:
+            if 'private' not in fmods and 'final' in fmods and init:
+                constants.append(f'    {" ".join(fmods)} {t} {n} {" ".join(init.split())};')
+            elif 'private' not in fmods:
+                reasons.append('static field ' + n)
+        else:
+            if init and init.split() != ['=', 'null']:
+                reasons.append('initialized field ' + n)
+            fields[n] = (fmods, t)
+    used = {g[3] for g in getters} | {f for c in ctors for f in re.findall(r'this\.(\w+) ==', ' '.join(c[2]))}
+    for f in used - set(fields):
+        reasons.append('unknown field ' + f)
+    for access, rtype, name, f in getters:
+        if name in ('getMessage', 'getLocalizedMessage', 'toString', 'getCause'):
+            reasons.append('method ' + name)
+    for f, (fmods, t) in fields.items():
+        for a, params, ens in ctors:
+            if f in used and not any(f'this.{f} ==' in e for e in ens):
+                reasons.append(f'field {f} not set by constructor({", ".join(simple(t) for t, n in params)})')
     if reasons:
         return None, '; '.join(reasons)
-    out = [f'package {pkg};', '', '//@ nullable_by_default']
+    imports = [x for x in re.findall(r'^import\s+[\w.*]+;', src, re.M)
+               if re.search(r'\b' + x[:-1].split('.')[-1].replace('*', 'NONE') + r'\b',
+                            ' '.join([t for f in fields.values() for t in f[1:]] + [t for c in ctors for t, n in c[1]] + [g[1] for g in getters]))]
+    out = [f'package {pkg};', ''] + (sorted(set(imports)) + [''] if imports else []) + ['//@ nullable_by_default']
     head = ' '.join(['public'] + mods + ['class', cls, 'extends', sup])
     if permits:
         names = [n.strip() for n in permits.split(None, 1)[1].split(',')]
         head += '\n    permits ' + (',\n            '.join(names))
     out.append(head + ' {')
-    for access, params, targs in ctors:
+    if constants:
+        out += [''] + constants
+    shown = [(n, f) for n, f in fields.items() if n in used or 'public' in f[0] or 'protected' in f[0]]
+    if shown:
         out.append('')
-        out.append(f'    //@ {access + " " if access else ""}normal_behavior')
-        out.append(f'    //-RAC@   ensures standardThrowable({", ".join(targs)});')
-        out.append('    //@ pure')
-        out.append(f'    {access + " " if access else ""}{cls}({", ".join(t + " " + n for t, n in params)});')
+    for n, (fmods, t) in shown:
+        if 'public' not in fmods:
+            out.append('    //@ spec_public')
+        out.append(f'    {" ".join(fmods + [t])} {n};')
+    for access, params, ens in ctors:
+        out += ['', f'    //@ {access} normal_behavior'] + ['    ' + e for e in ens]
+        out += ['    //@ pure', f'    {access} {cls}({", ".join(("final " if n in finals[tuple(params)] else "") + t + " " + n for t, n in params)});']
+    for access, rtype, name, f in getters:
+        out += ['', f'    //@ {access} normal_behavior', f'    //-RAC@   ensures \\result == {f};', '    //@ spec_pure helper',
+                f'    {access} {rtype} {name}();']
     out.append('}')
     return '\n'.join(out) + '\n', None
 
@@ -417,11 +657,13 @@ def main(argv):
     if argv and argv[0] == '--jml':
         jdk, specs = argv[1], argv[2]
         for fq in argv[3:]:
-            text, reason = jml_for(jdk, fq)
+            text, reason = jml_for(jdk, specs, fq)
             if text is None:
                 print(f'{fq}: by hand: {reason}')
                 continue
-            open(os.path.join(specs, fq.replace('.', '/') + '.jml'), 'w').write(text)
+            path = os.path.join(specs, fq.replace('.', '/') + '.jml')
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, 'w').write(text)
             print(f'{fq}: written')
         return
     if argv and argv[0] == '--wrong':

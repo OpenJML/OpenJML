@@ -1,0 +1,18 @@
+Proving methods in javax.security.sasl.SaslException
+Starting proof of javax.security.sasl.SaslException.SaslException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.sasl.SaslException.SaslException() with prover !!!! - no warnings
+Starting proof of javax.security.sasl.SaslException.SaslException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.sasl.SaslException.SaslException(String) with prover !!!! - no warnings
+Skipping proof of javax.security.sasl.SaslException.SaslException(String,Throwable) (Skipping javax.security.sasl.SaslException.SaslException because it matches the exclusion javax.security.sasl.SaslException.SaslException(java.lang.String,java.lang.Throwable))
+Starting proof of javax.security.sasl.SaslException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.security.sasl.SaslException.getCause() with prover !!!! - no warnings
+Starting proof of javax.security.sasl.SaslException.initCause(Throwable) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.security.sasl.SaslException.initCause(Throwable) with prover !!!! - no warnings
+Starting proof of javax.security.sasl.SaslException.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.security.sasl.SaslException.toString() with prover !!!! - no warnings
+Completed proving methods in javax.security.sasl.SaslException

@@ -1,0 +1,11 @@
+Proving methods in javax.net.ssl.SSLException
+Starting proof of javax.net.ssl.SSLException.SSLException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.net.ssl.SSLException.SSLException(String) with prover !!!! - no warnings
+Starting proof of javax.net.ssl.SSLException.SSLException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.net.ssl.SSLException.SSLException(String,Throwable) with prover !!!! - no warnings
+Starting proof of javax.net.ssl.SSLException.SSLException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.net.ssl.SSLException.SSLException(Throwable) with prover !!!! - no warnings
+Completed proving methods in javax.net.ssl.SSLException

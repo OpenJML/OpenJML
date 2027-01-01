@@ -1,0 +1,26 @@
+Proving methods in java.sql.SQLTransactionRollbackException
+Starting proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException() with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,String,int) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,String,int,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLTransactionRollbackException.SQLTransactionRollbackException(String,String,int,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.sql.SQLTransactionRollbackException

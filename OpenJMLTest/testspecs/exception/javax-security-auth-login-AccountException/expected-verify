@@ -1,0 +1,8 @@
+Proving methods in javax.security.auth.login.AccountException
+Starting proof of javax.security.auth.login.AccountException.AccountException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.login.AccountException.AccountException() with prover !!!! - no warnings
+Starting proof of javax.security.auth.login.AccountException.AccountException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.login.AccountException.AccountException(String) with prover !!!! - no warnings
+Completed proving methods in javax.security.auth.login.AccountException

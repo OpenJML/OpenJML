@@ -1,0 +1,22 @@
+Proving methods in org.xml.sax.SAXParseException
+Skipping proof of org.xml.sax.SAXParseException.SAXParseException(String,org.xml.sax.Locator) (Skipping org.xml.sax.SAXParseException.SAXParseException because it matches the exclusion org.xml.sax.SAXParseException.SAXParseException(java.lang.String,org.xml.sax.Locator))
+Skipping proof of org.xml.sax.SAXParseException.SAXParseException(String,org.xml.sax.Locator,Exception) (Skipping org.xml.sax.SAXParseException.SAXParseException because it matches the exclusion org.xml.sax.SAXParseException.SAXParseException(java.lang.String,org.xml.sax.Locator,java.lang.Exception))
+Skipping proof of org.xml.sax.SAXParseException.SAXParseException(String,String,String,int,int) (Skipping org.xml.sax.SAXParseException.SAXParseException because it matches the exclusion org.xml.sax.SAXParseException.SAXParseException(java.lang.String,java.lang.String,java.lang.String,int,int))
+Skipping proof of org.xml.sax.SAXParseException.SAXParseException(String,String,String,int,int,Exception) (Skipping org.xml.sax.SAXParseException.SAXParseException because it matches the exclusion org.xml.sax.SAXParseException.SAXParseException(java.lang.String,java.lang.String,java.lang.String,int,int,java.lang.Exception))
+Starting proof of org.xml.sax.SAXParseException.init(String,String,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of org.xml.sax.SAXParseException.init(String,String,int,int) with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXParseException.getPublicId() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.xml.sax.SAXParseException.getPublicId() with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXParseException.getSystemId() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.xml.sax.SAXParseException.getSystemId() with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXParseException.getLineNumber() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.xml.sax.SAXParseException.getLineNumber() with prover !!!! - no warnings
+Starting proof of org.xml.sax.SAXParseException.getColumnNumber() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of org.xml.sax.SAXParseException.getColumnNumber() with prover !!!! - no warnings
+Skipping proof of org.xml.sax.SAXParseException.toString() (Skipping org.xml.sax.SAXParseException.toString because it matches the exclusion org.xml.sax.SAXParseException.toString())
+Completed proving methods in org.xml.sax.SAXParseException

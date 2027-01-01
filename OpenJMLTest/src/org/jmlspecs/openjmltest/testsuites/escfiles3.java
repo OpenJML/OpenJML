@@ -1236,6 +1236,13 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--trace");
     }
 
+    // Only the classes of listed files are verified; the specifications of other source files are used (#1518)
+    @Test
+    public void gitbug1518() {
+        helpEscFile("test/gitbug1518/listed", "test/gitbug1518", "-classpath", "test/gitbug1518/listed",
+                "-sourcepath", "test/gitbug1518/lib");
+    }
+
     // \nonnullelements of the built-in types \seq, \array, \set and \map (#1361)
     @Test
     public void gitbug1361() {
@@ -1266,6 +1273,30 @@ public class escfiles3 extends EscBaseFiles {
     // A method containing a class whose method inherits the same specification cases (#1529)
     @Test
     public void gitbug1529_esc() {
+        helpEscSimple();
+    }
+
+    // Nullness of the arguments of an anonymous class created with a qualifier: p.new A(...) {...} (#1500)
+    @Test
+    public void gitbug1500_esc() {
+        helpEscSimple();
+    }
+
+    // The superclass constructor's specification at the creation of an anonymous object (#1239)
+    @Test
+    public void gitbug1239() {
+        helpEscSimple();
+    }
+
+    // As gitbug1239, but the anonymous class has initializers of its own
+    @Test
+    public void gitbug1239_init() {
+        helpEscSimple();
+    }
+
+    // Varargs constructors (#1546)
+    @Test
+    public void gitbug1546() {
         helpEscSimple();
     }
 }

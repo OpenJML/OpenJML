@@ -1,0 +1,11 @@
+Proving methods in TestConfigurationException
+Starting proof of TestConfigurationException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfigurationException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestConfigurationException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfigurationException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestConfigurationException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestConfigurationException.constant() with prover !!!! - no warnings
+Completed proving methods in TestConfigurationException

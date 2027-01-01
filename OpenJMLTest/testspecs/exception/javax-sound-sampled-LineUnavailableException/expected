@@ -1,0 +1,11 @@
+Proving methods in TestLineUnavailableException
+Starting proof of TestLineUnavailableException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLineUnavailableException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestLineUnavailableException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLineUnavailableException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLineUnavailableException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLineUnavailableException.constant() with prover !!!! - no warnings
+Completed proving methods in TestLineUnavailableException

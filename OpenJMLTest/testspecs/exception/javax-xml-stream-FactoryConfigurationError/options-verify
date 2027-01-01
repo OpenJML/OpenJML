@@ -1,0 +1,2 @@
+# See the FIXME comments in the .jml; methods without one there are not public
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(java.lang.Exception);javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(java.lang.Exception,java.lang.String);javax.xml.stream.FactoryConfigurationError.FactoryConfigurationError(java.lang.String,java.lang.Exception);javax.xml.stream.FactoryConfigurationError.getMessage()

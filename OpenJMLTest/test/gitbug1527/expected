@@ -1,0 +1,11 @@
+## --check -cp jml
+## --check -cp ce
+## --check --specs-path jml -cp ce
+## -check -cp jml
+## --check -specs-path jml -cp jml
+## -jml -cp jml
+## -no-jml -cp jml
+## --jml -cp jml
+error: invalid flag: --jml
+Usage: openjml <options> <source files>
+use --help for a list of possible options

@@ -1,0 +1,29 @@
+#! /usr/bin/env bash
+
+## A word with no hyphen is not an option, even if it is the name of one: folders named jml and ce (#1527).
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+## check <exit code> <options> : type-checks A.java
+check() {
+    local code=$1
+    shift
+    echo "## $@"
+    expect_exit $code openjml "$@" src/A.java
+}
+
+rm -rf actual
+(
+check 0 --check -cp jml
+check 0 --check -cp ce
+check 0 --check --specs-path jml -cp ce
+## One and two hyphens are the same option
+check 0 -check -cp jml
+check 0 --check -specs-path jml -cp jml
+## These are named with one hyphen only
+check 0 -jml -cp jml
+check 0 -no-jml -cp jml
+check 2 --jml -cp jml
+) >& actual
+diff expected actual && rm -rf actual

@@ -1,0 +1,8 @@
+Proving methods in TestMirroredTypeException
+Starting proof of TestMirroredTypeException.values(javax.lang.model.type.TypeMirror) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMirroredTypeException.values(javax.lang.model.type.TypeMirror) with prover !!!! - no warnings
+Starting proof of TestMirroredTypeException.nullArgument() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMirroredTypeException.nullArgument() with prover !!!! - no warnings
+Completed proving methods in TestMirroredTypeException

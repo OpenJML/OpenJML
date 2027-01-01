@@ -1,0 +1,5 @@
+Proving methods in java.nio.channels.IllegalBlockingModeException
+Starting proof of java.nio.channels.IllegalBlockingModeException.IllegalBlockingModeException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.IllegalBlockingModeException.IllegalBlockingModeException() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.IllegalBlockingModeException

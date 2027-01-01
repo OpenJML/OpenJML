@@ -1,0 +1,8 @@
+Proving methods in javax.naming.CommunicationException
+Starting proof of javax.naming.CommunicationException.CommunicationException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.CommunicationException.CommunicationException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.CommunicationException.CommunicationException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.CommunicationException.CommunicationException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.CommunicationException

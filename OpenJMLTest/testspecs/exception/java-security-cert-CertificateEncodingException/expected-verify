@@ -1,0 +1,14 @@
+Proving methods in java.security.cert.CertificateEncodingException
+Starting proof of java.security.cert.CertificateEncodingException.CertificateEncodingException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateEncodingException.CertificateEncodingException() with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateEncodingException.CertificateEncodingException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateEncodingException.CertificateEncodingException(String) with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateEncodingException.CertificateEncodingException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateEncodingException.CertificateEncodingException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateEncodingException.CertificateEncodingException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateEncodingException.CertificateEncodingException(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.security.cert.CertificateEncodingException

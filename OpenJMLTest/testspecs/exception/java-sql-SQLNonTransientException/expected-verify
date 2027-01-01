@@ -1,0 +1,26 @@
+Proving methods in java.sql.SQLNonTransientException
+Starting proof of java.sql.SQLNonTransientException.SQLNonTransientException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientException.SQLNonTransientException() with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientException.SQLNonTransientException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientException.SQLNonTransientException(String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,String) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,String,int) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientException.SQLNonTransientException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientException.SQLNonTransientException(Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,String,Throwable) with prover !!!! - no warnings
+Starting proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,String,int,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.sql.SQLNonTransientException.SQLNonTransientException(String,String,int,Throwable) with prover !!!! - no warnings
+Completed proving methods in java.sql.SQLNonTransientException

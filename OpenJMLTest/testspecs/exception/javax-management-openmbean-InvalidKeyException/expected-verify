@@ -1,0 +1,8 @@
+Proving methods in javax.management.openmbean.InvalidKeyException
+Starting proof of javax.management.openmbean.InvalidKeyException.InvalidKeyException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.openmbean.InvalidKeyException.InvalidKeyException() with prover !!!! - no warnings
+Starting proof of javax.management.openmbean.InvalidKeyException.InvalidKeyException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.openmbean.InvalidKeyException.InvalidKeyException(String) with prover !!!! - no warnings
+Completed proving methods in javax.management.openmbean.InvalidKeyException

@@ -1,0 +1,8 @@
+Proving methods in javax.naming.InvalidNameException
+Starting proof of javax.naming.InvalidNameException.InvalidNameException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.InvalidNameException.InvalidNameException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.InvalidNameException.InvalidNameException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.InvalidNameException.InvalidNameException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.InvalidNameException
