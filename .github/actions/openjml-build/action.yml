@@ -98,7 +98,9 @@ runs:
         df -h .
         echo "=== JDK directory size ==="
         du -sh OpenJML/OpenJMLsrc/build/*/jdk
-        tar -czhf openjml-build.tar.gz OpenJML/OpenJMLsrc/build/*/jdk OpenJML/OpenJMLsrc/jmlruntime.jar
+        ## SpecsVerify reads the sources that the build generates, e.g. those of the java.nio exceptions
+        tar -czhf openjml-build.tar.gz OpenJML/OpenJMLsrc/build/*/jdk OpenJML/OpenJMLsrc/build/*/support/gensrc/java.base \
+            OpenJML/OpenJMLsrc/jmlruntime.jar
     - name: Diagnose archive (debug)
       if: inputs.upload == 'true'
       shell: bash
@@ -112,6 +114,8 @@ runs:
         head -30 $RUNNER_TEMP/archive-contents.txt
         echo "=== jvm.cfg in archive? ==="
         grep jvm.cfg $RUNNER_TEMP/archive-contents.txt || { echo "NOT FOUND"; exit 1; }
+        echo "=== Generated sources in archive? ==="
+        grep gensrc/java.base/java/nio/BufferOverflowException.java $RUNNER_TEMP/archive-contents.txt || { echo "NOT FOUND"; exit 1; }
     - name: Upload build artifact
       if: inputs.upload == 'true'
       uses: actions/upload-artifact@v7
