@@ -142,9 +142,9 @@ public class TestJava {
     }
     // a field of Object that is in objectState
     public static void interfaceObjectFields(Counter x) {
-        //@ ghost \bigint o = x.uniqueHash;
+        //@ ghost \bigint o = x.uniqueHash();
         x.set(1);
-        //@ check x.uniqueHash == o; // ERROR
+        //@ check x.uniqueHash() == o; // ERROR
     }
 }
 

@@ -1,0 +1,36 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Out
+Starting proof of TestJava.Out.Out() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Out.Out() with prover !!!! - no warnings
+Completed proving methods in TestJava.Out
+Proving methods in TestJava.Box
+Starting proof of TestJava.Box.Box() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Box.Box() with prover !!!! - no warnings
+Starting proof of TestJava.Box.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Box.get() with prover !!!! - no warnings
+Completed proving methods in TestJava.Box
+Starting proof of TestJava.write(@Nullable Object,TestJava.Out) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.write(@Nullable Object,TestJava.Out) with prover !!!! - no warnings
+Starting proof of TestJava.formal(TestJava.Box) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.formal(TestJava.Box) with prover !!!! - no warnings
+Starting proof of TestJava.wrong_formal(TestJava.Box) with prover !!!!
+test/gitbug1254_paths/TestJava.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_formal
+        //@ check r == b.get(); // ERROR
+            ^
+Completed proof of TestJava.wrong_formal(TestJava.Box) with prover !!!! - with warnings
+Completed proving methods in TestJava
+1 verification failure

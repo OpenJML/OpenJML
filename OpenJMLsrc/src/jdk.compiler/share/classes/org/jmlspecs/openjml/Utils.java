@@ -1015,9 +1015,8 @@ public class Utils {
             return interfaces;
         }
 
-        if (ct instanceof Symbol.TypeVariableSymbol) {
+        while (ct instanceof Symbol.TypeVariableSymbol) { // the bound may be a type variable too (#1513)
             ct = ct.type.getUpperBound().tsym;
-            // FIXME - what if bound is also a type variable?
         }
         if (!(ct instanceof ClassSymbol)) return interfaces;
         ClassSymbol c = (ClassSymbol)ct; // FIXME - what if we want the parents of a type variable?

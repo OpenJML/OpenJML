@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-security-Security/TestSecurity.java:70: verify: JML assertion is false
+        //@ check p != null;
+            ^
+testspecs/other/java-security-Security/TestSecurity.java:75: verify: JML assertion is false
+        //@ check a != null;
+            ^
+testspecs/other/java-security-Security/TestSecurity.java:85: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-Security/TestSecurity.java:90: verify: JML assertion is false
+        //@ check s != null;
+            ^
+DONE
+
+ERR:

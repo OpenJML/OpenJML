@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/javax-crypto-Cipher-getters/TestCipherGetters.java:73: verify: JML assertion is false
+        //@ check n == 8;
+            ^
+testspecs/other/javax-crypto-Cipher-getters/TestCipherGetters.java:79: verify: JML assertion is false
+        //@ check iv != null;
+            ^
+testspecs/other/javax-crypto-Cipher-getters/TestCipherGetters.java:89: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

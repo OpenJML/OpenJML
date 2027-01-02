@@ -30,7 +30,7 @@ public class TestMapOf {
     }
 
     public static void of2(String k, Integer v, String l, Integer w) {
-        //-RAC@ assume k.uniqueHash != l.uniqueHash;
+        //-RAC@ assume k.uniqueHash() != l.uniqueHash();
         Map<String,Integer> m = Map.of(k, v, l, w);
         /*@ nullable */ Integer x = m.get(l);
         int n = m.size();
@@ -57,7 +57,7 @@ public class TestMapOf {
     public static void of10(Integer[] k) {
         //@ assume k.length == 10 && \nonnullelements(k);
         // Assumed: ESC does not know that the hashes of distinct boxed integers differ (#1143)
-        //-RAC@ assume (\forall int i, j; 0 <= i < j < 10; k[i].uniqueHash != k[j].uniqueHash);
+        //-RAC@ assume (\forall int i, j; 0 <= i < j < 10; k[i].uniqueHash() != k[j].uniqueHash());
         Map<Integer,Integer> m = Map.of(k[0], 0, k[1], 1, k[2], 2, k[3], 3, k[4], 4, k[5], 5, k[6], 6, k[7], 7, k[8], 8, k[9], 9);
         int n = m.size();
         /*@ nullable */ Integer x = m.get(k[9]);

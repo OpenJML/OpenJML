@@ -8,13 +8,13 @@ cache true
 test/gitbug8rac/A.java:21: verify: JML postcondition is false
         public boolean equals(/*@ nullable */ Object o) { return false; }
                        ^
-$SPECS/java/lang/Object.jml:97: verify: Associated declaration: test/gitbug8rac/A.java:21:
+$SPECS/java/lang/Object.jml:92: verify: Associated declaration: test/gitbug8rac/A.java:21:
       @     ensures \result;
             ^
 test/gitbug8rac/A.java:34: verify: JML postcondition is false
         System.out.println("never " + n.equals(n));
                                               ^
-$SPECS/java/lang/Object.jml:97: verify: Associated declaration: test/gitbug8rac/A.java:34:
+$SPECS/java/lang/Object.jml:92: verify: Associated declaration: test/gitbug8rac/A.java:34:
       @     ensures \result;
             ^
 never false

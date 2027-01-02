@@ -1,0 +1,15 @@
+Proving methods in java.security.Security
+Proving methods in java.security.Security.ProviderProperty
+Completed proving methods in java.security.Security.ProviderProperty
+Proving methods in java.security.Security.1
+Completed proving methods in java.security.Security.1
+Starting proof of java.security.Security.getImpl(String,String,@Nullable String) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.security.Security.getImpl(String,String,@Nullable String) with prover !!!! - no warnings
+Starting proof of java.security.Security.getImpl(String,String,java.security.@Nullable Provider) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.Security.getImpl(String,String,java.security.@Nullable Provider) with prover !!!! - no warnings
+Proving methods in java.security.Security.Criteria
+Completed proving methods in java.security.Security.Criteria
+Completed proving methods in java.security.Security
