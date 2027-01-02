@@ -21489,6 +21489,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		} finally {
 			factsTarget.addAll(popBlock(that).stats);
 		}
+		// The definition of an \invariant_for predicate moves to the program header, before the temporary is defined:
+		// it uses the literal itself, which equals the temporary and so has its facts (#1570)
+		if (!invariantForInProcess.isEmpty()) result = eresult = treeutils.makeDuplicateLiteral(that.pos, that);
 	}
 
 	// OK

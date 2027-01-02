@@ -1445,6 +1445,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A String literal in an invariant used through invariant_for (#1570)
+    @Test
+    public void gitbug1570() {
+        helpEscSimple();
+    }
+
     // assignable t.*, where the type of t is a type variable, with nested and multiple bounds (#1513)
     @Test
     public void gitbug1513_bounds() {
