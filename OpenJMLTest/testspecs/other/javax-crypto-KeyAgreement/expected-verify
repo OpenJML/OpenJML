@@ -2,4 +2,10 @@ Proving methods in javax.crypto.KeyAgreement
 Starting proof of javax.crypto.KeyAgreement.getAlgorithm() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of javax.crypto.KeyAgreement.getAlgorithm() with prover !!!! - no warnings
+Starting proof of javax.crypto.KeyAgreement.getInstance(String,String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.crypto.KeyAgreement.getInstance(String,String) with prover !!!! - no warnings
+Starting proof of javax.crypto.KeyAgreement.getInstance(String,java.security.Provider) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.crypto.KeyAgreement.getInstance(String,java.security.Provider) with prover !!!! - no warnings
 Completed proving methods in javax.crypto.KeyAgreement

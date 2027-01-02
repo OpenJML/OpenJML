@@ -675,10 +675,50 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
-    // An inherited spec case whose reads names obj.equalityState with obj: Object does not see a subclass's maps
-    // clauses (#1254, #1302)
+    // An inherited spec case reads obj.equalityState with obj: Object; the argument's class has a maps clause (#1254)
     @Test
     public void gitbug1254_inherited() {
+        helpEscSimple();
+    }
+
+    // The data groups of an argument are those of its own type, not the formal's, in a callee's reads clause (#1254)
+    @Test
+    public void gitbug1254_args() {
+        helpEscSimple();
+    }
+
+    // isEqualTo and uniqueHash() of a container follow writes to its elements (#1254, #1386)
+    @Test
+    public void gitbug1254_containers() {
+        helpEscSimple();
+    }
+
+    // A value survives a call if the writes of one spec case that holds miss its reads clause (#1254)
+    @Test
+    public void gitbug1254_cases() {
+        helpEscSimple();
+    }
+
+    // Objects that exist at method entry are not fresh, however many calls the axioms make (#1254)
+    @Test
+    public void gitbug1254_entry() {
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1254_paths() {
+        helpEscSimple();
+    }
+
+    // A change to a collection leaves the equality of unrelated objects unchanged (#1254)
+    @Test
+    public void gitbug1254_collections() {
+        helpEscSimple();
+    }
+
+    // contains(b) is false after add(a) if a and b are not equal, without a hint (#1254)
+    @Test
+    public void gitbug1254_contains() {
         helpEscSimple();
     }
 
@@ -1402,6 +1442,25 @@ public class escfiles3 extends EscBaseFiles {
     // Varargs constructors (#1546)
     @Test
     public void gitbug1546() {
+        helpEscSimple();
+    }
+
+    // assignable t.*, where the type of t is a type variable, with nested and multiple bounds (#1513)
+    @Test
+    public void gitbug1513_bounds() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    // Model methods of a container, isEqualTo and uniqueHash() among them, after a write to an element (#1386)
+    @Test
+    public void gitbug1386() {
+        helpEscSimple();
+    }
+
+    // A model field that contains a group named in a maps clause, after a write to the mapped location (#1386)
+    @Test
+    public void gitbug1386_fields() {
         helpEscSimple();
     }
 }

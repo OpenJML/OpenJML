@@ -1,24 +1,33 @@
 OUT:
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:33: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:42: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:46: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:55: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:61: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:70: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:74: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:83: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:84: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:93: verify: JML assertion is false
         //@ check r != null;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:95: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:104: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:107: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:116: verify: JML assertion is false
         //@ check s.equals("NOPE");
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:135: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:147: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:158: verify: JML assertion is false
+        //@ check !threw;
             ^
 DONE
 

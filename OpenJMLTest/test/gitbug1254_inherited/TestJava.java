@@ -1,5 +1,5 @@
-// Object.isEqualTo's spec case, inherited by Box, reads obj.equalityState with obj: Object, which does not see
-// Box's maps clause; that case's frame then keeps a.isEqualTo(b) when an element of b changes (#1254, #1302)
+// Object.isEqualTo's spec case, inherited by Box, reads obj.equalityState with obj: Object. An element of b is in it by
+// Box's maps clause, as b is a Box, so a.isEqualTo(b) is not kept when that element changes (#1254)
 public class TestJava {
     static class Elem {
         //@ spec_public

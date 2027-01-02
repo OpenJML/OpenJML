@@ -29,10 +29,10 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.Wrong.Wrong() with prover !!!! - no warnings
 Starting proof of TestJava.Wrong.toString() with prover !!!!
-test/gitbug1457/TestJava.java:18: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:202:) in method toString
+test/gitbug1457/TestJava.java:18: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:197:) in method toString
         public String toString() { return "ok"; } // ERROR
                                    ^
-$SPECS/java/lang/Object.jml:202: verify: Associated declaration: test/gitbug1457/TestJava.java:18:
+$SPECS/java/lang/Object.jml:197: verify: Associated declaration: test/gitbug1457/TestJava.java:18:
     //-RAC@   ensures toStringModeled ==> \result.chars == modelString; // Overrides: represent modelString, or toStringModeled = false
               ^
 Completed proof of TestJava.Wrong.toString() with prover !!!! - with warnings
