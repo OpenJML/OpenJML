@@ -1125,6 +1125,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // The invariants of enclosing instances, in inner classes' methods and constructors (#1571)
+    @Test
+    public void gitbug1571() {
+        helpEscSimple();
+    }
+
+    // As gitbug1571: anonymous classes, and superclass constructors with another enclosing instance
+    @Test
+    public void gitbug1571a() {
+        helpEscSimple();
+    }
+
     // Object's model methods called on a receiver whose static type is an interface (#1378)
     @Test
     public void gitbug1378() {

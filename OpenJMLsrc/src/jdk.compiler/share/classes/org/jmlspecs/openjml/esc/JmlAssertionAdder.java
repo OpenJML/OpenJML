@@ -3904,7 +3904,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						continue; // <clinit> establishes its class's invariants and field conditions (#1152)
 					// The parents include the enclosing classes, whose instance invariants are about the enclosing
 					// instance, not the receiver (#1012); without one, only their static invariants apply
-					JCExpression ctypeReceiver = invariantReceiver(pos, basetype, receiver, ctype);
+					// The constructor of an anonymous class has no code of its own that needs the enclosing instances' invariants,
+					// and cannot be marked helper, so they are not in its default set (#1571)
+					boolean anonymousOuter = isConstructor && basecsym.name.isEmpty()
+							&& !types.isSubtype(types.erasure(basetype), types.erasure(ctype));
+					JCExpression ctypeReceiver = anonymousOuter ? null : invariantReceiver(pos, basetype, receiver, ctype);
 					boolean contextIsStatic = ctypeReceiver == null;
 					currentEnv.currentReceiver = ctypeReceiver;
 
@@ -4071,8 +4075,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						if (!onlyComments(bl.stats) && !infer) {
 							if (contextIsStatic) {
 								staticStats.add(bl);
-							} else if (ctypeReceiver == null || isThisReceiver(ctypeReceiver)) {
-								// null can be because we are in a constructor; THIS is never null (#271)
+							} else if (ctypeReceiver == null || isNonNullReceiver(ctypeReceiver)) {
+								// null can be because we are in a constructor; THIS and its enclosing instances are never null (#271, #1571)
 								staticStats.add(bl);
 							} else {
 								JCExpression ex = treeutils.makeNeqObject(pos.getPreferredPosition(), ctypeReceiver,
@@ -13282,8 +13286,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 //            ListBuffer<JCStatement> saved = currentStatements;
 			oldStatements = currentStatements; // FIXME - why twice
-			initialInvariantCheck(that, isSuperCall, isThisCall, calleeMethodSym, savedThisExpr, newThisExpr, trArgs,
-					apply);
+			// For new in ESC, this is done below, when the new object and so its enclosing instances are known (#1571)
+			if (rac || newclass == null) {
+				initialInvariantCheck(that, isSuperCall, isThisCall, calleeMethodSym, savedThisExpr, newThisExpr, trArgs,
+						apply);
+			}
+			if (esc && (isSuperCall || isThisCall)) {
+				boolean qualified = meth instanceof JCFieldAccess; // outer.super(...)
+				checkOuterInvariants(that, calleeMethodSym, qualified ? convertedReceiver
+						: directlyEnclosingInstance(that.pos, savedThisExpr, (ClassSymbol) calleeMethodSym.owner));
+			}
 
 			List<JCExpression> extendedArgs = extendArguments(that, calleeMethodSym, newThisExpr, trArgs);
 //            if (!addMethodAxioms && !translatingJML && calleeIsFunction && !rac) {
@@ -13484,7 +13496,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (newclass != null) {
 				newThisId = (JCIdent) resultExpr;
 				newThisExpr = resultExpr;
-				// FIXME - what about newclass.encl
+				if (esc) {
+					initialInvariantCheck(that, isSuperCall, isThisCall, calleeMethodSym, savedThisExpr, newThisExpr, trArgs,
+							apply);
+					if (specifiedSym != calleeMethodSym) {
+						// The superclass constructor of an anonymous class
+						checkOuterInvariants(that, specifiedSym,
+								directlyEnclosingInstance(that.pos, newThisExpr, (ClassSymbol) specifiedSym.owner));
+					}
+				}
 			}
 
 			if (print) Utils.debugOut().println("APPLYHELPER-I " + calleeMethodSym.owner + " " + calleeMethodSym + " " + (!inlineSpecs) + " " + addMethodAxioms + " " + includeDeterminism + " " + effectivelySpecPure + " " +  (!isVoid));
@@ -16014,6 +16034,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					Label.INVARIANT_ENTRANCE, msg);
 			clearInvariants(); // TODO - test this?
 		}
+	}
+
+	/** ESC: before the constructor ctor is called by super(...), this(...) or the constructor of an anonymous class, checks the
+	 * invariants of the enclosing instance 'outer' (null if there is none) that it gives the object, which ctor assumes (#1571) */
+	protected void checkOuterInvariants(DiagnosticPosition pos, MethodSymbol ctor, /*@ nullable */ JCExpression outer) {
+		ClassSymbol outerClass = outerInstanceClass((ClassSymbol) ctor.owner);
+		if (outer == null || outerClass == null || isHelper(ctor)) return;
+		String msg = "(Caller: " + (methodDecl != null ? utils.qualifiedMethodSig(methodDecl.sym) : classDecl.sym) + ", Callee: " + utils.qualifiedMethodSig(ctor) + ")";
+		addStat(comment(pos, "Checking the invariants of the enclosing instance " + outer + " before calling " + utils.qualifiedMethodSig(ctor), null));
+		addInvariants(pos, outerClass.type, outer, currentStatements, false, false, false, false, false, false,
+				Label.INVARIANT_ENTRANCE, msg);
+		clearInvariants();
 	}
 
 	/** Assumes or asserts the invariants of the object values listed in the 'invariants' clauses of msym

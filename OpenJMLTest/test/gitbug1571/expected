@@ -1,0 +1,127 @@
+test/gitbug1571/TestJava.java:16: warning: [jml-lint] There is no point to a specification case having more visibility than its method
+        //@ public normal_behavior
+            ^
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.In
+Starting proof of TestJava.In.In() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.In.In() with prover !!!! - no warnings
+Starting proof of TestJava.In.In(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.In.In(int) with prover !!!! - no warnings
+Starting proof of TestJava.In.In(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.In.In(boolean) with prover !!!! - no warnings
+Starting proof of TestJava.In.In(TestJava.In) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.In.In(TestJava.In) with prover !!!! - no warnings
+Starting proof of TestJava.In.uses() with prover !!!!
+test/gitbug1571/TestJava.java:29: verify: The prover cannot establish an assertion (Assert) in method uses
+            //@ check false; // ERROR
+                ^
+Completed proof of TestJava.In.uses() with prover !!!! - with warnings
+Starting proof of TestJava.In.helper() with prover !!!!
+test/gitbug1571/TestJava.java:33: verify: The prover cannot establish an assertion (Assert) in method helper
+            //@ check k > 0; // ERROR - not assumed by a helper
+                ^
+Completed proof of TestJava.In.helper() with prover !!!! - with warnings
+Starting proof of TestJava.In.breaks() with prover !!!!
+test/gitbug1571/TestJava.java:35: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug1571/TestJava.java:5:) in method breaks
+        public void breaks() { // ERROR
+                    ^
+test/gitbug1571/TestJava.java:5: verify: Associated declaration: test/gitbug1571/TestJava.java:35:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.In.breaks() with prover !!!! - with warnings
+Proving methods in TestJava.In.Deep
+Starting proof of TestJava.In.Deep.Deep() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.In.Deep.Deep() with prover !!!! - no warnings
+Starting proof of TestJava.In.Deep.uses() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.In.Deep.uses() with prover !!!! - no warnings
+Completed proving methods in TestJava.In.Deep
+Completed proving methods in TestJava.In
+Proving methods in TestJava.Sub
+Starting proof of TestJava.Sub.Sub() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.Sub() with prover !!!! - no warnings
+Completed proving methods in TestJava.Sub
+Proving methods in TestJava.1
+Completed proving methods in TestJava.1
+Starting proof of TestJava.ok() with prover !!!!
+test/gitbug1571/TestJava.java:60: verify: The prover cannot establish an assertion (Assert) in method ok
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.ok() with prover !!!! - with warnings
+Starting proof of TestJava.broken() with prover !!!!
+test/gitbug1571/TestJava.java:64: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571/TestJava.java:5:) in method broken: (Caller: TestJava.broken(), Callee: TestJava.In.In())
+        In in = new In(); // ERROR
+                ^
+test/gitbug1571/TestJava.java:5: verify: Associated declaration: test/gitbug1571/TestJava.java:64:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.broken() with prover !!!! - with warnings
+Starting proof of TestJava.brokenQualified(TestJava) with prover !!!!
+test/gitbug1571/TestJava.java:69: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571/TestJava.java:5:) in method brokenQualified: (Caller: TestJava.brokenQualified(TestJava), Callee: TestJava.In.In())
+        In in = p.new In(); // ERROR
+                  ^
+test/gitbug1571/TestJava.java:5: verify: Associated declaration: test/gitbug1571/TestJava.java:69:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.brokenQualified(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.brokenDeep(TestJava.In) with prover !!!!
+test/gitbug1571/TestJava.java:74: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571/TestJava.java:5:) in method brokenDeep: (Caller: TestJava.brokenDeep(TestJava.In), Callee: TestJava.In.Deep.Deep())
+        In.Deep d = in.new Deep(); // ERROR - the instance around in might be this
+                       ^
+test/gitbug1571/TestJava.java:5: verify: Associated declaration: test/gitbug1571/TestJava.java:74:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.brokenDeep(TestJava.In) with prover !!!! - with warnings
+Starting proof of TestJava.brokenSub() with prover !!!!
+test/gitbug1571/TestJava.java:79: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571/TestJava.java:5:) in method brokenSub: (Caller: TestJava.brokenSub(), Callee: TestJava.Sub.Sub())
+        In in = new Sub(); // ERROR
+                ^
+test/gitbug1571/TestJava.java:5: verify: Associated declaration: test/gitbug1571/TestJava.java:79:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.brokenSub() with prover !!!! - with warnings
+Starting proof of TestJava.brokenClause() with prover !!!!
+test/gitbug1571/TestJava.java:84: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571/TestJava.java:5:) in method brokenClause: (Caller: TestJava.brokenClause(), Callee: TestJava.In.In(boolean))
+        In in = new In(true); // ERROR
+                ^
+test/gitbug1571/TestJava.java:5: verify: Associated declaration: test/gitbug1571/TestJava.java:84:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.brokenClause() with prover !!!! - with warnings
+Starting proof of TestJava.brokenHelper() with prover !!!!
+test/gitbug1571/TestJava.java:91: verify: The prover cannot establish an assertion (Assert) in method brokenHelper
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.brokenHelper() with prover !!!! - with warnings
+Starting proof of TestJava.TestJava(int) with prover !!!!
+test/gitbug1571/TestJava.java:96: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1571/TestJava.java:5:) in method TestJava: (Caller: TestJava.TestJava(int), Callee: TestJava.In.In())
+        In in = new In(); // ERROR - the invariant does not hold yet
+                ^
+test/gitbug1571/TestJava.java:5: verify: Associated declaration: test/gitbug1571/TestJava.java:96:
+    //@ public invariant k > 0;
+               ^
+Completed proof of TestJava.TestJava(int) with prover !!!! - with warnings
+Starting proof of TestJava.TestJava(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava(boolean) with prover !!!! - no warnings
+Completed proving methods in TestJava
+1 warning
+18 verification failures
